@@ -79,7 +79,7 @@ Proje geliştirme aşamasındadır. Kullanıcı arayüzü, Supabase bağlantıs�
 - Gamze Nur Aslan
 - Büşra Tıraş
 - Büşra Yaşar
-- Meryem Şanlı
+- Meyrem Şenge
 - Gülbahar Çavlı
 
 > Uygulamadaki sağlık verileri takip ve bilgilendirme amacı taşır; doktor muayenesinin veya tıbbi önerinin yerine geçmez.
