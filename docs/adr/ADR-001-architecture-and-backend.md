@@ -1,6 +1,6 @@
 # ADR-001: Genel mimari ve backend yaklaşımı
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** **Agree**. Brif §3.1–3.2 "somut gereksinim yoksa Flutter → Supabase" öneriyor. Sürüm sabitleme maddesi bu ADR'ye eklendi.
 
@@ -16,7 +16,7 @@
 2. Ayrı bir **Node.js/REST API katmanı yok.**
 3. Sunucu tarafı mantık gerektiğinde ilk seçenek **Supabase Edge Function** olur. Şu an yalnızca bir aday senaryo var: hesap silme (secret key gerektirir), o da sonraki sürümde.
 4. İş kuralları iki yerde uygulanır: veri bütünlüğü ve güvenlik **PostgreSQL**'de (kısıt, FK, RLS); hesaplama ve gösterim kuralları **Dart domain** fonksiyonlarında.
-5. Ekip tek bir Flutter sürümünde (**3.47.x**, Q3) çalışır. `supabase_flutter` 2.x'te kalınır; 3.0.0-dev ön sürümlerine geçilmez.
+5. Ekip tek bir Flutter sürümünde (**3.47.7 stable**, Q3 kararı) çalışır. `supabase_flutter` 2.x'te kalınır; 3.0.0-dev ön sürümlerine geçilmez.
 
 ## Alternatifler
 
@@ -43,8 +43,8 @@
 ## Güvenlik ve test etkileri
 
 - Secret/`service_role` anahtarı hiçbir istemci yapılandırmasında bulunmaz.
-- Release APK için ana `AndroidManifest.xml` dosyasına INTERNET izni eklenmelidir ([architecture.md](../architecture.md) B4).
-- Her tablo için RLS testi, migration ile aynı PR'da gelir.
+- Release APK için ana `AndroidManifest.xml` dosyasına INTERNET izni eklendi (2026-10-18, [architecture.md](../architecture.md) B4).
+- Her tablonun RLS politikası ve pgTAP testi, tablo migration'ından hemen sonra ayrı bir PR ile gelir ([ADR-004](ADR-004-security-and-rls.md) karar 6).
 
 ## Kaynaklar
 

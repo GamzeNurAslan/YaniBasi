@@ -1,0 +1,3 @@
+# Kabuk betikleri her işletim sisteminde LF satır sonuyla kalmalı (Windows CRLF kancayı bozar).
+.github/hooks/* text eol=lf
+*.sh text eol=lf

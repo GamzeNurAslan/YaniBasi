@@ -1,6 +1,6 @@
 # ADR-007: Bildirimler ve harici entegrasyonlar
 
-- **Durum:** Proposed (PDF kararı Open: Q7)
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** Yerel bildirim **Modify**: brif "açık karar" demişti, görev dağılımına uygun olarak sınırlı biçimde MVP'ye alındı. FCM **Agree** (MVP dışı). Harita ve konum **Agree** (MVP dışı). PDF **Open** (brif erteliyor, görev dağılımı MVP'ye alıyor). Fotoğraf **Agree** (MVP dışı).
 
@@ -16,7 +16,7 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 | **Firebase Cloud Messaging** | Bu senaryoda yok: hatırlatma yerelde yapılabiliyor | Yüksek: Firebase projesi, `google-services.json`, sunucu tarafı gönderici (Edge Function + secret), token saklama | Bildirim izni | Cihaz token'ı üçüncü tarafa gider; sunucuda secret gerekir | **Kapsam dışı** |
 | **Google Maps** (yakın hastaneler) | Orta | Yüksek: API anahtarı, faturalandırma hesabı, anahtar kısıtlama, hastane veri kaynağı | Konum izni | Konum hassas veri | **Sonraki sürüm.** Alternatif: kaynaklı statik liste ve harita uygulamasına bağlantı |
 | **Canlı konum paylaşımı** | Belirsiz | Çok yüksek: arka plan konumu, gerçek zamanlılık, paylaşım modeli | Arka plan konumu | Çok yüksek | **Kapsam dışı** |
-| **PDF raporu** | Orta–yüksek (doktora götürme) | Orta: `pdf` + paylaşım paketi, Türkçe karakter için TTF font gömme, kayıt seçimi, önizleme | Yok (paylaşım sistem menüsüyle) | Dosya cihaz dışına çıkar; içerik minimum tutulmalı; dosya adında kişisel veri olmamalı | **Open:** kapı koşulu sağlanırsa hafta 5 ([mvp-scope.md](../mvp-scope.md)). Seçilirse cihazda üretilir, sunucuya ve Storage'a **yüklenmez**. |
+| **PDF raporu** | Orta–yüksek (doktora götürme) | Orta: `pdf` + paylaşım paketi, Türkçe karakter için TTF font gömme, kayıt seçimi, önizleme | Yok (paylaşım sistem menüsüyle) | Dosya cihaz dışına çıkar; içerik minimum tutulmalı; dosya adında kişisel veri olmamalı | **MVP, kapı koşullu (Q7 kararı):** G5.0 kontrolü geçerse hafta 5. Cihazda `pdf` ile üretilir, `share_plus` ile kullanıcı paylaşır; sunucuya ve Storage'a **yüklenmez**. |
 | **Fotoğraf/belge yükleme** | Düşük (MVP için) | Yüksek: Storage bucket, politikalar, boyut ve tür sınırları, silme | Kamera/galeri | Yüksek ([security-and-privacy.md §7](../security-and-privacy.md#7-storage-mvp-dışı)) | **Kapsam dışı** |
 | **Grafik** (`fl_chart`) | Yüksek (görsel takip) | Düşük–orta | Yok | Yok | **MVP:** yalnızca kilo grafiği; diğerleri sonraki sürümde |
 
@@ -44,7 +44,7 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 
 - (+) MVP'de Supabase dışında üçüncü taraf servis yok.
 - (−) Bildirimler cihaz üreticisinin pil optimizasyonundan etkilenebilir. Gerçek cihazda test edilmeli (görev dağılımı, Gülbahar hafta 4 ve 6).
-- (−) PDF kararı açık kaldığı için hafta 5 planı belirsiz (Q7).
+- (−) PDF, hafta 5 başındaki kapı kontrolüne bağlı (Q7); geçmezse paket P ertelenir.
 
 ## Güvenlik ve test etkileri
 
@@ -55,9 +55,9 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 
 | Paket | Sürüm (2026-10-17) | SDK | Not |
 |---|---|---|---|
-| `flutter_local_notifications` | 22.3.2 (5 gün önce) | Dart ≥3.10 | 23.0.0-dev ön sürümlerine geçilmemeli. Zamanlama için saat dilimi paketleri ve Android kurulum adımları paket README'sinden doğrulanmalı (bu çalışmada okunmadı). |
+| `flutter_local_notifications` | 22.3.2 (5 gün önce) | Dart ≥3.10 | 23.0.0-dev ön sürümlerine geçilmemeli. Birlikte `timezone` ^0.11.2 ve `flutter_timezone` ^5.1.1; Android'de core library desugaring (`desugar_jdk_libs` 2.1.4), `RECEIVE_BOOT_COMPLETED` ve paket README'sindeki receiver'lar. Kurulum GC4.2'de README'ye göre doğrulanır. |
 | `fl_chart` | 1.2.0 (7 ay önce) | Dart ≥3.6 | Yalnızca kilo grafiği için |
-| `pdf`, `printing`/`share_plus` | **Araştırılmadı** | — | PDF onaylanırsa sürüm ve bakım durumu kontrol edilmeli |
+| `pdf`, `share_plus` | `pdf` 3.13.1, `share_plus` 13.3.1 (2026-10-18) | — | Paket P'de (GC5.2) eklenir. Türkçe karakter için Noto Sans TTF gömülür. `printing` paketi kullanılmaz. |
 | `intl` / `flutter_localizations` | **Sürüm kontrol edilmedi** | — | Türkçe tarih biçimi ve tarih seçici için gerekli. `flutter_localizations` SDK ile gelir; `intl` sürümünü o belirler. |
 
 Form doğrulama için paket gerekmez (Flutter `Form`). Tarih hesapları için paket gerekmez (`DateTime` + yardımcılar).

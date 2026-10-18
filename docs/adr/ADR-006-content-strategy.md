@@ -1,6 +1,6 @@
 # ADR-006: İçerik saklama ve kaynak yönetimi
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** **Agree**. Brif §8.3 ve §16.5 iki seçeneği açık bırakmıştı. Kaynak, gözden geçirme tarihi ve yayın durumu gereksinimleri doğrulandı ve yerel JSON seçildi.
 - **Ayrıntı:** [content-strategy.md](../content-strategy.md)

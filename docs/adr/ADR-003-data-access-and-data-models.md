@@ -1,6 +1,6 @@
 # ADR-003: Veri erişimi ve veri modelleri
 
-- **Durum:** Proposed (veri modeli kısmı mevcut şema incelemesine bağlı: Q1)
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** Kod üretimi kullanılmaması **Agree** (brif §3.7). Repository yapısı **Modify** (ayrı soyut sınıf yok). Ölçüm modeli **Modify** (brif iki seçeneği açık bırakmıştı; tek tablo + türe özgü kolonlar seçildi). Gebelik geçmişi **Modify** (brif "açık karar" demişti; geçmiş destekli model seçildi).
 

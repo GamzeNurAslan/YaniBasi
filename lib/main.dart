@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-const supabasePublishableKey =
-    String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+const supabasePublishableKey = String.fromEnvironment(
+  'SUPABASE_PUBLISHABLE_KEY',
+);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,9 +34,7 @@ class YanibasiApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFFAF7F2),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF466B57),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF466B57)),
       ),
       home: const MainShell(),
     );
@@ -157,10 +156,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   Text(
                     'Hamileliğinin 24. haftasındasın',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   SizedBox(height: 8),
                   Text(
@@ -172,10 +168,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 24),
             const Text(
               'Bugün sana iyi gelecekler',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             FeatureCard(
@@ -247,20 +240,11 @@ class FeatureCard extends StatelessWidget {
         contentPadding: const EdgeInsets.all(12),
         leading: CircleAvatar(
           backgroundColor: color,
-          child: Icon(
-            icon,
-            color: const Color(0xFF466B57),
-          ),
+          child: Icon(icon, color: const Color(0xFF466B57)),
         ),
-        title: Text(
-          title,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
         subtitle: Text(subtitle),
-        trailing: const Icon(
-          Icons.arrow_forward_ios,
-          size: 16,
-        ),
+        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
       ),
     );
   }
@@ -310,4 +294,3 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
-

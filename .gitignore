@@ -37,6 +37,7 @@ migrate_working_dir/
 .env
 .env.*
 !.env.example
+!.env.example.json
 env.json
 lib/supabase_config.dart
 
@@ -50,6 +51,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Claude Code kişisel ayarları (proje kuralları .claude/CLAUDE.md içinde, commit'lenir)
+.claude/settings.local.json
 
 # Widget Preview related
 .widget_preview/

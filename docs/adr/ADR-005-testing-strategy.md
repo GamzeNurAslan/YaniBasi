@@ -1,6 +1,6 @@
 # ADR-005: Test stratejisi
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** **Agree**. Brif §7 ve §21'deki katmanlar doğrulandı. Araçlar somutlaştırıldı: pgTAP + yerel Supabase, Riverpod override'ları, `integration_test`.
 - **Ayrıntı:** [testing-strategy.md](../testing-strategy.md)

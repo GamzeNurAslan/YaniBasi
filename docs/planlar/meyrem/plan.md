@@ -1,0 +1,342 @@
+# Meyrem Şenge — Plan
+
+- **Alan:** Güvenlik ve kişisel veri: GRANT ve RLS migration'ları, pgTAP testleri, CI veritabanı işi, açık rıza ve öğrenci projesi uyarısı, log ve hata mesajı denetimi, bildirim ve rapor gizliliği, güvenlik raporu.
+- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `supabase/migrations/*_rls_*.sql`, `supabase/tests/`, `.github/workflows/ci.yml` içindeki `database` işi, `lib/features/consent/`, `docs/guvenlik/`.
+- **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)). Rıza yönlendirmesi (`router.dart`/`redirect.dart`) değişikliklerinde Gamze de onaylar.
+- **Ek görev:** Büşra Tıraş'ın migration içeren her PR'ını sen de onaylarsın (tablo kilitli mi, kısıtlar data-model ile aynı mı).
+- **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum meyrem`
+
+---
+
+## Çalışma kuralları (herkes için aynı)
+
+1. **`main` dalına doğrudan push YOK.** Her görev, planda yazan dalda yapılır ve Pull Request ile birleştirilir. `pre-push` kancası ve GitHub dal koruması bunu engeller.
+2. Her görevden önce:
+   ```bash
+   git switch main && git pull
+   git switch -c <plandaki dal>
+   ```
+   Dal zaten varsa: `git switch <dal> && git fetch origin && git rebase origin/main`.
+3. Push'tan önce:
+   ```bash
+   dart format lib test
+   flutter analyze          # "No issues found!" olmalı
+   flutter test             # hepsi geçmeli
+   # supabase/ değiştiyse ek olarak:
+   supabase db reset && supabase test db
+   ```
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
+5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
+9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
+10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
+
+Kod yazmadan önce [docs/kod-kaliplari.md](../../kod-kaliplari.md), ekran yapmadan önce [docs/ui/tasarim-kurallari.md](../../ui/tasarim-kurallari.md) dosyasını oku (mor tonlar, degrade ve yapay zekâ çağrıştıran tasarım yasak). Uygulanmış migration değiştirilmez; paket yalnızca planda yazan görevde eklenir.
+
+Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçütleri ve hata sözleşmesi `atdd/<ID>.md` dosyasına yazılır, önce testler sonra kod. Push'tan önce `/verify`; PR'ını inceleyen kişi `/red-team <dal>` kullanabilir. Bütün komutlar: [.claude/CLAUDE.md](../../../.claude/CLAUDE.md).
+
+---
+
+## RLS ve pgTAP kuralları (yalnızca senin için)
+
+- Her tablo için akış: Büşra Tıraş'ın `create_<tablo>` PR'ı birleşir → sen `git switch main && git pull` → `supabase migration new rls_<tablo>` (zaman damgası tablo migration'ından **sonra** olmalı) → GRANT + politikalar → pgTAP testi → PR.
+- Politika kalıbı ([kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem), [security-and-privacy §3](../../security-and-privacy.md#3-tablo-bazında-rls)): işlem başına ayrı politika, `to authenticated`, `(select auth.uid()) = user_id`, `UPDATE` için `using` + `with check`. `for all` yok. `anon` için hiçbir GRANT yok.
+- İşlem matrisi: [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi). Matriste "Yok" olan işleme GRANT verme.
+- Test dosyaları `supabase/tests/database/<sıra>-<konu>.test.sql`; her dosya `begin; select plan(N); … select * from finish(); rollback;` biçiminde.
+- Test kullanıcıları basejump yardımcılarıyla: `select tests.create_supabase_user('a');` (e-postası `a@test.com` olur), `tests.authenticate_as('a')`, `tests.get_supabase_uid('a')`, `tests.clear_authentication()`. İmzaları kurduğun sürümün README'sinden doğrula.
+- "0 satır etkilenir" testleri `returning` ile yazılır: `select is_empty($$ update … returning id $$, '…');`.
+- Hata kodları: yetki yok `42501`, unique `23505`, FK `23503`, check `23514`.
+
+---
+
+## Hafta 0 (19 Ekim, ilk gün)
+
+- [ ] **M0.1 — Kurulum ve ilk PR**
+  - **Dal:** `chore/meyrem-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
+  - **Adımlar:**
+    1. Flutter **3.47.7 stable**. Bu bilgisayarda başka projeler için Flutter 3.44.7 kurulu: global kurulumu **değiştirme**; FVM kullan (`dart pub global activate fvm`, ardından repo kökünde `fvm install 3.47.7 && fvm use 3.47.7`, komutları `fvm flutter …` ile çalıştır) veya 3.47.7'yi ayrı bir klasöre kurup bu repoda o klasörün `bin/flutter` yolunu kullan. `fvm use` bir `.fvmrc` dosyası oluşturursa onu commit'leme (kök temiz kalsın; gerekiyorsa `.gitignore`'a `.fvmrc` ve `.fvm/` ekle).
+    2. `git clone https://github.com/GamzeNurAslan/YaniBasi.git && cd YaniBasi` (zaten klonluysa `git switch main && git pull`).
+    3. `git config core.hooksPath .github/hooks`
+    4. `Copy-Item .env.example.json .env.local.json`
+    5. `flutter pub get && flutter test` → geçmeli.
+    6. Docker Desktop'ı **çalıştır** (`docker info` hatasız). Supabase CLI: `scoop install supabase` (scoop yoksa https://scoop.sh). `supabase --version`.
+    7. Oku: `docs/security-and-privacy.md` (tamamı), `docs/testing-strategy.md §4`, `docs/kod-kaliplari.md §9–10`, bu plan.
+    8. `gunluk.md`'ye ilk girdini ekle; commit `M0.1: Kurulum ve günlük başlangıcı`; push; PR; Büşra Tıraş onaylasın; squash merge.
+  - **Kabul ölçütleri:** [ ] `flutter --version` (bu repoda) 3.47.7 · [ ] `docker info` ve `supabase --version` çalışıyor · [ ] PR birleşti
+  - **Testler:** `flutter test`
+  - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
+
+## Hafta 1 (19–25 Ekim): Profil güvenliği ve rıza
+
+- [ ] **M1.1 — pgTAP altyapısı**
+  - **Dal:** `test/m1-pgtap-altyapi` · **Bağımlı:** BT1.1 · **Süre:** 4 saat
+  - **Amaç:** Supabase'in iki kullanıcılı test yardımcılarını kurmak ve ilk testleri yeşile çıkarmak.
+  - **Adımlar:**
+    1. `supabase/tests/database/000-setup-tests-hooks.sql`: Supabase "Advanced pgTAP testing" rehberindeki (https://supabase.com/docs/guides/local-development/testing/pgtap-extended) kurulum dosyasını **aynen** kopyala: `pgtap` uzantısı, `dbdev` kurulumu, `select dbdev.install('basejump-supabase_test_helpers');`, `create extension if not exists "basejump-supabase_test_helpers" version '<rehberdeki sürüm>';` ve dosyanın sonundaki tek testlik doğrulama bloğu. Dosyanın başına kaynak URL'sini ve erişim tarihini yorum olarak yaz.
+       - **Ağ sorunu olursa** (dbdev indirme hatası, CI'da erişim yok): yardımcıların SQL'ini https://github.com/usebasejump/supabase-test-helpers deposundan (MIT lisans) indirip bu dosyaya göm ve kaynak/lisans notunu yorumda belirt. Hangisini seçtiğini günlüğe "Karar notu" olarak yaz.
+    2. `001-smoke.test.sql`: `plan(3)`: `select has_extension('pgtap');`, `select has_schema('tests');`, `select has_function('tests', 'authenticate_as', array['text']);`.
+    3. `010-rls-enabled.test.sql`: `plan(1)`: `select tests.rls_enabled('public');` (R14).
+    4. `supabase db reset && supabase test db` → hepsi geçiyor.
+    5. `supabase/README.md`'ye "Testler" bölümü ekle: dosya adlandırma, `begin/rollback`, yardımcı fonksiyonlar, çalıştırma komutu (Büşra Tıraş'ın dosyası; PR'a onu ekle).
+  - **Kabul ölçütleri:** [ ] `supabase test db` yeşil · [ ] testler veritabanında iz bırakmıyor (iki kez üst üste çalışınca da yeşil)
+  - **Testler:** yukarıdaki üç dosya.
+  - **Referans:** [testing-strategy §4](../../testing-strategy.md#4-veritabanı-ve-rls-testleri-pgtap)
+
+- [ ] **M1.2 — `profiles` yetki, politika ve testleri**
+  - **Dal:** `feature/m1-profiles-rls` · **Bağımlı:** BT1.2, M1.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `supabase migration new rls_profiles`:
+       ```sql
+       grant select on public.profiles to authenticated;
+       grant update (display_name, health_data_consent_at, consent_version) on public.profiles to authenticated;
+
+       create policy profiles_select_own on public.profiles
+         for select to authenticated using ((select auth.uid()) = id);
+       create policy profiles_update_own on public.profiles
+         for update to authenticated
+         using ((select auth.uid()) = id)
+         with check ((select auth.uid()) = id);
+       -- INSERT yok: trigger oluşturur. DELETE yok: hesap silmede cascade. (security-and-privacy §3.1)
+       ```
+    2. `020-profiles.test.sql` (en az 14 test):
+       - Hazırlık: `tests.create_supabase_user('a', null, null, '{"display_name":"  Ayşe  "}'::jsonb)` (imzayı README'den doğrula), `tests.create_supabase_user('b')`, uzun adlı kullanıcı `'long'` (60 karakterlik `display_name`).
+       - Trigger: A'nın profili oluştu ve `display_name = 'Ayşe'` (kırpılmış); `long` kullanıcısı oluştu ve adı 50 karakter; metadata'sız B'nin adı `null`.
+       - R1: A olarak `select count(*) from public.profiles` = 1.
+       - R2: B olarak A'nın `id`'siyle `select` → `is_empty`.
+       - R3: B olarak `update … set display_name = 'x' where id = <A> returning id` → `is_empty`; sonra A olarak ad değişmemiş.
+       - R10: A olarak `update public.profiles set id = gen_random_uuid() where id = auth.uid()` → `throws_ok(…, '42501')`; `created_at` güncelleme → `42501`.
+       - R11: A olarak `insert into public.profiles (id) values (gen_random_uuid())` → `42501`; `delete from public.profiles` → `42501`.
+       - R9: `tests.clear_authentication()` sonrası `select * from public.profiles` → `42501`.
+       - Kısıtlar: A olarak 51 karakterlik ad → `23514`; `'   '` → `23514`; yalnızca `health_data_consent_at` doldurmak → `23514` (`profiles_consent_pair`).
+       - Olumlu: A kendi adını ve rıza alanlarını güncelleyebiliyor.
+    3. `supabase db reset && supabase test db`.
+  - **Kabul ölçütleri:** [ ] R1, R2, R3, R9, R10, R11 ve trigger testleri yeşil · [ ] `anon` için yetki yok
+  - **Testler:** `020-profiles.test.sql`
+  - **Referans:** [security-and-privacy §3–4, §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları), [data-model §5.1](../../data-model.md#51-profiles)
+
+- [ ] **M1.3 — Açık rıza ekranı ve öğrenci projesi uyarısı**
+  - **Dal:** `feature/m1-riza` · **Bağımlı:** BT1.5, G1.4 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/consent/domain/consent_texts.dart`: `const currentConsentVersion = '2026-10-v1';`, `consentTitle` ("Sağlık verilerinin işlenmesi"), `consentBody` (kısa ve anlaşılır: hangi veriler — gebelik tarihleri, ölçümler, randevu notları; amaç — yalnızca senin takibin; nerede — Supabase, bölge `docs/ortam.md`'den; kim görür — yalnızca sen, ekip verilerine erişmez; üçüncü taraf/analitik yok; rızanı Profil'den geri alabilirsin; **"Bu bir öğrenci projesidir; gerçek sağlık bilgilerini girme. Bu ekran, gerçek bir uygulamada açık rızanın nasıl alınacağını göstermek içindir."**), `consentCheckboxLabel` ("Okudum; sağlık verilerimin bu uygulamada işlenmesine açık rıza veriyorum.").
+    2. `lib/features/consent/presentation/consent_view.dart`: kaydırılabilir metin, `Disclaimers.studentProject` vurgulu kutuda, **işaretsiz** başlayan onay kutusu, "Onayla" (`AppButton`, kutu işaretlenene kadar devre dışı), "Çıkış yap" ikincil buton. Parametreler: `onAccept`, `onSignOut`, `isSubmitting`, `errorMessage`.
+    3. `consent_screen.dart`: `profileController.recordConsent(currentConsentVersion)`; çıkış → `authController.signOut()`.
+    4. `redirect.dart`'a isimli parametre `ConsentGate consent` (`enum ConsentGate { loading, missing, given }`); kural 4 ([architecture §3](../../architecture.md#3-navigasyon-akışı)): oturum açık ve `loading` → `/acilis`; `missing` ve konum `/riza` değil (ve `/sifre-sifirla` değil) → `/riza`; `given` ve konum `/riza` → `/ana-sayfa`. `router.dart`'ta `consentGateProvider` (`profileControllerProvider`'dan, `hasConsentFor(currentConsentVersion)`) ve `ref.listen` ile `refresh`. Router PR'ı Gamze'ye de gözden geçirtilir.
+    5. `ProfileView`'a (Gülbahar'ın dosyası) "Rızamı geri al" seçeneği ve `onWithdrawConsent` callback'i: onay diyaloğu ("Rızanı geri alırsan uygulamayı kullanmaya devam etmek için yeniden onay vermen gerekir.") → `profileController.withdrawConsent()` → yönlendirme `/riza`'ya götürür.
+  - **Kabul ölçütleri:**
+    - [ ] Yeni kullanıcı kayıttan sonra rıza ekranını görüyor; onaylamadan uygulamaya geçemiyor
+    - [ ] Onay kutusu başlangıçta işaretsiz
+    - [ ] Rıza geri alınınca yeniden rıza ekranı
+    - [ ] DB'de `health_data_consent_at` ve `consent_version = '2026-10-v1'` yazılı
+  - **Testler:** `test/unit/app/redirect_test.dart` (kural 4 için ≥ 4 test); `test/widget/consent/consent_view_test.dart`: kutu işaretsizken buton devre dışı, işaretleyince `onAccept` çağrılıyor, öğrenci projesi uyarısı görünüyor.
+  - **Referans:** [security-and-privacy §10](../../security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular), [karar kaydı Q5](../../open-questions.md#q5-gerçek-kullanıcı-ve-veri-sorumlusu)
+
+- [ ] **M1.4 — İki hesapla çapraz test**
+  - **Dal:** `docs/m1-guvenlik-testi` · **Bağımlı:** BT1.5, M1.2 · **Süre:** 3 saat
+  - **Adımlar:**
+    1. Yerel Supabase'de uygulamadan iki hesap aç (`a.demo@example.com`, `b.demo@example.com`).
+    2. Uygulama üzerinden: B'nin profil ekranında A'nın adı görünmüyor.
+    3. REST ile doğrudan (PowerShell'de `curl.exe`): publishable key ile `curl.exe "http://127.0.0.1:54321/rest/v1/profiles?select=*" -H "apikey: <publishable>"` → yetki hatası (anon, R9). B'nin erişim belirteciyle (Studio veya `supabase` istemcisinden alınır) A'nın `id`'sine `select` → `[]`; `PATCH` → 0 satır.
+    4. `docs/guvenlik/test-sonuclari.md`: tarih, ortam (yerel), her denemenin komutu (anahtarlar **yazılmadan**, `<publishable>` gibi yer tutucularla), beklenen ve gerçek sonuç.
+  - **Kabul ölçütleri:** [ ] bütün denemeler beklenen sonucu verdi · [ ] dosyada anahtar/token yok
+  - **Testler:** elle.
+
+- [ ] **M1.K — Hafta 1 kontrolü**
+  - **Dal:** `chore/m1k-kontrol` · **Bağımlı:** M1.1, M1.2, M1.3, M1.4 · **Süre:** 2 saat
+  - **Adımlar:**
+    1. `git switch main && git pull && git switch -c chore/m1k-kontrol`.
+    2. M1.1–M1.4 kabul ölçütlerini `main` üzerinde dene; temiz klonda `supabase db reset && supabase test db`; `flutter analyze && flutter test`.
+    3. Bulut demo projesinde (BT1.6 sonrası) Dashboard → Database → Policies: `profiles` politikaları yerelle aynı mı?
+    4. Eksikler için `M1.F1 — …` görevi; günlüğe haftalık özet.
+  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi
+
+## Hafta 2 (26 Ekim – 1 Kasım)
+
+- [ ] **M2.1 — `pregnancies` yetki, politika ve testleri**
+  - **Dal:** `feature/m2-pregnancies-rls` · **Bağımlı:** BT2.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `supabase migration new rls_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki RLS migration'ı **aynen** (DELETE yok).
+    2. `030-pregnancies.test.sql`: R1 (A kendi gebeliğini görüyor), R2 (B göremiyor), R3 (B güncelleyemiyor, `is_empty … returning`), R5 (A, `user_id = B` ile ekleyemiyor → `42501`), R6 (A kendi kaydının `user_id`'sini B yapamıyor → `42501`), R9 (anon `42501`), R12 (A ikinci aktif gebelik → `23505`), R13 (A `delete` → `42501`); kısıtlar: tarihsiz kayıt → `23514`, `doctor_due_date <= lmp_date` → `23514`, `status = 'completed'` ve `ended_on` boş → `23514`; olumlu: önceki gebelik `completed` yapıldıktan sonra yeni aktif gebelik eklenebiliyor; `user_id` gönderilmeden eklenen kayıt A'ya ait (`default auth.uid()`).
+  - **Kabul ölçütleri:** [ ] listedeki bütün senaryolar yeşil
+  - **Testler:** `030-pregnancies.test.sql`
+  - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
+
+- [ ] **M2.2 — CI veritabanı işi**
+  - **Dal:** `chore/m2-ci-veritabani` · **Bağımlı:** M1.2 · **Süre:** 3 saat
+  - **Adımlar:**
+    1. `.github/workflows/ci.yml`'e (Gamze'nin dosyası; PR'a onu da ekle) ikinci iş:
+       ```yaml
+         database:
+           runs-on: ubuntu-latest
+           steps:
+             - uses: actions/checkout@v4
+             - uses: dorny/paths-filter@v3
+               id: changes
+               with:
+                 filters: |
+                   db:
+                     - 'supabase/**'
+                     - '.github/workflows/**'
+             - if: steps.changes.outputs.db == 'true'
+               uses: supabase/setup-cli@v1
+               with:
+                 version: <yerelde `supabase --version` çıktısı>
+             - if: steps.changes.outputs.db == 'true'
+               run: supabase db start
+             - if: steps.changes.outputs.db == 'true'
+               run: supabase test db
+       ```
+       İş her zaman çalışır ama adımları yalnızca `supabase/**` değiştiğinde çalışır; böylece zorunlu status check olarak işaretlenebilir.
+    2. Bu PR'da `supabase/` altında küçük bir değişiklik yoksa CI adımları atlanır; denemek için PR'a `supabase/tests/database/README.md` (test klasörünün kısa açıklaması) ekle.
+    3. CI yeşil olunca Gamze'den `database` işini dal korumasında zorunlu status check yapmasını iste (günlüğe yaz).
+  - **Kabul ölçütleri:** [ ] PR'da `database` işi çalıştı ve yeşil · [ ] bilerek bozulan bir testle kırmızı olduğu görüldü (sonra geri alındı; PR açıklamasında belirt)
+  - **Testler:** CI çalışması.
+  - **Referans:** [testing-strategy §8](../../testing-strategy.md#8-statik-analiz-ve-ci)
+
+- [ ] **M2.3 — Oturum değişimi testi (W8)**
+  - **Dal:** `test/m2-oturum-degisimi` · **Bağımlı:** G2.2, BT2.2 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `test/widget/security/session_switch_test.dart`: kullanıcı kimliğini test sırasında değiştirebilmek için küçük bir `Notifier` (`_TestUser extends Notifier<String?>`) ve `currentUserIdProvider.overrideWith((ref) => ref.watch(_testUserProvider))`.
+    2. `FakePregnancyRepository`'yi kullanıcıya göre veri dönen bir sarmalayıcıyla kullan (`Map<String, Pregnancy?>`; `fetchActive` o anki kullanıcıya göre döner).
+    3. Senaryo: A olarak `HomeScreen` → A'nın haftası görünüyor; kullanıcıyı `null` yap (çıkış) → sonra B → B'nin ekranında A'nın haftası **yok**, B'nin verisi (veya boş durum) var.
+    4. Hafta 3–4'te ölçüm ve randevu ekranları eklendikçe bu teste aynı senaryoyu M6.1'de genişlet.
+  - **Kabul ölçütleri:** [ ] test geçiyor · [ ] `currentUserIdProvider`'ı izlemeyen bir sağlayıcı eklenirse test kırmızı olur (bilerek dene, PR'da belirt)
+  - **Testler:** `session_switch_test.dart` (W8)
+  - **Referans:** [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
+
+- [ ] **M2.K — Hafta 2 kontrolü**
+  - **Dal:** `chore/m2k-kontrol` · **Bağımlı:** M2.1, M2.2, M2.3 · **Süre:** 1 saat
+  - **Adımlar:** M1.K adımları, hafta 2 için; buluttaki `pregnancies` politikaları yerelle aynı mı.
+  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi
+
+## Hafta 3 (2–8 Kasım)
+
+- [ ] **M3.1 — `health_measurements` yetki, politika ve testleri**
+  - **Dal:** `feature/m3-olcum-rls` · **Bağımlı:** BT3.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `supabase migration new rls_health_measurements`: `grant select, insert, update, delete … to authenticated`; dört politika (`select`, `insert` with check, `update` using + with check, `delete` using), hepsi `(select auth.uid()) = user_id`.
+    2. `040-health-measurements.test.sql`: R1, R2, R3, R4 (B silemiyor, `is_empty … returning`), R5, R6, **R7** (A ve B'nin gebelikleri var; A, `pregnancy_id = B'nin gebeliği` ile ölçüm ekler → `23503`; A kendi ölçümünün `pregnancy_id`'sini B'ninkine günceller → `23503`), R9; şekil kısıtı: her tür için geçerli bir satır (olumlu) ve türüne ait olmayan kolonu dolu bir satır (→ `23514`); tansiyon `systolic = diastolic` → `23514`; her aralığın alt−1 ve üst+1 değeri → `23514`; `note` 501 karakter → `23514`.
+  - **Kabul ölçütleri:** [ ] R7 dahil bütün senaryolar yeşil
+  - **Testler:** `040-health-measurements.test.sql`
+  - **Referans:** [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
+
+- [ ] **M3.2 — Log ve hata mesajı denetimi**
+  - **Dal:** `chore/m3-log-denetimi` · **Bağımlı:** BT3.3 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `git grep -nE "print\(|debugPrint\(|log\(" -- lib` → her çağrıyı incele: sağlık verisi, not, e-posta, token, kullanıcı kimliği yazıyor mu?
+    2. `git grep -nE "toString\(\)|\\$e\b|\\$error|\\.message" -- lib/features` → kullanıcıya ham hata gösteren yer var mı? Doğrusu `userMessageOf(error)`.
+    3. `Supabase.initialize` çağrısında `debug: true` var mı (olmamalı)?
+    4. `AppFailure` mesajlarını oku: teknik ayrıntı (SQL, tablo adı, kod) içeren var mı?
+    5. `analysis_options.yaml`: `avoid_print` etkin mi (flutter_lints ile gelir; kapatılmamış olmalı).
+    6. Bulguları `docs/guvenlik/log-denetimi.md` dosyasına yaz (dosya:satır, sorun, düzeltme). Küçük düzeltmeleri bu PR'da yap; başkasının alanındaki büyük düzeltmeler için sahibine issue aç (etiket `güvenlik`).
+  - **Kabul ölçütleri:** [ ] denetim belgesi var · [ ] açık kritik bulgu yok
+  - **Testler:** `flutter analyze && flutter test`.
+  - **Referans:** [security-and-privacy §12](../../security-and-privacy.md#12-hata-mesajları-ve-loglar)
+
+- [ ] **M3.3 (S) — `symptom_logs` yetki, politika ve testleri**
+  - **Dal:** `feature/m3-belirti-rls` · **Bağımlı:** BT3.4 · **Süre:** 4 saat
+  - **Adımlar:** `rls_symptom_logs`: `select, insert, update, delete` GRANT + dört politika; `050-symptom-logs.test.sql`: R1, R2, R4, R5, R7 (başkasının gebeliğine bağlama → `23503`), R9; `severity` 0 ve 6 → `23514`; listede olmayan `symptom` → `23514`.
+  - **Kabul ölçütleri:** [ ] testler yeşil
+  - **Testler:** `050-symptom-logs.test.sql`
+
+- [ ] **M3.K — Hafta 3 kontrolü**
+  - **Dal:** `chore/m3k-kontrol` · **Bağımlı:** M3.1, M3.2 · **Süre:** 1 saat
+  - **Adımlar:** M1.K adımları, hafta 3 için (paket S yapıldıysa M3.3 de).
+  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi
+
+## Hafta 4 (9–15 Kasım)
+
+- [ ] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
+  - **Dal:** `feature/m4-randevu-rls` · **Bağımlı:** BT4.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `rls_appointments`: `select, insert, update, delete` + dört politika.
+    2. `rls_appointment_questions`: `select, insert, update, delete` + dört politika.
+    3. `rls_checklist_progress`: yalnızca `select, insert, delete` (**UPDATE yok**, işaret = insert/delete) + üç politika.
+    4. `060-appointments.test.sql`, `070-appointment-questions.test.sql`, `080-checklist-progress.test.sql`: her tabloda R1, R2, R3 (checklist hariç), R4, R5, R6 (checklist hariç), R7 (randevu ve checklist: B'nin gebeliğine bağlama → `23503`), **R8** (A, B'nin randevusuna soru ekler → `23503`), R9; checklist'te `update` → `42501`; aynı madde iki kez → `23505`; geçersiz `item_key` (`'Kimlik Kartı'`) → `23514`; randevu silinince soruları da siliniyor (cascade).
+  - **Kabul ölçütleri:** [ ] üç dosya yeşil
+  - **Testler:** yukarıdaki dosyalar.
+  - **Referans:** [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
+
+- [ ] **M4.2 — Bildirim gizliliği**
+  - **Dal:** `feature/m4-bildirim-gizliligi` · **Bağımlı:** GC4.2 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `lib/features/appointments/domain/reminder_text.dart`: `String reminderTitle()` → "Yanıbaşı"; `String reminderBody(DateTime scheduledAtLocal)` → "Yaklaşan randevun var: 14:00" (`DateFormat.Hm('tr_TR')`). İmza yalnızca zaman alır: başlık, doktor adı, konum, not **parametre olarak bile yok**.
+    2. GC4.2'nin `reminder_scheduler.dart` dosyası metni bu fonksiyonlardan alacak şekilde güncellenir (Gülbahar'ı PR'a ekle).
+    3. Çıkışta `cancelAll` çağrılıyor mu? `AuthController.signOut` veya scheduler'ın oturum dinleyicisinde. Yoksa ekle.
+    4. Gerçek cihazda: bildirim izni **reddedilince** randevu ekleme, düzenleme ve liste çalışıyor; uygulama çökmüyor; arayüzde "Bildirim izni kapalı, hatırlatma gönderilemez" bilgisi var. Kilit ekranında bildirimde yalnızca saat görünüyor.
+    5. Sonuçları `docs/guvenlik/test-sonuclari.md`'ye ekle (cihaz modeli, Android sürümü).
+  - **Kabul ölçütleri:** [ ] metin nötr · [ ] çıkışta bildirimler iptal · [ ] izin reddinde uygulama çalışıyor
+  - **Testler:** `test/unit/appointments/reminder_text_test.dart`: biçim; metinde rakam ve iki nokta dışında randevuya özgü bilgi yok.
+  - **Referans:** [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği), [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp)
+
+- [ ] **M4.K — Hafta 4 kontrolü**
+  - **Dal:** `chore/m4k-kontrol` · **Bağımlı:** M4.1, M4.2 · **Süre:** 1 saat
+  - **Adımlar:** M1.K adımları, hafta 4 için; `010-rls-enabled` hâlâ yeşil (yeni tabloların hepsinde RLS açık).
+  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
+
+## Hafta 5 (16–22 Kasım): Rapor gizliliği (paket P)
+
+- [ ] **M5.1 (P) — Paylaşım güvenliği**
+  - **Dal:** `feature/m5-rapor-paylasimi` · **Bağımlı:** GC5.2 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. Paylaşımdan önce bilgilendirme diyaloğu: "Rapor sağlık bilgilerini içerir. Yalnızca güvendiğin kişilerle (ör. doktorunla) paylaş. Paylaştığın uygulama dosyanın bir kopyasını saklayabilir." → "Paylaş" / "Vazgeç".
+    2. Dosya adı `yanibasi-rapor-YYYYMMDD.pdf` (ad, e-posta yok); `path_provider` `getTemporaryDirectory()` altında; paylaşım tamamlanınca veya iptal edilince dosya silinir (`try/finally`).
+    3. Kodda PDF'in ağa veya Storage'a gönderilmediğini doğrula (`git grep -n "storage\|upload" -- lib/features/report` boş).
+  - **Kabul ölçütleri:** [ ] diyalog var · [ ] dosya adı kişisel veri içermiyor · [ ] geçici dosya siliniyor
+  - **Testler:** dosya adı üretici için birim testi (`reportFileName(DateTime(2026,11,20))` → `yanibasi-rapor-20261120.pdf`).
+
+- [ ] **M5.2 (P) — Rapor veri izolasyonu testi**
+  - **Dal:** `test/m5-rapor-izolasyonu` · **Bağımlı:** BT5.2, M5.1 · **Süre:** 3 saat
+  - **Adımlar:** `test/widget/security/report_isolation_test.dart`: M2.3'teki kullanıcı değiştirme düzeniyle; A'nın verileri → rapor önizlemesinde A'nın ölçümleri; kullanıcı B'ye geçince önizlemede A'nın hiçbir değeri yok. Ek olarak yerel Supabase'de iki hesapla elle: B'nin raporunda A'nın verisi yok; sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
+  - **Kabul ölçütleri:** [ ] test geçiyor · [ ] elle deneme kaydedildi
+
+- [ ] **M5.K — Hafta 5 kontrolü**
+  - **Dal:** `chore/m5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
+  - **Adımlar:** M1.K adımları, hafta 5 için. P ertelendiyse M5.1/M5.2 `[-]`.
+  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
+
+## Hafta 6 (23–29 Kasım)
+
+- [ ] **M6.1 — Güvenlik matrisi (R1–R16)**
+  - **Dal:** `test/m6-guvenlik-matrisi` · **Bağımlı:** G5.0 · **Süre:** 1,5 gün
+  - **Adımlar:**
+    1. Temiz klonda `supabase db reset && supabase test db` → bütün dosyalar yeşil.
+    2. **R15** `090-account-deletion.test.sql`: A için gebelik, ölçüm, randevu, soru, liste işareti oluştur; `delete from auth.users where id = <A>` (test rolü `postgres`); sonra her tabloda A'nın satır sayısı 0.
+    3. **R16** (uygulama): A çıkış → B giriş; B'nin hiçbir ekranında A'nın verisi yok; A'nın bildirimleri iptal. M2.3 testini ölçüm ve randevu ekranlarıyla genişlet.
+    4. `docs/guvenlik/test-matrisi.md`: satırlar R1–R16, sütunlar tablolar; her hücrede ✓ / ✗ / — ve testin dosya adı. ✗ olan her hücre için GitHub Issue (`güvenlik` + öncelik).
+  - **Kabul ölçütleri:** [ ] matris eksiksiz · [ ] kritik ✗ yok
+  - **Testler:** yukarıdaki.
+  - **Referans:** [security-and-privacy §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları)
+
+- [ ] **M6.2 — Bulguların kapatılması**
+  - **Dal:** `fix/m6-guvenlik-bulgulari` (gerekirse) · **Bağımlı:** M6.1 · **Süre:** hafta boyunca
+  - **Adımlar:** M6.1 issue'larını sahipleriyle takip et; düzeltme PR'larını gözden geçir; her düzeltme için ilgili pgTAP/widget testinin önce kırmızı sonra yeşil olduğunu gör; matrisi güncelle.
+  - **Kabul ölçütleri:** [ ] açık kritik/yüksek güvenlik issue'su yok
+
+- [ ] **M6.K — Hafta 6 kontrolü**
+  - **Dal:** `chore/m6k-kontrol` · **Bağımlı:** M6.1, M6.2 · **Süre:** 1 saat
+  - **Adımlar:** Matris güncel; günlüğe özet.
+  - **Kabul ölçütleri:** [ ] matris son hâlinde
+
+## Hafta 7 (30 Kasım – 6 Aralık)
+
+- [ ] **M7.1 — RLS son kontrolü**
+  - **Dal:** `chore/m7-rls-son-kontrol` · **Bağımlı:** M6.K · **Süre:** 3 saat
+  - **Adımlar:** `supabase link` (Büşra Tıraş'tan erişim) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye.
+  - **Kabul ölçütleri:** [ ] fark yok · [ ] `anon` için hiçbir tabloda yetki yok
+
+- [ ] **M7.2 — Güvenlik raporu**
+  - **Dal:** `docs/m7-guvenlik-raporu` · **Bağımlı:** M7.1 · **Süre:** 4 saat
+  - **Adımlar:** `docs/guvenlik/guvenlik-raporu.md`: tehdit modeli (security §1), uygulanan önlemler (RLS, açık GRANT, bileşik FK, anahtar yönetimi, rıza, log kuralları, bildirim ve rapor gizliliği), test kanıtları (matris + pgTAP dosyaları + CI bağlantısı), bilinen sınırlamalar (oturum `shared_preferences`'ta şifresiz, hesap silme manuel, uzman incelemesi yok), "gerçek kullanıcıya açılırsa yapılacaklar" (KVKK ⚖️ maddeleri).
+  - **Kabul ölçütleri:** [ ] her iddianın kanıtı var
+
+- [ ] **M7.3 — Demo veritabanında gerçek veri olmadığının doğrulanması**
+  - **Dal:** `docs/m7-demo-verisi` · **Bağımlı:** BT7.2 · **Süre:** 1 saat
+  - **Adımlar:** Bulut SQL Editor: `select count(*) from auth.users where email not like '%.demo@example.com';` → 0 olmalı. Değilse hesapları ekiple kontrol et; demo dışı hesapları Dashboard'dan sil (cascade). Ölçüm notlarında, randevu notlarında ve sorularda gerçek kişi adı/telefon var mı göz at (`select note from public.health_measurements where note is not null limit 50;` — sonucu **dosyaya kopyalama**, yalnızca "temiz/temizlendi" yaz). Sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
+  - **Kabul ölçütleri:** [ ] demo dışı hesap 0 · [ ] kayıt yazıldı
+
+- [ ] **M7.K — Final kontrolü**
+  - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
+  - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.
+  - **Kabul ölçütleri:** [ ] plan kapandı

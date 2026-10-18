@@ -1,0 +1,508 @@
+# Büşra Tıraş — Plan
+
+- **Alan:** Kimlik doğrulama ve veri işlemleri: yerel Supabase, tablo migration'ları, repository'ler, controller'lar, ekranların veriye bağlanması, buluta migration uygulama.
+- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `supabase/config.toml`, `supabase/templates/`, `supabase/seed.sql`, `supabase/README.md`, `supabase/migrations/*_create_*.sql`, `lib/core/supabase/`, `lib/features/*/data/`, `*_screen.dart` dosyalarının çoğu.
+- **PR'larının gözden geçiricisi:** Gamze. Migration içeren PR'larda **Meyrem de onaylar** ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
+- **Ek görev:** Buluta `supabase db push` yalnızca senin tarafından (yedek: Gamze) ve yalnızca `main` dalından yapılır. Her K maddesinde o haftanın migration'larını buluta uygularsın.
+- **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum büşra t`
+
+---
+
+## Çalışma kuralları (herkes için aynı)
+
+1. **`main` dalına doğrudan push YOK.** Her görev, planda yazan dalda yapılır ve Pull Request ile birleştirilir. `pre-push` kancası ve GitHub dal koruması bunu engeller.
+2. Her görevden önce:
+   ```bash
+   git switch main && git pull
+   git switch -c <plandaki dal>
+   ```
+   Dal zaten varsa: `git switch <dal> && git fetch origin && git rebase origin/main`.
+3. Push'tan önce:
+   ```bash
+   dart format lib test
+   flutter analyze          # "No issues found!" olmalı
+   flutter test             # hepsi geçmeli
+   # supabase/ değiştiyse ek olarak:
+   supabase db reset && supabase test db
+   ```
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
+5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
+9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
+10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
+
+Kod yazmadan önce [docs/kod-kaliplari.md](../../kod-kaliplari.md), ekran yapmadan önce [docs/ui/tasarim-kurallari.md](../../ui/tasarim-kurallari.md) dosyasını oku (mor tonlar, degrade ve yapay zekâ çağrıştıran tasarım yasak). Uygulanmış migration değiştirilmez; paket yalnızca planda yazan görevde eklenir.
+
+Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçütleri ve hata sözleşmesi `atdd/<ID>.md` dosyasına yazılır, önce testler sonra kod. Push'tan önce `/verify`; PR'ını inceleyen kişi `/red-team <dal>` kullanabilir. Bütün komutlar: [.claude/CLAUDE.md](../../../.claude/CLAUDE.md).
+
+---
+
+## Migration kuralları (yalnızca senin için)
+
+- Yeni migration: `supabase migration new <ad>` → `supabase/migrations/<zaman damgası>_<ad>.sql`. Adlar: `create_<tablo>`, `drop_legacy_tables`, `create_common_functions`.
+- Tablo migration'ı tabloyu **RLS açık ve kilitli** oluşturur, politika ve GRANT **yazmaz** ([kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem)):
+  ```sql
+  alter table public.<tablo> enable row level security;
+  revoke all on public.<tablo> from anon, authenticated;
+  ```
+  GRANT ve politikaları Meyrem ayrı bir `rls_<tablo>` migration'ıyla ekler. Bu yüzden tablo PR'ın birleştikten sonra ilgili repository görevine (`BT<n>.2`) ancak Meyrem'in RLS PR'ı birleşince başlanır.
+- `main`'e birleşmiş bir migration dosyası **değiştirilmez**; düzeltme yeni migration ile yapılır.
+- Her migration PR'ından önce: `supabase db reset` (hatasız) ve `supabase test db` (Meyrem'in testleri yeşil).
+- Kolon adları, türleri ve kısıtlar [data-model §5](../../data-model.md#5-önerilen-tablolar) ile **birebir** aynıdır. Farklılaşman gerekiyorsa önce data-model'i güncelleyen PR açılır.
+
+---
+
+## Hafta 0 (19 Ekim, ilk gün)
+
+- [ ] **BT0.1 — Kurulum ve ilk PR**
+  - **Dal:** `chore/busra-tiras-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
+  - **Amaç:** Herkesle aynı araçlarla çalışmak; Supabase'i yerelde çalıştırabilecek ortamı kurmak.
+  - **Adımlar:**
+    1. Flutter **3.47.7 stable** kur (başka projeler için farklı sürüm gerekiyorsa FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
+    2. `git clone https://github.com/GamzeNurAslan/YaniBasi.git && cd YaniBasi`
+    3. `git config core.hooksPath .github/hooks`
+    4. `cp .env.example.json .env.local.json` (PowerShell: `Copy-Item .env.example.json .env.local.json`).
+    5. `flutter pub get && flutter test` → geçmeli.
+    6. **Docker Desktop** kur ve çalıştır (`docker info` hatasız). **Supabase CLI**: Windows `scoop install supabase` (scoop yoksa önce https://scoop.sh), macOS `brew install supabase/tap/supabase`. `supabase --version`.
+    7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md`, `docs/data-model.md`, `docs/security-and-privacy.md §3–6`, bu plan.
+    8. `gunluk.md`'ye ilk girdini ekle; commit `BT0.1: Kurulum ve günlük başlangıcı`; push; PR; Gamze onaylasın; squash merge.
+  - **Kabul ölçütleri:**
+    - [ ] `flutter --version` 3.47.7, `flutter test` geçiyor
+    - [ ] `git config core.hooksPath` → `.github/hooks`
+    - [ ] `docker info` ve `supabase --version` çalışıyor
+    - [ ] PR birleşti
+  - **Testler:** `flutter test`
+  - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
+
+## Hafta 1 (19–25 Ekim): Auth ve profil
+
+- [ ] **BT1.1 — Yerel Supabase**
+  - **Dal:** `feature/bt1-supabase-yerel` · **Bağımlı:** BT0.1 · **Süre:** 4 saat
+  - **Amaç:** Herkesin aynı yerel veritabanıyla geliştirmesi; e-posta doğrulaması kapalı, şifre sıfırlama kodla (Q4).
+  - **Adımlar:**
+    1. Kökte `supabase init` (VS Code/IntelliJ ayarı sorulursa "N"). `supabase/config.toml` ve `supabase/.gitignore` oluşur.
+    2. `supabase/config.toml` düzenle:
+       - `project_id = "yanibasi"`
+       - `[db]` → `major_version` = Gamze'nin `docs/ortam.md` dosyasına yazdığı bulut Postgres sürümü.
+       - `[auth]` → `minimum_password_length = 8`
+       - `[auth.email]` → `enable_signup = true`, `enable_confirmations = false`, `otp_length = 6`, `otp_expiry = 3600`
+       - Şablon bölümü ekle:
+         ```toml
+         [auth.email.template.recovery]
+         subject = "Yanıbaşı şifre sıfırlama kodun"
+         content_path = "./supabase/templates/recovery.html"
+         ```
+    3. `supabase/templates/recovery.html`: Gamze'nin G0.3'te buluta koyduğu şablonla aynı metin; kod `{{ .Token }}` ile gösterilir. Başka kişisel bilgi yok.
+    4. `supabase/seed.sql`: şimdilik yalnızca yorum: `-- Sentetik demo verisi BT7.2'de eklenecek. Gerçek kişi verisi YOK.`
+    5. `supabase start` → çıktıdaki **API URL**, **Publishable key**, **Studio URL**, e-posta yakalayıcı (Mailpit/Inbucket) URL'sini not et. `supabase status` aynı bilgiyi tekrar gösterir.
+    6. `.env.local.json` (commit'lenmez): `SUPABASE_URL` = `http://10.0.2.2:54321` (emülatör) veya `http://<bilgisayarın yerel IP'si>:54321` (gerçek telefon), `SUPABASE_PUBLISHABLE_KEY` = `supabase status` çıktısındaki publishable key.
+    7. `supabase/README.md` yaz (Türkçe): kurulum (Docker + CLI), `supabase start`, `supabase stop`, `supabase status`, `supabase db reset` (bütün migration'lar + seed), `supabase test db`, `supabase migration new <ad>`, Studio ve e-posta yakalayıcı adresleri, emülatör/telefon URL farkı, "buluta yalnızca Büşra Tıraş `main`'den push eder" bölümü (BT1.6'da doldurulacak başlık).
+    8. `flutter run --dart-define-from-file=.env.local.json` → uygulama açılıyor (yapılandırma hatası yok).
+  - **Kabul ölçütleri:**
+    - [ ] Temiz bir klonda `supabase start` hatasız
+    - [ ] Studio'da Authentication → Users boş; Auth ayarlarında e-posta doğrulaması kapalı
+    - [ ] `supabase/README.md` bütün komutları içeriyor
+    - [ ] `.env.local.json` commit'lenmedi (`git status` göstermiyor)
+  - **Testler:** `supabase db reset` hatasız; `flutter test`.
+  - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)
+
+- [ ] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
+  - **Dal:** `feature/bt1-profiles-tablosu` · **Bağımlı:** BT1.1, G0.4 · **Süre:** 4 saat
+  - **Amaç:** İlk tabloyu, kayıt anında profil oluşturan trigger'ı ve eski şemanın temizliğini migration olarak yazmak.
+  - **Adımlar:**
+    1. **Yalnızca G0.4 silme listesi boş değilse:** `supabase migration new drop_legacy_tables` → listedeki her tablo için `drop table if exists public.<tablo> cascade;`, her eski trigger için `drop trigger if exists <ad> on auth.users;`, her eski fonksiyon için `drop function if exists public.<ad>(…);`. Dosyanın başına `-- G0.4 silme listesi (docs/mevcut-sema/katalog.md), Gamze onaylı` yorumu. Yerelde bu komutlar etkisizdir; bulutta eski şemayı temizler.
+    2. `supabase migration new create_common_functions`:
+       ```sql
+       create or replace function public.set_updated_at()
+       returns trigger language plpgsql set search_path = '' as $$
+       begin
+         new.updated_at = now();
+         return new;
+       end;
+       $$;
+       revoke execute on function public.set_updated_at() from public, anon, authenticated;
+       ```
+    3. `supabase migration new create_profiles`:
+       ```sql
+       create table public.profiles (
+         id uuid primary key references auth.users (id) on delete cascade,
+         display_name text,
+         health_data_consent_at timestamptz,
+         consent_version text,
+         created_at timestamptz not null default now(),
+         updated_at timestamptz not null default now(),
+         constraint profiles_display_name_length check (display_name is null or char_length(btrim(display_name)) between 1 and 50),
+         constraint profiles_consent_version_length check (consent_version is null or char_length(consent_version) <= 20),
+         constraint profiles_consent_pair check ((health_data_consent_at is null) = (consent_version is null))
+       );
+       create trigger profiles_set_updated_at before update on public.profiles
+         for each row execute function public.set_updated_at();
+
+       create or replace function public.handle_new_user()
+       returns trigger language plpgsql security definer set search_path = '' as $$
+       begin
+         insert into public.profiles (id, display_name)
+         values (new.id, nullif(left(btrim(coalesce(new.raw_user_meta_data ->> 'display_name', '')), 50), ''));
+         return new;
+       end;
+       $$;
+       revoke execute on function public.handle_new_user() from public, anon, authenticated;
+       create trigger on_auth_user_created after insert on auth.users
+         for each row execute function public.handle_new_user();
+
+       -- Bulutta önceden var olan kullanıcılar için profil satırı (yerelde etkisiz).
+       insert into public.profiles (id) select id from auth.users on conflict (id) do nothing;
+
+       -- Kilitli başla: GRANT ve politikalar Meyrem'in rls_profiles migration'ında.
+       alter table public.profiles enable row level security;
+       revoke all on public.profiles from anon, authenticated;
+       ```
+       `left(btrim(…), 50)` uzun adların kaydı engellemesini önler ([data-model §5.1](../../data-model.md#51-profiles)).
+    4. `supabase db reset` → hatasız. Studio → SQL: `insert into auth.users …` yerine Studio → Authentication → "Add user" ile bir deneme kullanıcısı ekle → `select * from public.profiles` bir satır döner. Deneme kullanıcısını sil → profil de silinir (cascade).
+    5. PR'da Meyrem'i etiketle: M1.2 bu PR birleşince başlayacak.
+  - **Kabul ölçütleri:**
+    - [ ] `supabase db reset` hatasız
+    - [ ] Kullanıcı eklenince profil oluşuyor; silinince profil siliniyor
+    - [ ] `profiles` için `anon` ve `authenticated` yetkisi yok (Studio SQL: `select grantee, privilege_type from information_schema.role_table_grants where table_name = 'profiles';` → `anon`/`authenticated` satırı yok)
+  - **Testler:** pgTAP testlerini Meyrem M1.2'de yazar; sen `supabase test db`'nin (M1.1 birleştiyse) geçtiğini kontrol et.
+  - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.3](../../security-and-privacy.md#33-fonksiyonlar-ve-görünümler)
+
+- [ ] **BT1.3 — Auth repository ve controller**
+  - **Dal:** `feature/bt1-auth` · **Bağımlı:** G1.1 · **Süre:** 1 gün
+  - **Amaç:** Kayıt, giriş, çıkış ve kodla şifre sıfırlama işlemlerini test edilebilir bir katmanda toplamak.
+  - **Adımlar:**
+    1. `lib/features/auth/data/auth_error_mapper.dart`: `AppFailure mapAuthException(AuthException e)`:
+       - `AuthRetryableFetchException` → `NetworkFailure()`
+       - `e.code` → `AuthFailure(mesaj)`: `invalid_credentials` "E-posta veya şifre hatalı."; `user_already_exists`, `email_exists` "Bu e-posta ile zaten bir hesap var."; `weak_password` "Şifre en az 8 karakter olmalı."; `over_email_send_rate_limit`, `over_request_rate_limit` "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene."; `otp_expired` "Kod hatalı ya da süresi dolmuş. Yeni kod iste."; `same_password` "Yeni şifre eskisinden farklı olmalı."; `email_address_invalid`, `validation_failed` "Geçerli bir e-posta adresi gir."; diğer → `AuthFailure()` (varsayılan mesaj).
+       - Sunucudan gelen `e.message` kullanıcıya **gösterilmez**.
+    2. `lib/features/auth/data/auth_repository.dart`:
+       ```dart
+       class AuthRepository {
+         AuthRepository(this._auth);
+         final GoTrueClient _auth;
+
+         Future<void> signUp({required String email, required String password, required String displayName});
+         // _auth.signUp(email: email.trim(), password: password, data: {'display_name': displayName.trim()})
+         Future<void> signIn({required String email, required String password});   // signInWithPassword
+         Future<void> signOut();
+         Future<void> sendPasswordResetCode(String email);                          // resetPasswordForEmail
+         Future<void> verifyPasswordResetCode({required String email, required String code}); // verifyOTP(type: OtpType.recovery)
+         Future<void> updatePassword(String newPassword);                           // updateUser(UserAttributes(password:))
+       }
+       final authRepositoryProvider = Provider<AuthRepository>(
+         (ref) => AuthRepository(ref.watch(supabaseClientProvider).auth),
+       );
+       ```
+       Her metot `try { … } on AuthException catch (e) { throw mapAuthException(e); }` ve kalan hatalar için `guardSupabase` kullanır. E-posta ve şifre loglanmaz.
+    3. `lib/features/auth/presentation/auth_controller.dart`: `class AuthController extends AsyncNotifier<void>`; `build()` → `null`. Metotlar `signIn`, `signUp`, `signOut`: başında `if (state.isLoading) return;` (çift tıklama tek istek), `state = const AsyncLoading(); state = await AsyncValue.guard(() => repo.x(...));`. `final authControllerProvider = AsyncNotifierProvider<AuthController, void>(AuthController.new);`
+    4. `lib/features/auth/presentation/password_reset_controller.dart`: `enum PasswordResetStep { enterEmail, enterCode, done }`; `class PasswordResetState { final PasswordResetStep step; final String email; final bool isSubmitting; final String? errorMessage; final String? infoMessage; }`; `class PasswordResetController extends Notifier<PasswordResetState>` metotları: `sendCode(String email)` → başarıda `enterCode` + bilgi "E-posta adresin kayıtlıysa 6 haneli bir kod gönderdik."; `confirm({required String code, required String newPassword})` → `verifyPasswordResetCode` sonra `updatePassword`, başarıda `done`; `resendCode()`; `reset()`. Hatalarda `errorMessage = userMessageOf(e)`.
+    5. `test/fakes/fake_auth_repository.dart`: `class FakeAuthRepository implements AuthRepository` — çağrı sayaçları (`signInCalls`), `Object? errorToThrow`, son girilen değerler.
+  - **Kabul ölçütleri:**
+    - [ ] Repository dışında `supabase_flutter` import'u yok (`lib/features/auth/presentation/` içinde Supabase kullanılmıyor)
+    - [ ] Kullanıcıya giden hiçbir mesaj `e.message` veya `toString()` değil
+  - **Testler:**
+    - `test/unit/auth/auth_error_mapper_test.dart`: listedeki her kod + bilinmeyen kod + `AuthRetryableFetchException` (`AuthException('x', code: 'invalid_credentials')` biçiminde oluşturulur).
+    - `test/unit/auth/auth_controller_test.dart` (W2 mantığı): `ProviderContainer(overrides: [authRepositoryProvider.overrideWithValue(fake)])`; başarı → `AsyncData`; hata → `AsyncError` ve `AuthFailure`; yükleniyorken ikinci `signIn` çağrısı fake'e ulaşmıyor.
+    - `test/unit/auth/password_reset_controller_test.dart`: adımlar `enterEmail → enterCode → done`; hatalı kodda `enterCode`'da kalır ve mesaj gösterir; `updatePassword` yalnızca kod doğrulanınca çağrılır.
+  - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §4–6](../../kod-kaliplari.md#4-repository)
+
+- [ ] **BT1.4 — Auth ekranlarını bağlama**
+  - **Dal:** `feature/bt1-auth-ekranlari` · **Bağımlı:** BT1.3, GC1.2 · **Süre:** 1 gün
+  - **Amaç:** Gülbahar'ın görünümlerini controller'lara bağlayıp çalışan giriş, kayıt ve şifre sıfırlama ekranları elde etmek.
+  - **Adımlar:**
+    1. `lib/features/auth/presentation/sign_in_screen.dart` (`ConsumerWidget`): `SignInView`'a `isSubmitting: ref.watch(authControllerProvider).isLoading`, `errorMessage` (hata varsa `userMessageOf`), `onSubmit` → `authController.signIn`, `onGoToSignUp` → `context.go('/kayit')`, `onForgotPassword` → `context.go('/sifre-sifirla')`. Başarıda `context.go('/ana-sayfa')` (G1.4 birleşince yönlendirme bunu zaten yapar; ikisi çakışmaz).
+    2. `sign_up_screen.dart`: `SignUpView` → `authController.signUp`. E-posta doğrulaması kapalı olduğu için kayıt sonrası oturum açılır → `/ana-sayfa`.
+    3. `reset_password_screen.dart`: `ResetPasswordView`'a `passwordResetControllerProvider` durumunu ver (`codeSent: state.step != PasswordResetStep.enterEmail`, `email: state.email`, `isSubmitting`, `errorMessage`, `infoMessage`); `done` olunca SnackBar "Şifren güncellendi." ve `context.go('/ana-sayfa')`.
+    4. `lib/features/auth/presentation/sign_out_button.dart`: `SignOutButton` (`ConsumerWidget`): onay diyaloğu ("Çıkış yapmak istiyor musun?") → `authController.signOut()`. Şimdilik `/profil` yer tutucusunun altına koy (BT1.5'te `ProfileScreen`'e taşınır).
+    5. `lib/app/router.dart`: `/giris`, `/kayit`, `/sifre-sifirla` yer tutucularını bu ekranlarla değiştir (Gamze gözden geçirir).
+    6. Yerelde dene: kayıt → giriş → çıkış; şifre sıfırlama: kodu e-posta yakalayıcıdan (`http://127.0.0.1:54324`) al.
+  - **Kabul ölçütleri:**
+    - [ ] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor
+    - [ ] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor
+    - [ ] Yanlış şifrede "E-posta veya şifre hatalı." görünüyor
+  - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
+  - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
+
+- [ ] **BT1.5 — Profil verisi ve ekranı**
+  - **Dal:** `feature/bt1-profil` · **Bağımlı:** BT1.2, M1.2, GC1.2, BT1.4 · **Süre:** 1 gün
+  - **Amaç:** Profilin okunması, adın düzenlenmesi ve rıza kaydının yazılabilmesi.
+  - **Adımlar:**
+    1. `lib/features/profile/domain/profile.dart`: `class Profile { final String id; final String? displayName; final DateTime? healthDataConsentAt; final String? consentVersion; bool hasConsentFor(String version) => healthDataConsentAt != null && consentVersion == version; }` + `fromJson` (`health_data_consent_at` → `DateTime.parse(s).toLocal()`).
+    2. `lib/features/profile/data/profile_repository.dart`: `ProfileRepository(SupabaseClient)`; kolonlar `'id, display_name, health_data_consent_at, consent_version'`.
+       - `Future<Profile?> fetchMine()` → `.from('profiles').select(cols).eq('id', uid).maybeSingle()` (`uid` = `_client.auth.currentUser?.id`; null ise `UnauthorizedFailure`).
+       - `Future<void> updateDisplayName(String name)` → `update({'display_name': name.trim()}).eq('id', uid)`.
+       - `Future<void> recordConsent({required String version, required DateTime at})` → `update({'health_data_consent_at': at.toUtc().toIso8601String(), 'consent_version': version})`.
+       - `Future<void> withdrawConsent()` → iki alan `null`.
+       - Hepsi `guardSupabase` içinde. `profileRepositoryProvider`.
+    3. `lib/features/profile/presentation/profile_controller.dart`: `ProfileController extends AsyncNotifier<Profile?>`; `build()` → `ref.watch(currentUserIdProvider)` null ise `null`, değilse `fetchMine()`. Metotlar `updateDisplayName`, `recordConsent(String version)` (zaman: `ref.read(clockProvider).now()`), `withdrawConsent()`; her biri sonra `fetchMine()` ile durumu yeniler. `profileControllerProvider`.
+    4. `lib/features/profile/presentation/profile_screen.dart`: `ProfileView` (GC1.2) + `AsyncValueView`. E-posta için `AuthRepository`'ye `String? get currentEmail => _auth.currentUser?.email;` getter'ı ekle ve ekranda `ref.watch(authRepositoryProvider).currentEmail` kullan (ekran Supabase'i doğrudan çağırmaz). Çıkış için `SignOutButton`.
+    5. Router: `/profil` → `ProfileScreen`.
+    6. `test/fakes/fake_profile_repository.dart`.
+  - **Kabul ölçütleri:**
+    - [ ] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı
+    - [ ] 51 karakterlik ad arayüzde engelleniyor (görünüm doğrulaması) ve DB'de reddediliyor
+  - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
+  - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
+
+- [ ] **BT1.6 — Buluta ilk uygulama**
+  - **Dal:** `docs/bt1-bulut-proseduru` (yalnızca `supabase/README.md` için) · **Bağımlı:** BT1.2, M1.2 · **Süre:** 2 saat
+  - **Amaç:** Bulut demo projesinin şemasını migration'larla kurmak ve prosedürü yazmak.
+  - **Adımlar:**
+    1. `git switch main && git pull` (**yalnızca `main`'den** push edilir; çalışma ağacı temiz olmalı).
+    2. `supabase login` (kişisel erişim belirteci; tarayıcı açılır).
+    3. `supabase link --project-ref <ref>` (`ref`, bulut URL'sindeki alt alan adı; veritabanı şifresini Gamze'den özel kanaldan iste).
+    4. `supabase db push --dry-run` → uygulanacak migration listesini kontrol et (silme migration'ı varsa G0.4 listesiyle aynı mı?). Ardından `supabase db push`.
+    5. Dashboard → Table Editor: `profiles` var, eski tablolar yok. Authentication ayarları: Confirm email kapalı, recovery şablonunda `{{ .Token }}` (G0.3).
+    6. `.env.demo.json` (commit'lenmez) ile uygulamada kayıt ol → Dashboard'da profil satırı oluştu mu bak. Hesabın e-postası `<ad>.demo@example.com` biçiminde olsun.
+    7. Yeni dalda `supabase/README.md` → "Buluta uygulama" bölümü: adım 1–5, "yalnızca Büşra Tıraş (yedek Gamze), yalnızca main'den, önce --dry-run" kuralı. Commit `BT1.6: Bulut uygulama prosedürü`.
+  - **Kabul ölçütleri:**
+    - [ ] `supabase migration list --linked` yerel ve uzak sütunları aynı
+    - [ ] Prosedür README'de
+  - **Testler:** Adım 6'daki elle kayıt denemesi.
+  - **Referans:** [karar kaydı Q12](../../open-questions.md#q12-migration-ve-ortak-dosya-sahipliği)
+
+- [ ] **BT1.K — Hafta 1 kontrolü**
+  - **Dal:** `chore/bt1k-kontrol` · **Bağımlı:** BT1.1, BT1.2, BT1.3, BT1.4, BT1.5, BT1.6 · **Süre:** 2 saat
+  - **Adımlar:**
+    1. `git switch main && git pull && git switch -c chore/bt1k-kontrol`.
+    2. BT1.1–BT1.6 kabul ölçütlerini `main` üzerinde tek tek dene; temiz klonda `supabase db reset && supabase test db`.
+    3. `flutter analyze && flutter test`.
+    4. Bu haftanın yeni migration'ları buluta uygulandı mı? (`supabase migration list --linked`). Uygulanmadıysa BT1.6 adımlarıyla uygula.
+    5. Eksikler için bu maddenin üstüne `BT1.F1 — …` görevleri ekle; günlüğe haftalık özet.
+  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi · [ ] bulut ve yerel migration listesi aynı
+
+## Hafta 2 (26 Ekim – 1 Kasım): Gebelik
+
+- [ ] **BT2.1 — `pregnancies` tablosu**
+  - **Dal:** `feature/bt2-pregnancies-tablosu` · **Bağımlı:** BT1.2 · **Süre:** 2 saat
+  - **Adımlar:**
+    1. `supabase migration new create_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki tablo migration'ı **aynen** (kısıt adları dahil).
+    2. `supabase db reset`. PR'da Meyrem'i etiketle (M2.1).
+  - **Kabul ölçütleri:** [ ] [data-model §5.2](../../data-model.md#52-pregnancies) ile birebir · [ ] tablo kilitli (GRANT yok)
+  - **Testler:** `supabase db reset`; `supabase test db` (mevcut testler bozulmadı).
+  - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
+
+- [ ] **BT2.2 — Gebelik modeli, repository ve controller**
+  - **Dal:** `feature/bt2-gebelik-verisi` · **Bağımlı:** M2.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/pregnancy/domain/pregnancy.dart`: [kod-kaliplari §3](../../kod-kaliplari.md#3-model) örneği **aynen** (`PregnancyStatus`, `fromJson`, `toWriteJson`).
+    2. `lib/features/pregnancy/data/pregnancy_repository.dart`: [kod-kaliplari §4](../../kod-kaliplari.md#4-repository) örneği + şu metotlar:
+       - `Future<void> create({DateTime? lmpDate, DateTime? doctorDueDate})`: `ConflictFailure` yakalanırsa `throw const ConflictFailure('Zaten aktif bir gebelik kaydın var.')`.
+       - `Future<void> updateDates({required String id, DateTime? lmpDate, DateTime? doctorDueDate})`.
+       - `Future<void> end({required String id, required PregnancyStatus status, required DateTime endedOn})`: `status` yalnızca `completed`/`ended` (aksi `ArgumentError`), `ended_on` = `CalendarDate.format(endedOn)`.
+    3. `lib/features/pregnancy/presentation/active_pregnancy_controller.dart`: [kod-kaliplari §5](../../kod-kaliplari.md#5-controller-riverpod-3-kod-üretimi-yok) örneği + `updateDates` ve `end` metotları (sonunda `fetchActive()`).
+    4. `test/fakes/fake_pregnancy_repository.dart`: [kod-kaliplari §8](../../kod-kaliplari.md#8-testler) örneği, bütün metotlarla.
+  - **Kabul ölçütleri:** [ ] `user_id` gönderilmiyor · [ ] tarih alanları `CalendarDate` ile
+  - **Testler:** `test/unit/pregnancy/pregnancy_test.dart` (U5: gidiş-dönüş, `null` tarihler, bilinmeyen `status` → hata); `test/unit/pregnancy/active_pregnancy_controller_test.dart`: oluşturma sonrası veri; çakışmada mesaj "Zaten aktif bir gebelik kaydın var."; `currentUserIdProvider` değişince yeniden yükleme.
+  - **Referans:** [ADR-003](../../adr/ADR-003-data-access-and-data-models.md)
+
+- [ ] **BT2.3 — Başlangıç formu ve gebelik düzenleme**
+  - **Dal:** `feature/bt2-baslangic-formu` · **Bağımlı:** BY1.1, BT2.2, BT1.5, G2.2 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/pregnancy/presentation/onboarding_screen.dart`: `OnboardingView` (BY1.1) ile; `today` = `clock.today()`; `initialDisplayName` profilden. `onSubmit(input)`: ad değiştiyse `profileController.updateDisplayName`, sonra `activePregnancyController.create(...)`. Yönlendirme (G2.2) kullanıcıyı ana sayfaya götürür.
+    2. `pregnancy_edit_screen.dart` (`/profil/gebelik`): aynı görünüm, `showNameField: false`, `submitLabel: 'Kaydet'`, mevcut tarihlerle → `updateDates`. Altında "Gebelik takibini sonlandır" butonu → diyalog: iki seçenek "Doğum gerçekleşti" (`completed`) ve "Takibi sonlandır" (`ended`), ek açıklama istemez, metin nazik ve yargısız; onay → `end(status:, endedOn: today)`.
+    3. Router: `/baslangic` → `OnboardingScreen`; `/profil/gebelik` → `PregnancyEditScreen`. `ProfileView`'daki "Gebelik bilgilerini düzenle" → `context.go('/profil/gebelik')`.
+  - **Kabul ölçütleri:** [ ] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [ ] düzenleme kalıcı · [ ] sonlandırınca başlangıç formuna dönülüyor
+  - **Testler:** `test/widget/pregnancy/onboarding_screen_test.dart` (W3): kaydetme fake'e doğru tarihleri iletiyor; çakışma hatası mesajı görünüyor.
+  - **Referans:** [data-model §5.2 durum anlamı](../../data-model.md#52-pregnancies)
+
+- [ ] **BT2.K — Hafta 2 kontrolü**
+  - **Dal:** `chore/bt2k-kontrol` · **Bağımlı:** BT2.1, BT2.2, BT2.3 · **Süre:** 2 saat
+  - **Adımlar:** BT1.K adımları, hafta 2 için; `pregnancies` migration'larını buluta uygula (BT1.6 prosedürü).
+  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi · [ ] bulut güncel
+
+## Hafta 3 (2–8 Kasım): Ölçümler
+
+- [ ] **BT3.1 — `health_measurements` tablosu**
+  - **Dal:** `feature/bt3-olcum-tablosu` · **Bağımlı:** BT2.1, G3.1 · **Süre:** 3 saat
+  - **Adımlar:**
+    1. `supabase migration new create_health_measurements`:
+       ```sql
+       create table public.health_measurements (
+         id uuid primary key default gen_random_uuid(),
+         user_id uuid not null default auth.uid(),
+         pregnancy_id uuid not null,
+         type text not null check (type in ('weight', 'blood_pressure', 'pulse', 'blood_glucose')),
+         measured_at timestamptz not null,
+         weight_kg numeric(5,2) check (weight_kg between 20 and 300),
+         systolic_mmhg smallint check (systolic_mmhg between 50 and 260),
+         diastolic_mmhg smallint check (diastolic_mmhg between 30 and 160),
+         pulse_bpm smallint check (pulse_bpm between 30 and 220),
+         glucose_mg_dl smallint check (glucose_mg_dl between 20 and 600),
+         glucose_context text check (glucose_context in ('fasting', 'after_meal', 'random')),
+         note text check (char_length(note) <= 500),
+         created_at timestamptz not null default now(),
+         updated_at timestamptz not null default now(),
+         constraint health_measurements_pregnancy_fk foreign key (pregnancy_id, user_id)
+           references public.pregnancies (id, user_id) on delete cascade,
+         constraint health_measurements_shape check (
+           (type = 'weight' and weight_kg is not null and systolic_mmhg is null and diastolic_mmhg is null
+             and pulse_bpm is null and glucose_mg_dl is null and glucose_context is null)
+           or (type = 'blood_pressure' and systolic_mmhg is not null and diastolic_mmhg is not null
+             and systolic_mmhg > diastolic_mmhg and weight_kg is null and glucose_mg_dl is null and glucose_context is null)
+           or (type = 'pulse' and pulse_bpm is not null and weight_kg is null and systolic_mmhg is null
+             and diastolic_mmhg is null and glucose_mg_dl is null and glucose_context is null)
+           or (type = 'blood_glucose' and glucose_mg_dl is not null and glucose_context is not null
+             and weight_kg is null and systolic_mmhg is null and diastolic_mmhg is null and pulse_bpm is null)
+         )
+       );
+       create index health_measurements_user_type_time_idx on public.health_measurements (user_id, type, measured_at desc);
+       create index health_measurements_pregnancy_idx on public.health_measurements (pregnancy_id, user_id);
+       create trigger health_measurements_set_updated_at before update on public.health_measurements
+         for each row execute function public.set_updated_at();
+       alter table public.health_measurements enable row level security;
+       revoke all on public.health_measurements from anon, authenticated;
+       ```
+    2. `test/unit/measurements/measurement_limits_sync_test.dart`: `supabase/migrations/` içinde adı `_create_health_measurements.sql` ile biten dosyayı `File` ile oku; `MeasurementLimits` değerlerinden üretilen `'weight_kg between 20 and 300'` gibi beş metnin dosyada geçtiğini ve `char_length(note) <= 500` olduğunu doğrula. (Sayılar `MeasurementLimits`'ten okunur; `20.0` → `20` biçimlendirmesine dikkat.)
+    3. PR'da Meyrem'i etiketle (M3.1).
+  - **Kabul ölçütleri:** [ ] [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile birebir · [ ] eşleşme testi geçiyor
+  - **Testler:** yukarıdaki; `supabase db reset`.
+  - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
+
+- [ ] **BT3.2 — Ölçüm modeli ve repository**
+  - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** M3.1, BY3.1 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
+    2. `lib/features/measurements/data/measurement_repository.dart`: kolonlar açıkça (`id, pregnancy_id, type, measured_at, weight_kg, systolic_mmhg, diastolic_mmhg, pulse_bpm, glucose_mg_dl, glucose_context, note`).
+       - `Future<List<Measurement>> list({MeasurementType? type, DateTime? from, DateTime? to, int limit = 100})` → `.order('measured_at', ascending: false).limit(limit)`; filtreler `eq('type', …)`, `gte/lte('measured_at', x.toUtc().toIso8601String())`.
+       - `Future<void> create({required String pregnancyId, required MeasurementInput input})`, `update({required String id, required MeasurementInput input})`, `delete(String id)`.
+       - `Map<String, dynamic> _toWriteJson(MeasurementInput input)`: türe göre yalnızca ilgili kolonlar dolu, diğerleri açıkça `null` (güncellemede tür değişirse eski değer kalmasın); `measured_at` UTC ISO.
+    3. `measurementRepositoryProvider`; `test/fakes/fake_measurement_repository.dart`.
+  - **Kabul ölçütleri:** [ ] `select('*')` yok · [ ] liste sınırlı (100)
+  - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata); `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
+  - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
+
+- [ ] **BT3.3 — Ölçüm ekranlarını bağlama**
+  - **Dal:** `feature/bt3-olcum-ekranlari` · **Bağımlı:** BT3.2, GC3.1, G3.2 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/measurements/presentation/measurement_filter.dart`: `class MeasurementFilter { final MeasurementType? type; final MeasurementRange range; }` + **`==` ve `hashCode`** (family anahtarı).
+    2. `measurements_controller.dart`: `final measurementsProvider = FutureProvider.autoDispose.family<List<Measurement>, MeasurementFilter>((ref, filter) { ref.watch(currentUserIdProvider); … rangeBounds(filter.range, now: clock.now(), pregnancyStart: summary.pregnancyStart) … repo.list(type:, from:, to:) })`. Gebelik yoksa boş liste.
+    3. `measurement_form_controller.dart`: `MeasurementFormController extends AsyncNotifier<void>`: `save({String? id, required MeasurementInput input})` (aktif gebeliğin `id`'si ile `create` ya da `update`), `delete(String id)`; başarıdan sonra `ref.invalidate(measurementsProvider)`.
+    4. `measurement_list_screen.dart` (`/takip`): `MeasurementListView` (GC3.1); seçili tür ve aralık ekran durumunda (`setState` veya küçük bir `Notifier`); `onAdd` → `/takip/yeni`, `onEdit` → `/takip/:id`; `onDelete` → controller.
+    5. `measurement_form_screen.dart` (`/takip/yeni`, `/takip/:id`): `MeasurementFormView` (BY3.1); düzenlemede mevcut kayıt listeden bulunur (yoksa `repo` ile tek kayıt getir: `fetch(String id)` metodu ekle); `now` = `clock.now()`; kaydedince `context.pop()`.
+    6. Router'a rotalar.
+  - **Kabul ölçütleri:** [ ] dört tür eklenip düzenlenip silinebiliyor · [ ] tür ve aralık filtresi çalışıyor · [ ] DB reddettiğinde (ör. aralık dışı) kullanıcı dostu mesaj
+  - **Testler:** `test/widget/measurements/measurement_list_screen_test.dart` (W5): boş durum, veri, hata; `measurement_form_screen_test.dart`: kaydet → fake'e doğru girdi, listeye dönüş.
+  - **Referans:** [testing-strategy W5](../../testing-strategy.md#5-widget-testleri-testwidget)
+
+- [ ] **BT3.4 (S) — `symptom_logs` tablosu**
+  - **Dal:** `feature/bt3-belirti-tablosu` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
+  - **Adımlar:** `supabase migration new create_symptom_logs`: `id`, `user_id uuid not null default auth.uid()`, `pregnancy_id uuid not null` + bileşik FK `(pregnancy_id, user_id) → pregnancies(id, user_id) on delete cascade`, `logged_at timestamptz not null`, `symptom text not null check (symptom in ('nausea','vomiting','headache','back_pain','abdominal_pain','fatigue','swelling','heartburn','contractions','other'))`, `severity smallint not null check (severity between 1 and 5)`, `note text check (char_length(note) <= 500)`, `created_at`, `updated_at` + trigger, indeks `(user_id, logged_at desc)`, RLS açık + kilitli. Anahtar listesi BY3.2'nin `SymptomType` enum'uyla **aynı**.
+  - **Kabul ölçütleri:** [ ] `supabase db reset` · [ ] tablo kilitli
+  - **Testler:** `supabase db reset`; Meyrem M3.3'te RLS testlerini yazar.
+  - **Referans:** [data-model §7](../../data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse)
+
+- [ ] **BT3.5 (S) — Belirti verisi ve ekranı**
+  - **Dal:** `feature/bt3-belirti-verisi` · **Bağımlı:** M3.3, BY3.2 · **Süre:** 1 gün
+  - **Adımlar:** `lib/features/symptoms/domain/symptom_log.dart` (model + `fromJson`); `data/symptom_repository.dart` (`list(limit 100)`, `create`, `delete`); `presentation/symptoms_screen.dart` (`/takip/belirti`, liste + sil) ve `symptom_form_screen.dart` (`/takip/belirti/yeni`, BY3.2 görünümü); `MeasurementListScreen` üstüne "Belirti günlüğü" girişi.
+  - **Kabul ölçütleri:** [ ] belirti eklenip siliniyor · [ ] uyarı metni görünüyor
+  - **Testler:** model gidiş-dönüş; ekran yükleniyor/boş/veri.
+  - **Referans:** [karar kaydı Q8](../../open-questions.md#q8-belirti-günlüğü)
+
+- [ ] **BT3.K — Hafta 3 kontrolü**
+  - **Dal:** `chore/bt3k-kontrol` · **Bağımlı:** BT3.1, BT3.2, BT3.3 · **Süre:** 2 saat
+  - **Adımlar:** BT1.K adımları, hafta 3 için; paket S yapıldıysa BT3.4/BT3.5 de; migration'ları buluta uygula.
+  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi · [ ] bulut güncel
+
+## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
+
+- [ ] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
+  - **Dal:** `feature/bt4-randevu-tablolari` · **Bağımlı:** BT2.1 · **Süre:** 4 saat
+  - **Adımlar:** Üç ayrı migration ([data-model §5.4–5.6](../../data-model.md#54-appointments)), her biri ortak alanlar + `set_updated_at` trigger + RLS açık ve kilitli:
+    1. `create_appointments`: alanlar §5.4; `title` `char_length(btrim(title)) between 1 and 120`; `doctor_name <= 120`, `location <= 200`, `notes <= 2000`; `status default 'planned' check in ('planned','completed','cancelled')`; `reminder_offset_minutes smallint check (between 0 and 10080)`; bileşik FK → `pregnancies`; `constraint appointments_id_user_unique unique (id, user_id)`; indeks `(user_id, scheduled_at)`.
+    2. `create_appointment_questions`: §5.5; bileşik FK `(appointment_id, user_id) → appointments(id, user_id) on delete cascade`; `question` 1–500, `answer_note <= 2000`, `is_asked boolean not null default false`, `position smallint not null default 0`; indeks `(appointment_id, position)`.
+    3. `create_checklist_progress`: §5.6; `list_key check in ('hospital_bag')`, `item_key check (item_key ~ '^[a-z0-9_]{1,64}$')`, `completed_at timestamptz not null default now()`, `unique (pregnancy_id, list_key, item_key)`, bileşik FK → `pregnancies`. (`updated_at` gerekmez; satır güncellenmez. Ortak alanlardan yalnızca `id` ve `created_at`.)
+    PR'da Meyrem'i etiketle (M4.1).
+  - **Kabul ölçütleri:** [ ] üç tablo data-model ile birebir · [ ] kilitli
+  - **Testler:** `supabase db reset`, `supabase test db`.
+
+- [ ] **BT4.2 — Randevu ve soru verisi**
+  - **Dal:** `feature/bt4-randevu-verisi` · **Bağımlı:** M4.1 · **Süre:** 1,5 gün
+  - **Adımlar:**
+    1. `lib/features/appointments/domain/appointment.dart`: `enum AppointmentStatus { planned, completed, cancelled }`; `Appointment { id, pregnancyId, title, scheduledAt (yerel), doctorName?, location?, notes?, status, reminderOffsetMinutes? }` + `fromJson`; `AppointmentInput` (yazma için).
+    2. `appointment_question.dart`: `AppointmentQuestion { id, appointmentId, question, answerNote?, isAsked, position }` + `fromJson`.
+    3. `data/appointment_repository.dart`: `listUpcoming({required DateTime now})` (`scheduled_at >= now`, artan), `listPast({required DateTime now, int limit = 50})` (azalan), `fetch(String id)`, `create({required String pregnancyId, required AppointmentInput input})` (yeni `id`'yi döndür: `.insert(...).select('id').single()`), `update`, `setStatus`, `delete`.
+    4. `data/appointment_question_repository.dart`: `list(String appointmentId)` (`position` artan), `add({appointmentId, question})` (`position` = mevcut en büyük + 1), `updateText({id, question})`, `updateAnswerNote({id, answerNote})`, `setAsked({id, isAsked})`, `reorder(List<String> orderedIds)` (her satır için `position` = indeks; tek tek `update`), `delete(id)`.
+    5. Sağlayıcılar: `upcomingAppointmentsProvider`, `pastAppointmentsProvider`, `appointmentProvider.family(id)`, `appointmentQuestionsProvider.family(appointmentId)`, `nextAppointmentProvider` (ilk yaklaşan `planned`; G4.2 kullanır). Hepsi `currentUserIdProvider`'ı izler.
+    6. Fake'ler: `test/fakes/fake_appointment_repository.dart`, `fake_appointment_question_repository.dart`.
+  - **Kabul ölçütleri:** [ ] `scheduled_at` UTC yazılıp yerel okunuyor · [ ] 14:00 yerel kaydedilen randevu 14:00 görünüyor
+  - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
+
+- [ ] **BT4.3 — Hazırlık listesi verisi**
+  - **Dal:** `feature/bt4-hazirlik-verisi` · **Bağımlı:** M4.1, BY4.2 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `lib/features/checklist/domain/checklist.dart`: `ChecklistTemplateItem { key, title, group }`, `ChecklistEntry { key, title, group, isDone }`, `List<ChecklistEntry> mergeChecklist(List<ChecklistTemplateItem> template, Set<String> completedKeys)` (şablonda olmayan anahtar yok sayılır, sıra şablondaki gibi), `({int done, int total}) progressOf(List<ChecklistEntry>)`.
+    2. `data/checklist_repository.dart`: `loadTemplate()` (`rootBundle.loadString('assets/checklists/hospital_bag_tr.json')`; şablon biçimi BY4.2), `fetchCompletedKeys(String pregnancyId)`, `mark({pregnancyId, itemKey})` (insert), `unmark({pregnancyId, itemKey})` (delete). `list_key` = `'hospital_bag'`.
+    3. `checklistProvider` (birleşik liste) ve `checklistProgressProvider` (G4.2 kullanır).
+  - **Kabul ölçütleri:** [ ] şablon her kullanıcıya kopyalanmıyor · [ ] aynı madde iki kez işaretlenince hata kullanıcıya gösterilmiyor (zaten işaretli sayılır)
+  - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
+
+- [ ] **BT4.4 — Randevu ve liste ekranlarını bağlama**
+  - **Dal:** `feature/bt4-randevu-ekranlari` · **Bağımlı:** BT4.2, BT4.3, BY4.1, GC4.1, GC4.3 · **Süre:** 1,5 gün
+  - **Adımlar:** `appointments_screen.dart` (`/randevular`: yaklaşan + geçmiş), `appointment_form_screen.dart` (`/randevular/yeni`, `/randevular/:id/duzenle`), `appointment_detail_screen.dart` (`/randevular/:id`: GC4.1 detay görünümü + BY4.1 sorular görünümü, durum değiştirme, silme onayı), `checklist_screen.dart` (`/ana-sayfa/hazirlik`: GC4.3 görünümü; `onToggle` → mark/unmark, hata olursa fırlatır ki görünüm geri alsın). Router'a rotalar. Kaydetme/silme sonrası ilgili sağlayıcıları `invalidate` et.
+  - **Kabul ölçütleri:** [ ] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [ ] uygulama yeniden açılınca hepsi yerinde · [ ] liste işaretleri kalıcı
+  - **Testler:** `test/widget/appointments/appointment_detail_screen_test.dart` (W6): soru ekleme, işaretleme, iptal edilmiş randevu görünümü; `test/widget/checklist/checklist_screen_test.dart` (W7): işaretle/kaldır, hata durumunda geri alma.
+
+- [ ] **BT4.K — Hafta 4 kontrolü**
+  - **Dal:** `chore/bt4k-kontrol` · **Bağımlı:** BT4.1, BT4.2, BT4.3, BT4.4 · **Süre:** 2 saat
+  - **Adımlar:** BT1.K adımları, hafta 4 için; migration'ları buluta uygula.
+  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi · [ ] bulut güncel
+
+## Hafta 5 (16–22 Kasım): Rapor (paket P)
+
+- [ ] **BT5.1 (P) — Rapor veri sağlayıcısı**
+  - **Dal:** `feature/bt5-rapor-saglayicisi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
+  - **Adımlar:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider = FutureProvider.autoDispose.family<ReportData, ReportOptions>`: `currentUserIdProvider`'ı izler; profil, gebelik özeti, `measurementRepository.list(from:, to:, limit: 500)`, randevular (aralıktaki) ve sorularını alır; `buildReportData(...)` çağırır.
+  - **Kabul ölçütleri:** [ ] veri yalnızca oturumdaki kullanıcıdan (RLS) · [ ] sorgu sayısı randevu başına 1'i geçmiyor
+  - **Testler:** fake repository'lerle: seçenekler doğru repository çağrılarına dönüşüyor.
+
+- [ ] **BT5.2 (P) — Rapor ekranlarını bağlama**
+  - **Dal:** `feature/bt5-rapor-ekranlari` · **Bağımlı:** BT5.1, BY5.3, GC5.1 · **Süre:** 4 saat
+  - **Adımlar:** `report_options_screen.dart` (`/ana-sayfa/rapor`: BY5.3 görünümü; varsayılan aralık son 30 gün, bütün türler) → "Önizle" → `report_preview_screen.dart` (`/ana-sayfa/rapor/onizleme`: GC5.1 görünümü + `AsyncValueView`; seçenekler `extra` ile aktarılır). Ana sayfaya "Doktor için rapor" girişi.
+  - **Kabul ölçütleri:** [ ] seçim → önizleme akışı çalışıyor · [ ] boş veri durumunda "Bu aralıkta kayıt yok"
+  - **Testler:** widget testi: seçim değişince önizleme farklı seçeneklerle açılıyor.
+
+- [ ] **BT5.K — Hafta 5 kontrolü**
+  - **Dal:** `chore/bt5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
+  - **Adımlar:** BT1.K adımları, hafta 5 için. P ertelendiyse BT5.1/BT5.2'yi `[-]` yap ve hafta 5'i G5.0'da açılan düzeltme görevlerine ayır.
+  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
+
+## Hafta 6 (23–29 Kasım): Regresyon
+
+- [ ] **BT6.1 — Veri katmanı regresyonu**
+  - **Dal:** `test/bt6-regresyon` · **Bağımlı:** G5.0 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. Temiz klonda `supabase db reset` baştan sona hatasız; `supabase test db` yeşil.
+    2. `supabase db diff --linked` → bulut ile migration'lar arasında fark yok (fark varsa nedenini günlüğe yaz, düzeltme migration'ı aç).
+    3. Her özellik için elle CRUD (ekle, listele, düzenle, sil) yerel ve bulutta.
+    4. Ağ kesintisi: uçak modunda her ekranı aç → çökme yok, `NetworkFailure` mesajı ve "Tekrar dene" var; ağ gelince tekrar dene çalışıyor.
+    5. Bulguları `docs/test-kayitlari/veri-hafta6.md` dosyasına yaz; hataları GitHub Issue olarak aç (etiket: öncelik + modül).
+  - **Kabul ölçütleri:** [ ] fark yok · [ ] ağ kesintisinde çökme yok · [ ] kayıt dosyası var
+  - **Testler:** yukarıdaki elle testler.
+
+- [ ] **BT6.K — Hafta 6 kontrolü**
+  - **Dal:** `chore/bt6k-kontrol` · **Bağımlı:** BT6.1 · **Süre:** 1 saat
+  - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi.
+  - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
+
+## Hafta 7 (30 Kasım – 6 Aralık): Final
+
+- [ ] **BT7.1 — Kurulum rehberi**
+  - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
+  - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına (Gülbahar) uygulat ve takıldığı yerleri düzelt.
+  - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı
+
+- [ ] **BT7.2 — Sentetik demo verisi**
+  - **Dal:** `feature/bt7-demo-verisi` · **Bağımlı:** BT6.1 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `supabase/seed.sql`: iki sentetik kullanıcı (`ayse.demo@example.com`, `elif.demo@example.com`, şifre `Demo1234!`): Supabase'in yerel seed kalıbıyla `auth.users` (`crypt(…, gen_salt('bf'))`, `email_confirmed_at = now()`, `raw_user_meta_data = '{"display_name":"Ayşe"}'`) **ve** `auth.identities` satırı; sabit UUID'ler; ardından rıza, gebelik (Ayşe 24. hafta: SAT, `current_date - 168` gibi göreli tarih), 10 kilo ölçümü, 3 tansiyon, 2 randevu + sorular, birkaç liste işareti. Gerçek kişi adı, telefon, adres yok.
+    2. `supabase db reset` → Ayşe ile giriş yapılıyor ve veriler görünüyor.
+    3. Bulut demo hesapları için `supabase/README.md` → "Demo hesapları" bölümü: hesaplar uygulamadan kayıt olunarak oluşturulur, veriler elle girilir (bulutta seed çalıştırılmaz); hesap listesi ve şifreler özel kanalda.
+  - **Kabul ölçütleri:** [ ] `db reset` sonrası demo hesaplarıyla giriş · [ ] seed'de gerçek veri yok (Meyrem onaylar)
+
+- [ ] **BT7.K — Final kontrolü**
+  - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
+  - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); planında `[ ]` kalmadı; günlüğe proje özeti.
+  - **Kabul ölçütleri:** [ ] bulut ve yerel aynı · [ ] plan kapandı

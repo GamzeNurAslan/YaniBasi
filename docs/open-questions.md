@@ -1,125 +1,121 @@
-# Açık Sorular, Riskler ve Onay Bekleyen Kararlar
+# Karar Kaydı (eski adıyla: Açık Sorular)
 
-- **Tarih:** 2026-10-17
-- **Öncelik:** **P0** kodlamaya başlamadan önce · **P1** ilgili özellik başlamadan önce · **P2** final öncesi
+- **İlk sürüm:** 2026-10-17 (açık sorular olarak yazıldı)
+- **Karara bağlandı:** 2026-10-18. Ekip ilk toplantıda itiraz ederse ilgili madde güncellenir ve değişiklik PR ile yapılır.
 - 🔒 = sonradan değiştirmesi pahalı karar (veri sahipliği, ilişkiler, RLS, tarih hesabı, içerik saklama)
+- **Uygulayan görev** sütunundaki kimlikler kişisel planlardadır: `G` Gamze, `BT` Büşra Tıraş, `BY` Büşra Yaşar, `M` Meyrem, `GC` Gülbahar ([ANA-PLAN](planlar/ANA-PLAN.md)).
 
-## 1. Sorular
+## 1. Kararlar
 
-### Q1 🔒 P0: Mevcut Supabase şeması nedir?
-- **Neden önemli:** Bütün veri modeli ve RLS önerileri mevcut tablolarla karşılaştırılmadan uygulanamaz. RLS kapalı bir tablo varsa publishable key'e sahip herkes o tabloya erişebilir.
-- **Mevcut bilgi:** Brif tabloların oluşturulduğunu ve sorumlunun Gamze olduğunu söylüyor. README "temel profil altyapısı hazırlanmıştır" diyor. Repoda şema dosyası yok.
-- **Eksik bilgi:** Tablolar, kolonlar, FK'ler, RLS, politikalar, GRANT'lar, trigger'lar, migration geçmişi, tablolarda gerçek veri olup olmadığı.
-- **Risk:** Mevcut şemayla çelişen kod; veri kaybı; güvenlik açığı.
-- **Gereken işlem:** [data-model.md §2](data-model.md#2-erişim-sağlandığında-yapılacak-inceleme) içindeki salt okunur dump ve sorgular; sonuçların PR olarak eklenmesi; §2.4 fark tablosunun doldurulması.
+### Q1 🔒: Mevcut Supabase şeması
+- **Soru:** Bulut projesindeki tablolar, RLS, trigger'lar nedir? Önerilen modelle nasıl birleştirilir?
+- **Karar:** Gamze, [data-model.md §2.2](data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularını Dashboard SQL Editor'de çalıştırır, çıktıları `docs/mevcut-sema/katalog.md` dosyasına koyar ve [data-model.md §2.4](data-model.md#24-mevcut-ve-önerilen-şema-arasındaki-farklar) fark tablosunu doldurur. **Gerçek veri olmadığı için** önerilen modele birebir uymayan tablolar ilk migration'da kaldırılır ve şema migration'larla sıfırdan kurulur. Birebir uyan tablo korunur. Silme listesini Gamze onaylar.
+- **Uygulayan:** G0.4, BT1.2
 
-### Q2 P0: Projede publishable key mi, legacy `anon` key mi kullanılıyor? Proje bölgesi nedir?
-- **Neden önemli:** Legacy anahtarlar 2026 sonunda kaldırılıyor. Bölge, KVKK md. 9 değerlendirmesi için gerekli.
-- **Mevcut bilgi:** Kod `publishableKey` parametresini kullanıyor, ama parametreye verilen değerin türü bilinmiyor.
-- **Gereken işlem:** Dashboard → API Keys ve Project Settings → Region bilgisi `docs/` altına not edilir.
+### Q2: Anahtar türü ve proje bölgesi
+- **Karar:** Publishable key (`sb_publishable_…`) kullanılır. Projede yalnızca legacy `anon` anahtarı varsa Dashboard'da yeni publishable key oluşturulur. Bölge, anahtar türü ve Postgres sürümü `docs/ortam.md` dosyasına yazılır. URL ve anahtar **repoya yazılmaz**, ekibe özel kanaldan paylaşılır.
+- **Uygulayan:** G0.3
 
-### Q3 P0: Ekip hangi Flutter sürümünü kullanacak?
-- **Neden önemli:** `sdk: ^3.13.5` kısıtı Flutter 3.47.x gerektiriyor. Bu makinede 3.44.7 kurulu ve bağımlılıklar çözülemedi.
-- **Seçenekler:** (a) Herkes Flutter **3.47.x**'e geçer (öneri; mevcut lock dosyasıyla uyumlu). (b) SDK kısıtı `^3.12.0`'a düşürülür (`go_router` 18 ve `riverpod` 3.4 Dart ≥3.12 istiyor).
-- **Risk:** "Bende çalışıyor" sorunları, lock dosyası çakışmaları. Kasım 2026'da çıkacak Flutter 3.50'ye proje ortasında geçilmemeli.
-- **Gereken işlem:** Gamze `flutter --version` çıktısını paylaşır; ekip aynı yama sürümünü kurar; sürüm README'ye yazılır.
+### Q3: Flutter sürümü
+- **Karar:** Herkes **Flutter 3.47.7 stable** (Dart 3.13) kullanır. Başka projeler için farklı sürüm gerekiyorsa FVM veya ayrı bir Flutter klasörü kullanılır. Proje boyunca 3.50'ye geçilmez. CI aynı sürümü kullanır.
+- **Uygulayan:** G0.1, BT0.1, BY0.1, M0.1, GC0.1 (herkesin kurulum görevi)
 
-### Q4 P0: E-posta doğrulama ve şifre sıfırlama nasıl yapılacak?
-- **Neden önemli:** Görev dağılımı hafta 1'de planlıyor. Supabase'in varsayılan SMTP'si yalnızca ekip üyelerinin adreslerine ve saatte en fazla 2 e-posta gönderiyor.
-- **Seçenekler:** [security-and-privacy.md §6.2](security-and-privacy.md#62-e-posta-doğrulama-ve-şifre-sıfırlama-önemli-kısıt) (A: özel SMTP + yerelde kapalı; B: tamamen kapalı; C: yerel e-posta yakalayıcı).
-- **Eksik bilgi:** Ekip özel bir SMTP hesabı açmak istiyor mu? Ders demosunda e-posta doğrulaması bekleniyor mu?
-- **Risk:** Hafta 1 demosunun takılması; kullanıcı hesaplarının oluşturulamaması.
+### Q4: E-posta doğrulama ve şifre sıfırlama
+- **Karar:**
+  - **E-posta doğrulaması kapalı**: yerelde `supabase/config.toml` (`enable_confirmations = false`), bulutta Dashboard → Authentication → Sign In / Providers → Email → *Confirm email* kapalı.
+  - Şifre sıfırlama **MVP'de**, e-postayla gelen **kod** ile yapılır: `resetPasswordForEmail(email)` → kullanıcı e-postadaki kodu girer → `verifyOTP(email:, token:, type: OtpType.recovery)` → `updateUser(UserAttributes(password: …))`.
+  - Recovery e-posta şablonuna `{{ .Token }}` eklenir (yerelde `supabase/templates/recovery.html`, bulutta Dashboard → Email Templates → Reset Password).
+  - Yerelde CLI'nin e-posta yakalayıcısıyla (`http://127.0.0.1:54324`) test edilir.
+  - Bulutta varsayılan SMTP yalnızca Supabase organizasyon üyelerine (saatte 2 e-posta) gönderir; bu yüzden ekip üyeleri organizasyona eklenir. Özel SMTP yok. Derin bağlantı yok.
+- **Uygulayan:** BT1.1, BT1.3, BT1.4, BT1.6, G0.3, GC1.2
 
-### Q5 P1: Uygulama gerçek kullanıcılara açılacak mı? Veri sorumlusu kim?
-- **Neden önemli:** Sağlık verisi özel nitelikli veridir. Açık rıza, aydınlatma, yurt dışına aktarım ve VERBİS konuları hukuki değerlendirme gerektirir.
-- **Mevcut bilgi:** Görev dağılımı demoda gerçek kişisel sağlık verisi kullanılmamasını öngörüyor (Meyrem, hafta 7).
-- **Risk:** Gerçek veriyle KVKK'ya aykırı işleme.
-- **Gereken işlem:** Ders yürütücüsüne sorulmalı. Cevap "hayır" ise uygulamaya "öğrenci projesi, gerçek veri girmeyin" uyarısı eklenir ve rıza ekranı demo amaçlı kalır. Cevap "evet" ise ⚖️ hukuk değerlendirmesi yapılır.
+### Q5: Gerçek kullanıcı ve veri sorumlusu
+- **Karar:** **Gerçek kullanıcıya açılmaz.** Yalnızca sentetik veri kullanılır. Kayıt ekranında ve rıza ekranında *"Bu bir öğrenci projesidir. Gerçek sağlık bilgilerini girme."* uyarısı gösterilir. Açık rıza ekranı demo amaçlı kalır (`health_data_consent_at`, `consent_version = '2026-10-v1'`). Gerçek veri işlenmediği için hukuk değerlendirmesi gerekmez ([security-and-privacy.md §10](security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular) sonundaki not).
+- **Uygulayan:** M1.3, GC1.2, M7.3
 
-### Q6 P1: Hesap silme uygulama içinden olacak mı?
-- **Mevcut öneri:** MVP'de manuel silme süreci, Edge Function sonraki sürümde.
-- **Risk:** Play'de yayınlanırsa zorunlu bir gereksinim; KVKK md. 11 kapsamında silme talebi.
-- **Gereken işlem:** Q5 cevabına bağlı.
+### Q6: Hesap silme
+- **Karar:** Uygulama içinden hesap silme **sonraki sürüm**. Cascade silme zinciri pgTAP R15 testiyle doğrulanır. Gerekirse kullanıcı Dashboard'dan silinir.
+- **Uygulayan:** M6.1 (R15)
 
-### Q7 P0: PDF rapor MVP'de mi?
-- **Çelişki:** Görev dağılımı (§5) PDF raporu MVP'ye ve hafta 5'e almış. Brif (§23.1) ertelenecekler arasında sayıyor.
-- **Öneri:** Kapı koşullu ([mvp-scope.md](mvp-scope.md)): 4. hafta sonunda E1–E8 ve RLS testleri yeşilse hafta 5'te yapılır.
-- **Risk:** Hafta 5 PDF'e harcanırken çekirdek akışın kırık kalması. Ters yönde, ekibin "projeyi ayırt eden özellik" olarak gördüğü işin kaybedilmesi.
-- **Gereken işlem:** Ekip toplantısında karar verilir; görev dağılımını değiştirmek ekibin işidir.
+### Q7: PDF rapor
+- **Karar:** **MVP, kapı koşullu.** Hafta 5'in ilk günü Gamze G5.0 kapı kontrolünü yapar: E1–E8 `main` dalında çalışıyor, bütün pgTAP testleri yeşil, CI yeşil. Geçerse PDF yapılır, geçmezse paket P `[-]` olur ve hafta 5 çekirdek akışın düzeltilmesine ayrılır. PDF cihazda `pdf` 3.13.1 ile üretilir, `share_plus` 13.3.1 ile paylaşılır. Türkçe karakter için Noto Sans TTF (SIL OFL lisanslı) `assets/fonts/` altına konur. Dosya sunucuya ve Storage'a **yüklenmez**.
+- **Uygulayan:** G5.0, G5.1, BT5.1, BT5.2, BY5.1, BY5.2, GC5.1, GC5.2, M5.1, M5.2
 
-### Q8 P1: Belirti/ağrı günlüğü MVP'de mi?
-- **Çelişki:** Görev dağılımı hafta 3'te "temel kayıt akışı" diyor. Brif (§16.7) otomatik olarak MVP'ye alınmamasını istiyor.
-- **Öneri:** Sonraki sürüm. Alınırsa [data-model.md §7](data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse) içindeki ayrı tablo taslağı kullanılmalı; `health_measurements` tablosuna eklenmemeli.
+### Q8: Belirti günlüğü
+- **Karar:** **Koşullu paket S.** Hafta 3 çarşamba günü Gamze karar verir: çekirdek ölçüm işleri (BY3.1, BT3.2, M3.1) birleştiyse yapılır. Ayrı `symptom_logs` tablosu kullanılır; `health_measurements` tablosuna eklenmez.
+- **Uygulayan:** BY3.2, BT3.4, BT3.5, M3.3
 
-### Q9 P1: Alt sekmeler ne olacak?
-- **Mevcut durum:** Ana sayfa, Rahatla, Takip, Profil.
-- **Öneri:** Ana sayfa, Takip (ölçümler), Randevular, Profil. Rahatla sekmesi sonraki sürümde. Hazırlık listesine ana sayfadan erişilir.
-- **Risk:** UI sorumlusunun (Gülbahar) ekran akışlarını tasarlarken belirsizlik yaşaması.
+### Q9: Alt sekmeler
+- **Karar:** **Ana sayfa · Takip · Randevular · Profil.** "Rahatla" sekmesi sonraki sürüme kalır. Hastane çantası hazırlık listesine ana sayfadan girilir.
+- **Uygulayan:** G1.1
 
-### Q10 🔒 P0: Tek aktif gebelik ve gebelik geçmişi kuralı onaylanıyor mu?
-- **Öneri:** Model geçmişi destekler; kısmi unique indeks ile en fazla bir aktif kayıt; arayüz yalnızca aktif kaydı gösterir; gebelik silme arayüzde yok.
-- **Neden pahalı:** Bu kural sonradan değişirse bütün alt tabloların FK'leri ve sorguları etkilenir.
+### Q10 🔒: Tek aktif gebelik
+- **Karar:** Önerildiği gibi. Model geçmişi destekler; kısmi unique indeksle kullanıcı başına en fazla bir aktif gebelik; arayüzde gebelik silme yok, yalnızca düzenleme ve sonlandırma var.
+- **Uygulayan:** BT2.1, M2.1, BT2.3
 
-### Q11 🔒 P0: Ölçümler tek tabloda mı tutulacak?
-- **Öneri:** Türe özgü kolonlar ve şekil `CHECK`'i olan tek `health_measurements` tablosu ([ADR-003](adr/ADR-003-data-access-and-data-models.md)).
-- **Neden pahalı:** Grafik, liste ve PDF sorgularının hepsi buna bağlı.
-- **Eksik bilgi:** Mevcut şemada ölçüm tablosu varsa yapısı (Q1).
+### Q11 🔒: Ölçüm tablosu
+- **Karar:** Önerildiği gibi. Türe özgü kolonları ve şekil `CHECK`'i olan tek `health_measurements` tablosu.
+- **Uygulayan:** BT3.1, M3.1
 
-### Q12 P0: Ortak dosyaların ve migration'ların sahibi kim?
-- **Neden önemli:** `supabase/migrations/`, `app/router.dart`, `core/` gibi dosyalarda eşzamanlı değişiklik çakışma üretir.
-- **Görev dağılımındaki ilgili sorumluluklar:** Gamze (ortak veri sözleşmeleri, mimari koordinasyon), Büşra Tıraş (veritabanı işlemleri; hafta 6'da migration ve ilişki kontrolü), Meyrem (sürümlenmiş RLS politikaları).
-- **Belirsizlik:** Tablo migration'ı ile o tablonun RLS migration'ını kimin yazacağı. Aynı dosya mı, ayrı dosyalar mı?
-- **Öneri (atama değil):** Her tablo için **tek** migration dosyası (tablo + GRANT + RLS birlikte; Supabase de bunu öneriyor), iki kişinin onayıyla birleştirilir. Kararı ekip verir.
+### Q12: Migration ve ortak dosya sahipliği
+- **Karar:**
+  - Tablo migration'ı (`<zaman>_create_<tablo>.sql`): **Büşra Tıraş**. Tablo RLS açık ve **kilitli** oluşturulur: politika yok, `revoke all … from anon, authenticated`.
+  - GRANT, politikalar ve pgTAP testleri (`<zaman>_rls_<tablo>.sql`, `supabase/tests/database/`): **Meyrem**, ayrı PR ile, tablo PR'ı birleştikten sonra.
+  - Buluta `supabase db push`: yalnızca **Büşra Tıraş** (yedek: Gamze), yalnızca `main` dalından.
+  - Diğer ortak dosyaların sahipleri: [ANA-PLAN §7](planlar/ANA-PLAN.md#7-ortak-dosya-sahipleri).
+- **Uygulayan:** BT1.2, M1.2 ve her tablo çifti (BT2.1/M2.1, BT3.1/M3.1, BT4.1/M4.1, BT3.4/M3.3)
 
-### Q13 P1: Riverpod'u ekipte bilen var mı?
-- **Neden önemli:** Öğrenme maliyeti [ADR-002](adr/ADR-002-state-management-and-routing.md) içindeki seçimin ana riski.
-- **Gereken işlem:** Ekip deneyimi sorulur. Kimse bilmiyorsa hafta 1'de, bir özellik üzerinde örnek kalıp (repository provider + AsyncNotifier + override'lı test) yazılır ve diğer özellikler bu kalıbı kopyalar.
+### Q13: Riverpod
+- **Karar:** Riverpod 3.4, kod üretimi yok. Gamze G1.3 görevinde [kod-kaliplari.md](kod-kaliplari.md) içindeki kalıpları derleyerek doğrular ve gerekiyorsa belgeyi düzeltir. Kalıplar ekipçe benimsenmezse 1. hafta sonunda [ADR-002](adr/ADR-002-state-management-and-routing.md) yeniden değerlendirilir.
+- **Uygulayan:** G1.3
 
-### Q14 P1: Sağlık içeriklerini kim gözden geçirecek?
-- **Mevcut bilgi:** İçerik sorumlusu Büşra Yaşar.
-- **Eksik bilgi:** Ekipte veya danışmanlar arasında hekim, ebe ya da hemşire var mı?
-- **Gereken işlem:** Yoksa uygulama içi not buna göre yazılır ([content-strategy.md §4](content-strategy.md#4-gözden-geçirme-süreci)).
+### Q14: Sağlık içeriğini gözden geçiren
+- **Karar:** Ekipte sağlık uzmanı yok. Gözden geçirici **Gülbahar**: her metni kaynağıyla karşılaştırır. Uygulamada *"Metinler kaynaklardan özetlenmiştir, bir sağlık profesyoneli tarafından incelenmemiştir."* notu gösterilir. AI taslak yazabilir, ama metin kaynakla cümle cümle karşılaştırılmadan `published` yapılmaz.
+- **Uygulayan:** BY2.1, BY2.4, BY3.3, BY2.2
 
-### Q15 🔒 P1: Tarih ve ölçüm doğrulama eşikleri
-- **Konu:** Trimester sınırları, SAT/TDT makullük aralıkları, ölçüm giriş aralıkları ([data-model.md §4.4, §5.3](data-model.md#44-girdi-doğrulama-uygulama-tarafı)).
-- **Gereken işlem:** İçerik sorumlusu bir kaynakla teyit eder, Gamze hesaplama testlerine işler. DB `CHECK` aralıkları migration'dan önce kesinleşir.
+### Q15 🔒: Tarih ve ölçüm doğrulama eşikleri
+- **Karar:** [data-model.md §4.4 ve §5.3](data-model.md#44-girdi-doğrulama-uygulama-tarafı) değerleri kabul edildi. Büşra Yaşar trimester sınırlarını kaynakla teyit eder. Dart sabitleri `lib/features/measurements/domain/measurement_limits.dart` içinde tek kaynaktır; SQL `CHECK` değerleri aynıdır ve bir birim testi ikisinin eşleştiğini kontrol eder.
+- **Uygulayan:** BY2.3, G3.1, BT3.1
 
-### Q16 P2: `applicationId` ve uygulama adı
-- **Mevcut:** `com.example.yanibasi_app`, etiket `yanibasi_app`.
-- **Neden önemli:** Derin bağlantı şeması seçilirse ve Play'de yayın olursa değiştirilemez.
-- **Gereken işlem:** Ekip bir kimlik seçer (örn. `com.<ekip>.yanibasi`) ve uygulama adı "Yanıbaşı" yapılır.
+### Q16: Uygulama kimliği
+- **Karar:** Android `applicationId` ve `namespace` = **`com.yanibasi.app`**, iOS bundle id = `com.yanibasi.app`, uygulama adı **"Yanıbaşı"**.
+- **Uygulayan:** G1.2
 
-## 2. Riskler
+## 2. Ek kararlar (2026-10-18)
+
+| Konu | Karar |
+|---|---|
+| Ortam dosyası | Kökte `.env.example.json` (commit'lenir); `.env.local.json` ve `.env.demo.json` (commit'lenmez). Çalıştırma: `flutter run --dart-define-from-file=.env.local.json`. Emülatör + yerel Supabase için URL `http://10.0.2.2:54321`. |
+| Supabase CLI kurulumu | Windows: `scoop install supabase`. macOS: `brew install supabase/tap/supabase`. Kökte `package.json` olmaz. |
+| Git kancası | `.github/hooks/pre-push`, kurulum: `git config core.hooksPath .github/hooks` |
+| Proje kuralları dosyası | `.claude/CLAUDE.md` |
+| İş işaretleri | `[ ]` yapılacak · `[~]` dalda/PR'da · `[x]` main'e birleşti · `[-]` iptal |
+| Rotalar | Türkçe, ASCII yollar: `/giris`, `/kayit`, `/sifre-sifirla`, `/riza`, `/baslangic`, `/ana-sayfa`, `/takip`, `/randevular`, `/profil` ([architecture.md §3](architecture.md#3-navigasyon-akışı)) |
+| Demo hesapları | E-posta biçimi `<ad>.demo@example.com`, yalnızca sentetik veri |
+| Tasarım ve renkler | Yumuşak, sıcak palet: petrol `#407C87`, gül kurusu `#89687D`, şeftali `#FCD8CC`, krem `#FFF7EC`, açık su `#A7E0E9`, deniz köpüğü `#A5DBDD`, sis `#EEF1F6`; yumuşak tonlar kâğıt `#F7F2EF`, taş `#E1DDD2`, çakıl `#BFBBAF`, mürekkep `#555A54`. Mor/eflatun tonlar, degrade, cam/parlama efektleri ve yapay zekâ çağrıştıran ikon/ifadeler yasak. Tek kaynak: [ui/tasarim-kurallari.md](ui/tasarim-kurallari.md) |
+| Platformlar | Yalnızca `android/` ve `ios/` tutulur; `linux/`, `macos/`, `windows/`, `web/` silindi (2026-10-18) |
+| Demo ve gösterim | Telefonda `flutter run --release`, final için release APK ([ANA-PLAN §9](planlar/ANA-PLAN.md#9-uygulama-nasıl-çalıştırılır-ve-gösterilir)) |
+
+## 3. Riskler
 
 | Risk | Olasılık | Etki | Azaltma |
 |---|---|---|---|
-| Mevcut şemada RLS kapalı veya eksik | Bilinmiyor | Kritik | Q1, ilk iş |
-| Release APK'da INTERNET izni eksik | **Kesin** (bugünkü durum) | Yüksek | Manifest düzeltmesi; hafta 1'de release APK ile duman testi |
-| SDK sürüm farkı | **Kesin** (bu makinede) | Yüksek | Q3 |
-| SMTP kısıtı nedeniyle auth akışlarının takılması | Yüksek | Orta | Q4 |
-| Bulut projesinin hareketsizlikte duraklaması / yedek olmaması | Orta | Orta | Demodan önce kontrol; `seed.sql` ile yeniden üretilebilir veri |
-| 30 Ekim 2026'dan sonra oluşturulan tabloların Data API'de görünmemesi | Yüksek | Orta (kafa karıştırıcı "tablo yok" hataları) | Her migration'da açık GRANT |
-| Kapsam şişmesi (PDF + grafik + bildirim + belirti) | Yüksek | Yüksek | Kapı koşulu ([mvp-scope.md](mvp-scope.md)) |
-| Riverpod öğrenme maliyeti | Orta | Orta | Q13, tek örnek kalıp |
-| Bildirimlerin cihaz üreticisine göre gecikmesi | Orta | Düşük | Kesin zamanlı alarm vaat edilmez; izin reddinde uygulama çalışır |
-| Sağlık içeriğinde yanlış bilgi | Orta | Yüksek | Kaynak zorunluluğu, ikinci kişi incelemesi, tıbbi sınır metinleri |
+| Mevcut şemada RLS kapalı veya eksik | Bilinmiyor | Kritik | Q1 kararı: uymayan tablolar kaldırılır, şema migration'larla kurulur (G0.4, BT1.2) |
+| Release APK'da INTERNET izni eksik | **Giderildi** (2026-10-18) | Yüksek | Ana manifeste izin eklendi; G1.2'de release APK ile duman testi |
+| SDK sürüm farkı | Yüksek | Yüksek | Q3: herkes 3.47.7; CI aynı sürüm |
+| SMTP kısıtı nedeniyle auth akışlarının takılması | Orta | Orta | Q4: doğrulama kapalı, sıfırlama kodla, yerelde e-posta yakalayıcı |
+| Bulut projesinin hareketsizlikte duraklaması / yedek olmaması | Orta | Orta | Demodan önce kontrol; `seed.sql` ve demo hesap prosedürü (BT7.2) |
+| 30 Ekim 2026'dan sonra oluşturulan tabloların Data API'de görünmemesi | Yüksek | Orta | Her `rls_` migration'ında açık GRANT (Q12) |
+| Kapsam şişmesi (PDF + grafik + bildirim + belirti) | Yüksek | Yüksek | Kapı koşulu G5.0 (Q7) ve paket S kararı (Q8) |
+| Riverpod öğrenme maliyeti | Orta | Orta | Q13: G1.3 kalıp doğrulaması; `kod-kaliplari.md` |
+| Bildirimlerin cihaz üreticisine göre gecikmesi | Orta | Düşük | Kesin zamanlı alarm vaat edilmez; izin reddinde uygulama çalışır (GC4.2, M4.2) |
+| Sağlık içeriğinde yanlış bilgi | Orta | Yüksek | Kaynak zorunluluğu, Gülbahar incelemesi, uygulama içi not (Q14) |
+| Ortak dosyalarda (router, migration) çakışma | Orta | Orta | Sahiplik tablosu (ANA-PLAN §7), küçük PR'lar, birleştirmeden önce rebase |
 
-## 3. Brif ile görev dağılımı arasındaki diğer notlar
+## 4. Brif ile görev dağılımı arasındaki notlar
 
 | Konu | Brif | Görev dağılımı | Durum |
 |---|---|---|---|
-| Profil ve gebelik verisi | Ayrı kavramlar (§4.1) | Hafta 1, Büşra Yaşar: "anne adayı profil formu… gebelik başlangıç verileri" | Çelişki değil. Tek form iki tabloya yazabilir; veri modeli ayrı kalmalı. |
-| Brif dosyası biçimi | `docs/arsiv/mimari-brif.md` §1–14 bir Python betiğinin (`pypandoc`) içinde metin dizesi olarak duruyor; §15 ve sonrası betiğin dışında | — | Belgenin kendisinde biçim sorunu. İçerik eksiksiz okundu. |
-| ADR numaraları | Brif §2 ile §25 farklı numaralandırma veriyor | — | Görev talimatındaki ve brif §25'teki liste kullanıldı |
-
-## 4. Geliştirmeye başlamadan önce ekibin onaylaması gereken kararlar
-
-1. **Q1:** Mevcut şemanın incelenmesi ve fark tablosunun doldurulması. Diğer veri kararlarının ön koşulu.
-2. **Q3:** Flutter sürümünün sabitlenmesi.
-3. **[ADR-001](adr/ADR-001-architecture-and-backend.md):** Flutter + Supabase, ayrı API yok.
-4. **[ADR-002](adr/ADR-002-state-management-and-routing.md):** Riverpod (kod üretimi yok) + `go_router` (Q13 ile birlikte).
-5. **[ADR-003](adr/ADR-003-data-access-and-data-models.md) + Q10 + Q11:** Repository kuralı, elle yazılmış modeller, gebelik ve ölçüm modeli.
-6. **[ADR-004](adr/ADR-004-security-and-rls.md) + Q12:** RLS kalıbı, bileşik FK, açık GRANT, migration sahipliği.
-7. **Q4:** E-posta doğrulama ve şifre sıfırlama yaklaşımı.
-8. **Q7, Q8:** PDF ve belirti günlüğünün kapsamı.
-9. **[ADR-006](adr/ADR-006-content-strategy.md):** İçeriğin yerel JSON'da tutulması.
+| Profil ve gebelik verisi | Ayrı kavramlar (§4.1) | Hafta 1, Büşra Yaşar: "anne adayı profil formu… gebelik başlangıç verileri" | Çelişki değil. Başlangıç formu iki tabloya yazar (BT2.3); veri modeli ayrı kalır. |
+| Brif dosyası biçimi | Python betiği içindeydi | — | Temizlendi: `docs/arsiv/mimari-brif.md` |
+| ADR numaraları | Brif §2 ile §25 farklı numaralandırıyor | — | Brif §25'teki liste kullanıldı |

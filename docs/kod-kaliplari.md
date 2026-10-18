@@ -389,7 +389,7 @@ git push -u origin feature/bt1-auth         # main'e ASLA
 
 - `main` dalına doğrudan push **yok**. `.github/hooks/pre-push` kancası engeller. Kurulum: `git config core.hooksPath .github/hooks`.
 - PR birleştirme yöntemi: **Squash and merge**. Commit başlığı görev kimliğiyle başlar; `/durum` komutu biten işi buradan anlar.
-- Kendi PR'ını kendin onaylayamazsın. Gözden geçirici eşleşmeleri [ANA-PLAN](planlar/ANA-PLAN.md#gözden-geçirme-eşleşmeleri) içinde.
+- Kendi PR'ını kendin onaylayamazsın. Gözden geçirici eşleşmeleri [ANA-PLAN](planlar/ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri) içinde.
 - Çakışma olursa: `git fetch origin && git rebase origin/main`, çakışmayı çöz, `git push --force-with-lease`. Bu komut **yalnızca kendi dalında** kullanılır.
 
 ## 12. Yerel çalıştırma
@@ -402,3 +402,7 @@ flutter run --dart-define-from-file=.env.local.json
 - Yerel Supabase + **Android emülatörü**: URL `http://10.0.2.2:54321` olur. Emülatörde `127.0.0.1` emülatörün kendisini gösterir.
 - Yerel Supabase + **gerçek telefon**: bilgisayarın yerel ağ IP adresi kullanılır (`http://192.168.x.x:54321`), telefon aynı Wi-Fi ağında olmalıdır.
 - Bulut demo projesi: Gamze'nin özel kanaldan paylaştığı URL ve publishable key `.env.demo.json` içine yazılır.
+
+## 13. Tasarım
+
+Renk, biçim ve yasaklar [ui/tasarim-kurallari.md](ui/tasarim-kurallari.md) içindedir. Kısaca: renkler yalnızca `AppColors` ve `Theme.of(context).colorScheme`'den alınır; `ColorScheme.fromSeed`, mor tonlar (`AppColors.rose` dışında), degrade, cam/parlama efektleri ve yapay zekâ çağrıştıran ikonlar kullanılmaz.

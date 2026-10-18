@@ -1,6 +1,6 @@
 # ADR-004: Güvenlik ve RLS yaklaşımı
 
-- **Durum:** Proposed (mevcut politikalar incelenemedi: Q1)
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** **Modify**. Brif §3.3 ve §18'deki bütün ilkeler doğrulandı. Üç somut ekleme yapıldı: bileşik FK, açık GRANT ve SMTP kısıtına göre auth kapsamı.
 - **Ayrıntı:** [security-and-privacy.md](../security-and-privacy.md)
@@ -19,9 +19,9 @@
 3. **Bileşik FK:** Alt kayıtlar `(parent_id, user_id) → parent(id, user_id)` ile bağlanır. Böylece başka kullanıcının üst kaydına bağlanma veritabanında engellenir.
 4. **İşlem matrisi:** [security-and-privacy.md §3.1](../security-and-privacy.md#31-işlem-matrisi). Profil oluşturma trigger ile yapılır, istemciden profil eklenip silinemez, MVP'de gebelik silinemez.
 5. **Fonksiyonlar:** `security definer` gerekiyorsa `set search_path = ''`, şema adıyla tablo referansı, `revoke execute` uygulanır. Görünüm gerekirse `security_invoker = true`.
-6. **Migration:** Tablo, GRANT ve RLS aynı migration dosyasında ve aynı PR'da; pgTAP testi de aynı PR'da (R1–R15).
+6. **Migration (Q12 kararı, 2026-10-18):** Tablo migration'ı (`*_create_<tablo>.sql`, Büşra Tıraş) tabloyu RLS açık ve **kilitli** oluşturur: politika yok, `revoke all … from anon, authenticated`. GRANT, politikalar ve pgTAP testleri (`*_rls_<tablo>.sql` + `supabase/tests/database/`, Meyrem) ayrı bir PR ile, tablo PR'ı birleştikten sonra gelir. Tablo kilitli başladığı için iki PR arasında güvenlik açığı oluşmaz; yalnızca tablo istemciden henüz kullanılamaz.
 7. **Anahtarlar:** İstemcide yalnızca publishable key. Secret key yalnızca ileride Edge Function ortamında. Sızıntıda anahtar döndürülür.
-8. **Auth:** E-posta + şifre. E-posta doğrulama ve şifre sıfırlama SMTP kararına bağlı (Q4). Çıkışta kullanıcıya özel durum ve yerel bildirimler temizlenir.
+8. **Auth:** E-posta + şifre. E-posta doğrulaması kapalı; şifre sıfırlama e-postayla gelen kodla (Q4 kararı). Çıkışta kullanıcıya özel durum ve yerel bildirimler temizlenir.
 9. **Gizlilik:** Minimum veri, açık rıza kaydı (`profiles.health_data_consent_at`), sentetik test/demo verisi, sağlık verisinin loglanmaması, MVP'de analitik ve hata izleme servisi yok.
 
 ## Alternatifler

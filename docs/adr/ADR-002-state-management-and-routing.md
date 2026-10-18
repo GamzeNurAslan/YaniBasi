@@ -1,6 +1,6 @@
 # ADR-002: Durum yönetimi ve navigasyon
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Brif karşılaştırması:** Durum yönetimi **Agree** (Riverpod, kod üretimi olmadan). Navigasyon **Agree** (`go_router`).
 
@@ -29,7 +29,7 @@
 ### Navigasyon
 
 1. **`go_router`** ile `MaterialApp.router`.
-2. Oturum ve onboarding kontrolü `redirect` içinde yapılır: oturum yoksa `/sign-in`, aktif gebelik yoksa `/onboarding/pregnancy`. Auth akışı `refreshListenable` (auth stream'ine bağlı bir `Listenable`) ile tetiklenir.
+2. Oturum, rıza ve başlangıç kontrolü `redirect` içinde yapılır: oturum yoksa `/giris`, geçerli rıza yoksa `/riza`, aktif gebelik yoksa `/baslangic`. Kurallar `lib/app/redirect.dart` içinde saf bir fonksiyondur ([architecture.md §3](../architecture.md#3-navigasyon-akışı)). Auth akışı `refreshListenable` (auth stream'ine bağlı bir `Listenable`) ile tetiklenir.
 3. Alt sekmeler **`StatefulShellRoute.indexedStack`** ile kurulur. Her sekme kendi gezinme yığınını korur. Mevcut `NavigationBar` görünümü korunur.
 4. Derin bağlantı MVP'de **yok**. Şifre sıfırlama için OTP kodu tercih edilirse gerekmez ([security-and-privacy.md §6.2](../security-and-privacy.md#62-e-posta-doğrulama-ve-şifre-sıfırlama-önemli-kısıt)).
 5. Navigasyon kontrolü yetkilendirmenin yerini almaz; asıl kontrol RLS'dir.

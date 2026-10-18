@@ -18,6 +18,21 @@
    - PR bağlantısını verir.
    - Ek açıklama gerekmez. Komut tanımı: [.claude/skills/durum/SKILL.md](../../.claude/skills/durum/SKILL.md).
 3. **`/durum`** (isimsiz) yazılırsa herkesin ilerleme özeti gösterilir.
+   Diğer komutlar:
+
+   | Komut | Ne yapar |
+   |---|---|
+   | `/durum <isim>` | Kişinin sıradaki uygun işini baştan sona yapar (ATDD → test → kod → doğrulama → öz-inceleme → plan/günlük → push → PR bağlantısı) |
+   | `/durum` | Ekibin ilerleme özeti; hiçbir şeyi değiştirmez |
+   | `/atdd <ID>` | Görevi koda başlamadan kabul ölçütlerine ve "hangi durumda ne döner" sözleşmesine çevirir → `docs/planlar/<kişi>/atdd/<ID>.md` |
+   | `/threat-model <ID>` | Kötüye kullanım senaryolarını test edilebilir güvenlik kabul ölçütlerine (AC-S) çevirir |
+   | `/authz-test <tablo>` | İki kullanıcılı yetkilendirme matrisini (R1–R16) pgTAP'ta denetler, yerel Supabase'de gerçek istekle sınar |
+   | `/supabase-check` | Migration yerelde kuruluyor mu, kolon adları eşleşiyor mu, gerçek istek çalışıyor mu, bulutta uygulanmış mı |
+   | `/verify` | Bütün kalite kapıları: format, analyze, test, pgTAP, gizli bilgi, log, kod kalıpları, tasarım yasakları, ATDD kapsamı |
+   | `/red-team <dal veya PR no>` | Birleştirmeden önce bağımsız inceleme; gözden geçiricinin GitHub'a yapıştıracağı bulgu listesi ve karar |
+   | `/bitir` | `/durum` dışında yapılan işi kapatır: doğrular, planı ve günlüğü günceller, kendi dalına push eder |
+   | `/handoff` | Yarım işi devretmek için `docs/planlar/<kişi>/devir.md` yazar |
+
 4. İş işaretleri:
    - `[ ]` yapılacak
    - `[~]` dalda yapıldı, PR açık veya incelemede
@@ -109,19 +124,21 @@ G1.1 iskelet ──┬→ G1.2 uygulama kimliği
                ├→ G1.3 test yardımcıları
                ├→ GC1.1 bileşenler → GC1.2 görünümler ─┐
                ├→ BT1.3 auth repository ──────────────┼→ BT1.4 auth ekranları → G1.4 yönlendirme
-               └→ BY1.1 başlangıç formu (görünüm)      │
+               └→ BY1.2 içerik şeması                  │
+GC1.2 → BY1.1 başlangıç formu (görünüm)               │
 BT1.1 yerel Supabase → M1.1 pgTAP altyapısı            │
-G0.4 → BT1.2 profiles tablosu → M1.2 profiles RLS → BT1.5 profil verisi → M1.3 rıza ekranı
-BY1.2 içerik şeması      GC1.0 ekran akışları (bağımsız, ilk gün)
+G0.4 + BT1.1 → BT1.2 profiles tablosu → M1.2 profiles RLS → BT1.5 profil verisi (+ GC1.2) → M1.3 rıza ekranı (+ G1.4)
+BT1.2 → BT1.6 buluta ilk uygulama        BT1.5 → M1.4 iki hesapla çapraz test
+GC1.0 ekran akışları (bağımsız, ilk gün)
 ```
 
-**Hafta 2:** `G2.1 hesap` ‖ `BT2.1 tablo → M2.1 RLS → BT2.2 veri → G2.2 özet + yönlendirme → GC2.1 kart` · `BY1.1 + BT2.2 → BT2.3 form bağlama` · `BY1.2 → BY2.2 hafta detay → GC2.3 ana sayfa kartı` · `M2.2 CI veritabanı işi` · `M2.3 oturum değişimi testi` (G2.2 sonrası)
+**Hafta 2:** `G2.1 hesap` ‖ `BT2.1 tablo → M2.1 RLS → BT2.2 veri → G2.2 özet + yönlendirme → GC2.1 kart` · `BY1.1 + G2.2 → BT2.3 form bağlama` · `BY1.2 → BY2.1 demo haftaları` · `BY1.2 → BY2.2 hafta detay → GC2.3 ana sayfa kartı` · `G2.2 + BY2.2 → GC2.2 takvim` · `BY2.3 eşik teyidi` · `M2.2 CI veritabanı işi` · `M2.3 oturum değişimi testi` (G2.2 sonrası)
 
-**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `BT3.1 tablo → M3.1 RLS → BT3.2 veri → G3.2 seriler → GC3.2 grafik` · `GC3.1 liste` · `BY3.1 + GC3.1 + BT3.2 → BT3.3 bağlama`
+**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `G3.1 → BT3.1 tablo → M3.1 RLS → BT3.2 veri → G3.2 seriler` · `BT3.2 + G3.2 → GC3.1 liste` · `BY3.1 + GC3.1 + G3.2 → BT3.3 bağlama → GC3.2 grafik` · (S) `BT3.1 → BT3.4 tablo → M3.3 RLS → BT3.5 veri + bağlama ← BY3.2 görünüm`
 
-**Hafta 4:** `BT4.1 tablolar → M4.1 RLS → BT4.2/BT4.3 veri` · `G4.1 hatırlatma zamanı → GC4.2 bildirimler → M4.2 gizlilik` · `BY4.1 + GC4.1 + GC4.3 → BT4.4 bağlama` · `BT4.2 → G4.2 ana sayfa özeti`
+**Hafta 4:** `BT4.1 tablolar → M4.1 RLS → BT4.2/BT4.3 veri` · `BT4.2 → BY4.1 sorular görünümü, GC4.1 randevu görünümleri` · `BY4.2 şablon + BT4.3 → GC4.3 liste görünümü` · `BY4.1 + GC4.1 + GC4.3 → BT4.4 bağlama` · `G4.1 + BT4.2 → GC4.2 bildirimler → M4.2 gizlilik` · `BT4.2 + BT4.3 → G4.2 ana sayfa özeti`
 
-**Hafta 5:** `G5.0 kapı` → (geçerse) `G5.1 rapor verisi → BT5.1 → GC5.2 PDF → M5.1 güvenlik → M5.2 test` · `BY5.1 seçim görünümü → GC5.1 önizleme → BT5.2 bağlama`
+**Hafta 5:** `BY5.1 cevap notu` (her durumda) · `G5.0 kapı` → (geçerse) `G5.1 rapor verisi → BT5.1 sağlayıcı` · `G5.1 → BY5.3 seçim görünümü, GC5.1 önizleme` · `BT5.1 + BY5.3 + GC5.1 → BT5.2 bağlama → GC5.2 PDF → M5.1 paylaşım güvenliği → M5.2 test` · `GC5.2 → BY5.2 metin incelemesi`
 
 **Hafta 6–7:** Plan dosyalarındaki sıra.
 
@@ -129,8 +146,8 @@ BY1.2 içerik şeması      GC1.0 ekran akışları (bağımsız, ilk gün)
 
 | Paket | İçerik | Koşul | Kararı veren |
 |---|---|---|---|
-| **P: PDF rapor** | G5.1, BT5.1, BT5.2, BY5.1 (seçim kısmı), BY5.2, GC5.1, GC5.2, M5.1, M5.2 | G5.0: E1–E8 `main` dalında çalışıyor, bütün pgTAP testleri yeşil, CI yeşil | Gamze, hafta 5 ilk gün |
-| **S: Belirti günlüğü** | BY3.2, BT3.4, M3.3 | Hafta 3'ün çekirdek işleri (BY3.1, BT3.2, M3.1) çarşamba sonuna kadar birleşti | Gamze, hafta 3 çarşamba |
+| **P: PDF rapor** | G5.1, BT5.1, BT5.2, BY5.2, BY5.3, GC5.1, GC5.2, M5.1, M5.2 | G5.0: E1–E8 `main` dalında çalışıyor, bütün pgTAP testleri yeşil, CI yeşil | Gamze, hafta 5 ilk gün |
+| **S: Belirti günlüğü** | BY3.2, BT3.4, BT3.5, M3.3 | Hafta 3'ün çekirdek işleri (BY3.1, BT3.2, M3.1) çarşamba sonuna kadar birleşti | Gamze, hafta 3 çarşamba |
 
 Paket iptal edilirse ilgili maddeler `[-]` yapılır ve nedeni günlüğe yazılır.
 
@@ -160,16 +177,64 @@ Paket iptal edilirse ilgili maddeler `[-]` yapılır ve nedeni günlüğe yazıl
 
 Birincil gözden geçirici 24 saat içinde dönmezse herhangi bir ekip üyesi onaylayabilir.
 
-## 9. Hocaya demo nasıl yapılır? (Expo hakkında)
+## 9. Uygulama nasıl çalıştırılır ve gösterilir?
 
-**Expo / Expo Go bu proje için kullanılamaz.** Expo, React Native (JavaScript) uygulamaları için bir araçtır; Flutter uygulamasını çalıştıramaz. Expo'ya geçmek, uygulamanın React Native ile baştan yazılması demektir ve bu, 7 haftalık bir projede mantıklı değildir.
+Uygulama Flutter ile Android için derlenir. Geliştirme sırasında emülatörde veya USB'ye bağlı telefonda çalıştırılır; haftalık demolarda ve hocaya gösterimde telefona doğrudan kurulur; final tesliminde kurulabilir bir APK dosyası verilir. Hepsinde aynı kaynak kod ve aynı komutlar kullanılır.
 
-Flutter'da her seferinde APK üretmek gerekmez:
+### 9.1 Hangi durumda hangi yöntem?
 
-| Yöntem | Ne zaman | Nasıl |
-|---|---|---|
-| **Telefonu bilgisayara bağlayıp çalıştırmak** (önerilen) | Haftalık demolar, hocaya gösterim | Telefonda Geliştirici seçenekleri → USB hata ayıklama (veya Android 11+ kablosuz hata ayıklama, `adb pair`). Ardından `flutter run --release --dart-define-from-file=.env.demo.json`. Uygulama telefonda açık kalır, kablo çıkarılabilir. |
-| **Emülatörü ekrana yansıtmak** | Sınıfta projeksiyonla gösterim | Android Studio emülatörü + `flutter run` |
-| **Release APK** | Final teslimi (hafta 7), hocanın kendi telefonuna kurması | `flutter build apk --release --dart-define-from-file=.env.demo.json` → `build/app/outputs/flutter-apk/app-release.apk`. Tek komut; GitHub Release'e eklenir. |
+| Durum | Yöntem | Bağlanılan veritabanı | Ortam dosyası |
+|---|---|---|---|
+| Günlük geliştirme | Android emülatörü veya USB'li telefon, `flutter run` (debug, sıcak yeniden yükleme) | Yerel Supabase (Docker) | `.env.local.json` |
+| Haftalık demo, hocaya gösterim | Telefonda `flutter run --release` (USB veya kablosuz) | Bulut demo projesi | `.env.demo.json` |
+| Sınıfta projeksiyonla gösterim | Telefon ekranını bilgisayara yansıtma (`scrcpy`) veya emülatör | Bulut demo projesi | `.env.demo.json` |
+| Final teslimi (hafta 7) | Release APK, GitHub Release'e eklenir | Bulut demo projesi | `.env.demo.json` |
 
-Demolar **bulut demo projesine** (sentetik hesaplar) bağlanır; yerel Supabase kullanılmaz.
+Demolar her zaman **bulut demo projesine** ve yalnızca **sentetik demo hesaplarına** (`<ad>.demo@example.com`) bağlanır. Yerel Supabase yalnızca geliştirme ve test içindir.
+
+### 9.2 Bir kez yapılacak hazırlık (gösterimi yapacak kişinin bilgisayarında)
+
+1. Flutter 3.47.7 ve Android Studio kurulu olmalı; `flutter doctor` çıktısında Android toolchain ✓ görünmeli.
+2. Gamze'nin özel kanaldan paylaştığı bulut URL'si ve publishable key ile kökte `.env.demo.json` oluştur (biçim `.env.example.json` ile aynı). Bu dosya commit'lenmez.
+3. Telefonda geliştirici seçeneklerini aç: **Ayarlar → Telefon hakkında → Yapı numarası**'na 7 kez dokun. Ardından **Ayarlar → Sistem → Geliştirici seçenekleri → USB hata ayıklama**'yı aç.
+4. (İsteğe bağlı, projeksiyon için) `scrcpy` kur: Windows'ta `scoop install scrcpy` veya `winget install Genymobile.scrcpy`, macOS'ta `brew install scrcpy`.
+
+### 9.3 Telefonda çalıştırma: USB ile (önerilen)
+
+1. Telefonu USB kabloyla bağla, telefonda çıkan "USB hata ayıklamaya izin verilsin mi?" sorusunu onayla.
+2. `flutter devices` → telefonun listede göründüğünü kontrol et.
+3. Kökte: `flutter run --release --dart-define-from-file=.env.demo.json`
+4. İlk derleme birkaç dakika sürer. Uygulama telefona kurulur ve açılır. Sonraki çalıştırmalar daha hızlıdır.
+5. Uygulama telefonda **kurulu kalır**; kabloyu çıkarabilirsin. Gösterimde telefonu bilgisayardan bağımsız kullanabilirsin.
+
+### 9.4 Telefonda çalıştırma: kablosuz (Android 11 ve üzeri)
+
+1. Telefon ve bilgisayar **aynı Wi-Fi ağında** olmalı.
+2. Telefonda **Geliştirici seçenekleri → Kablosuz hata ayıklama**'yı aç → **Eşleme koduyla cihaz eşle**. Ekranda bir IP:port ve 6 haneli kod görünür.
+3. Bilgisayarda: `adb pair <IP>:<eşleme portu>` → kodu gir.
+4. Ardından kablosuz hata ayıklama ekranındaki (eşleme portundan farklı) adresle: `adb connect <IP>:<port>`.
+5. `flutter devices` → cihaz görünür. §9.3'teki 3. adımdaki komutu çalıştır.
+
+### 9.5 Projeksiyonla gösterim
+
+- **Telefon ekranını yansıtma:** telefon USB ile bağlıyken (veya §9.4'teki kablosuz bağlantıyla) `scrcpy` komutunu çalıştır. Telefon ekranı bilgisayarda bir pencerede açılır, fareyle de kullanılabilir. Projeksiyona bu pencere verilir.
+- **Emülatör:** Android Studio → Device Manager'dan bir emülatör başlat, ardından `flutter run --release --dart-define-from-file=.env.demo.json`. Emülatör penceresi doğrudan projeksiyona verilir. Bildirim gibi cihaza özgü özellikler emülatörde de çalışır, ama gerçek cihaz testi ayrıca yapılır (GC4.2, GC6.2).
+
+### 9.6 Release APK (final teslimi ve hocanın kendi telefonu)
+
+1. `flutter build apk --release --dart-define-from-file=.env.demo.json`
+2. Dosya: `build/app/outputs/flutter-apk/app-release.apk`.
+3. Kurulum seçenekleri:
+   - Bağlı telefona: `flutter install --release` veya `adb install -r build/app/outputs/flutter-apk/app-release.apk`.
+   - Başka bir telefona: APK dosyasını telefona gönder (GitHub Release bağlantısı, Drive vb.), dosyaya dokun, "Bilinmeyen kaynaklardan yüklemeye izin ver" uyarısını onayla.
+4. Final sürümde APK, `v1.0.0` GitHub Release'ine eklenir (GC7.2, G7.3). APK'nın içinde yalnızca publishable key bulunur; bu anahtar gizli değildir, koruma RLS'dedir.
+
+### 9.7 Demo öncesi kontrol listesi (her haftalık demodan önceki gün)
+
+- [ ] Bulut demo projesi **aktif** (ücretsiz plan bir hafta hareketsizlikte duraklatır; Dashboard'da "Paused" görünüyorsa "Restore" de, açılması birkaç dakika sürebilir).
+- [ ] O haftanın migration'ları buluta uygulandı (Büşra Tıraş, `supabase db push`, BT K maddeleri).
+- [ ] Demo hesapları ve sentetik veriler hazır (BT7.2 prosedürü; erken haftalarda demo sırasında kayıt olunur).
+- [ ] `main` dalından güncel kodla `flutter run --release` denendi, o haftanın demo akışı ([§4](#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler)) baştan sona çalışıyor.
+- [ ] Telefon şarjlı, ekran kilidi kapalı veya basit, bildirim izni o haftanın senaryosuna uygun.
+- [ ] İnternet bağlantısı var (okulda Wi-Fi yoksa telefonun mobil verisi).
+- [ ] Yedek plan: aynı sürümün APK'sı başka bir telefonda kurulu ve giriş yapılmış.

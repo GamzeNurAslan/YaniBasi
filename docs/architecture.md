@@ -1,6 +1,6 @@
 # Mimari Genel Bakış
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **İlgili ADR'ler:** [ADR-001](adr/ADR-001-architecture-and-backend.md), [ADR-002](adr/ADR-002-state-management-and-routing.md), [ADR-003](adr/ADR-003-data-access-and-data-models.md)
 
@@ -21,7 +21,7 @@ Bu belge üst düzey bir özettir. Kararların gerekçeleri ilgili ADR'lerde, ay
 | `test/widget_test.dart` | Okundu. Bozuk (bkz. B3). |
 | `.gitignore` | Okundu. `.env`, `.env.*`, `env.json`, `lib/supabase_config.dart` hariç tutulmuş, `!.env.example` istisnası var. |
 | `android/` yapılandırması | `build.gradle.kts`, `AndroidManifest.xml` (main/debug) okundu. |
-| `ios/`, `macos/`, `web/`, `windows/`, `linux/` | Varsayılan `flutter create` çıktısı. iOS dağıtım hedefi 15.0. |
+| `ios/`, `macos/`, `web/`, `windows/`, `linux/` | Varsayılan `flutter create` çıktısı. iOS dağıtım hedefi 15.0. `macos/`, `web/`, `windows/`, `linux/` 2026-10-18'de kaldırıldı. |
 | `integration_test/` | **Yok.** |
 | `.github/workflows/` (CI) | **Yok.** |
 | `supabase/` (config, migrations, seed, testler) | **Yok.** Repoda hiçbir şema tanımı bulunmuyor. |
@@ -36,11 +36,11 @@ Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti 
 |---|---|---|---|
 | B1 | **Kritik** | Supabase şeması repoda yok ve bu incelemede veritabanına erişim yoktu (Supabase CLI kurulu değil, kimlik bilgisi yok, migration dosyası yok). | Mevcut tablolar, RLS ve trigger'lar **incelenemedi**. Veri modeli önerisi mevcut şemayla karşılaştırılmadan uygulanmamalı. Bkz. [data-model.md §1](data-model.md#1-mevcut-supabase-şeması). |
 | B2 | **Yüksek** | `pubspec.yaml` içindeki `sdk: ^3.13.5`, Flutter 3.47.x serisini gerektiriyor. Bu makinede Flutter 3.44.7 / Dart 3.12.2 kurulu; `flutter pub get --dry-run` *"version solving failed"* hatası verdi ve Flutter 3.47.7 önerdi. | Farklı Flutter sürümü kullanan ekip üyeleri projeyi derleyemez. `flutter analyze` ve `flutter test` bu makinede çalıştırılamadı. |
-| B3 | **Yüksek** | `test/widget_test.dart` var olmayan `MyApp` sınıfını ve sayaç senaryosunu test ediyor. | `flutter test` derleme hatasıyla düşer. CI kurulursa ilk çalıştırmada kırmızı olur. |
-| B4 | **Yüksek (teslim riski)** | `android/app/src/main/AndroidManifest.xml` içinde `android.permission.INTERNET` **yok**; bu izin yalnızca `debug` manifestinde bulunuyor. Flutter belgeleri, ağ kullanan uygulamaların release derlemesinde bu iznin açıkça eklenmesi gerektiğini söylüyor. | Hafta 7'de üretilecek release APK'da Supabase çağrıları başarısız olur. Sorun debug derlemede görünmez. |
+| B3 | **Yüksek** · ✅ Düzeltildi 2026-10-18 | `test/widget_test.dart` var olmayan `MyApp` sınıfını ve sayaç senaryosunu test ediyordu. Artık `YanibasiApp` duman testi. | `flutter test` derleme hatasıyla düşer. CI kurulursa ilk çalıştırmada kırmızı olur. |
+| B4 | **Yüksek (teslim riski)** · ✅ Düzeltildi 2026-10-18 | `android/app/src/main/AndroidManifest.xml` içinde `android.permission.INTERNET` **yoktu** (eklendi); bu izin yalnızca `debug` manifestinde bulunuyor. Flutter belgeleri, ağ kullanan uygulamaların release derlemesinde bu iznin açıkça eklenmesi gerektiğini söylüyor. | Hafta 7'de üretilecek release APK'da Supabase çağrıları başarısız olur. Sorun debug derlemede görünmez. |
 | B5 | Orta | `main()` yapılandırma eksikse `runApp`'tan önce `StateError` fırlatıyor. | Uygulama açılışta çöker; kullanıcı anlamlı bir ekran görmez. Testlerde uygulama kökünü başlatmak zorlaşır. |
 | B6 | Orta | Bütün UI `main.dart` içinde. Ekranlarda sabit örnek veri var: "Merhaba Zeynep", "24. haftasındasın", "6 bardak su", acil durum kartı. Rahatla / Takip / Profil ekranları yalnızca yer tutucu metin. | Gerçek işlevi olan ekran yok. README'deki *"temel profil altyapısı hazırlanmıştır"* ifadesi kodda doğrulanmadı (yalnızca veritabanını kastediyor olabilir; bkz. [open-questions.md](open-questions.md) Q1). |
-| B7 | Düşük | `applicationId = com.example.yanibasi_app`, uygulama etiketi `yanibasi_app`, web manifest açıklaması "A new Flutter project." | Auth derin bağlantı şeması ve olası mağaza yüklemesi için kalıcı bir kimlik gerekir. Flutter belgelerine göre Play'e yüklendikten sonra `applicationId` değiştirilemez. |
+| B7 | Düşük · Karar: `com.yanibasi.app` (G1.2) | `applicationId = com.example.yanibasi_app`, uygulama etiketi `yanibasi_app`, web manifest açıklaması "A new Flutter project." | Auth derin bağlantı şeması ve olası mağaza yüklemesi için kalıcı bir kimlik gerekir. Flutter belgelerine göre Play'e yüklendikten sonra `applicationId` değiştirilemez. |
 | B8 | Düşük | macOS entitlements dosyalarında `com.apple.security.network.client` yok. | Yalnızca macOS hedeflenirse önem taşır; MVP hedefi Android'dir. |
 | B9 | Bilgi | Supabase başlatma `String.fromEnvironment` + `--dart-define` ile yapılıyor ve `publishableKey` parametresi kullanılıyor. | **Doğru ve güncel.** `supabase_flutter` 2.18.3'te `anonKey` *deprecated*, `publishableKey` önerilen parametre. Korunmalı. |
 
@@ -50,14 +50,14 @@ Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti 
 |---|---|---|
 | Yapılandırma okuma ve doğrulama | `String.fromEnvironment`, boşsa `StateError` | Gerçek |
 | Supabase başlatma | `Supabase.initialize(url, publishableKey)` | Gerçek |
-| Tema | Material 3, `ColorScheme.fromSeed(0xFF466B57)`, krem arka plan | Gerçek, korunmalı |
+| Tema | Material 3, `ColorScheme.fromSeed(0xFF466B57)`, krem arka plan | Gerçek; 2026-10-18'de yeni palete geçilmesine karar verildi ([tasarım kuralları](ui/tasarim-kurallari.md)) |
 | Alt navigasyon | `StatefulWidget` + `NavigationBar` + `setState(selectedIndex)` | Gerçek; sekme durumu korunmuyor, geri tuşu ve derin bağlantı desteği yok |
 | Ana sayfa | Sabit metin ve kartlar | **Örnek veri** |
 | Rahatla / Takip / Profil | Yer tutucu `Text` | **Örnek** |
 | Veri erişimi, iş kuralı | Yok | — |
 | Auth akışı | Yok (oturum kontrolü olmadan doğrudan `MainShell` açılıyor) | — |
 
-**Korunacaklar:** tema renkleri, `NavigationBar` tabanlı kabuk fikri, `FeatureCard` bileşeni, `--dart-define` ve `publishableKey` ile başlatma, `.gitignore` kuralları.
+**Korunacaklar:** `NavigationBar` tabanlı kabuk fikri, `FeatureCard` bileşeni, `--dart-define` ve `publishableKey` ile başlatma, `.gitignore` kuralları.
 
 **Ayrıştırılacaklar:** tema, kabuk, ekranlar ve başlatma kodu ayrı dosyalara taşınmalı (bkz. §2). Sabit örnek veriler gerçek veriye bağlanmalı ya da kaldırılmalı.
 
@@ -106,13 +106,14 @@ lib/
     bootstrap.dart                # yapılandırmayı doğrula, Supabase.initialize, ProviderScope, runApp
     app.dart                      # MaterialApp.router, tema, Türkçe yerelleştirme
     router.dart                   # go_router: auth redirect + StatefulShellRoute (alt sekmeler)
-    theme.dart                    # mevcut renkler buraya taşınır
+    theme.dart                    # AppColors + açık ColorScheme (docs/ui/tasarim-kurallari.md)
   core/
     config/app_config.dart        # dart-define okuma + doğrulama (eksikse hata ekranı)
-    supabase/supabase_client_provider.dart   # SupabaseClient'a tek giriş noktası
+    supabase/supabase_providers.dart         # supabaseClientProvider, authStateProvider, currentUserIdProvider
+    time/clock.dart               # Clock, SystemClock, FixedClock, clockProvider ("bugün" tek kaynaktan)
     errors/app_failure.dart       # sealed AppFailure + Supabase hata eşleme
     dates/calendar_date.dart      # yalnızca-tarih yardımcıları (UTC gün farkı, 'YYYY-MM-DD')
-    widgets/async_value_view.dart # yükleniyor / boş / hata / veri gösterimi (ortak)
+    widgets/                      # app_button, app_text_field, app_card, async_value_view, empty_state, error_state, section_header
   features/
     auth/
       data/auth_repository.dart
@@ -141,7 +142,12 @@ lib/
       data/checklist_repository.dart                  # şablon (asset) + kullanıcı ilerlemesi (DB)
       presentation/checklist_screen.dart
     home/
-      presentation/home_screen.dart                   # gebelik + içerik + yaklaşan randevu birleşimi
+      presentation/home_view.dart, home_screen.dart   # gebelik + içerik + yaklaşan randevu birleşimi
+    consent/
+      domain/consent_texts.dart                       # rıza metni ve sürümü (2026-10-v1)
+      presentation/consent_view.dart, consent_screen.dart
+    symptoms/                                         # (paket S) belirti günlüğü
+    report/                                           # (paket P) rapor verisi, önizleme, PDF
 assets/
   content/weekly_tr.json
   checklists/hospital_bag_tr.json
@@ -185,27 +191,50 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 ### 2.5 Yapılandırma ve ortamlar
 
 - İstemcide yalnızca `SUPABASE_URL` ve `SUPABASE_PUBLISHABLE_KEY` bulunur. Bu değerler **gizli değildir**; koruma RLS'den gelir ([ADR-004](adr/ADR-004-security-and-rls.md)).
-- Önerilen yöntem: `flutter run --dart-define-from-file=env/local.json`. `env/*.json` git dışında tutulur, repoya yalnızca `env/example.json` girer. Mevcut `.gitignore` `env.json` desenini zaten hariç tutuyor; klasör yapısı seçildiğinde `.gitignore` güncellenmelidir. Bu, geliştirme aşamasında yapılacak bir iştir.
+- Yöntem: `flutter run --dart-define-from-file=.env.local.json`. Kökteki `.env.example.json` örnektir ve commit'lenir; `.env.local.json` (yerel Supabase) ve `.env.demo.json` (bulut demo projesi) `.gitignore` içindeki `.env.*` kuralıyla git dışında kalır. Android emülatöründen yerel Supabase'e erişim adresi `http://10.0.2.2:54321`'dir.
 - İki ortam yeterlidir: (1) Docker üzerinde **yerel Supabase**, RLS ve entegrasyon testleri için; (2) tek bir **bulut demo projesi**. Ücretsiz plan iki aktif projeyle sınırlıdır, bir hafta hareketsiz kalan projeyi duraklatır ve otomatik yedek içermez ([testing-strategy.md §7](testing-strategy.md#7-test-verisi-ve-ortam-ayrımı)).
 - Eksik yapılandırmada uygulama çökmemeli, "Yapılandırma eksik" ekranı göstermelidir (B5).
 
 ---
 
-## 3. Navigasyon akışı (özet)
+## 3. Navigasyon akışı
 
 ```text
-/splash (oturum kontrolü)
- ├─ oturum yok → /sign-in ↔ /sign-up (↔ /reset-password, MVP koşullu)
+/acilis                     (oturum, profil ve gebelik yüklenirken bekleme ekranı)
+ ├─ oturum yok → /giris ↔ /kayit ↔ /sifre-sifirla
  └─ oturum var
-     ├─ aktif gebelik yok → /onboarding/pregnancy (gebelik bilgisi formu)
-     └─ aktif gebelik var → StatefulShellRoute (alt sekmeler)
-          ├─ /home            (hafta kartı, haftalık içerik, yaklaşan randevu, hazırlık listesi girişi)
-          ├─ /tracking        (ölçüm listesi → /tracking/new, /tracking/:id)
-          ├─ /appointments    (liste → /appointments/new, /appointments/:id → sorular)
-          └─ /profile         (profil, gebelik bilgisini düzenle, çıkış)
+     ├─ geçerli rıza yok          → /riza        (M1.3)
+     ├─ aktif gebelik yok         → /baslangic   (BT2.3: ad + SAT veya doktor TDT'si)
+     └─ hepsi tamam → StatefulShellRoute.indexedStack (alt sekmeler)
+          ├─ /ana-sayfa            hafta kartı, haftalık içerik, yaklaşan randevu, hazırlık listesi girişi
+          │    ├─ /ana-sayfa/hafta/:hafta      haftalık içerik detayı (BY2.2)
+          │    ├─ /ana-sayfa/takvim            gebelik takvimi (GC2.2)
+          │    ├─ /ana-sayfa/hazirlik          hastane çantası listesi (BT4.4)
+          │    ├─ /ana-sayfa/tehlike-isaretleri  ne zaman yardım almalı (BY4.2)
+          │    └─ /ana-sayfa/rapor, /ana-sayfa/rapor/onizleme   (paket P)
+          ├─ /takip                ölçüm listesi + kilo grafiği
+          │    ├─ /takip/yeni, /takip/:id      ölçüm formu (BT3.3)
+          │    └─ /takip/belirti, /takip/belirti/yeni   (paket S)
+          ├─ /randevular           yaklaşan / geçmiş randevular
+          │    ├─ /randevular/yeni
+          │    ├─ /randevular/:id              detay + sorular
+          │    └─ /randevular/:id/duzenle
+          └─ /profil               ad, rıza durumu, çıkış
+               └─ /profil/gebelik  gebelik tarihlerini düzenle / sonlandır
 ```
 
-Mevcut "Rahatla" sekmesi MVP dışında kalıyor ([mvp-scope.md](mvp-scope.md)). Sekme yapısı bir ürün kararıdır ve onay bekliyor ([open-questions.md](open-questions.md) Q9).
+**Yönlendirme kuralları** (`lib/app/redirect.dart` içinde saf fonksiyon, birim testli; sırayla uygulanır):
+
+1. Oturum durumu yükleniyorsa → `/acilis`.
+2. Oturum yoksa ve konum `/giris`, `/kayit`, `/sifre-sifirla` dışındaysa → `/giris`.
+3. Oturum varsa ve konum `/sifre-sifirla` ise → olduğu yerde kalır (kod doğrulandıktan sonra oturum açılır, ama yeni şifre henüz kaydedilmemiştir).
+4. Oturum var, profil yükleniyorsa → `/acilis`; geçerli rıza yoksa → `/riza`.
+5. Rıza var, aktif gebelik yükleniyorsa → `/acilis`; aktif gebelik yoksa → `/baslangic`.
+6. Hepsi tamamsa ve konum `/acilis`, `/giris`, `/kayit`, `/riza`, `/baslangic` ise → `/ana-sayfa`.
+
+Kurallar G1.4 (1–3, 6), M1.3 (4) ve G2.2 (5) görevlerinde eklenir.
+
+"Rahatla" sekmesi MVP dışında kalıyor (Q9 kararı). Rota yolları Türkçe ve ASCII karakterlidir.
 
 ---
 
@@ -216,7 +245,7 @@ Brifin §14 tablosu, bağımsız araştırma ve proje bulgularıyla karşılaşt
 | Konu | Brif önerisi | Bu çalışmanın önerisi | Etiket | Ayrıntı |
 |---|---|---|---|---|
 | Mobil | Flutter + Dart | Aynı; **ekip Flutter 3.47.x'e sabitlenmeli** | Agree | B2, [ADR-001](adr/ADR-001-architecture-and-backend.md) |
-| Auth | Supabase Auth | E-posta/şifre. E-posta doğrulama ve şifre sıfırlama, Supabase'in varsayılan SMTP kısıtı nedeniyle koşullu. | Modify | [ADR-004](adr/ADR-004-security-and-rls.md), [open-questions.md](open-questions.md) Q4 |
+| Auth | Supabase Auth | E-posta/şifre. E-posta doğrulaması kapalı; şifre sıfırlama e-postayla gelen kodla (Q4 kararı). | Modify | [ADR-004](adr/ADR-004-security-and-rls.md), [open-questions.md](open-questions.md) Q4 |
 | Veritabanı | Supabase PostgreSQL | Aynı | Agree | — |
 | API | Ayrı Node.js API yok | Aynı. Edge Function yalnızca hesap silme için ve sonraki sürümde. | Agree | [ADR-001](adr/ADR-001-architecture-and-backend.md) |
 | Erişim güvenliği | RLS + testler | Ek olarak: bileşik FK'ler, açık `GRANT`'lar (Supabase'in 30 Ekim 2026 değişikliği), pgTAP ile yerel testler | Modify | [ADR-004](adr/ADR-004-security-and-rls.md) |
@@ -228,10 +257,10 @@ Brifin §14 tablosu, bağımsız araştırma ve proje bulgularıyla karşılaşt
 | İçerik | Kaynaklı, gözden geçirme tarihli | Yerel JSON varlıkları (brifte açık bırakılmıştı, burada karara bağlandı) | Agree | [ADR-006](adr/ADR-006-content-strategy.md) |
 | Bildirim | Önce yerel ihtiyacı değerlendir | Randevu için yerel bildirim, sınırlı kapsamla MVP'de; FCM yok | Modify | [ADR-007](adr/ADR-007-external-integrations.md) |
 | Harita | Gereksinim doğrulanırsa | MVP dışı | Agree | [ADR-007](adr/ADR-007-external-integrations.md) |
-| PDF raporu | MVP kapsamına göre (brif §23.1'de ertelenecekler arasında) | **Görev dağılımı MVP'ye almış.** Öneri: koşullu, çekirdek akış kapısından sonra | Open | [mvp-scope.md](mvp-scope.md), Q7 |
+| PDF raporu | MVP kapsamına göre (brif §23.1'de ertelenecekler arasında) | MVP, kapı koşullu: hafta 5 başında G5.0 kontrolü geçerse yapılır (Q7 kararı) | Modify | [mvp-scope.md](mvp-scope.md), Q7 |
 | AI sağlık önerileri | MVP dışı | Aynı | Agree | — |
 | Çoklu gebelik geçmişi | Değerlendir | Veri modeli geçmişi destekler (tek aktif gebelik kuralı DB'de); UI yalnızca aktif gebeliği gösterir | Modify | [data-model.md](data-model.md) |
-| CI | `flutter analyze` + `flutter test` | Aynı; önce B3 düzeltilmeli. RLS testleri ikinci iş akışı olarak eklenebilir. | Agree | [testing-strategy.md](testing-strategy.md) |
+| CI | `flutter analyze` + `flutter test` | `.github/workflows/ci.yml` kuruldu (2026-10-18): format + analyze + test. `database` işi (pgTAP) M2.2'de eklenir. | Agree | [testing-strategy.md](testing-strategy.md) |
 
 ---
 

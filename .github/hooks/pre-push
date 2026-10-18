@@ -1,0 +1,11 @@
+#!/bin/sh
+# main/master dalına doğrudan push'u engeller.
+# Kurulum (bir kez): git config core.hooksPath .github/hooks
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "HATA: main dalına doğrudan push yasak. Kendi dalını push et ve PR aç." >&2
+      exit 1 ;;
+  esac
+done
+exit 0

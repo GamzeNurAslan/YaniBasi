@@ -1,6 +1,6 @@
 # Test Stratejisi
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **İlgili:** [ADR-005](adr/ADR-005-testing-strategy.md), [security-and-privacy.md §13](security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları)
 
@@ -16,9 +16,10 @@
 
 | Bulgu | Etki | İlk iş |
 |---|---|---|
-| `test/widget_test.dart` var olmayan `MyApp` sınıfını kullanıyor | `flutter test` derlenmez | Dosya, gerçek bir duman testiyle değiştirilmeli (uygulama açılır, yapılandırma eksikse hata ekranı görünür) |
-| `integration_test/`, `supabase/tests/`, CI yok | Hiçbir otomatik kontrol yok | §8 |
-| Bu makinede Flutter 3.44.7 kurulu, proje Dart ^3.13.5 istiyor | `flutter analyze`/`test` çalıştırılamadı | Ekip Flutter 3.47.x'e sabitlenmeli ([architecture.md](architecture.md) B2) |
+| ✅ `test/widget_test.dart` düzeltildi (2026-10-18) | `YanibasiApp` duman testi; G1.1'de `test/widget/app/app_smoke_test.dart` ile değiştirilir | — |
+| ✅ CI kuruldu (2026-10-18) | `.github/workflows/ci.yml`: `flutter` işi (format, analyze, test) her push ve PR'da çalışır | `database` işi M2.2'de eklenir |
+| `integration_test/`, `supabase/tests/` henüz yok | — | M1.1 (pgTAP altyapısı), G6.1 (E1–E8) |
+| Ekip sürümü | Herkes Flutter 3.47.7 (Q3 kararı) | — |
 
 ## 3. Birim testleri (`test/unit/`)
 
@@ -120,21 +121,21 @@ Emülatörlü CI kurulumu zaman alırsa bu test **yerelde** çalıştırılır v
 
 **Koruma önlemleri**
 
-1. Entegrasyon testi yardımcısı, `SUPABASE_URL` `http://127.0.0.1` veya `http://localhost` ile başlamıyorsa testi **başlatmadan** durdurur.
+1. Entegrasyon testi yardımcısı, `SUPABASE_URL` `http://127.0.0.1`, `http://localhost` veya `http://10.0.2.2` ile başlamıyorsa testi **başlatmadan** durdurur.
 2. CI'da bulut projesinin anahtarları **bulunmaz**. CI yalnızca yerel yığını kullanır.
 3. Demo projesinin secret key'i hiçbir test yapılandırmasında yer almaz.
 4. Ücretsiz plandaki bulut projesi bir hafta hareketsiz kalırsa duraklatılır. Demodan önce projenin aktif olduğu kontrol edilmeli. Otomatik yedek olmadığı için demo verisi `seed.sql` ile yeniden üretilebilir olmalıdır.
 
 ## 8. Statik analiz ve CI
 
-**Birleştirme öncesi zorunlu yerel komutlar:** `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`. Migration değiştiyse ek olarak `supabase test db`.
+**Birleştirme öncesi zorunlu yerel komutlar:** `dart format lib test`, `flutter analyze`, `flutter test`. Migration değiştiyse ek olarak `supabase test db`.
 
-**GitHub Actions (önerilen en küçük kurulum, `.github/workflows/ci.yml`):**
+**GitHub Actions (`.github/workflows/ci.yml`, `flutter` işi 2026-10-18'de kuruldu):**
 
 | İş | Adımlar | Ne zaman |
 |---|---|---|
 | `flutter` | Flutter **3.47.x** (ekipçe sabitlenen sürüm) kur → `flutter pub get` → format kontrolü → `flutter analyze` → `flutter test` | Her PR |
-| `database` | Supabase CLI kur → `supabase db start` → `supabase test db` | `supabase/**` değiştiğinde |
+| `database` | Supabase CLI kur → `supabase db start` → `supabase test db` | `supabase/**` değiştiğinde (M2.2'de eklenir) |
 
 `main` dalı için "status check zorunlu + en az bir onay" kuralı açılmalıdır (görev dağılımı §4: *"Birleştirmeden önce en az bir ekip üyesi kodu inceleyecektir"*). Emülatörlü entegrasyon testi CI'a ancak çekirdek akış tamamlandıktan sonra, zaman kalırsa eklenir.
 

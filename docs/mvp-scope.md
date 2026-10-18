@@ -1,10 +1,10 @@
 # MVP Kapsamı
 
-- **Durum:** Proposed. Ekip onayı bekleniyor.
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **Kaynak belgeler:** README (özellik listesi), brif `docs/arsiv/mimari-brif.md` §8 ve §23, görev dağılımı `docs/arsiv/gorev-dagilimi.md` §5
 
-> Bu belge görev dağılımını değiştirmez. Görev dağılımıyla ayrıştığı noktalar **⚠️** ile işaretlenmiştir ve [open-questions.md](open-questions.md) içinde onaya sunulmuştur.
+> **Karar (2026-10-18):** Aşağıdaki sınıflandırma [karar kaydındaki](open-questions.md) Q4, Q7, Q8 ve Q9 kararlarıyla güncellendi. İlk taslakta görev dağılımıyla ayrışan noktalar (⚠️) bu kararlarla kapandı.
 
 ## 1. Değerlendirme ölçütleri
 
@@ -18,11 +18,12 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 
 | Özellik | Gerekçe | Not |
 |---|---|---|
-| Kayıt, giriş, çıkış, oturumun sürmesi | Bütün kişisel veri akışlarının ön koşulu | E-posta + şifre |
-| Profil (görünen ad, açık rıza kaydı) | Kişiselleştirme ve KVKK rıza kaydı | Minimum alan ([data-model.md §5.1](data-model.md#51-profiles)) |
+| Kayıt, giriş, çıkış, oturumun sürmesi | Bütün kişisel veri akışlarının ön koşulu | E-posta + şifre; e-posta doğrulaması kapalı (Q4) |
+| Şifre sıfırlama (e-postayla gelen **kod**) | Görev dağılımı hafta 1 | `verifyOTP(type: recovery)`; derin bağlantı yok (Q4) |
+| Profil (görünen ad, açık rıza kaydı) ve öğrenci projesi uyarısı | Kişiselleştirme; rıza ekranı demo amaçlı (Q5) | Minimum alan ([data-model.md §5.1](data-model.md#51-profiles)) |
 | Gebelik bilgisi + hafta/gün/trimester/TDT hesabı | Uygulamanın çekirdeği; hata maliyeti yüksek | Saf fonksiyon + kapsamlı birim testi |
 | Kaynaklı haftalık içerik | Kullanıcı değeri yüksek, teknik risk düşük (yerel JSON) | Önce demoda kullanılacak haftalar |
-| Sağlık ölçümleri: **kilo, tansiyon, nabız** (ekle/listele/düzenle/sil) | Görev dağılımı hafta 3 | Kan şekeri şemada var, arayüzde koşullu (aşağıda) |
+| Sağlık ölçümleri: **kilo, tansiyon, nabız, kan şekeri** (ekle/listele/düzenle/sil) | Görev dağılımı hafta 3, README | Kan şekerinde ölçüm bağlamı (açlık/tokluk/rastgele) seçilir |
 | Basit kilo grafiği | Görev dağılımında var, demo değeri yüksek | Yalnızca kilo, tek zaman aralığı seçimi; `fl_chart` ([ADR-007](adr/ADR-007-external-integrations.md)) |
 | Doktor randevusu (ekle/listele/düzenle/iptal/tamamlandı) | Görev dağılımı hafta 4 | |
 | Randevu soruları ve randevu notu | Projeyi ayırt eden hazırlık özelliği; düşük maliyet | |
@@ -33,25 +34,22 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 | Çekirdek akış testleri (U, W, R, E1–E8) | [testing-strategy.md](testing-strategy.md) | |
 | Uygulama içi tıbbi sınır ve uyarı metinleri | [content-strategy.md §5](content-strategy.md#5-tıbbi-sınırlar) | |
 
-### MVP (koşullu): çekirdek akış kapısından sonra
+### MVP (koşullu)
 
-**Kapı koşulu:** E1–E8 akışı ana dalda çalışıyor, R1–R15 pgTAP testleri yeşil, CI yeşil.
-
-| Özellik | Gerekçe | Ayrışma |
+| Özellik | Koşul | Karar veren |
 |---|---|---|
-| Kan şekeri formu | Şema hazır, form ek maliyeti düşük; ama ölçüm bağlamı (açlık/tokluk) ek arayüz gerektiriyor | Görev dağılımı hafta 3'te yalnızca kilo, tansiyon, nabız sayılmış; README ve brif dört ölçümü de anıyor |
-| Şifre sıfırlama | Supabase varsayılan SMTP'si yalnızca ekip adreslerine saatte 2 e-posta gönderiyor ([security-and-privacy.md §6.2](security-and-privacy.md#62-e-posta-doğrulama-ve-şifre-sıfırlama-önemli-kısıt)) | ⚠️ Görev dağılımı hafta 1'de planlıyor (Q4) |
-| E-posta doğrulama (yalnızca demo projesinde) | Aynı SMTP kısıtı | ⚠️ Görev dağılımı hafta 1 (Q4) |
+| **PDF kişisel rapor** (paket P) | **Kapı (G5.0, hafta 5 ilk gün):** E1–E8 akışı `main` dalında çalışıyor, bütün pgTAP testleri yeşil, CI yeşil. Cihazda üretilir, kullanıcı paylaşır, sunucuya yüklenmez (Q7). | Gamze |
+| **Belirti/ağrı günlüğü** (paket S) | Hafta 3 çarşamba: çekirdek ölçüm işleri (BY3.1, BT3.2, M3.1) birleşmiş. Ayrı `symptom_logs` tablosu (Q8). | Gamze |
+
+Kapı geçilmezse ilgili maddeler planlarda `[-]` yapılır ve özellik "Sonraki sürüm"e taşınır.
 
 ### Sonraki sürüm
 
 | Özellik | Gerekçe | Ayrışma |
 |---|---|---|
-| **PDF kişisel rapor** | Değerli ama Türkçe karakter için font gömme, kayıt seçimi, önizleme ve paylaşım akışı gerektiriyor. Dosya cihaz dışına çıktığı için ek gizlilik riski taşıyor. Hafta 5'in tamamını kaplıyor. | ⚠️ **Görev dağılımı MVP'ye ve hafta 5'e almış.** Brif §23.1 ise ertelenecekler arasında sayıyor. Öneri: kapı koşulu 4. hafta sonunda sağlanmışsa hafta 5'te yapılsın, sağlanmamışsa ertelensin (Q7). |
-| Belirti/ağrı günlüğü | Hassas serbest metin; ölçümlerden ayrı tablo ve form | ⚠️ Görev dağılımı hafta 3'te "temel kayıt akışı" olarak planlıyor (Q8). Şema taslağı hazır ([data-model.md §7](data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse)). |
 | Gelişmiş grafikler (çoklu ölçüm, tarih filtresi kombinasyonları) | Test maliyeti | Görev dağılımı tarih filtresi istiyor. Öneri: tek aralık seçimi MVP'de, kombinasyonlar sonra. |
-| Hesabın tamamını uygulama içinden silme | Edge Function ve secret key yönetimi gerektiriyor | MVP'de manuel süreç ([security-and-privacy.md §8](security-and-privacy.md#8-hesap-silme-ve-veri-saklama)) (Q6) |
-| Rahatla sekmesi / nefes egzersizleri | Mevcut yer tutucu sekme; içerik ve ses varlığı gerekiyor | Sekme MVP'de gizlenebilir (Q9) |
+| Hesabın tamamını uygulama içinden silme | Edge Function ve secret key yönetimi gerektiriyor | Q6 kararı: sonraki sürüm; cascade zinciri pgTAP R15 ile test edilir |
+| Rahatla sekmesi / nefes egzersizleri | İçerik ve ses varlığı gerekiyor | Sekme MVP'de yok (Q9 kararı) |
 | Su, uyku, adım takibi | README'de var; sağlık verisi değil alışkanlık takibi | Görev dağılımında "zaman kalırsa" |
 | Acil durum kişileri ve telefonla arama | Üçüncü kişi verisi | Görev dağılımında "zaman kalırsa" |
 | Yakındaki hastaneler (liste veya harita) | Google Maps anahtarı, maliyet, konum izni | Görev dağılımında "zaman kalırsa" |
@@ -72,12 +70,6 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 | Fotoğraf/anı albümü | Storage, büyük dosya ve gizlilik |
 | iOS, web, masaüstü için tam test | Hedef Android; diğer platformlar yalnızca derlenir |
 
-## 3. Haftalık demo akışıyla uyum (bilgi amaçlı)
+## 3. Haftalık demo akışıyla uyum
 
-Görev dağılımındaki haftalık demolar korunur. Bu sınıflandırma onaylanırsa yalnızca şu demolar etkilenir:
-
-- **Hafta 1:** e-posta doğrulama ve şifre sıfırlama SMTP kararına bağlı (Q4).
-- **Hafta 3:** belirti günlüğü (Q8).
-- **Hafta 5:** PDF (Q7).
-
-Haftaların yeniden planlanması bu belgenin kapsamı dışındadır.
+Haftalık demolar [ANA-PLAN §4](planlar/ANA-PLAN.md#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler) kilometre taşlarında tanımlıdır. Koşullu paketlerin kararı hafta 3 (S) ve hafta 5 (P) kilometre taşlarına yazılır.

@@ -1,10 +1,10 @@
 # Veri Modeli
 
-- **Durum:** Proposed. Mevcut şemayla karşılaştırma **bekleniyor**.
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir). Mevcut şemayla karşılaştırma G0.4 görevinde yapılır; uymayan tablolar kaldırılır ([Q1](open-questions.md#q1--mevcut-supabase-şeması)).
 - **Tarih:** 2026-10-17
 - **İlgili:** [ADR-003](adr/ADR-003-data-access-and-data-models.md), [ADR-004](adr/ADR-004-security-and-rls.md), [security-and-privacy.md](security-and-privacy.md)
 
-> **Önemli:** Bu belgedeki §3 ve sonrası bir **öneridir**. Mevcut Supabase şeması bu çalışmada görülemedi (§1). Hiçbir tablo oluşturulmadı, değiştirilmedi veya silinmedi. Öneri, §2'deki inceleme yapılmadan migration'a dönüştürülmemelidir.
+> **Karar (2026-10-18):** §3 ve sonrası kabul edilen modeldir. Tablolar Büşra Tıraş'ın `*_create_*` migration'larıyla, yetki ve politikalar Meyrem'in `*_rls_*` migration'larıyla oluşturulur. Mevcut bulut şeması G0.4'te dökümlenir; gerçek veri olmadığı için bu modele birebir uymayan tablolar ilk migration'da kaldırılır.
 
 ---
 
@@ -41,9 +41,9 @@ Supabase, `public` şemasında yeni oluşturulan tablolara `anon` ve `authentica
 
 ### 2.1 Salt okunur anlık görüntü (önerilen ilk adım)
 
-1. Supabase CLI'yi geliştirme bağımlılığı olarak kurun (`npm install supabase --save-dev`) ya da Dashboard'daki SQL Editor'ü kullanın.
-2. Şemayı **salt okunur** biçimde dışa aktarın: `npx supabase db dump --schema public -f supabase/schema_snapshot.sql` (ve gerekiyorsa `--schema storage`). `supabase db pull` komutu uzak migration geçmiş tablosuna yazmayı önerebilir, bu yüzden ilk adımda `dump` tercih edilmeli.
-3. Anlık görüntüyü bir PR ile repoya ekleyin ve aşağıdaki sorgu sonuçlarını PR açıklamasına yapıştırın.
+1. Dashboard'daki SQL Editor'ü kullanın (G0.4 için yeterli). CLI gerekiyorsa global olarak kurun: Windows `scoop install supabase`, macOS `brew install supabase/tap/supabase`. Kökte `package.json` oluşturulmaz.
+2. (İsteğe bağlı) Şemayı **salt okunur** biçimde dışa aktarın: `supabase db dump --schema public -f supabase/schema_snapshot.sql` (ve gerekiyorsa `--schema storage`). `supabase db pull` komutu uzak migration geçmiş tablosuna yazmayı önerebilir, bu yüzden ilk adımda `dump` tercih edilmeli.
+3. Sorgu sonuçlarını `docs/mevcut-sema/katalog.md` dosyasına yazın ve PR ile ekleyin (G0.4). Satır içeriği (kullanıcı verisi) kopyalanmaz; yalnızca şema bilgisi ve satır sayıları.
 
 ### 2.2 Salt okunur katalog sorguları (SQL Editor)
 
@@ -115,7 +115,7 @@ Bu bölüm inceleme sonrasında doldurulacaktır. Şablon:
 | `appointment_questions` | ? | ? | | |
 | `checklist_progress` | ? | ? | | |
 
-**Karar kuralı:** Mevcut tablo bu belgedeki güvenlik ve bütünlük gereksinimlerini (sahiplik, RLS, `with check`, uygun tarih türleri) karşılıyorsa **adı ve yapısı korunur**, öneri ona uyarlanır. Karşılamıyorsa değişiklik, gerekçesiyle birlikte ayrı bir migration olarak önerilir. Bir tablo yalnızca adı farklı diye yeniden oluşturulmaz.
+**Karar kuralı (Q1, 2026-10-18):** Gerçek veri olmadığı için, bu belgedeki modele **birebir** uyan (ad, kolonlar, türler, kısıtlar) tablo korunur; uymayan her tablo, eski trigger ve fonksiyonlarla birlikte ilk migration'da kaldırılır (BT1.2) ve şema migration'larla sıfırdan kurulur. Silme listesini Gamze onaylar.
 
 ---
 
@@ -176,7 +176,8 @@ daysToEdd    = edd − today
 | `lmpDate` ve `doctorDueDate` ikisi de boş | Kaydetme engellenir (DB `CHECK` kuralı da engeller) |
 | `lmpDate > today` | Geçersiz |
 | `lmpDate < today − 300 gün` | Uyarı: "Bu tarih 42 haftadan eski. Lütfen kontrol edin." |
-| `doctorDueDate < today − 28 gün` veya `> today + 300 gün` | Uyarı / geçersiz (eşikler Q15 ile teyit edilecek) |
+| `doctorDueDate < today − 28 gün` | Geçersiz: "Bu tarih çok eski, kontrol et." |
+| `doctorDueDate > today + 280 gün` | Geçersiz: SAT gelecekte olurdu (gebelik yaşı negatif). İlk taslaktaki +300 gün sınırı bu nedenle 280'e çekildi (2026-10-18). |
 | `gaDays > 42·7` | Ana sayfada "Tahmini doğum tarihi geçti, bilgilerini güncelle veya gebeliği sonlandır" durumu gösterilir. Hafta numarası 42'nin üstünde gösterilmez. |
 | `daysToEdd < 0` | "Tahmini tarih N gün önceydi" gösterilir; negatif sayaç gösterilmez |
 
@@ -211,7 +212,7 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 | `id` | `uuid` | Evet | **PK**, `references auth.users(id) on delete cascade` |
 | `display_name` | `text` | Hayır | `char_length(btrim(display_name)) between 1 and 50` |
 | `health_data_consent_at` | `timestamptz` | Hayır | Sağlık verisi işleme açık rızasının verildiği an ([security-and-privacy.md §10](security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular)); `null` = rıza yok |
-| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü, örn. `2026-11-v1` |
+| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü: `2026-10-v1` (M1.3). `char_length <= 20`; `health_data_consent_at` ile birlikte dolu ya da birlikte boş |
 | `created_at`, `updated_at` | `timestamptz` | Evet | |
 
 - **Oluşturma:** `auth.users` üzerinde `after insert` trigger'ı (`handle_new_user`, `security definer`, `set search_path = ''`) bir profil satırı ekler. `display_name` değeri kullanıcı kontrolündeki `raw_user_meta_data`'dan gelir ve `left(btrim(...), 50)` ile kırpılır. Uzun değer trigger'ı düşürüp kaydı engellememelidir. Trigger fonksiyonu için `revoke execute ... from public, anon, authenticated` uygulanır. E-posta doğrulama açıkken kayıt anında istemcide oturum oluşmadığı için istemci tarafında profil eklemek güvenilir değildir; trigger bu yüzden seçildi.

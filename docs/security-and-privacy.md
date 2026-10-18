@@ -1,6 +1,6 @@
 # Güvenlik ve Gizlilik
 
-- **Durum:** Proposed
+- **Durum:** Accepted (2026-10-18; ekip ilk toplantıda itiraz ederse güncellenir)
 - **Tarih:** 2026-10-17
 - **İlgili:** [ADR-004](adr/ADR-004-security-and-rls.md), [data-model.md](data-model.md), [testing-strategy.md](testing-strategy.md)
 
@@ -31,11 +31,11 @@ Uygulama gebelik tarihleri, tansiyon/kilo/kan şekeri ölçümleri ve doktor ran
 |---|---|---|
 | Publishable key (`sb_publishable_...`) | Mobil uygulama | Supabase belgelerine göre çevrimiçi ortamda açık olması güvenlidir. APK'dan çıkarılabileceği varsayılmalıdır. Koruma RLS'den gelir. |
 | Legacy `anon` key | Kullanılmamalı | Supabase, `anon` ve `service_role` anahtarlarını **2026 sonuna kadar** kullanımdan kaldırıyor. Proje hâlâ legacy anahtar kullanıyorsa publishable key'e geçilmeli. Mevcut kod `publishableKey` parametresini kullanıyor, ama Dashboard'daki gerçek anahtar türü doğrulanmalı (Q2). |
-| Secret key (`sb_secret_...`) / legacy `service_role` | **Yalnızca** sunucu ortamı (ileride Edge Function ortam değişkeni) | RLS'yi atlar. APK'ya, repoya, `env/*.json` dosyasına, CI loglarına konmaz. |
+| Secret key (`sb_secret_...`) / legacy `service_role` | **Yalnızca** sunucu ortamı (ileride Edge Function ortam değişkeni) | RLS'yi atlar. APK'ya, repoya, `.env.*.json` dosyalarına, CI loglarına konmaz. |
 
 - `--dart-define` ile verilen değerler **gizli değildir**, derlenmiş uygulamada okunabilir. Bu mekanizma yalnızca değerleri kaynak koddan ayırmak için kullanılır.
 - Sızıntı durumunda dosyayı silmek yetmez. Anahtar Dashboard'da **döndürülmeli** (rotate) ve git geçmişindeki sızıntı kayıt altına alınmalıdır.
-- `.gitignore` zaten `.env`, `.env.*` ve `env.json` dosyalarını hariç tutuyor. Yeni bir `env/` klasörü seçilirse `.gitignore` güncellenmelidir.
+- `.gitignore`, `.env`, `.env.*` ve `env.json` dosyalarını hariç tutar; yalnızca örnek dosya `.env.example.json` commit'lenir. Yerel değerler `.env.local.json`, bulut demo değerleri `.env.demo.json` dosyasındadır.
 
 ---
 
@@ -137,7 +137,7 @@ Seçenekler ([open-questions.md](open-questions.md) Q4):
 | B. Her ortamda doğrulama kapalı, şifre sıfırlama MVP dışı | En basit | Gerçek kullanıcıya açılacak bir sürüm için yetersiz |
 | C. Yerel Supabase'in e-posta yakalayıcısı ile test (CLI yerel yığını gelen e-postaları web arayüzünde gösterir) | E-posta akışı yerelde uçtan uca test edilebilir | Bulut demosunda yine SMTP sorunu var |
 
-**Öneri:** A + C. Şifre sıfırlamada derin bağlantı yerine e-postayla gelen kod ile `verifyOTP(type: OtpType.recovery)` kullanılabilir; Dart referansı `recovery` türünü destekliyor. Bu yöntem Android `intent-filter` ve iOS URL şeması kurulumunu gereksiz kılar. Kodun e-posta şablonunda nasıl gösterileceği ve uzunluğu Supabase Auth şablon belgelerinden **doğrulanmalı**; bu çalışmada doğrulanmadı. Derin bağlantı seçilirse benzersiz bir şema gerekir ve `com.example` kimliği değiştirilmelidir ([architecture.md](architecture.md) B7).
+**Karar (Q4, 2026-10-18): B'nin değiştirilmiş hâli + C.** Her ortamda e-posta doğrulaması kapalı; şifre sıfırlama MVP'de, **kodla**; yerelde e-posta yakalayıcıyla test; bulutta ekip üyeleri Supabase organizasyonuna eklenir (varsayılan SMTP yalnızca onlara gönderir). Özel SMTP yok. Aşağıdaki not ilk öneridir ve kod yöntemi seçilmiştir: Şifre sıfırlamada derin bağlantı yerine e-postayla gelen kod ile `verifyOTP(type: OtpType.recovery)` kullanılabilir; Dart referansı `recovery` türünü destekliyor. Bu yöntem Android `intent-filter` ve iOS URL şeması kurulumunu gereksiz kılar. Kodun e-posta şablonunda nasıl gösterileceği ve uzunluğu Supabase Auth şablon belgelerinden **doğrulanmalı**; bu çalışmada doğrulanmadı. Derin bağlantı seçilirse benzersiz bir şema gerekir ve `com.example` kimliği değiştirilmelidir ([architecture.md](architecture.md) B7).
 
 ### 6.3 Oturum saklama
 
@@ -146,7 +146,7 @@ Seçenekler ([open-questions.md](open-questions.md) Q4):
 ### 6.4 Çıkış ve kullanıcı değişimi
 
 1. Kullanıcıya özel bütün Riverpod sağlayıcıları `currentUserIdProvider` değerini izler. Kullanıcı değiştiğinde otomatik olarak yeniden oluşturulur ve önbellekteki önceki veri atılır.
-2. `signOut` sonrası router `redirect` ile `/sign-in` sayfasına geçilir ve gezinme yığını temizlenir.
+2. `signOut` sonrası router `redirect` ile `/giris` sayfasına geçilir ve gezinme yığını temizlenir.
 3. Cihazda zamanlanmış **bütün randevu bildirimleri iptal edilir**, çünkü önceki kullanıcıya aittirler.
 4. Test: A çıkış yapar, B giriş yapar; B hiçbir ekranda A'nın verisini görmemelidir. Bu test hem widget testi hem uçtan uca test olarak yazılır ([testing-strategy.md](testing-strategy.md) E8).
 
@@ -214,12 +214,14 @@ Aşağıdaki maddeler 6698 sayılı Kanun'un 7499 sayılı Kanunla değiştirilm
 
 **Pratik öneri:** Ders kapsamındaki geliştirme ve demo yalnızca **sentetik verilerle** yapılmalı. Uygulama, yukarıdaki ⚖️ konular değerlendirilmeden gerçek gebelere dağıtılmamalı. Uygulama içinde "Bu bir öğrenci projesidir, gerçek sağlık verinizi girmeyin" uyarısının gösterilmesi değerlendirilebilir (Q5).
 
+**Karar notu (Q5, 2026-10-18):** Uygulama gerçek kullanıcılara açılmayacak; geliştirme, test ve demo yalnızca sentetik verilerle yapılır. Kayıt ve rıza ekranlarında *"Bu bir öğrenci projesidir. Gerçek sağlık bilgilerini girme."* uyarısı gösterilir. Açık rıza ekranı (`consent_version = '2026-10-v1'`) mimarinin nasıl çalışacağını göstermek için **demo amaçlı** kalır. Gerçek kişisel veri işlenmediği için yukarıdaki ⚖️ maddeler bu proje kapsamında hukuk değerlendirmesi gerektirmez; uygulama gerçek kullanıcıya açılmak istenirse bu maddelerin tamamı yeniden ele alınmalıdır. Demo veritabanında gerçek veri bulunmadığı M7.3 görevinde doğrulanır.
+
 ---
 
 ## 11. Geliştirme, test ve demo verisinin ayrılması
 
 - RLS ve entegrasyon testleri **yerel Supabase**'e (Docker) karşı çalışır. Bulut projesine test verisi yazılmaz.
-- Testler bulut URL'si ile başlatılırsa çalışmayı reddeder: test yardımcı kodu `SUPABASE_URL` değerinin `127.0.0.1`/`localhost` olduğunu doğrular ([testing-strategy.md §7](testing-strategy.md#7-test-verisi-ve-ortam-ayrımı)).
+- Testler bulut URL'si ile başlatılırsa çalışmayı reddeder: test yardımcı kodu `SUPABASE_URL` değerinin `127.0.0.1`, `localhost` veya `10.0.2.2` (emülatör) olduğunu doğrular ([testing-strategy.md §7](testing-strategy.md#7-test-verisi-ve-ortam-ayrımı)).
 - `supabase/seed.sql` yalnızca sentetik kullanıcı ve kayıt içerir (örn. `ayse.demo@example.com`). Gerçek kişi adı veya sağlık verisi kullanılmaz.
 - Bulut demo projesindeki bütün hesaplar ekip tarafından oluşturulmuş demo hesaplarıdır.
 

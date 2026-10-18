@@ -1,0 +1,32 @@
+# Meyrem Şenge — Günlük
+
+En yeni girdi en üstte. Biçim:
+
+```markdown
+## YYYY-AA-GG · <ID> · <dal>
+- **Yapılan:** …
+- **Testler:** `flutter test` → N/N geçti; `supabase test db` → …
+- **Sorun / karar:** … (yoksa "Yok")
+- **Sıradaki:** <ID>
+```
+
+---
+
+## 2026-10-18 · Proje temeli kuruldu · main (ekip kuralı öncesi, izinli doğrudan push)
+- **Yapılan:**
+  - Açık sorular Q1–Q16 karara bağlandı → `docs/open-questions.md` artık karar kaydı; ADR'ler ve konu belgeleri `Accepted`.
+  - 5 kişisel plan (140 görev, haftalık K maddeleri, P/S koşullu paketler) ve 5 günlük; bağımlılıklar betikle denetlendi (eksik bağımlılık yok, döngü yok).
+  - `.claude/`: `CLAUDE.md`, `/durum` ve yetkin360'tan uyarlanan `/atdd`, `/threat-model`, `/authz-test`, `/supabase-check`, `/verify`, `/red-team`, `/bitir`, `/handoff`; `rules/` altında flutter, tasarım, veritabanı, güvenlik, test kuralları.
+  - `.github/`: CI (format, analyze, test), PR şablonu, `pre-push` kancası; `.gitattributes` (kanca LF kalsın).
+  - Tasarım kuralları ve yumuşak palet: `docs/ui/tasarim-kurallari.md` (mor tonlar, degrade, yapay zekâ çağrıştıran tasarım yasak).
+  - ANA-PLAN §9: Expo açıklaması kaldırıldı, telefonda çalıştırma/gösterim/APK rehberi yazıldı. README baştan yazıldı.
+  - Düzeltmeler: release manifestine INTERNET izni, uygulama etiketi "Yanıbaşı", bozuk widget testi, `.env.example.json`, `.gitignore`; `linux/`, `macos/`, `windows/`, `web/` silindi; `lib/main.dart` yalnızca biçimlendirildi (CI format kontrolü için).
+- **Testler:** Bu makinede Flutter 3.44.7 olduğu için repo kopyasında (SDK kısıtı yalnızca kopyada `^3.12.0`): `dart format` temiz, `flutter analyze` → No issues found, `flutter test` → 1/1 geçti. Kesin kanıt CI'dır (Flutter 3.47.7).
+- **Sorun / karar:** Karar notu: hata rengi paletinde yoktu → `#9C4A3F` (yumuşak kiremit) eklendi; `#407C87` küçük metinde kontrastı sınırda olduğu için yalnızca büyük/kalın metin ve ikonda.
+- **Sıradaki:** M0.1
+
+## 2026-10-18 · — · —
+- **Yapılan:** Plan oluşturuldu (2026-10-18): [plan.md](plan.md).
+- **Testler:** —
+- **Sorun / karar:** Yok
+- **Sıradaki:** M0.1
