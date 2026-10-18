@@ -49,7 +49,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **BY0.1 — Kurulum ve ilk PR**
+- [~] **BY0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-yasar-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable** kur (gerekirse FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
@@ -60,7 +60,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Android Studio ile bir emülatör oluştur (Pixel, Android 14 veya üzeri) ya da telefonunda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)).
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md`, `docs/content-strategy.md`, `docs/data-model.md §4`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `BY0.1: Kurulum ve günlük başlangıcı`; push; PR; Gülbahar onaylasın; squash merge.
-  - **Kabul ölçütleri:** [ ] `flutter test` geçiyor · [ ] kanca kurulu · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [ ] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
