@@ -1,19 +1,8 @@
-# Gamze Nur Aslan — Günlük
+## 2026-10-19 · G0.1 · chore/gamze-baslangic
 
-En yeni girdi en üstte. Biçim:
-
-```markdown
-## YYYY-AA-GG · <ID> · <dal>
-- **Yapılan:** …
-- **Testler:** `flutter test` → N/N geçti; `supabase test db` → …
-- **Sorun / karar:** … (yoksa "Yok")
-- **Sıradaki:** <ID>
-```
+- **Yapılan:** Repo güncellendi. Flutter bağımlılıkları yüklendi. Pre-push kancası kontrol edildi.
+- **Testler:** `flutter test` → 1/1 geçti; `flutter analyze` → No issues found.
+- **Sorun / karar:** 8 paketin daha yeni sürümü olduğu görüldü ancak mevcut sürüm kısıtları korunacak. PowerShell’e günlük metni komut gibi yazıldığı için hata oluştu; proje hatası değil.
+- **Sıradaki:** G0.2
 
 ---
-
-## 2026-10-18 · — · —
-- **Yapılan:** Plan oluşturuldu (2026-10-18): [plan.md](plan.md).
-- **Testler:** —
-- **Sorun / karar:** Yok
-- **Sıradaki:** G0.1
