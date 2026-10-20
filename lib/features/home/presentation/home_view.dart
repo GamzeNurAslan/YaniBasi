@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/widgets/app_card.dart';
+
+class HomeView extends StatelessWidget {
+  const HomeView({
+    super.key,
+    this.displayName,
+    this.pregnancySection,
+    this.weeklyContentSection,
+    this.appointmentSection,
+    this.checklistSection,
+    this.onOpenDangerSigns,
+  });
+
+  final String? displayName;
+  final Widget? pregnancySection;
+  final Widget? weeklyContentSection;
+  final Widget? appointmentSection;
+  final Widget? checklistSection;
+  final VoidCallback? onOpenDangerSigns;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final name = displayName?.trim();
+    final sections = [
+      pregnancySection,
+      weeklyContentSection,
+      appointmentSection,
+      checklistSection,
+    ].whereType<Widget>();
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              name == null || name.isEmpty ? 'Merhaba' : 'Merhaba, $name',
+              style: theme.textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 24),
+            for (final section in sections) ...[
+              section,
+              const SizedBox(height: 16),
+            ],
+            AppCard(
+              color: theme.colorScheme.secondaryContainer,
+              onTap: onOpenDangerSigns,
+              child: Row(
+                children: [
+                  Icon(Icons.info_outline, color: theme.colorScheme.onSurface),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Ne zaman hemen yardım almalısın?',
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
