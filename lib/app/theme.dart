@@ -70,18 +70,32 @@ ThemeData buildAppTheme() {
         .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
         .copyWith(
           headlineSmall: const TextStyle(
+            color: AppColors.ink,
             fontSize: 24,
             fontWeight: FontWeight.w600,
             height: 1.3,
           ),
           titleMedium: const TextStyle(
+            color: AppColors.ink,
             fontSize: 18,
             fontWeight: FontWeight.w600,
             height: 1.3,
           ),
-          bodyLarge: const TextStyle(fontSize: 16, height: 1.4),
-          bodyMedium: const TextStyle(fontSize: 16, height: 1.4),
-          bodySmall: const TextStyle(fontSize: 13, height: 1.4),
+          bodyLarge: const TextStyle(
+            color: AppColors.ink,
+            fontSize: 16,
+            height: 1.4,
+          ),
+          bodyMedium: const TextStyle(
+            color: AppColors.ink,
+            fontSize: 16,
+            height: 1.4,
+          ),
+          bodySmall: const TextStyle(
+            color: AppColors.ink,
+            fontSize: 13,
+            height: 1.4,
+          ),
         ),
     cardTheme: CardThemeData(
       elevation: 0,

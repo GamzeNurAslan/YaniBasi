@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app/theme.dart';
 import '../core/widgets/app_button.dart';
 import '../core/widgets/app_card.dart';
+import '../core/widgets/info_banner.dart';
 import '../features/auth/presentation/reset_password_view.dart';
 import '../features/auth/presentation/sign_in_view.dart';
 import '../features/auth/presentation/sign_up_view.dart';
@@ -25,6 +26,10 @@ class GorunumGalerisi extends StatelessWidget {
   }
 }
 
+/// Sentetik demo hesabı (gerçek hesap değil).
+const demoEposta = 'ayse.demo@example.com';
+const demoSifre = 'demo12345';
+
 enum _Sayfa { girisYap, kayit, sifre, ana, profil }
 
 class _Akis extends StatefulWidget {
@@ -38,9 +43,11 @@ class _AkisState extends State<_Akis> {
   _Sayfa _sayfa = _Sayfa.girisYap;
   bool _kodGitti = false;
   String _ad = 'Ayşe';
+  String? _girisHatasi;
 
   void _git(_Sayfa s) => setState(() {
     _sayfa = s;
+    _girisHatasi = null;
     _kodGitti = false;
   });
 
@@ -48,7 +55,15 @@ class _AkisState extends State<_Akis> {
   Widget build(BuildContext context) {
     final icerik = switch (_sayfa) {
       _Sayfa.girisYap => SignInView(
-        onSubmit: (_, _) async => _git(_Sayfa.ana),
+        errorMessage: _girisHatasi,
+        onSubmit: (eposta, sifre) async {
+          if (eposta.toLowerCase() == demoEposta && sifre == demoSifre) {
+            _ad = 'Ayşe';
+            _git(_Sayfa.ana);
+          } else {
+            setState(() => _girisHatasi = 'E-posta veya şifre hatalı.');
+          }
+        },
         onGoToSignUp: () => _git(_Sayfa.kayit),
         onForgotPassword: () => _git(_Sayfa.sifre),
       ),
@@ -91,7 +106,24 @@ class _AkisState extends State<_Akis> {
     };
     final icerde = _sayfa == _Sayfa.ana || _sayfa == _Sayfa.profil;
     return Scaffold(
-      body: icerik,
+      body: _sayfa == _Sayfa.girisYap
+          ? Column(
+              children: [
+                Expanded(child: icerik),
+                if (MediaQuery.viewInsetsOf(context).bottom == 0)
+                  const SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
+                      child: InfoBanner(
+                        text:
+                            'Demo giriş bilgileri\nE-posta: $demoEposta\nŞifre: $demoSifre',
+                      ),
+                    ),
+                  ),
+              ],
+            )
+          : icerik,
       bottomNavigationBar: icerde
           ? NavigationBar(
               selectedIndex: _sayfa == _Sayfa.ana ? 0 : 1,
