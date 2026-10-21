@@ -55,11 +55,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     8. `gunluk.md` dosyasına ilk girdini ekle (kurduğun sürümler, okuduğun belgeler).
     9. `git switch -c chore/gamze-baslangic`, commit `G0.1: Kurulum ve günlük başlangıcı`, push, PR aç, Büşra Tıraş onaylasın, squash merge.
   - **Kabul ölçütleri:**
-    - [ ] `flutter --version` 3.47.7
-    - [ ] `flutter test` yerelde geçiyor
-    - [ ] `git config core.hooksPath` çıktısı `.github/hooks`
-    - [ ] `supabase --version` ve `docker info` çalışıyor
-    - [ ] PR birleşti
+    - [X] `flutter --version` 3.47.7
+    - [X] `flutter test` yerelde geçiyor
+    - [X] `git config core.hooksPath` çıktısı `.github/hooks`
+    - [X] `supabase --version` ve `docker info` çalışıyor
+    - [X] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [ANA-PLAN §2](../ANA-PLAN.md#2-herkes-için-zorunlu-kurallar), [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
