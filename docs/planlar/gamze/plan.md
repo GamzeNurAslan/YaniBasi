@@ -63,7 +63,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `flutter test`
   - **Referans:** [ANA-PLAN §2](../ANA-PLAN.md#2-herkes-için-zorunlu-kurallar), [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
-- [ ] **G0.2 — GitHub ayarları**
+- [X] **G0.2 — GitHub ayarları**
   - **Dal:** yok (elle, GitHub web arayüzü) · **Bağımlı:** G0.1 · **Süre:** 30 dk
   - **Amaç:** `main` dalını korumak ve squash başlığının görev kimliği olmasını sağlamak (`/durum` biten işi buradan anlar).
   - **Adımlar:**
@@ -80,10 +80,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. Kendi bilgisayarında dene: `git switch main && git commit --allow-empty -m deneme && git push` → önce kanca, kanca kapalı olsa bile GitHub reddetmeli. Ardından `git reset --hard origin/main`.
     5. Günlüğe hangi ayarları yaptığını yaz. Bu maddeyi bir sonraki PR'ında (G0.3) `[x]` yap.
   - **Kabul ölçütleri:**
-    - [ ] 4 collaborator daveti kabul edildi
-    - [ ] Yalnızca squash merge açık, başlık = PR başlığı
-    - [ ] `main` için PR + 1 onay + `flutter` status check zorunlu
-    - [ ] Doğrudan push denemesi reddedildi
+    - [X] 4 collaborator daveti kabul edildi
+    - [X] Yalnızca squash merge açık, başlık = PR başlığı
+    - [X] `main` için PR + 1 onay + `flutter` status check zorunlu
+    - [X] Doğrudan push denemesi reddedildi
   - **Testler:** Adım 4'teki deneme.
   - **Referans:** [kod-kaliplari §11](../../kod-kaliplari.md#11-git-akışı)
 
