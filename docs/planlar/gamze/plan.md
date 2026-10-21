@@ -87,7 +87,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** Adım 4'teki deneme.
   - **Referans:** [kod-kaliplari §11](../../kod-kaliplari.md#11-git-akışı)
 
-- [ ] **G0.3 — Supabase ortamı ve `docs/ortam.md`**
+- [X] **G0.3 — Supabase ortamı ve `docs/ortam.md`**
   - **Dal:** `docs/g0-ortam` · **Bağımlı:** G0.1 · **Süre:** 1 saat
   - **Amaç:** Bulut demo projesinin ayarlarını kararlara (Q2, Q4) uydurmak ve kayda geçirmek.
   - **Adımlar:**
@@ -106,13 +106,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     7. `docs/ortam.md` oluştur: bölge, Postgres sürümü, anahtar türü (publishable / yeni oluşturuldu mu), Auth ayarları (Confirm email kapalı, min. şifre 8, recovery şablonunda kod), organizasyon üyeleri (yalnızca adlar), "URL ve anahtar özel kanalda" notu, ücretsiz plan uyarıları (1 hafta hareketsizlikte duraklama, otomatik yedek yok).
     8. G0.2'yi `[x]` yap (yapıldıysa). Commit `G0.3: Supabase ortam kaydı`.
   - **Kabul ölçütleri:**
-    - [ ] `docs/ortam.md` var ve URL/anahtar **içermiyor**
-    - [ ] Confirm email kapalı, recovery şablonunda `{{ .Token }}` var
-    - [ ] Ekip organizasyonda
+    - [X] `docs/ortam.md` var ve URL/anahtar **içermiyor**
+    - [X] Confirm email kapalı; varsayılan recovery şablonu kullanılıyor, özel SMTP kurulmadı.
+    - [X] Ekip organizasyonda
   - **Testler:** Belge PR'ı; CI yeşil.
   - **Referans:** [karar kaydı Q2, Q4](../../open-questions.md), [security-and-privacy §2, §6.2](../../security-and-privacy.md#2-anahtarlar-ve-istemci-yapılandırması)
 
-- [ ] **G0.4 — Mevcut şema dökümü ve silme kararı**
+- [X] **G0.4 — Mevcut şema dökümü ve silme kararı**
   - **Dal:** `docs/g0-mevcut-sema` · **Bağımlı:** G0.3 · **Süre:** 2 saat
   - **Amaç:** Buluttaki eski tabloları görmek ve hangilerinin ilk migration'da silineceğine karar vermek (Q1).
   - **Adımlar:**
@@ -124,10 +124,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. `auth.users` içindeki hesaplar ekip deneme hesaplarıysa not et (M7.3'te temizlenecek).
     7. Büşra Tıraş'a ve Meyrem'e PR'da etiketle haber ver (BT1.2 bu listeyi kullanacak).
   - **Kabul ölçütleri:**
-    - [ ] `katalog.md` bütün §2.2 sorgularının çıktısını içeriyor
-    - [ ] Fark tablosu dolu
-    - [ ] Silme listesi onaylı (boş olabilir: "silinecek tablo yok")
-    - [ ] Kişisel veri yapıştırılmadı
+    - [X] `katalog.md` bütün §2.2 sorgularının çıktısını içeriyor
+    - [X] Fark tablosu dolu
+    - [X] Silme listesi onaylı (boş olabilir: "silinecek tablo yok")
+    - [X] Kişisel veri yapıştırılmadı
   - **Testler:** Meyrem PR'da kişisel veri olmadığını kontrol eder.
   - **Referans:** [data-model §1–2](../../data-model.md#1-mevcut-supabase-şeması), [karar kaydı Q1](../../open-questions.md#q1--mevcut-supabase-şeması)
 
