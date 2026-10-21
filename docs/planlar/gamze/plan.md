@@ -41,7 +41,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **G0.1 — Kurulum ve ilk PR**
+- [X] **G0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/gamze-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Amaç:** Herkesle aynı araçlarla çalışmak ve PR akışını bir kez denemek.
   - **Adımlar:**
