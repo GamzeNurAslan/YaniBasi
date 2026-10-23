@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'auth_error_mapper.dart';
 
 // Projedeki supabaseClientProvider referansı
-final supabaseClientProvider = Provider<SupabaseClient>((ref) => Supabase.instance.client);
+final supabaseClientProvider = Provider<SupabaseClient>(
+  (ref) => Supabase.instance.client,
+);
 
 class AuthRepository {
   AuthRepository(this._auth);
@@ -29,10 +32,7 @@ class AuthRepository {
 
   Future<void> signIn({required String email, required String password}) async {
     try {
-      await _auth.signInWithPassword(
-        email: email.trim(),
-        password: password,
-      );
+      await _auth.signInWithPassword(email: email.trim(), password: password);
     } on AuthException catch (e) {
       throw mapAuthException(e);
     } catch (e) {

@@ -1,5 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../data/auth_repository.dart';
 
 class AuthController extends AsyncNotifier<void> {
@@ -12,7 +14,9 @@ class AuthController extends AsyncNotifier<void> {
     if (state.isLoading) return;
     state = const AsyncLoading();
     state = await AsyncValue.guard(
-      () => ref.read(authRepositoryProvider).signIn(email: email, password: password),
+      () => ref
+          .read(authRepositoryProvider)
+          .signIn(email: email, password: password),
     );
   }
 
@@ -24,11 +28,9 @@ class AuthController extends AsyncNotifier<void> {
     if (state.isLoading) return;
     state = const AsyncLoading();
     state = await AsyncValue.guard(
-      () => ref.read(authRepositoryProvider).signUp(
-            email: email,
-            password: password,
-            displayName: displayName,
-          ),
+      () => ref
+          .read(authRepositoryProvider)
+          .signUp(email: email, password: password, displayName: displayName),
     );
   }
 

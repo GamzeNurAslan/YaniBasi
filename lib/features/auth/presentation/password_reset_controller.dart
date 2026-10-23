@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../data/auth_error_mapper.dart';
 import '../data/auth_repository.dart';
 
@@ -56,16 +57,16 @@ class PasswordResetController extends Notifier<PasswordResetState> {
     }
   }
 
-  Future<void> confirm({required String code, required String newPassword}) async {
+  Future<void> confirm({
+    required String code,
+    required String newPassword,
+  }) async {
     state = state.copyWith(isSubmitting: true, errorMessage: null);
     try {
       final repo = ref.read(authRepositoryProvider);
       await repo.verifyPasswordResetCode(email: state.email, code: code);
       await repo.updatePassword(newPassword);
-      state = state.copyWith(
-        step: PasswordResetStep.done,
-        isSubmitting: false,
-      );
+      state = state.copyWith(step: PasswordResetStep.done, isSubmitting: false);
     } catch (e) {
       final msg = e is AppFailure ? e.message : 'Bir hata oluştu.';
       state = state.copyWith(isSubmitting: false, errorMessage: msg);
@@ -79,5 +80,5 @@ class PasswordResetController extends Notifier<PasswordResetState> {
 
 final passwordResetControllerProvider =
     NotifierProvider<PasswordResetController, PasswordResetState>(
-  PasswordResetController.new,
-);
+      PasswordResetController.new,
+    );

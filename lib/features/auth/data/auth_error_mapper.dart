@@ -29,9 +29,13 @@ AppFailure mapAuthException(AuthException e) {
       return const AuthFailure('Şifre en az 8 karakter olmalı.');
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit':
-      return const AuthFailure('Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.');
+      return const AuthFailure(
+        'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',
+      );
     case 'otp_expired':
-      return const AuthFailure('Kod hatalı ya da süresi dolmuş. Yeni kod iste.');
+      return const AuthFailure(
+        'Kod hatalı ya da süresi dolmuş. Yeni kod iste.',
+      );
     case 'same_password':
       return const AuthFailure('Yeni şifre eskisinden farklı olmalı.');
     case 'email_address_invalid':
