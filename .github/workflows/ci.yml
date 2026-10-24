@@ -24,5 +24,9 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
+      - name: Tasarım yasakları
+        run: |
+          if git grep -nE "Colors\.(purple|deepPurple|indigo|pink)|fromSeed|Gradient\(|BackdropFilter|ImageFilter\.blur|Icons\.(auto_awesome|smart_toy|psychology)" -- lib; then exit 1; fi
+          if git grep -n "Color(0x" -- lib ':!lib/app/theme.dart'; then exit 1; fi
       - run: flutter test
   # database işi (supabase test db) M2.2 görevinde eklenecek.
