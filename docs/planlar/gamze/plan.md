@@ -133,7 +133,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim): Çalışan temel uygulama
 
-- [ ] **G1.1 — Uygulama iskeleti** ⚠️ en kritik iş, ilk 2 gün içinde birleşmeli
+- [x] **G1.1 — Uygulama iskeleti** ⚠️ en kritik iş, ilk 2 gün içinde birleşmeli
   - **Dal:** `feature/g1-iskelet` · **Bağımlı:** G0.1 · **Süre:** 2 gün
   - **Amaç:** Herkesin üzerine çalışacağı klasör yapısını, başlatmayı, rotaları ve ortak çekirdek kodu kurmak; sahte veriyi kaldırmak.
   - **Adımlar:**
