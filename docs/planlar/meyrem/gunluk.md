@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-25 · M1.3 (kısmi: adım 1–2) · feature/m1-riza
+- **Yapılan:** `consent_texts.dart` (sürüm `2026-10-v1`, metin, onay kutusu etiketi) ve `ConsentView` (işaretsiz kutu, kutu işaretlenene kadar devre dışı "Onayla", "Çıkış yap", öğrenci projesi uyarısı, hata ve gönderiliyor durumları) + 7 widget testi. Bölge `docs/ortam.md`'den (Tokyo).
+- **Testler:** `flutter test` → 65/65 geçti; `flutter analyze` → No issues found. Yerel Flutter 3.47.7.
+- **Sorun / karar:** M1.3 `[ ]` kaldı: adım 3–5 (`consent_screen`, `redirect.dart`, ProfileView geri alma) BT1.5 ve G1.4'ü bekliyor. Karar notu: Commit başlığı bilerek `M1.3 (kısmi):`; `/durum` `M1.3:` aradığı için görevi bitmiş saymasın. Karar notu: Testlerde 360x640 ve 1.3 yazı ölçeğinde kutu ve düğme ekran dışına kaydığı için `ensureVisible` kullanıldı.
+- **Sıradaki:** BT1.5 ve G1.4 birleşince M1.3 adım 3–5.
+
 ## 2026-10-25 · Plan dışı: `baslat.bat` · chore/baslat-bat
 - **Yapılan:** Kökte tek tıkla başlatıcı `baslat.bat`: [1] geliştirme (yerel Supabase + `.env.local.json`, debug), [2] demo (bulut + `.env.demo.json`, `--release`), [3] görünüm galerisi (`lib/main_gorunumler.dart`, Supabase gerekmez). Flutter 3.47.7 değilse en başta durur; Docker, Supabase CLI, ortam dosyası, cihaz ve cihaz izni için ne yapılacağını yazan hata mesajları var. `.gitattributes`'a `*.bat text eol=crlf` eklendi.
 - **Testler:** Gerçek Flutter 3.47.7 ile sürüm kontrolü ve galeri yolu cihaz adımına kadar çalıştı. Cihaz bulundu, `adb reverse`, Supabase başlat/başlamadı, demo dosyası yok/yerel adres ve cihaz izni verilmemiş dalları sahte `flutter`/`adb`/`docker`/`supabase` ile sınandı. Gerçek telefonda ve gerçek yerel Supabase'le henüz denenmedi.
