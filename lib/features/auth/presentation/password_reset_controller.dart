@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/auth_error_mapper.dart';
+import '../../../core/errors/app_failure.dart';
 import '../data/auth_repository.dart';
 
 enum PasswordResetStep { enterEmail, enterCode, done }
@@ -52,9 +52,16 @@ class PasswordResetController extends Notifier<PasswordResetState> {
         infoMessage: 'E-posta adresin kayıtlıysa 6 haneli bir kod gönderdik.',
       );
     } catch (e) {
-      final msg = e is AppFailure ? e.message : 'Bir hata oluştu.';
-      state = state.copyWith(isSubmitting: false, errorMessage: msg);
+      state = state.copyWith(
+        isSubmitting: false,
+        errorMessage: userMessageOf(e),
+      );
     }
+  }
+
+  Future<void> resendCode() async {
+    if (state.email.isEmpty) return;
+    await sendCode(state.email);
   }
 
   Future<void> confirm({
@@ -68,8 +75,10 @@ class PasswordResetController extends Notifier<PasswordResetState> {
       await repo.updatePassword(newPassword);
       state = state.copyWith(step: PasswordResetStep.done, isSubmitting: false);
     } catch (e) {
-      final msg = e is AppFailure ? e.message : 'Bir hata oluştu.';
-      state = state.copyWith(isSubmitting: false, errorMessage: msg);
+      state = state.copyWith(
+        isSubmitting: false,
+        errorMessage: userMessageOf(e),
+      );
     }
   }
 
