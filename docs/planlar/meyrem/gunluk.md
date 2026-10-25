@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-25 · M1.1, M1.2 · feature/m1-profiles-rls
+- **Yapılan:** BT1.2 dalının (`feature/bt1-profiles-tablosu`, PR #7) üstüne yazıldı: `supabase/tests/database/` altında `000-setup-tests-hooks.sql` (basejump yardımcıları 0.0.6 gömülü), `001-smoke`, `010-rls-enabled`, `020-profiles` (20 test), test klasörü README'si; `20261025120000_rls_profiles.sql` (grant + `profiles_select_own`, `profiles_update_own`).
+- **Testler:** Henüz çalıştırılmadı: internet yok, `supabase start` (Docker imajları) yapılamadı. `supabase db reset && supabase test db` Wi-Fi'li ortamda çalıştırılacak; o zamana kadar M1.1 ve M1.2 `[ ]` kalır.
+- **Sorun / karar:** Karar notu: dbdev yerine yardımcı SQL'i (basejump 0.0.6, MIT) gömdüm; dbdev her çalıştırmada ağ ister. Karar notu: Test klasörü açıklaması `supabase/tests/database/README.md`'de (`supabase/README.md` BT1.1'in dosyası, henüz yok); BT1.1 bitince oraya bağlantı eklenir. Dal PR #7'nin üstünde; #7 birleşince `git rebase --onto origin/main <eski-bt-ucu>` ile main'e taşınacak.
+- **Sıradaki:** Wi-Fi'de `supabase db reset && supabase test db`, sonra M1.1/M1.2 `[~]` ve PR; ardından M2.2.
+
 ## 2026-10-18 · Proje temeli kuruldu · main (ekip kuralı öncesi, izinli doğrudan push)
 - **Yapılan:**
   - Açık sorular Q1–Q16 karara bağlandı → `docs/open-questions.md` artık karar kaydı; ADR'ler ve konu belgeleri `Accepted`.
