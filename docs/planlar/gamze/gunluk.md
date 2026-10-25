@@ -35,3 +35,14 @@
 - **Karar:** `profiles` ilk migration'da yeniden kurulacak; diğer önerilen tablolar oluşturulacak.
 - **Güvenlik:** Kişisel veri, e-posta, API key veya token repoya eklenmedi.
 - **Testler:** SQL sorguları başarılı; migration geçmişi tablosu mevcut değil.
+
+---
+
+## 2026-10-24 · G1.1 · feature/g1-iskelet
+
+- **Yapılan:** Riverpod, go_router, intl ve Türkçe localization paketleri eklendi. Uygulama bootstrap'i, yapılandırma hata ekranı, dört sekmeli yönlendirme kabuğu, ortak çekirdek yardımcıları ve Supabase provider'ları oluşturuldu. Eski sahte ana ekran kaldırıldı.
+- **Testler:** `flutter analyze` → sorunsuz; `flutter test` → 17/17 geçti; `dart format --output=none --set-exit-if-changed lib test` → değişiklik yok; `git diff --check` → biçim hatası yok.
+- **Güvenlik:** Secret, gerçek kişisel/sağlık verisi, URL veya API anahtarı repoya eklenmedi. `macos/` yerel ve izlenmeyen klasör olarak bırakıldı.
+- **PR:** `G1.1: Uygulama iskeleti` başlığıyla `feature/g1-iskelet` dalından PR açıldı. Birincil gözden geçirici ANA-PLAN §8'e göre Büşra Tıraş.
+- **Eksik:** Yapılandırılmış ve yapılandırılmamış `flutter run` akışı emülatör/cihaz üzerinde ayrıca kontrol edilecek.
+- **Sıradaki:** G1.2
