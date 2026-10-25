@@ -161,14 +161,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/content/week_detail_view_test.dart`: yayımlanmış hafta, taslak hafta, olmayan hafta; kaynak dokunuşu `onOpenSource`'u çağırıyor.
   - **Referans:** [ADR-006 karar 3](../../adr/ADR-006-content-strategy.md#karar)
 
-- [ ] **BY2.3 — Eşiklerin kaynakla teyidi**
+- [~] **BY2.3 — Eşiklerin kaynakla teyidi**
   - **Dal:** `docs/by2-esik-teyidi` · **Bağımlı:** BY0.1 · **Süre:** 3 saat
   - **Amaç:** Trimester sınırlarını ve giriş aralıklarını kaynağa bağlamak (Q15).
   - **Adımlar:**
     1. `docs/icerik/esik-teyidi.md`: tablo — eşik, değer ([data-model §4.2, §4.4, §5.3](../../data-model.md#42-hesaplamalar)), kaynak (rehber adı + sayfa/bölüm), yorum ("gösterim kabulü", "giriş makullüğü, klinik eşik değil").
     2. Trimester sınırları (1: 0+0–13+6, 2: 14+0–27+6, 3: 28+0+) Sağlık Bakanlığı rehberinde nasıl tanımlanıyor? Farklıysa yeni sınırı ve kaynağını yaz, Gamze'ye issue aç (G2.1 testleri değişir).
     3. Ölçüm aralıkları (kilo 20–300, sistolik 50–260, diyastolik 30–160, nabız 30–220, kan şekeri 20–600 mg/dl) yazım hatası yakalama amaçlı mı makul? Değişiklik önerin varsa issue aç ve **migration'dan önce** (BT3.1) Büşra Tıraş ile Gamze'ye bildir.
-  - **Kabul ölçütleri:** [ ] her eşiğin kaynağı veya "kabul" gerekçesi var · [ ] değişiklik varsa issue açıldı
+  - **Kabul ölçütleri:** [x] her eşiğin kaynağı veya "kabul" gerekçesi var · [x] değişiklik varsa issue açıldı (değişiklik yok, issue gerekmedi)
   - **Testler:** —
 
 - [ ] **BY2.4 — Haftalar 4–22 içeriği**
