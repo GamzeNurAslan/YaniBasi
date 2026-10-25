@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-25 · Birleştirme (G1.2, GC0.1, BY2.3, GC1.2) · chore/birlestirme-g1-gc-by2
+- **Yapılan:** PR'ı açılmamış dört dal (`chore/g1-uygulama-kimligi`, `chore/gulbahar-baslangic`, `docs/by2-esik-teyidi`, `feature/gc1-gorunumler`) tek dalda merge commit'leriyle birleştirildi; her görevin `<ID>:` commit'i squash mesajında kalır. Ayrıca #8 (`feature/bt1-auth`) dalından commit'lenmiş `supabase/.temp/` (yerel `start-secrets/.../docker.env` dahil) ve `supabase/.branches/` çıkarıldı, `supabase/.gitignore` eklendi (#7 ile aynı içerik).
+- **Testler:** Yerel sürüm farkı nedeniyle kopyada doğrulandı (Flutter 3.44.7; yalnızca kopyada SDK `^3.12.0`, `intl` `^0.20.2`): `dart format` → değişiklik yok; `flutter analyze` → No issues found; `flutter test` → 58/58 geçti. Kesin kanıt CI'dır.
+- **Sorun / karar:** Karar notu: GC1.2 ile G1.1 çakışmasında `lib/app/theme.dart` ve `lib/core/widgets/app_card.dart` için GC1.2 sürümü alındı — ANA-PLAN'a göre dosya sahibi Gülbahar, renk rolleri `tasarim-kurallari.md` ile birebir (main'deki sürümde `primaryContainer`/`surfaceContainerHighest` kurala aykırıydı), `AppColors`/`buildAppTheme()` adları korundu; main'deki ikonlu `AppCard` hiçbir yerde kullanılmıyordu. Geçici `lib/core/constants/disclaimers.dart` silindi, görünümler G1.1'in `lib/features/content/domain/disclaimers.dart` dosyasını kullanıyor (profildeki genel uyarı metni G1.1 sürümüne döndü). Karar notu: #8'deki `docker.env` içindeki JWT secret Supabase CLI'nın herkesçe bilinen varsayılan değeri, URL Docker iç adresi; gerçek anahtar sızmadı, anahtar yenilemeye gerek yok.
+- **Sıradaki:** Planımdaki sıradaki iş (`/durum meyrem`)
+
 ## 2026-10-18 · Proje temeli kuruldu · main (ekip kuralı öncesi, izinli doğrudan push)
 - **Yapılan:**
   - Açık sorular Q1–Q16 karara bağlandı → `docs/open-questions.md` artık karar kaydı; ADR'ler ve konu belgeleri `Accepted`.
