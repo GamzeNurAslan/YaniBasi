@@ -56,7 +56,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **BT0.1 — Kurulum ve ilk PR**
+- [~] **BT0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-tiras-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
   - **Amaç:** Herkesle aynı araçlarla çalışmak; Supabase'i yerelde çalıştırabilecek ortamı kurmak.
   - **Adımlar:**

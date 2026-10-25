@@ -12,6 +12,20 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-19 · BY2.3 · docs/by2-esik-teyidi
+- **Yapılan:** `docs/icerik/esik-teyidi.md` yazıldı: trimester sınırları ve beş ölçüm aralığı Sağlık Bakanlığı rehberiyle (PDF metni çıkarılıp tarandı) karşılaştırıldı. Rehber trimesterleri hafta numarasıyla tanımlamıyor, yalnızca izlem pencerelerini veriyor (ilk 14 hafta, 18–24, 24–28, 36–38); mevcut sınırlarla çelişki yok. Rehberdeki klinik değerlerin (140/90, 160/110, nabız 60/100, AKŞ 126, rastgele 200) hepsi mevcut giriş aralıklarının içinde.
+- **Testler:** N/A (yalnızca belge; `lib/`, `test/`, `supabase/` değişmedi)
+- **Sorun / karar:** Karar notu: Sınır ve aralıklarda değişiklik önerilmedi, bu yüzden issue açılmadı; G2.1/G3.1/BT3.1 etkilenmiyor. Açık nokta: 13+6/14+0/27+6/28+0 sınırlarını acog.org birincil kaynağından doğrulayamadım (ödeme duvarı), yalnızca ikincil sitelerden; NHS ve bazı kaynaklar 2. trimesteri 13. haftada başlatıyor. Karar notu: BY0.1 PR'ı henüz birleşmediği için bu dal `chore/busra-yasar-baslangic` üzerine açıldı; BY0.1 squash ile birleşince bu dal `origin/main` üzerine rebase edilmeli (günlük çakışması çıkabilir).
+- **Sıradaki:** BY1.2 (G1.1 bekleniyor); G1.1 gelene kadar uygun iş yok
+
+## 2026-10-18 · BY0.1 · chore/busra-yasar-baslangic
+- **Yapılan:** Ortam kontrol edildi: Flutter 3.47.7 stable kurulu, `core.hooksPath = .github/hooks`, `.env.local.json` oluşturulmuş (commit'lenmedi), Android emülatörü (Pixel 7) hazır. `flutter pub get` sorunsuz.
+- **Testler:** `dart format` → değişiklik yok; `flutter analyze` → No issues found!; `flutter test` → 1/1 geçti; `supabase test db` → N/A (supabase/ değişmedi)
+- **Sorun / karar:** Karar notu: Kökteki izlenmeyen `supabase/` klasörü yalnızca Supabase CLI'nin yerel geçici dosyalarını (`.temp/`, `.branches/`, boş `snippets/`) içerdiği için bu PR'a eklenmedi; `supabase init` Büşra Tıraş'ın planında yapılacak.
+- **Sıradaki:** BY1.2 (G1.1 bekleniyor); BY1.1 G1.1 ve GC1.2'yi bekliyor
+
+---
+
 ## 2026-10-18 · — · —
 - **Yapılan:** Plan oluşturuldu (2026-10-18): [plan.md](plan.md).
 - **Testler:** —

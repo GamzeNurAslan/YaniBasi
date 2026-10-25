@@ -49,7 +49,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **BY0.1 — Kurulum ve ilk PR**
+- [~] **BY0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-yasar-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable** kur (gerekirse FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
@@ -60,7 +60,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Android Studio ile bir emülatör oluştur (Pixel, Android 14 veya üzeri) ya da telefonunda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)).
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md`, `docs/content-strategy.md`, `docs/data-model.md §4`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `BY0.1: Kurulum ve günlük başlangıcı`; push; PR; Gülbahar onaylasın; squash merge.
-  - **Kabul ölçütleri:** [ ] `flutter test` geçiyor · [ ] kanca kurulu · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [ ] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
@@ -161,14 +161,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/content/week_detail_view_test.dart`: yayımlanmış hafta, taslak hafta, olmayan hafta; kaynak dokunuşu `onOpenSource`'u çağırıyor.
   - **Referans:** [ADR-006 karar 3](../../adr/ADR-006-content-strategy.md#karar)
 
-- [ ] **BY2.3 — Eşiklerin kaynakla teyidi**
+- [~] **BY2.3 — Eşiklerin kaynakla teyidi**
   - **Dal:** `docs/by2-esik-teyidi` · **Bağımlı:** BY0.1 · **Süre:** 3 saat
   - **Amaç:** Trimester sınırlarını ve giriş aralıklarını kaynağa bağlamak (Q15).
   - **Adımlar:**
     1. `docs/icerik/esik-teyidi.md`: tablo — eşik, değer ([data-model §4.2, §4.4, §5.3](../../data-model.md#42-hesaplamalar)), kaynak (rehber adı + sayfa/bölüm), yorum ("gösterim kabulü", "giriş makullüğü, klinik eşik değil").
     2. Trimester sınırları (1: 0+0–13+6, 2: 14+0–27+6, 3: 28+0+) Sağlık Bakanlığı rehberinde nasıl tanımlanıyor? Farklıysa yeni sınırı ve kaynağını yaz, Gamze'ye issue aç (G2.1 testleri değişir).
     3. Ölçüm aralıkları (kilo 20–300, sistolik 50–260, diyastolik 30–160, nabız 30–220, kan şekeri 20–600 mg/dl) yazım hatası yakalama amaçlı mı makul? Değişiklik önerin varsa issue aç ve **migration'dan önce** (BT3.1) Büşra Tıraş ile Gamze'ye bildir.
-  - **Kabul ölçütleri:** [ ] her eşiğin kaynağı veya "kabul" gerekçesi var · [ ] değişiklik varsa issue açıldı
+  - **Kabul ölçütleri:** [x] her eşiğin kaynağı veya "kabul" gerekçesi var · [x] değişiklik varsa issue açıldı (değişiklik yok, issue gerekmedi)
   - **Testler:** —
 
 - [ ] **BY2.4 — Haftalar 4–22 içeriği**
