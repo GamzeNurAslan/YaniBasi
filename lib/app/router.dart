@@ -13,6 +13,8 @@ import '../features/auth/presentation/sign_out_button.dart';
 import '../features/auth/presentation/sign_up_view.dart';
 import '../features/consent/domain/consent_texts.dart';
 import '../features/consent/presentation/consent_screen.dart';
+import '../features/content/presentation/week_detail_screen.dart';
+import '../features/content/presentation/week_detail_view.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_view.dart';
 import 'app_shell.dart';
@@ -108,6 +110,27 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/ana-sayfa',
                 builder: (context, state) =>
                     const PlaceholderScreen(title: 'Ana sayfa'),
+                routes: [
+                  GoRoute(
+                    path: 'hafta/:hafta',
+                    builder: (context, state) {
+                      final week = int.tryParse(
+                        state.pathParameters['hafta'] ?? '',
+                      );
+                      return Scaffold(
+                        appBar: AppBar(title: const Text('Haftalık içerik')),
+                        body: week == null
+                            ? WeekDetailView(
+                                week: 0,
+                                content: null,
+                                sources: const [],
+                                onOpenSource: (_) {},
+                              )
+                            : WeekDetailScreen(week: week),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

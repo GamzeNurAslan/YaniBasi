@@ -18,6 +18,12 @@ En yeni girdi en üstte. Biçim:
 - **Sorun / karar:** Sorun: Metinler 9 NHS sayfasının özetlerinden hazırlandı (sayfalar bir getirme aracıyla özetlendi, tam metin tek tek okunmadı); bu yüzden her cümlenin Gülbahar tarafından kaynağıyla karşılaştırılması şart, `published` yapılmadı ve `reviewed_by`/`reviewed_on` boş. Karar notu: Beden ölçüsü (cm, meyve karşılaştırması), kalp atış hızı, vitamin/aşı/ilaç ve kalori rakamları bilerek yazılmadı. Karar notu: Hareket azalması uyarısı hafta 32 ve 40'ta yalnızca "ebene/doktoruna başvur" diye yönlendirme olarak var (NHS); tehlike işaretleri listesi BY4.2'nin işi.
 - **Sıradaki:** BY2.K (BY2.1 incelenip birleşince; Gülbahar onayı sonrası bir güncelleme PR'ında `published` yapılacak)
 
+## 2026-10-26 · BY2.2 · feature/by2-hafta-detay
+- **Yapılan:** `url_launcher` eklendi, manifest `<queries>` https VIEW intent'i eklendi. `weekly_content_source.dart` (`WeeklyContentSource`, `weeklyContentSourceProvider`, `weeklyContentProvider`), `week_detail_view.dart`, `week_detail_screen.dart` ve `/ana-sayfa/hafta/:hafta` rotası yazıldı. ATDD: `atdd/BY2.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
+- **Testler:** `flutter test` → 268/268 geçti (yeni 13: görünüm 5, ekran 6, rota 2); `flutter analyze` → No issues found!; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: Ekran yalnızca `https` bağlantıları açar (AC-S2); `launchUrl` testte değiştirilebilsin diye ekrana isteğe bağlı `openUrl` parametresi eklendi. Karar notu: geçersiz hafta numarası rotada "hazırlanıyor" görünümünü gösterir. Açık: "kaynak bağlantısı tarayıcıda açılıyor" ölçütü cihazda elle denenmeli (Meyrem).
+- **Sıradaki:** BY2.1 (içerik)
+
 ## 2026-10-26 · BY1.K · chore/by1k-kontrol
 - **Yapılan:** Hafta 1 kontrolü `main` üzerinde (28f2d3f): BY1.1 ve BY1.2 dosyaları var; doğrulama fonksiyonları sınır testleriyle, form görünümü W3 testleriyle, içerik şeması içerik doğrulama testiyle kapsanıyor; görünümde Riverpod/Supabase importu yok; `assets/content/` pubspec'te. Bozulmuş içerikte testin kırmızı olduğu BY1.2'de gösterilmişti. Eksik bulunmadı, F görevi açılmadı. Hafta özeti: BY1.1 ve BY1.2 birleşti, BT2.3 için `OnboardingView` hazır.
 - **Testler:** `flutter test` → 255/255 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A
