@@ -13,15 +13,22 @@ String? redirectFor({
   switch (session) {
     case SessionStatus.loading:
       return location == '/acilis' ? null : '/acilis';
+
     case SessionStatus.signedOut:
       return _authLocations.contains(location) ? null : '/giris';
+
     case SessionStatus.signedIn:
-      if (location == '/sifre-sifirla') return null;
+      if (location == '/sifre-sifirla') {
+        return null;
+      }
+
       switch (consent) {
         case ConsentGate.loading:
           return location == '/acilis' ? null : '/acilis';
+
         case ConsentGate.missing:
           return location == '/riza' ? null : '/riza';
+
         case ConsentGate.given:
           return _signedInLandingFrom.contains(location) ? '/ana-sayfa' : null;
       }

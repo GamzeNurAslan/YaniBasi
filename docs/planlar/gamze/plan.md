@@ -308,9 +308,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `lib/app/router.dart`: `refreshListenable` için `final refresh = ValueNotifier<int>(0); ref.listen(sessionStatusProvider, (_, __) => refresh.value++); ref.onDispose(refresh.dispose);` ve `redirect: (context, state) => redirectFor(location: state.matchedLocation, session: ref.read(sessionStatusProvider))`. Router sağlayıcısı oturum değişince **yeniden oluşturulmamalı** (`ref.read` kullan, `ref.watch` değil).
     4. `/acilis` ekranı: logo yerine uygulama adı + `CircularProgressIndicator`.
   - **Kabul ölçütleri:**
-    - [ ] Oturumsuz açılış → giriş ekranı; giriş → ana sayfa; çıkış → giriş ekranı, geri tuşu ana sayfaya döndürmüyor
-    - [ ] Şifre sıfırlama kodunu doğrulayınca ekran `/sifre-sifirla`'da kalıyor (yeni şifre kaydedilmeden ana sayfaya atlamıyor)
-    - [ ] Uygulama yeniden açılınca oturum sürüyor
+    - [x] Oturumsuz açılış → giriş ekranı; giriş → ana sayfa; çıkış → giriş ekranı, geri tuşu ana sayfaya döndürmüyor
+    - [x] Şifre sıfırlama kodunu doğrulayınca ekran `/sifre-sifirla`'da kalıyor (yeni şifre kaydedilmeden ana sayfaya atlamıyor)
+    - [x] Uygulama yeniden açılınca oturum sürüyor
   - **Testler:**
     - `test/unit/app/redirect_test.dart`: her kural için en az bir test (W1 mantığı), toplam ≥ 8.
     - `test/widget/app/router_redirect_test.dart` (W1): `pumpRouterApp` + `sessionStatusProvider` override → `signedOut` iken `/takip` açılınca giriş ekranı; `signedIn` iken `/giris` açılınca ana sayfa.

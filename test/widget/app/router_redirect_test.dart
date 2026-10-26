@@ -6,26 +6,51 @@ import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
-  testWidgets('signedOut iken /takip açılınca giriş ekranı', (tester) async {
+  testWidgets('oturumsuz kullanıcı giriş ekranına yönlendirilir', (
+    tester,
+  ) async {
     await tester.pumpRouterApp(
       initialLocation: '/takip',
       session: SessionStatus.signedOut,
     );
+
     await tester.pumpAndSettle();
+
     expect(find.text('Hoş geldin'), findsOneWidget);
     expect(find.text('Takip'), findsNothing);
   });
 
-  testWidgets('signedIn iken /giris açılınca ana sayfa', (tester) async {
-    await tester.pumpRouterApp(initialLocation: '/giris');
+  testWidgets('oturum açmış kullanıcı girişten ana sayfaya yönlendirilir', (
+    tester,
+  ) async {
+    await tester.pumpRouterApp(
+      initialLocation: '/giris',
+      session: SessionStatus.signedIn,
+    );
+
     await tester.pumpAndSettle();
+
+    expect(find.text('Ana sayfa'), findsWidgets);
+  });
+
+  testWidgets('signedIn iken /giris açılınca ana sayfa görünür', (
+    tester,
+  ) async {
+    await tester.pumpRouterApp(
+      initialLocation: '/giris',
+      session: SessionStatus.signedIn,
+    );
+
+    await tester.pumpAndSettle();
+
     expect(find.text('Hoş geldin'), findsNothing);
     expect(find.text('Takip'), findsOneWidget);
   });
 
-  testWidgets('loading iken açılış ekranı', (tester) async {
+  testWidgets('loading iken açılış ekranı görünür', (tester) async {
     await tester.pumpRouterApp(session: SessionStatus.loading);
     await tester.pump();
+
     expect(find.text('Yanıbaşı'), findsOneWidget);
   });
 
@@ -36,6 +61,7 @@ void main() {
       initialLocation: '/giris',
       session: SessionStatus.signedOut,
     );
+
     await tester.pumpAndSettle();
     expect(find.text('Hoş geldin'), findsOneWidget);
 
@@ -53,6 +79,7 @@ void main() {
   ) async {
     await tester.pumpRouterApp(consent: ConsentGate.missing);
     await tester.pumpAndSettle();
+
     expect(find.text(consentTitle), findsOneWidget);
     expect(find.text('Takip'), findsNothing);
   });
@@ -62,6 +89,7 @@ void main() {
   ) async {
     await tester.pumpRouterApp();
     await tester.pumpAndSettle();
+
     expect(find.text('Takip'), findsOneWidget);
 
     tester.setConsent(ConsentGate.missing);

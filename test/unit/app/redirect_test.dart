@@ -4,65 +4,101 @@ import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 
 String? r(
   String location,
-  SessionStatus s, [
-  ConsentGate c = ConsentGate.given,
-]) => redirectFor(location: location, session: s, consent: c);
+  SessionStatus session, [
+  ConsentGate consent = ConsentGate.given,
+]) {
+  return redirectFor(location: location, session: session, consent: consent);
+}
 
 void main() {
   group('loading', () {
-    test('herhangi bir konumdan /acilis', () {
+    test('ana sayfadaysa açılışa yönlendirir', () {
       expect(r('/ana-sayfa', SessionStatus.loading), '/acilis');
-      expect(r('/giris', SessionStatus.loading), '/acilis');
     });
-    test('/acilis içinde kalır', () {
+
+    test('açılıştaysa yönlendirme yapmaz', () {
       expect(r('/acilis', SessionStatus.loading), isNull);
+    });
+
+    test('giriş ekranından açılışa yönlendirir', () {
+      expect(r('/giris', SessionStatus.loading), '/acilis');
     });
   });
 
   group('signedOut', () {
-    test('korunan konumlar /giris', () {
-      for (final l in ['/ana-sayfa', '/takip', '/randevular', '/profil']) {
-        expect(r(l, SessionStatus.signedOut), '/giris', reason: l);
+    test('ana sayfadaysa girişe yönlendirir', () {
+      expect(r('/ana-sayfa', SessionStatus.signedOut), '/giris');
+    });
+
+    test('korunan konumları girişe yönlendirir', () {
+      for (final location in ['/takip', '/randevular', '/profil']) {
+        expect(
+          r(location, SessionStatus.signedOut),
+          '/giris',
+          reason: location,
+        );
       }
     });
-    test('/riza da oturumsuz /giris e gider', () {
+
+    test('giriş ekranında kalır', () {
+      expect(r('/giris', SessionStatus.signedOut), isNull);
+    });
+
+    test('kayıt ekranında kalır', () {
+      expect(r('/kayit', SessionStatus.signedOut), isNull);
+    });
+
+    test('şifre sıfırlama ekranında kalır', () {
+      expect(r('/sifre-sifirla', SessionStatus.signedOut), isNull);
+    });
+
+    test('rıza ekranından girişe yönlendirir', () {
       expect(
         r('/riza', SessionStatus.signedOut, ConsentGate.missing),
         '/giris',
       );
     });
-    test('auth konumları olduğu gibi', () {
-      for (final l in ['/giris', '/kayit', '/sifre-sifirla']) {
-        expect(r(l, SessionStatus.signedOut), isNull, reason: l);
-      }
-    });
-    test('/acilis de /giris e gider', () {
+
+    test('açılıştan girişe yönlendirir', () {
       expect(r('/acilis', SessionStatus.signedOut), '/giris');
     });
   });
 
-  group('signedIn, rıza verilmiş', () {
-    test('/sifre-sifirla konumunda kalır', () {
+  group('signedIn', () {
+    test('şifre sıfırlama ekranında kalır', () {
       expect(r('/sifre-sifirla', SessionStatus.signedIn), isNull);
     });
-    test('/acilis /giris /kayit → /ana-sayfa', () {
-      for (final l in ['/acilis', '/giris', '/kayit']) {
-        expect(r(l, SessionStatus.signedIn), '/ana-sayfa', reason: l);
+
+    test('girişten ana sayfaya yönlendirir', () {
+      expect(r('/giris', SessionStatus.signedIn), '/ana-sayfa');
+    });
+
+    test('kayıt ekranından ana sayfaya yönlendirir', () {
+      expect(r('/kayit', SessionStatus.signedIn), '/ana-sayfa');
+    });
+
+    test('açılıştan ana sayfaya yönlendirir', () {
+      expect(r('/acilis', SessionStatus.signedIn), '/ana-sayfa');
+    });
+
+    test('ana sayfada kalır', () {
+      expect(r('/ana-sayfa', SessionStatus.signedIn), isNull);
+    });
+
+    test('diğer korunan konumlarda kalır', () {
+      for (final location in ['/takip', '/randevular', '/profil']) {
+        expect(r(location, SessionStatus.signedIn), isNull, reason: location);
       }
     });
-    test('diğer konumlar olduğu gibi', () {
-      for (final l in ['/ana-sayfa', '/takip', '/profil']) {
-        expect(r(l, SessionStatus.signedIn), isNull, reason: l);
-      }
-    });
-    test('kural 4: rıza var ve konum /riza → /ana-sayfa', () {
+
+    test('rıza verilmişse rıza ekranından ana sayfaya gider', () {
       expect(r('/riza', SessionStatus.signedIn), '/ana-sayfa');
     });
   });
 
-  group('kural 4: rıza', () {
-    test('rıza yok, korunan konum → /riza', () {
-      for (final l in [
+  group('rıza kontrolü', () {
+    test('rıza yoksa korunan konumdan rıza ekranına gider', () {
+      for (final location in [
         '/ana-sayfa',
         '/takip',
         '/profil',
@@ -70,29 +106,33 @@ void main() {
         '/acilis',
       ]) {
         expect(
-          r(l, SessionStatus.signedIn, ConsentGate.missing),
+          r(location, SessionStatus.signedIn, ConsentGate.missing),
           '/riza',
-          reason: l,
+          reason: location,
         );
       }
     });
-    test('rıza yok, konum /riza → olduğu yerde', () {
+
+    test('rıza yoksa rıza ekranında kalır', () {
       expect(r('/riza', SessionStatus.signedIn, ConsentGate.missing), isNull);
     });
-    test('rıza yok ama /sifre-sifirla → olduğu yerde', () {
+
+    test('rıza yokken şifre sıfırlama ekranında kalır', () {
       expect(
         r('/sifre-sifirla', SessionStatus.signedIn, ConsentGate.missing),
         isNull,
       );
     });
-    test('rıza durumu yükleniyor → /acilis', () {
+
+    test('rıza durumu yükleniyorsa açılışa gider', () {
       expect(
         r('/ana-sayfa', SessionStatus.signedIn, ConsentGate.loading),
         '/acilis',
       );
       expect(r('/acilis', SessionStatus.signedIn, ConsentGate.loading), isNull);
     });
-    test('oturum yokken rıza durumu önemsiz', () {
+
+    test('oturum yokken rıza durumu önemsenmez', () {
       expect(r('/giris', SessionStatus.signedOut, ConsentGate.missing), isNull);
     });
   });
