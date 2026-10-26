@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/core/errors/app_failure.dart';
+import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/features/auth/data/auth_repository.dart';
 
 import '../../fake/fake_auth_repository.dart';
@@ -19,6 +20,7 @@ void main() {
     final repo = FakeAuthRepository();
     await tester.pumpRouterApp(
       initialLocation: '/kayit',
+      session: SessionStatus.signedOut,
       overrides: [authRepositoryProvider.overrideWithValue(repo)],
     );
     await tester.pumpAndSettle();
@@ -30,6 +32,8 @@ void main() {
     expect(repo.signUpCalls, 1);
     expect(repo.lastDisplayName, 'Ayşe');
     expect(repo.lastEmail, 'ayse@test.com');
+    tester.setSession(SessionStatus.signedIn);
+    await tester.pumpAndSettle();
     expect(find.text('Takip'), findsOneWidget);
   });
 
@@ -40,6 +44,7 @@ void main() {
       ..errorToThrow = const ConflictFailure('Bu e-posta zaten kayıtlı.');
     await tester.pumpRouterApp(
       initialLocation: '/kayit',
+      session: SessionStatus.signedOut,
       overrides: [authRepositoryProvider.overrideWithValue(repo)],
     );
     await tester.pumpAndSettle();

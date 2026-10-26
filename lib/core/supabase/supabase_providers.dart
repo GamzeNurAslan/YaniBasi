@@ -15,3 +15,13 @@ final currentUserIdProvider = Provider<String?>((ref) {
   return session?.user.id ??
       ref.watch(supabaseClientProvider).auth.currentUser?.id;
 });
+
+enum SessionStatus { loading, signedOut, signedIn }
+
+final sessionStatusProvider = Provider<SessionStatus>((ref) {
+  final auth = ref.watch(authStateProvider);
+  if (auth.isLoading && !auth.hasValue) return SessionStatus.loading;
+  return ref.watch(currentUserIdProvider) == null
+      ? SessionStatus.signedOut
+      : SessionStatus.signedIn;
+});

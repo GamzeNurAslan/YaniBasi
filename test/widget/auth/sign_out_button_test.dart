@@ -35,6 +35,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.signOutCalls, 1);
+    tester.setSession(SessionStatus.signedOut);
+    await tester.pumpAndSettle();
     expect(find.text('Hoş geldin'), findsOneWidget);
   });
 
