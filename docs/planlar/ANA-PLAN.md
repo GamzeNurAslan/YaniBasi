@@ -69,9 +69,9 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 
 ### Hafta 0
 - [ ] Herkes Flutter 3.47.7 kurdu, `flutter test` yerelde geçiyor
-- [ ] Herkesin ilk PR'ı (günlük başlangıcı) birleşti
+- [x] Herkesin ilk PR'ı (günlük başlangıcı) birleşti
 - [ ] GitHub: `main` dal koruması açık (PR zorunlu, 1 onay, CI `flutter` işi zorunlu)
-- [ ] Mevcut Supabase şeması dökümlendi, temizlik kararı verildi (G0.4)
+- [x] Mevcut Supabase şeması dökümlendi, temizlik kararı verildi (G0.4)
 
 ### Hafta 1: Çalışan temel uygulama
 - [ ] Demo: kayıt → giriş → açık rıza → profil → ana sayfa

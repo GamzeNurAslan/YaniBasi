@@ -49,7 +49,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **BY0.1 — Kurulum ve ilk PR**
+- [x] **BY0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-yasar-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable** kur (gerekirse FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
@@ -161,7 +161,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/content/week_detail_view_test.dart`: yayımlanmış hafta, taslak hafta, olmayan hafta; kaynak dokunuşu `onOpenSource`'u çağırıyor.
   - **Referans:** [ADR-006 karar 3](../../adr/ADR-006-content-strategy.md#karar)
 
-- [~] **BY2.3 — Eşiklerin kaynakla teyidi**
+- [x] **BY2.3 — Eşiklerin kaynakla teyidi**
   - **Dal:** `docs/by2-esik-teyidi` · **Bağımlı:** BY0.1 · **Süre:** 3 saat
   - **Amaç:** Trimester sınırlarını ve giriş aralıklarını kaynağa bağlamak (Q15).
   - **Adımlar:**

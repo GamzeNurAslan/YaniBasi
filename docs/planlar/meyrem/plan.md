@@ -116,7 +116,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `020-profiles.test.sql`
   - **Referans:** [security-and-privacy §3–4, §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları), [data-model §5.1](../../data-model.md#51-profiles)
 
-- [~] **M1.3 — Açık rıza ekranı ve öğrenci projesi uyarısı**
+- [x] **M1.3 — Açık rıza ekranı ve öğrenci projesi uyarısı**
   - **Dal:** `feature/m1-riza` · **Bağımlı:** BT1.5, G1.4 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/consent/domain/consent_texts.dart`: `const currentConsentVersion = '2026-10-v1';`, `consentTitle` ("Sağlık verilerinin işlenmesi"), `consentBody` (kısa ve anlaşılır: hangi veriler — gebelik tarihleri, ölçümler, randevu notları; amaç — yalnızca senin takibin; nerede — Supabase, bölge `docs/ortam.md`'den; kim görür — yalnızca sen, ekip verilerine erişmez; üçüncü taraf/analitik yok; rızanı Profil'den geri alabilirsin; **"Bu bir öğrenci projesidir; gerçek sağlık bilgilerini girme. Bu ekran, gerçek bir uygulamada açık rızanın nasıl alınacağını göstermek içindir."**), `consentCheckboxLabel` ("Okudum; sağlık verilerimin bu uygulamada işlenmesine açık rıza veriyorum.").
