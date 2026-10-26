@@ -4,12 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../core/errors/app_failure.dart';
 import '../core/supabase/supabase_providers.dart';
-import '../core/widgets/app_button.dart';
+import '../features/auth/data/auth_repository.dart';
 import '../features/auth/presentation/auth_controller.dart';
 import '../features/auth/presentation/password_reset_controller.dart';
 import '../features/auth/presentation/reset_password_view.dart';
 import '../features/auth/presentation/sign_in_view.dart';
+import '../features/auth/presentation/sign_out_button.dart';
 import '../features/auth/presentation/sign_up_view.dart';
+import '../features/consent/domain/consent_texts.dart';
+import '../features/consent/presentation/consent_screen.dart';
+import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_view.dart';
 import 'app_shell.dart';
 import 'placeholder_screen.dart';
@@ -19,6 +23,18 @@ final initialLocationProvider = Provider<String>((ref) {
   return '/ana-sayfa';
 });
 
+final consentGateProvider = Provider<ConsentGate>((ref) {
+  final profile = ref.watch(profileControllerProvider);
+
+  if (profile.isLoading && !profile.hasValue) {
+    return ConsentGate.loading;
+  }
+
+  return profile.value?.hasConsentFor(currentConsentVersion) ?? false
+      ? ConsentGate.given
+      : ConsentGate.missing;
+});
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
 
@@ -26,15 +42,20 @@ final routerProvider = Provider<GoRouter>((ref) {
     refresh.value++;
   });
 
+  ref.listen<ConsentGate>(consentGateProvider, (_, _) {
+    refresh.value++;
+  });
+
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
-    initialLocation: ref.read(initialLocationProvider),
+    initialLocation: ref.watch(initialLocationProvider),
     refreshListenable: refresh,
     redirect: (context, state) {
       return redirectFor(
         location: state.matchedLocation,
         session: ref.read(sessionStatusProvider),
+        consent: ref.read(consentGateProvider),
       );
     },
     routes: [
@@ -69,7 +90,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/riza',
-        builder: (context, state) => const PlaceholderScreen(title: 'Rıza'),
+        builder: (context, state) => const ConsentScreen(),
       ),
       GoRoute(
         path: '/baslangic',
@@ -183,6 +204,16 @@ class _ResetPasswordRoute extends ConsumerWidget {
     final resetState = ref.watch(passwordResetControllerProvider);
     final resetController = ref.read(passwordResetControllerProvider.notifier);
 
+    ref.listen(passwordResetControllerProvider, (previous, next) {
+      if (next.step == PasswordResetStep.done &&
+          previous?.step != PasswordResetStep.done) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('Şifren güncellendi.')));
+        resetController.reset();
+        context.go('/ana-sayfa');
+      }
+    });
+
     return Scaffold(
       body: ResetPasswordView(
         codeSent: resetState.step == PasswordResetStep.enterCode,
@@ -191,18 +222,10 @@ class _ResetPasswordRoute extends ConsumerWidget {
         errorMessage: resetState.errorMessage,
         infoMessage: resetState.infoMessage,
         onSendCode: resetController.sendCode,
-        onConfirm: (code, newPassword) async {
-          await resetController.confirm(code: code, newPassword: newPassword);
-
-          final latestState = ref.read(passwordResetControllerProvider);
-
-          if (latestState.step == PasswordResetStep.done && context.mounted) {
-            context.go('/ana-sayfa');
-          }
+        onConfirm: (code, newPassword) {
+          return resetController.confirm(code: code, newPassword: newPassword);
         },
-        onResendCode: () {
-          resetController.resendCode();
-        },
+        onResendCode: resetController.resendCode,
         onBackToSignIn: () {
           resetController.reset();
           context.go('/giris');
@@ -217,28 +240,17 @@ class _ProfileRoute extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final user = ref.watch(supabaseClientProvider).auth.currentUser;
-    final authState = ref.watch(authControllerProvider);
-    final displayName = user?.userMetadata?['display_name'];
+    final profileState = ref.watch(profileControllerProvider);
+    final authRepository = ref.watch(authRepositoryProvider);
+    final displayName = profileState.value?.displayName;
 
     return Scaffold(
       body: ProfileView(
-        displayName: displayName is String ? displayName : null,
-        email: user?.email,
-        hasConsent: false,
+        displayName: displayName,
+        email: authRepository.currentEmail,
+        hasConsent: ref.watch(consentGateProvider) == ConsentGate.given,
         onSaveDisplayName: (_) async {},
-        signOutButton: AppButton(
-          label: 'Çıkış yap',
-          variant: AppButtonVariant.secondary,
-          isLoading: authState.isLoading,
-          onPressed: () async {
-            await ref.read(authControllerProvider.notifier).signOut();
-
-            if (context.mounted) {
-              context.go('/giris');
-            }
-          },
-        ),
+        signOutButton: const SignOutButton(),
       ),
     );
   }

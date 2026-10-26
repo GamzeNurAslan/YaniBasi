@@ -10,6 +10,9 @@ class FakeAuthRepository implements AuthRepository {
   int verifyCodeCalls = 0;
   int updatePasswordCalls = 0;
 
+  @override
+  String? currentEmail = 'ayse.demo@example.com';
+
   Object? errorToThrow;
   Completer<void>? gate;
 

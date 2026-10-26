@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M1.3 · feature/m1-riza
+- **Yapılan:** Adım 3–5: `ConsentScreen` (recordConsent, çıkış), `redirectFor`'a `ConsentGate consent` ve kural 4, `router.dart`'ta `consentGateProvider` + refresh, ProfileScreen'de "Rızamı geri al" onay diyaloğu ve `withdrawConsent`. Bağımlılıklar Meyrem'in isteğiyle onun adına yapıldı: BT1.4 (#25), BT1.5 (#26), G1.4 (#27). Planda M0.1, M1.1, M1.2, M2.2 `[x]` yapıldı (birleşmişlerdi).
+- **Testler:** `flutter test` → 166/166 geçti; analyze ve format temiz. `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: `redirectFor(consent:)` zorunlu parametre (varsayılan yok). Profil okunamazsa rıza "yok" sayılır, rıza ekranı gösterilir. Test yardımcısı `pumpRouterApp` oturum ve rıza durumunu `session`/`consent` parametreleri ve `tester.setSession/setConsent` ile yönetir. Eksik: "DB'de damga ve sürüm yazılı" kabul ölçütü yerel Supabase ile elle denenmedi, bu yüzden `[ ]`; kayıt→rıza→ana sayfa akışı cihazda denenmedi. BT1.4, BT1.5, G1.4 satırlarını sahipleri kendi planında `[x]` yapmalı (kural 11).
+- **Sıradaki:** M1.4
+
 ---
 
 ## 2026-10-25 · M1.3 (kısmi: adım 1–2) · feature/m1-riza

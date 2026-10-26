@@ -6,11 +6,7 @@ import '../../helpers/pump_app.dart';
 
 void main() {
   testWidgets('uygulama kabuğu ve dört sekme görünür', (tester) async {
-    await tester.pumpRouterApp(
-      overrides: [
-        sessionStatusProvider.overrideWithValue(SessionStatus.signedIn),
-      ],
-    );
+    await tester.pumpRouterApp(session: SessionStatus.signedIn);
 
     await tester.pumpAndSettle();
 
