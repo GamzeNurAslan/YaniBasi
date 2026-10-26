@@ -390,3 +390,11 @@ BEGIN
     PERFORM set_config('search_path', current_setting('tests.original_search_path'), true);
 END
 $$ LANGUAGE plpgsql;
+
+-- pg_prove her dosyadan bir TAP planı bekler; yardımcılar kurulduğunu tek bir testle doğrular.
+begin;
+select plan(1);
+select has_function('tests', 'create_supabase_user', array['text', 'text', 'text', 'jsonb'],
+  'test yardımcıları kuruldu');
+select * from finish();
+rollback;
