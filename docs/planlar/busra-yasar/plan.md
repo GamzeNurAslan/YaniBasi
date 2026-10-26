@@ -102,7 +102,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/pregnancy/onboarding_view_test.dart` (W3): boş form → hata metni ve `onSubmit` çağrılmıyor; geçerli SAT seçilip gönderilince `onSubmit` doğru `OnboardingInput` ile çağrılıyor (tarih seçiciyi açmadan test etmek için `initialLmpDate` kullan); `isSubmitting` iken buton devre dışı.
   - **Referans:** [data-model §4.4](../../data-model.md#44-girdi-doğrulama-uygulama-tarafı), [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [~] **BY1.2 — Haftalık içerik şeması ve ayrıştırıcı**
+- [x] **BY1.2 — Haftalık içerik şeması ve ayrıştırıcı**
   - **Dal:** `feature/by1-icerik-semasi` · **Bağımlı:** G1.1 · **Süre:** 1 gün
   - **Amaç:** İçerik dosyasının biçimini kod ve testle sabitlemek; hatalı içeriğin APK'ya girmesini engellemek.
   - **Adımlar:**
@@ -122,13 +122,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki + model için `fromJson` birim testi (bilinmeyen `status`).
   - **Referans:** [ADR-006](../../adr/ADR-006-content-strategy.md), [content-strategy §3](../../content-strategy.md#3-saklama-biçimi)
 
-- [ ] **BY1.K — Hafta 1 kontrolü**
+- [~] **BY1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/by1k-kontrol` · **Bağımlı:** BY1.1, BY1.2 · **Süre:** 1 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/by1k-kontrol`.
     2. BY1.1 ve BY1.2 kabul ölçütlerini `main` üzerinde dene; `flutter analyze && flutter test`.
     3. Eksikler için `BY1.F1 — …` görevi ekle; günlüğe haftalık özet.
-  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 1 maddeleri `[x]` veya F görevi
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 

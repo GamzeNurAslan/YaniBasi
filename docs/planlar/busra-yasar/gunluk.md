@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY1.K · chore/by1k-kontrol
+- **Yapılan:** Hafta 1 kontrolü `main` üzerinde (28f2d3f): BY1.1 ve BY1.2 dosyaları var; doğrulama fonksiyonları sınır testleriyle, form görünümü W3 testleriyle, içerik şeması içerik doğrulama testiyle kapsanıyor; görünümde Riverpod/Supabase importu yok; `assets/content/` pubspec'te. Bozulmuş içerikte testin kırmızı olduğu BY1.2'de gösterilmişti. Eksik bulunmadı, F görevi açılmadı. Hafta özeti: BY1.1 ve BY1.2 birleşti, BT2.3 için `OnboardingView` hazır.
+- **Testler:** `flutter test` → 255/255 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A
+- **Sorun / karar:** Yok
+- **Sıradaki:** BY2.2 (kod), BY2.1 (içerik, kaynak okuması gerekiyor)
+
 ## 2026-10-26 · BY1.2 · feature/by1-icerik-semasi
 - **Yapılan:** `assets/content/weekly_tr.json` (şema v1, 3 kaynak, `weeks: []`), `pubspec.yaml` assets, `weekly_content.dart` (`ContentStatus`, `ContentSource`, `WeekContent`, `WeeklyContentFile`) ve içerik doğrulama testi yazıldı. ATDD: `atdd/BY1.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
 - **Testler:** `flutter test` → 217/217 geçti (yeni 11); `flutter analyze` → No issues found!; `supabase test db` → N/A. Bozulmuş kopya denemesi: hafta 3 (aralık dışı), boş başlık ve olmayan `source_ids` ile içerik testi kırmızı oldu; dosya geri yüklendi, yeşil.
