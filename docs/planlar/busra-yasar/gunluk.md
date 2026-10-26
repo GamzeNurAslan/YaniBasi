@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY1.2 · feature/by1-icerik-semasi
+- **Yapılan:** `assets/content/weekly_tr.json` (şema v1, 3 kaynak, `weeks: []`), `pubspec.yaml` assets, `weekly_content.dart` (`ContentStatus`, `ContentSource`, `WeekContent`, `WeeklyContentFile`) ve içerik doğrulama testi yazıldı. ATDD: `atdd/BY1.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
+- **Testler:** `flutter test` → 217/217 geçti (yeni 11); `flutter analyze` → No issues found!; `supabase test db` → N/A. Bozulmuş kopya denemesi: hafta 3 (aralık dışı), boş başlık ve olmayan `source_ids` ile içerik testi kırmızı oldu; dosya geri yüklendi, yeşil.
+- **Sorun / karar:** Karar notu: Kaynak `accessed_on` tarihleri content-strategy §7'deki kontrol tarihi (2026-10-17) olarak yazıldı; WHO sayfası doğrudan açılmamış, NHS kullanım koşulları okunmamıştı. BY6.2'de bağlantılar yeniden açılıp tarih güncellenecek.
+- **Sıradaki:** BY2.1 (BY1.2 birleşince)
+
 ## 2026-10-19 · BY2.3 · docs/by2-esik-teyidi
 - **Yapılan:** `docs/icerik/esik-teyidi.md` yazıldı: trimester sınırları ve beş ölçüm aralığı Sağlık Bakanlığı rehberiyle (PDF metni çıkarılıp tarandı) karşılaştırıldı. Rehber trimesterleri hafta numarasıyla tanımlamıyor, yalnızca izlem pencerelerini veriyor (ilk 14 hafta, 18–24, 24–28, 36–38); mevcut sınırlarla çelişki yok. Rehberdeki klinik değerlerin (140/90, 160/110, nabız 60/100, AKŞ 126, rastgele 200) hepsi mevcut giriş aralıklarının içinde.
 - **Testler:** N/A (yalnızca belge; `lib/`, `test/`, `supabase/` değişmedi)
