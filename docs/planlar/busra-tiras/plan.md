@@ -56,7 +56,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **BT0.1 — Kurulum ve ilk PR**
+- [x] **BT0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-tiras-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
   - **Amaç:** Herkesle aynı araçlarla çalışmak; Supabase'i yerelde çalıştırabilecek ortamı kurmak.
   - **Adımlar:**
@@ -78,7 +78,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim): Auth ve profil
 
-- [ ] **BT1.1 — Yerel Supabase**
+- [x] **BT1.1 — Yerel Supabase**
   - **Dal:** `feature/bt1-supabase-yerel` · **Bağımlı:** BT0.1 · **Süre:** 4 saat
   - **Amaç:** Herkesin aynı yerel veritabanıyla geliştirmesi; e-posta doğrulaması kapalı, şifre sıfırlama kodla (Q4).
   - **Adımlar:**
@@ -108,7 +108,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset` hatasız; `flutter test`.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)
 
-- [~] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
+- [x] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
   - **Dal:** `feature/bt1-profiles-tablosu` · **Bağımlı:** BT1.1, G0.4 · **Süre:** 4 saat
   - **Amaç:** İlk tabloyu, kayıt anında profil oluşturan trigger'ı ve eski şemanın temizliğini migration olarak yazmak.
   - **Adımlar:**
@@ -169,7 +169,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** pgTAP testlerini Meyrem M1.2'de yazar; sen `supabase test db`'nin (M1.1 birleştiyse) geçtiğini kontrol et.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.3](../../security-and-privacy.md#33-fonksiyonlar-ve-görünümler)
 
-- [ ] **BT1.3 — Auth repository ve controller**
+- [x] **BT1.3 — Auth repository ve controller**
   - **Dal:** `feature/bt1-auth` · **Bağımlı:** G1.1 · **Süre:** 1 gün
   - **Amaç:** Kayıt, giriş, çıkış ve kodla şifre sıfırlama işlemlerini test edilebilir bir katmanda toplamak.
   - **Adımlar:**
