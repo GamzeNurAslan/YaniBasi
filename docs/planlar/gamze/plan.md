@@ -316,7 +316,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/app/router_redirect_test.dart` (W1): `pumpRouterApp` + `sessionStatusProvider` override → `signedOut` iken `/takip` açılınca giriş ekranı; `signedIn` iken `/giris` açılınca ana sayfa.
   - **Referans:** [ADR-002](../../adr/ADR-002-state-management-and-routing.md), [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
 
-- [ ] **G1.K — Hafta 1 kontrolü**
+- [x] **G1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/g1k-kontrol` · **Bağımlı:** G1.1, G1.2, G1.3, G1.4, BT1.5, M1.3 · **Süre:** 2 saat
   - **Adımlar:**
     1. `git switch main && git pull`, ardından `git switch -c chore/g1k-kontrol`.
@@ -327,8 +327,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Günlüğe haftalık özet yaz.
     7. [ANA-PLAN §4 Hafta 0 ve Hafta 1](../ANA-PLAN.md#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler) kilometre taşlarını işaretle.
   - **Kabul ölçütleri:**
-    - [ ] Bütün hafta 1 maddeleri `[x]` veya F görevi açılmış
-    - [ ] ANA-PLAN hafta 0–1 işaretlendi
+    - [x] Bütün hafta 1 maddeleri `[x]` veya F görevi açılmış
+    - [x] ANA-PLAN hafta 0–1 işaretlendi
 
 ## Hafta 2 (26 Ekim – 1 Kasım): Gebelik takibi
 
