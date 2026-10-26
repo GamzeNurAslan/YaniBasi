@@ -7,8 +7,25 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:yanibasi_app/app/app.dart';
 import 'package:yanibasi_app/app/router.dart';
 import 'package:yanibasi_app/app/theme.dart';
+import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 
 import 'package:flutter_riverpod/misc.dart';
+
+final _initialSession = Provider<SessionStatus>(
+  (ref) => SessionStatus.signedIn,
+);
+
+final testSessionProvider = NotifierProvider<TestSession, SessionStatus>(
+  TestSession.new,
+);
+
+/// Testlerde oturum durumunu elle değiştirmek için.
+class TestSession extends Notifier<SessionStatus> {
+  @override
+  SessionStatus build() => ref.watch(_initialSession);
+
+  void set(SessionStatus s) => state = s;
+}
 
 extension PumpApp on WidgetTester {
   Future<void> pumpApp(
@@ -33,6 +50,7 @@ extension PumpApp on WidgetTester {
 
   Future<void> pumpRouterApp({
     String initialLocation = '/ana-sayfa',
+    SessionStatus session = SessionStatus.signedIn,
     List<Override> overrides = const [],
   }) async {
     await initializeDateFormatting('tr_TR');
@@ -40,11 +58,24 @@ extension PumpApp on WidgetTester {
     await pumpWidget(
       ProviderScope(
         overrides: [
+          _initialSession.overrideWithValue(session),
+          sessionStatusProvider.overrideWith(
+            (ref) => ref.watch(testSessionProvider),
+          ),
           ...overrides,
           initialLocationProvider.overrideWithValue(initialLocation),
         ],
         child: const YanibasiApp(),
       ),
     );
+  }
+}
+
+extension SessionControl on WidgetTester {
+  void setSession(SessionStatus status) {
+    final container = ProviderScope.containerOf(
+      element(find.byType(YanibasiApp)),
+    );
+    container.read(testSessionProvider.notifier).set(status);
   }
 }

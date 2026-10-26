@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/core/errors/app_failure.dart';
+import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/features/auth/data/auth_repository.dart';
 
 import '../../fake/fake_auth_repository.dart';
@@ -12,6 +13,7 @@ void main() {
     final repo = FakeAuthRepository();
     await tester.pumpRouterApp(
       initialLocation: '/sifre-sifirla',
+      session: SessionStatus.signedOut,
       overrides: [authRepositoryProvider.overrideWithValue(repo)],
     );
     await tester.pumpAndSettle();
@@ -41,6 +43,8 @@ void main() {
     expect(repo.lastNewPassword, 'yenisifre1');
     expect(find.text('Şifren güncellendi.'), findsOneWidget);
     await tester.pumpAndSettle();
+    tester.setSession(SessionStatus.signedIn);
+    await tester.pumpAndSettle();
     expect(find.text('Takip'), findsOneWidget);
   });
 
@@ -51,6 +55,7 @@ void main() {
       ..errorToThrow = const NetworkFailure('Bağlantı kurulamadı.');
     await tester.pumpRouterApp(
       initialLocation: '/sifre-sifirla',
+      session: SessionStatus.signedOut,
       overrides: [authRepositoryProvider.overrideWithValue(repo)],
     );
     await tester.pumpAndSettle();
@@ -68,6 +73,7 @@ void main() {
   ) async {
     await tester.pumpRouterApp(
       initialLocation: '/sifre-sifirla',
+      session: SessionStatus.signedOut,
       overrides: [
         authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
       ],

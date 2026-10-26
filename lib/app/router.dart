@@ -6,7 +6,9 @@ import '../features/auth/presentation/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/sign_up_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../core/supabase/supabase_providers.dart';
 import 'app_shell.dart';
+import 'redirect.dart';
 import 'placeholder_screen.dart';
 
 final initialLocationProvider = Provider<String>((ref) {
@@ -14,14 +16,35 @@ final initialLocationProvider = Provider<String>((ref) {
 });
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionStatusProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
   return GoRouter(
     initialLocation: ref.watch(initialLocationProvider),
+    refreshListenable: refresh,
+    redirect: (context, state) => redirectFor(
+      location: state.matchedLocation,
+      session: ref.read(sessionStatusProvider),
+    ),
     routes: [
       GoRoute(
         path: '/acilis',
         builder: (context, state) {
-          return const Scaffold(
-            body: Center(child: CircularProgressIndicator()),
+          return Scaffold(
+            body: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Yanıbaşı',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  const CircularProgressIndicator(),
+                ],
+              ),
+            ),
           );
         },
       ),
