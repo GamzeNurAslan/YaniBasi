@@ -260,7 +260,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kalan doğrulamalar:** Fiziksel Redmi 13 Pro testi yapılamadı; cihaz bilgisayarda görünmedi.
   - **Referans:** [architecture B4, B7](../../architecture.md#12-bulgular-öncelik-sırasıyla), [ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)
 
-- [ ] **G1.3 — Test yardımcıları ve kalıp doğrulama**
+- [X] **G1.3 — Test yardımcıları ve kalıp doğrulama**
   - **Dal:** `test/g1-test-yardimcilari` · **Bağımlı:** G1.1 · **Süre:** 4 saat
   - **Amaç:** Herkesin widget testini aynı şekilde yazması; `kod-kaliplari.md` örneklerinin gerçekten derlendiğini kanıtlamak (Q13).
   - **Adımlar:**
@@ -282,9 +282,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `ProviderContainer(overrides: [...])` ile 4 test: veri gelir; hata `AsyncError` olur; family argümanı iletilir; `currentUserIdProvider` değişince sağlayıcı yeniden çalışır.
     4. Derlenmeyen veya Riverpod 3.4 / go_router 18 API'siyle uyuşmayan her parçayı `docs/kod-kaliplari.md` içinde **düzelt** ve PR açıklamasında listele. Belgenin başındaki "G1.3'te doğrulanacak" notunu "G1.3'te doğrulandı (tarih)" yap.
   - **Kabul ölçütleri:**
-    - [ ] `pumpApp` ve `pumpRouterApp` en az bir testte kullanılıyor (`app_smoke_test.dart` `pumpRouterApp`'e geçirildi)
-    - [ ] `riverpod_patterns_test.dart` 4 testle geçiyor
-    - [ ] `kod-kaliplari.md` doğrulandı notu ve düzeltmeler
+    - [X] `pumpApp` ve `pumpRouterApp` en az bir testte kullanılıyor (`app_smoke_test.dart` `pumpRouterApp`'e geçirildi)
+    - [X] `riverpod_patterns_test.dart` 4 testle geçiyor
+    - [X] `kod-kaliplari.md` doğrulandı notu ve düzeltmeler
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [kod-kaliplari §5, §8](../../kod-kaliplari.md#5-controller-riverpod-3-kod-üretimi-yok), [ADR-002](../../adr/ADR-002-state-management-and-routing.md)
 
