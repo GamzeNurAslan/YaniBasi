@@ -255,7 +255,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - [x] `grep -rn "com.example" android ios` sonuç vermiyor
     - [ ] Telefonda uygulama adı "Yanıbaşı"
     - [ ] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
-  - **Testler:** `flutter test`; release APK elle denendi (günlüğe cihaz modeli ve Android sürümü).
+  - **Durum (2026-10-26):** Uygulama kimliği değişiklikleri PR #15 ile `main` dalına birleşti. Android SDK kuruldu ve `Medium Phone API 37.0` emülatöründe debug sürümü başarıyla açıldı.
+  - **Testler:** `flutter test` → 17/17 geçti; `grep -rn "com.example" android ios` sonuç vermedi; emülatörde uygulama açıldı.
+  - **Kalan doğrulamalar:** Release APK henüz elle denenmedi; fiziksel Redmi 13 Pro bilgisayarda görünmediği için cihaz testi yapılamadı.
   - **Referans:** [architecture B4, B7](../../architecture.md#12-bulgular-öncelik-sırasıyla), [ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)
 
 - [ ] **G1.3 — Test yardımcıları ve kalıp doğrulama**
