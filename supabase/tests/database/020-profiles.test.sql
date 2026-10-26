@@ -1,5 +1,5 @@
 begin;
-select plan(20);
+select plan(19);
 
 select tests.create_supabase_user('a', null, null, '{"display_name":"  Ayşe  "}'::jsonb);
 select tests.create_supabase_user('b');

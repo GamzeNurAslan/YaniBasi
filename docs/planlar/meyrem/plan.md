@@ -70,7 +70,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim): Profil güvenliği ve rıza
 
-- [ ] **M1.1 — pgTAP altyapısı**
+- [~] **M1.1 — pgTAP altyapısı**
   - **Dal:** `test/m1-pgtap-altyapi` · **Bağımlı:** BT1.1 · **Süre:** 4 saat
   - **Amaç:** Supabase'in iki kullanıcılı test yardımcılarını kurmak ve ilk testleri yeşile çıkarmak.
   - **Adımlar:**
@@ -80,11 +80,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `010-rls-enabled.test.sql`: `plan(1)`: `select tests.rls_enabled('public');` (R14).
     4. `supabase db reset && supabase test db` → hepsi geçiyor.
     5. `supabase/README.md`'ye "Testler" bölümü ekle: dosya adlandırma, `begin/rollback`, yardımcı fonksiyonlar, çalıştırma komutu (Büşra Tıraş'ın dosyası; PR'a onu ekle).
-  - **Kabul ölçütleri:** [ ] `supabase test db` yeşil · [ ] testler veritabanında iz bırakmıyor (iki kez üst üste çalışınca da yeşil)
+  - **Kabul ölçütleri:** [x] `supabase test db` yeşil · [x] testler veritabanında iz bırakmıyor (iki kez üst üste çalışınca da yeşil)
   - **Testler:** yukarıdaki üç dosya.
   - **Referans:** [testing-strategy §4](../../testing-strategy.md#4-veritabanı-ve-rls-testleri-pgtap)
 
-- [ ] **M1.2 — `profiles` yetki, politika ve testleri**
+- [~] **M1.2 — `profiles` yetki, politika ve testleri**
   - **Dal:** `feature/m1-profiles-rls` · **Bağımlı:** BT1.2, M1.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_profiles`:
@@ -112,7 +112,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - Kısıtlar: A olarak 51 karakterlik ad → `23514`; `'   '` → `23514`; yalnızca `health_data_consent_at` doldurmak → `23514` (`profiles_consent_pair`).
        - Olumlu: A kendi adını ve rıza alanlarını güncelleyebiliyor.
     3. `supabase db reset && supabase test db`.
-  - **Kabul ölçütleri:** [ ] R1, R2, R3, R9, R10, R11 ve trigger testleri yeşil · [ ] `anon` için yetki yok
+  - **Kabul ölçütleri:** [x] R1, R2, R3, R9, R10, R11 ve trigger testleri yeşil · [x] `anon` için yetki yok
   - **Testler:** `020-profiles.test.sql`
   - **Referans:** [security-and-privacy §3–4, §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları), [data-model §5.1](../../data-model.md#51-profiles)
 
