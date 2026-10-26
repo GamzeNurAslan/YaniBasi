@@ -275,12 +275,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım): Gebelik
 
-- [ ] **BT2.1 — `pregnancies` tablosu**
+- [~] **BT2.1 — `pregnancies` tablosu**
   - **Dal:** `feature/bt2-pregnancies-tablosu` · **Bağımlı:** BT1.2 · **Süre:** 2 saat
   - **Adımlar:**
     1. `supabase migration new create_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki tablo migration'ı **aynen** (kısıt adları dahil).
     2. `supabase db reset`. PR'da Meyrem'i etiketle (M2.1).
-  - **Kabul ölçütleri:** [ ] [data-model §5.2](../../data-model.md#52-pregnancies) ile birebir · [ ] tablo kilitli (GRANT yok)
+  - **Kabul ölçütleri:** [x] [data-model §5.2](../../data-model.md#52-pregnancies) ile birebir · [x] tablo kilitli (GRANT yok)
   - **Testler:** `supabase db reset`; `supabase test db` (mevcut testler bozulmadı).
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 
