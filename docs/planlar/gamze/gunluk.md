@@ -64,3 +64,13 @@
 - **Testler:** `dart format` başarılı. `flutter analyze` → No issues found. `flutter test` → 75/75 geçti. `riverpod_patterns_test.dart` → 4/4 geçti.
 - **Sorun / karar:** `Override` türü için `flutter_riverpod/misc.dart` importu kullanıldı. Kod kalıpları Riverpod 3.4 ile doğrulandı.
 - **Sıradaki:** G1.4 — Auth yönlendirmesi.
+
+---
+
+## 2026-10-26 · G1.4 · feature/g1-yonlendirme
+
+- **Yapılan:** Giriş, kayıt, şifre sıfırlama ve profil çıkış akışları router’a bağlandı.
+- **Testler:** `flutter analyze` → sorun yok. `flutter test` → 125/125 geçti.
+- **Manuel test:** Android emülatörü API 37 üzerinde giriş, çıkış, geri tuşu, şifre sıfırlama ve uygulama yeniden açılışında oturum korunması başarıyla test edildi.
+- **Durum:** G1.4 kabul ölçütlerinin tamamı karşılandı.
+- **Sıradaki:** G1.K — Hafta 1 kontrolü (`chore/g1k-kontrol`): `main` üzerinde G1.1–G1.4 kabul ölçütlerini yeniden kontrol etmek, `flutter analyze` ve `flutter test` çalıştırmak, yerel Supabase testlerini yapmak, hafta 1 demosunu baştan sona denemek ve ANA-PLAN Hafta 0–1 kilometre taşlarını işaretlemek.

@@ -1,12 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yanibasi_app/app/config_error_app.dart';
+import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 
 import '../../helpers/pump_app.dart';
 
-import 'package:yanibasi_app/app/config_error_app.dart';
-
 void main() {
   testWidgets('uygulama kabuğu ve dört sekme görünür', (tester) async {
-    await tester.pumpRouterApp();
+    await tester.pumpRouterApp(
+      overrides: [
+        sessionStatusProvider.overrideWithValue(SessionStatus.signedIn),
+      ],
+    );
 
     await tester.pumpAndSettle();
 
