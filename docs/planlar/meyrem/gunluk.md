@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M1.K · chore/m1k-kontrol
+- **Yapılan:** M1.1–M1.4 `main` üzerinde denendi. M1.4 (#33) birleşmişti, planda `[x]` yapıldı. M1.3'ün "DB'de rıza damgası" ölçütü yerel Supabase'de REST ile denendi: demo hesapla `PATCH profiles` → `consent_version = '2026-10-v1'`, `health_data_consent_at` dolu; deneme hesabı silindi. Docker Desktop kapalıydı, açıldı (container/imaj silinmedi).
+- **Testler:** `supabase db reset && supabase test db` → 24/24 geçti; `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 187/187 geçti.
+- **Sorun / karar:** Bulut demo projesinde `profiles` politikası karşılaştırması (adım 3) yapılmadı: BT1.6 sonrası, M7.1'de yapılacak. Emülatörde elle denenmeyenler duruyor: kayıt→rıza→ana sayfa akışı, B'nin profil ekranında A'nın adı yok, "rıza damgası" uygulama üzerinden. "B satır kimliğini A'nınkiyle değiştiremez" M6.1 matrisinde (R10, `020-profiles` zaten `42501` ile kapsıyor). F görevi açılmadı.
+- **Sıradaki:** M2.1 (BT2.1 bekliyor)
+
 ## 2026-10-26 · M1.4 · docs/m1-guvenlik-testi-sonuclari
 - **Yapılan:** Yerel Supabase'de iki demo hesapla 9 deneme (anon, çapraz select/PATCH/DELETE/INSERT); sonuçlar `docs/guvenlik/test-sonuclari.md`. Docker Desktop yeniden başlatıldı (imaj/container silinmedi).
 - **Testler:** `supabase test db` → 24/24 geçti; tüm denemeler beklenen sonucu verdi.

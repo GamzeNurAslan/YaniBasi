@@ -128,11 +128,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - [x] Yeni kullanıcı kayıttan sonra rıza ekranını görüyor; onaylamadan uygulamaya geçemiyor
     - [x] Onay kutusu başlangıçta işaretsiz
     - [x] Rıza geri alınınca yeniden rıza ekranı
-    - [ ] DB'de `health_data_consent_at` ve `consent_version = '2026-10-v1'` yazılı
+    - [x] DB'de `health_data_consent_at` ve `consent_version = '2026-10-v1'` yazılı
   - **Testler:** `test/unit/app/redirect_test.dart` (kural 4 için ≥ 4 test); `test/widget/consent/consent_view_test.dart`: kutu işaretsizken buton devre dışı, işaretleyince `onAccept` çağrılıyor, öğrenci projesi uyarısı görünüyor.
   - **Referans:** [security-and-privacy §10](../../security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular), [karar kaydı Q5](../../open-questions.md#q5-gerçek-kullanıcı-ve-veri-sorumlusu)
 
-- [~] **M1.4 — İki hesapla çapraz test**
+- [x] **M1.4 — İki hesapla çapraz test**
   - **Dal:** `docs/m1-guvenlik-testi` · **Bağımlı:** BT1.5, M1.2 · **Süre:** 3 saat
   - **Adımlar:**
     1. Yerel Supabase'de uygulamadan iki hesap aç (`a.demo@example.com`, `b.demo@example.com`).
@@ -142,14 +142,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] bütün denemeler beklenen sonucu verdi (arayüz adımı hariç, dosyada belirtildi) · [x] dosyada anahtar/token yok
   - **Testler:** elle.
 
-- [ ] **M1.K — Hafta 1 kontrolü**
+- [~] **M1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/m1k-kontrol` · **Bağımlı:** M1.1, M1.2, M1.3, M1.4 · **Süre:** 2 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/m1k-kontrol`.
     2. M1.1–M1.4 kabul ölçütlerini `main` üzerinde dene; temiz klonda `supabase db reset && supabase test db`; `flutter analyze && flutter test`.
     3. Bulut demo projesinde (BT1.6 sonrası) Dashboard → Database → Policies: `profiles` politikaları yerelle aynı mı?
     4. Eksikler için `M1.F1 — …` görevi; günlüğe haftalık özet.
-  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 1 maddeleri `[x]` veya F görevi
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
