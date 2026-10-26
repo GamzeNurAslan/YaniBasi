@@ -53,5 +53,5 @@
 
 - **Yapılan:** Android namespace ve applicationId `com.yanibasi.app` olarak güncellendi. `MainActivity` yeni package konumuna taşındı. iOS bundle identifier ve uygulama adı güncellendi. `pubspec.yaml` açıklaması düzenlendi.
 - **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti.
-- **Eksik:** Android SDK bulunmadığı için release APK oluşturulamadı ve fiziksel cihaz testi yapılamadı.
-- **Sıradaki:** Android SDK hazır olduğunda release APK testi; ardından G1.3.
+- **Eksik:** Release APK testi tamamlanmadı; fiziksel Redmi 13 Pro bilgisayarda görünmedi. Android emülatöründe debug sürümü başarıyla açıldı.
+- **Sıradaki:** Release APK testini tamamlamak; ardından G1.3 test yardımcıları ve kalıp doğrulama görevine geçmek.
