@@ -46,3 +46,12 @@
 - **PR:** `G1.1: Uygulama iskeleti` başlığıyla `feature/g1-iskelet` dalından PR açıldı. Birincil gözden geçirici ANA-PLAN §8'e göre Büşra Tıraş.
 - **Eksik:** Yapılandırılmış ve yapılandırılmamış `flutter run` akışı emülatör/cihaz üzerinde ayrıca kontrol edilecek.
 - **Sıradaki:** G1.2
+
+---
+
+## 2026-10-25 · G1.2 · chore/g1-uygulama-kimligi
+
+- **Yapılan:** Android namespace ve applicationId `com.yanibasi.app` olarak güncellendi. `MainActivity` yeni package konumuna taşındı. iOS bundle identifier ve uygulama adı güncellendi. `pubspec.yaml` açıklaması düzenlendi.
+- **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti.
+- **Eksik:** Android SDK bulunmadığı için release APK oluşturulamadı ve fiziksel cihaz testi yapılamadı.
+- **Sıradaki:** Android SDK hazır olduğunda release APK testi; ardından G1.3.

@@ -240,7 +240,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/app/app_smoke_test.dart`: `ProviderScope(child: YanibasiApp())` → `NavigationBar` ve 4 etiket görünür; "Takip"e dokununca Takip yer tutucusu görünür. `ConfigErrorApp(problems: ['SUPABASE_URL eksik'])` → "Yapılandırma eksik" ve sorun metni.
   - **Referans:** [architecture §2](../../architecture.md#2-önerilen-mimari), [kod-kaliplari §1, §3, §6](../../kod-kaliplari.md), [ADR-002](../../adr/ADR-002-state-management-and-routing.md)
 
-- [ ] **G1.2 — Uygulama kimliği**
+- [~] **G1.2 — Uygulama kimliği**
   - **Dal:** `chore/g1-uygulama-kimligi` · **Bağımlı:** G1.1 · **Süre:** 3 saat
   - **Amaç:** Kalıcı uygulama kimliğine geçmek (Q16) ve release APK'nın Supabase'e bağlandığını görmek.
   - **Adımlar:**
@@ -252,7 +252,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. (Platform klasörleri `linux/`, `macos/`, `windows/`, `web/` 2026-10-18'de silindi; yalnızca `android/` ve `ios/` var.)
     7. `flutter clean && flutter build apk --release --dart-define-from-file=.env.local.json`. APK'yı telefona kur (`flutter install --release` veya `adb install -r build/app/outputs/flutter-apk/app-release.apk`); yerel Supabase için telefon ve bilgisayar aynı ağda olmalı ve `.env.local.json` içindeki URL bilgisayarın yerel IP'si olmalı ([kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)). Yerel Supabase hazır değilse `.env.demo.json` ile dene.
   - **Kabul ölçütleri:**
-    - [ ] `grep -rn "com.example" android ios` sonuç vermiyor
+    - [x] `grep -rn "com.example" android ios` sonuç vermiyor
     - [ ] Telefonda uygulama adı "Yanıbaşı"
     - [ ] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
   - **Testler:** `flutter test`; release APK elle denendi (günlüğe cihaz modeli ve Android sürümü).
