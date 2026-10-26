@@ -133,7 +133,7 @@ void main() {
     );
   });
 
-  test('FutureProvider family argümanı repository katmanına iletir', () async {
+  test('family ve kurucu argümanı repository katmanına iletir', () async {
     final fake = _FakeDemoRepository();
 
     final container = ProviderContainer(
@@ -150,6 +150,13 @@ void main() {
 
     expect(result, ['demo']);
     expect(fake.lastId, 'appointment-42');
+
+    final questionsResult = await container.read(
+      _questionsProvider('question-42').future,
+    );
+
+    expect(questionsResult, ['demo']);
+    expect(fake.lastId, 'question-42');
   });
 
   test('kullanıcı değişince AsyncNotifier yeniden çalışır', () async {
