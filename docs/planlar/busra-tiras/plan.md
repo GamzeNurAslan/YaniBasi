@@ -275,7 +275,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım): Gebelik
 
-- [~] **BT2.1 — `pregnancies` tablosu**
+- [x] **BT2.1 — `pregnancies` tablosu**
   - **Dal:** `feature/bt2-pregnancies-tablosu` · **Bağımlı:** BT1.2 · **Süre:** 2 saat
   - **Adımlar:**
     1. `supabase migration new create_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki tablo migration'ı **aynen** (kısıt adları dahil).
@@ -284,7 +284,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset`; `supabase test db` (mevcut testler bozulmadı).
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 
-- [~] **BT2.2 — Gebelik modeli, repository ve controller**
+- [x] **BT2.2 — Gebelik modeli, repository ve controller**
   - **Dal:** `feature/bt2-gebelik-verisi` · **Bağımlı:** M2.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/domain/pregnancy.dart`: [kod-kaliplari §3](../../kod-kaliplari.md#3-model) örneği **aynen** (`PregnancyStatus`, `fromJson`, `toWriteJson`).

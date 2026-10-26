@@ -153,7 +153,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [~] **M2.1 — `pregnancies` yetki, politika ve testleri**
+- [x] **M2.1 — `pregnancies` yetki, politika ve testleri**
   - **Dal:** `feature/m2-pregnancies-rls` · **Bağımlı:** BT2.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki RLS migration'ı **aynen** (DELETE yok).
