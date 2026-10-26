@@ -20,7 +20,7 @@ En yeni girdi en üstte. Biçim:
 ## 2026-10-23 · BT1.2 · feature/bt1-profiles-tablosu
 - **Yapılan:** `set_updated_at` ortak fonksiyonu ve `profiles` tablosu migration olarak yazıldı; kayıt anında profil oluşturan `handle_new_user` trigger'ı eklendi; tablo RLS açık ve anon/authenticated yetkisi kapalı bırakıldı. PR #7 açıldı, Meyrem etiketlendi.
 - **Testler:** `flutter test` → 1/1 geçti; `supabase db reset` → hatasız; `supabase test db` → henüz test yok (pgTAP testlerini Meyrem M1.2'de yazıyor)
-- **Sorun / karar:** BT1.2, BT1.1'e bağlı olduğu için BT1.2 dalı BT1.1 dalından açıldı; PR #7 iki görevin kayıtlarını birlikte içeriyor.
+- **Sorun / karar:** BT1.2, BT1.1'e bağlı olduğu için BT1.2 dalı BT1.1 dalından açıldı; PR #7 iki görevin kayıtlarını birlikte içeriyor. Karar notu: G0.4 listesindeki `profiles` için `drop_legacy_tables` eklendi (gözden geçirme düzeltmesi, Meyrem ile birlikte).
 - **Sıradaki:** BT1.3
 
 ## 2026-10-20 · BT1.1 · feature/bt1-supabase-yerel
