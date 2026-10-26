@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · GC1.1 · feature/gc1-bilesenler
+- **Yapılan:** `lib/core/widgets/async_value_view.dart` eklendi (yükleniyor, hata + "Tekrar dene", boş, veri; yeniden yüklemede eski veri görünmeye devam eder; yalnızca `AsyncValue` türü ve `core/errors` kullanılır). Testler: `async_value_view_test.dart`, `empty_state_test.dart` ve `error_state_test.dart` (eski `states_test.dart` ikiye ayrıldı), `text_scale_test.dart` (8 bileşen, 1,3 yazı ölçeği, taşma yok). Tema ve diğer 7 bileşen G1.1'den hazırdı, değişmedi. GC1.0 (#13) ve GC1.1 (#14) `main`'e birleşti; plan maddeleri `[x]` yapıldı.
+- **Testler:** `flutter test` → 75/75 geçti; `flutter analyze` → sorun yok; `dart format` değişiklik bırakmadı; `supabase/` değişmedi.
+- **Sorun / karar:** Riverpod 3.4'te `AsyncValue.hasValue` yok; önceki veri `value.value` ile okunuyor. `copyWithPrevious` dışarıdan kullanılamadığı için yeniden yükleme testi gerçek bir `FutureProvider` ve `ref.invalidate` ile yazıldı. Karar notu: boş durumun varsayılan metni "Henüz kayıt yok." Ortam notu: emülatör bu makinede çökmeye devam ediyor (WHPX açık, Pixel 8 API 35); cihaz denemesi için Android telefon gerekecek, widget testleri bileşen davranışını kapsıyor. Birleştirme: ekip kararıyla (Meyrem'in değiştirdiği kural) PR sahibi kendi PR'ını birleştirdi; ANA-PLAN §8 bu kurala göre güncellenmeli (Gülbahar'ın PR'ını Büşra Yaşar incelerdi).
+- **Sıradaki:** GC1.2 `[~]` kaldı (birleşme doğrulanınca `[x]`), sonra GC1.K; GC2.x için G2.2 ve BY2.2 beklenir
+
 ## 2026-10-25 · GC1.0 · docs/gc1-ekran-akislari
 - **Yapılan:** `docs/ui/ekran-akislari.md` yazıldı: 24 rotanın hepsini içeren gezinme haritası ve "hangi ekrandan nereye" tablosu; ortak metin kılavuzu (sen dili, düğme adları, onay diyalogları, hata biçimi, sabit sağlık notları, tarih/sayı biçimleri); 22 satırlık ekran envanteri (rota, amaç, görünüm dosyası, yazan/bağlayan, görev kimliği, paket); her ekran için yükleniyor/boş/hata/veri metinleri; ekran bazında `AppColors` adlarıyla renkler; ana sayfa, ölçüm listesi ve randevu detayı için ASCII tel çerçeve.
 - **Testler:** Yok (belge görevi). Betikle denetlendi: 24 rota hem ağaçta hem envanterde, belgedeki bağlantılar kırık değil, yasaklı renk/ifade/emoji yok. `lib/`, `test/`, `supabase/` değişmedi.
