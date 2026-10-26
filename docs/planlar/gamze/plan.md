@@ -288,7 +288,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [kod-kaliplari §5, §8](../../kod-kaliplari.md#5-controller-riverpod-3-kod-üretimi-yok), [ADR-002](../../adr/ADR-002-state-management-and-routing.md)
 
-- [ ] **G1.4 — Auth yönlendirmesi**
+- [x] **G1.4 — Auth yönlendirmesi**
   - **Dal:** `feature/g1-yonlendirme` · **Bağımlı:** BT1.4, G1.3 · **Süre:** 1 gün
   - **Amaç:** Oturuma göre doğru ekrana gitmek; çıkışta giriş ekranına dönmek.
   - **Adımlar:**

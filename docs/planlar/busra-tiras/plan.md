@@ -208,7 +208,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/unit/auth/password_reset_controller_test.dart`: adımlar `enterEmail → enterCode → done`; hatalı kodda `enterCode`'da kalır ve mesaj gösterir; `updatePassword` yalnızca kod doğrulanınca çağrılır.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §4–6](../../kod-kaliplari.md#4-repository)
 
-- [ ] **BT1.4 — Auth ekranlarını bağlama**
+- [x] **BT1.4 — Auth ekranlarını bağlama**
   - **Dal:** `feature/bt1-auth-ekranlari` · **Bağımlı:** BT1.3, GC1.2 · **Süre:** 1 gün
   - **Amaç:** Gülbahar'ın görünümlerini controller'lara bağlayıp çalışan giriş, kayıt ve şifre sıfırlama ekranları elde etmek.
   - **Adımlar:**
@@ -225,7 +225,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
   - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **BT1.5 — Profil verisi ve ekranı**
+- [x] **BT1.5 — Profil verisi ve ekranı**
   - **Dal:** `feature/bt1-profil` · **Bağımlı:** BT1.2, M1.2, GC1.2, BT1.4 · **Süre:** 1 gün
   - **Amaç:** Profilin okunması, adın düzenlenmesi ve rıza kaydının yazılabilmesi.
   - **Adımlar:**
