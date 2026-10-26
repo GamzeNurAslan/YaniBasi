@@ -53,7 +53,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **M0.1 — Kurulum ve ilk PR**
+- [~] **M0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/meyrem-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable**. Bu bilgisayarda başka projeler için Flutter 3.44.7 kurulu: global kurulumu **değiştirme**; FVM kullan (`dart pub global activate fvm`, ardından repo kökünde `fvm install 3.47.7 && fvm use 3.47.7`, komutları `fvm flutter …` ile çalıştır) veya 3.47.7'yi ayrı bir klasöre kurup bu repoda o klasörün `bin/flutter` yolunu kullan. `fvm use` bir `.fvmrc` dosyası oluşturursa onu commit'leme (kök temiz kalsın; gerekiyorsa `.gitignore`'a `.fvmrc` ve `.fvm/` ekle).
@@ -64,7 +64,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Docker Desktop'ı **çalıştır** (`docker info` hatasız). Supabase CLI: `scoop install supabase` (scoop yoksa https://scoop.sh). `supabase --version`.
     7. Oku: `docs/security-and-privacy.md` (tamamı), `docs/testing-strategy.md §4`, `docs/kod-kaliplari.md §9–10`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `M0.1: Kurulum ve günlük başlangıcı`; push; PR; Büşra Tıraş onaylasın; squash merge.
-  - **Kabul ölçütleri:** [ ] `flutter --version` (bu repoda) 3.47.7 · [ ] `docker info` ve `supabase --version` çalışıyor · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter --version` (bu repoda) 3.47.7 · [x] `docker info` ve `supabase --version` çalışıyor · [x] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
