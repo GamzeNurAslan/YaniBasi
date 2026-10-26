@@ -11,9 +11,27 @@ En yeni girdi en üstte. Biçim:
 ```
 
 ---
+## 2026-10-26 · BT1.3 · feature/bt1-auth-testleri
+- **Yapılan:** BT1.3 kodu 23 Ekim'de yazılıp #8 ile birleşmişti ama görev dosyasındaki üç test dosyası eksikti. Eksik testler eklendi (`auth_error_mapper_test.dart`, `auth_controller_test.dart`, `password_reset_controller_test.dart`). Testleri yazarken bulunan hatalar düzeltildi: mapper'daki kopya `AppFailure` sınıfları kaldırıldı, "veyaşifre" yazım hatası düzeltildi, repository metotları `guardSupabase` kullanıyor, `resendCode()` eklendi, fake repository genişletildi. PR #12 açıldı. PR #7 `main` ile güncellendi.
+- **Testler:** `flutter test` → 85/85 geçti; `supabase test db` → bu görevde veritabanı değişikliği yok
+- **Sorun / karar:** Kod testsiz birleştiği için testler ayrı PR ile eklendi. Plan fake dosyası için `test/fakes/` diyor, repoda `test/fake/` kullanılıyor; repodaki klasör korundu.
+- **Sıradaki:** BT1.4
+
+## 2026-10-23 · BT1.2 · feature/bt1-profiles-tablosu
+- **Yapılan:** `set_updated_at` ortak fonksiyonu ve `profiles` tablosu migration olarak yazıldı; kayıt anında profil oluşturan `handle_new_user` trigger'ı eklendi; tablo RLS açık ve anon/authenticated yetkisi kapalı bırakıldı. PR #7 açıldı, Meyrem etiketlendi.
+- **Testler:** `flutter test` → 1/1 geçti; `supabase db reset` → hatasız; `supabase test db` → henüz test yok (pgTAP testlerini Meyrem M1.2'de yazıyor)
+- **Sorun / karar:** BT1.2, BT1.1'e bağlı olduğu için BT1.2 dalı BT1.1 dalından açıldı; PR #7 iki görevin kayıtlarını birlikte içeriyor.
+- **Sıradaki:** BT1.3
+
+## 2026-10-20 · BT1.1 · feature/bt1-supabase-yerel
+- **Yapılan:** `supabase init` yapıldı; `config.toml` düzenlendi (project_id, Postgres 17, şifre uzunluğu 8, e-posta doğrulaması kapalı, 6 haneli kod); `recovery.html` şablonu ve `seed.sql` eklendi; yerel Supabase çalıştırıldı.
+- **Testler:** `flutter test` → 1/1 geçti; `supabase db reset` → hatasız; `supabase test db` → henüz test yok
+- **Sorun / karar:** Karar notu: `supabase/README.md` 25 Ekim'de, görev tarihinden sonra eklendi.
+- **Sıradaki:** BT1.2
+
 ## 2026-10-19 · BT0.1 · chore/busra-tiras-baslangic
 - **Yapılan:** Git, Flutter 3.47.6, Docker Desktop ve Supabase CLI 2.121.0 kuruldu. Repo klonlandı, `core.hooksPath` ayarlandı, `.env.local.json` oluşturuldu.
-- **Testler:** `flutter test` → 1/1 geçti; `docker info` ve `supabase --version` çalışıyor.
+- **Testler:** `flutter test` → 1/1 geçti; `supabase test db` → henüz test yok; `docker info` ve `supabase --version` çalışıyor.
 - **Sorun / karar:** Flutter sürümüm 3.47.6, planda 3.47.7 yazıyor; testler geçiyor, sürüm geçişi için Gamze'ye soracağım.
 - **Sıradaki:** BT1.1
 
