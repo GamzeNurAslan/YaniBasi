@@ -66,7 +66,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim)
 
-- [~] **BY1.1 — Başlangıç formu ve doğrulamaları**
+- [x] **BY1.1 — Başlangıç formu ve doğrulamaları**
   - **Dal:** `feature/by1-baslangic-formu` · **Bağımlı:** G1.1, GC1.2 · **Süre:** 1,5 gün
   - **Amaç:** Yeni kullanıcının adını ve gebelik tarihini güvenle girmesi; hatalı tarihlerin kaydedilmeden yakalanması.
   - **Adımlar:**
@@ -102,7 +102,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/pregnancy/onboarding_view_test.dart` (W3): boş form → hata metni ve `onSubmit` çağrılmıyor; geçerli SAT seçilip gönderilince `onSubmit` doğru `OnboardingInput` ile çağrılıyor (tarih seçiciyi açmadan test etmek için `initialLmpDate` kullan); `isSubmitting` iken buton devre dışı.
   - **Referans:** [data-model §4.4](../../data-model.md#44-girdi-doğrulama-uygulama-tarafı), [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **BY1.2 — Haftalık içerik şeması ve ayrıştırıcı**
+- [~] **BY1.2 — Haftalık içerik şeması ve ayrıştırıcı**
   - **Dal:** `feature/by1-icerik-semasi` · **Bağımlı:** G1.1 · **Süre:** 1 gün
   - **Amaç:** İçerik dosyasının biçimini kod ve testle sabitlemek; hatalı içeriğin APK'ya girmesini engellemek.
   - **Adımlar:**
@@ -118,7 +118,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `class WeekContent { week, status, title, baby, mother, tips (List<String>), sourceIds, writtenBy, reviewedBy?, reviewedOn? }`
        - `class WeeklyContentFile { schemaVersion, contentVersion, sources, weeks; WeekContent? publishedWeek(int week); ContentSource? sourceById(String id); factory fromJson(Map<String, dynamic>); }`
     4. `test/unit/content/weekly_content_file_test.dart` (**içerik doğrulama testi**, gerçek dosyayı `File('assets/content/weekly_tr.json')` ile okur): JSON ayrışıyor; `schema_version == 1`; hafta numaraları benzersiz ve 4–40 aralığında; her `published` haftada `title`, `baby`, `mother` boş değil, en az bir `source_ids` var ve hepsi `sources` içinde, `reviewed_by` dolu ve `written_by`'dan farklı, `reviewed_on` geçerli tarih; her kaynakta `https://` ile başlayan `url` ve geçerli `accessed_on`.
-  - **Kabul ölçütleri:** [ ] test, kasıtlı bozulmuş bir kopyada (geçici olarak) kırmızı oluyor — PR açıklamasında belirt · [ ] asset pubspec'te
+  - **Kabul ölçütleri:** [x] test, kasıtlı bozulmuş bir kopyada (geçici olarak) kırmızı oluyor — PR açıklamasında belirt · [x] asset pubspec'te
   - **Testler:** yukarıdaki + model için `fromJson` birim testi (bilinmeyen `status`).
   - **Referans:** [ADR-006](../../adr/ADR-006-content-strategy.md), [content-strategy §3](../../content-strategy.md#3-saklama-biçimi)
 

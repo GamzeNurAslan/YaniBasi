@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY1.2 · feature/by1-icerik-semasi
+- **Yapılan:** `assets/content/weekly_tr.json` (şema v1, 3 kaynak, `weeks: []`), `pubspec.yaml` assets, `weekly_content.dart` (`ContentStatus`, `ContentSource`, `WeekContent`, `WeeklyContentFile`) ve içerik doğrulama testi yazıldı. ATDD: `atdd/BY1.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
+- **Testler:** `flutter test` → 217/217 geçti (yeni 11); `flutter analyze` → No issues found!; `supabase test db` → N/A. Bozulmuş kopya denemesi: hafta 3 (aralık dışı), boş başlık ve olmayan `source_ids` ile içerik testi kırmızı oldu; dosya geri yüklendi, yeşil.
+- **Sorun / karar:** Karar notu: Kaynak `accessed_on` tarihleri content-strategy §7'deki kontrol tarihi (2026-10-17) olarak yazıldı; WHO sayfası doğrudan açılmamış, NHS kullanım koşulları okunmamıştı. BY6.2'de bağlantılar yeniden açılıp tarih güncellenecek.
+- **Sıradaki:** BY2.1 (BY1.2 birleşince)
+
 ## 2026-10-26 · BY1.1 · feature/by1-baslangic-formu
 - **Yapılan:** `pregnancy_validators.dart` (`lmpDateError`, `lmpDateWarning`, `doctorDueDateError`, `pregnancyDatesFormError`; gün hesabı `CalendarDate`) ve `onboarding_view.dart` (`OnboardingInput`, `OnboardingView`: ad alanı, SAT/TDT `SegmentedButton`, tarih seçici, uyarı kutusu, `Disclaimers.estimate`) yazıldı. ATDD: `atdd/BY1.1.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
 - **Testler:** `flutter test` → 244/244 geçti (yeni: 22 birim + 16 widget); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (supabase/ değişmedi)
