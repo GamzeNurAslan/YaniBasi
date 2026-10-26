@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · BT2.1 · feature/bt2-pregnancies-tablosu
+- **Yapılan:** `create_pregnancies` migration'ı kod-kaliplari §9'dan aynen (kısıt adları dahil). Büşra Tıraş'ın yerine Meyrem'in isteğiyle yapıldı.
+- **Testler:** `supabase db reset` temiz; `supabase test db` → 24/24 geçti; katalog sorgusu: RLS açık, `anon`/`authenticated` için GRANT yok.
+- **Sorun / karar:** Yok. Buluta uygulama BT2.K'de.
+- **Sıradaki:** BT2.2 (M2.1 bekliyor)
+
 ---
 ## 2026-10-26 · BT1.3 · feature/bt1-auth-testleri
 - **Yapılan:** BT1.3 kodu 23 Ekim'de yazılıp #8 ile birleşmişti ama görev dosyasındaki üç test dosyası eksikti. Eksik testler eklendi (`auth_error_mapper_test.dart`, `auth_controller_test.dart`, `password_reset_controller_test.dart`). Testleri yazarken bulunan hatalar düzeltildi: mapper'daki kopya `AppFailure` sınıfları kaldırıldı, "veyaşifre" yazım hatası düzeltildi, repository metotları `guardSupabase` kullanıyor, `resendCode()` eklendi, fake repository genişletildi. PR #12 açıldı. PR #7 `main` ile güncellendi.
