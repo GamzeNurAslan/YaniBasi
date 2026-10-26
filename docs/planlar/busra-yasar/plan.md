@@ -132,7 +132,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [~] **BY2.1 — Demo haftalarının içeriği**
+- [x] **BY2.1 — Demo haftalarının içeriği**
   - **Dal:** `content/by2-demo-haftalari` · **Bağımlı:** BY1.2 · **Süre:** 2 gün
   - **Amaç:** Sunumda kullanılacak haftaların kaynaklı, incelenmiş içeriği.
   - **Adımlar:**
@@ -177,10 +177,26 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY2.K — Hafta 2 kontrolü**
+- [ ] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
+  - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat (+ Gülbahar incelemesi)
+  - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü Gülbahar incelemesine bağlı.
+  - **Adımlar:**
+    1. Gülbahar her haftayı NHS sayfasıyla ([PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesi) cümle cümle karşılaştırır; metinler sayfa özetlerinden hazırlandığı için tam sayfa okunur.
+    2. Onaylanan her hafta için `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır; düzeltme istenen metinler güncellenir.
+    3. `flutter test test/unit/content/` çalıştırılır; PR'da Gülbahar'ın onayı yazılır.
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] içerik doğrulama testi geçiyor · [ ] düzeltme istenen cümle kalmadı
+  - **Testler:** `flutter test test/unit/content/`.
+
+- [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
+  - **Dal:** yok (elle) · **Bağımlı:** BY2.F1 · **Süre:** 15 dakika
+  - **Amaç:** BY2.2 ölçütü "kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)" henüz denenemedi, çünkü hiçbir hafta yayımlı değil.
+  - **Adımlar:** Emülatörde veya telefonda bir yayımlı haftanın detay ekranını aç (`/ana-sayfa/hafta/12`), kaynağa dokun, tarayıcının açıldığını gör; ağ kapalıyken "Bağlantı açılamadı." mesajını gör. Sonucu günlüğe yaz.
+  - **Kabul ölçütleri:** [ ] bağlantı tarayıcıda açılıyor · [ ] açılamayınca SnackBar görünüyor
+
+- [~] **BY2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/by2k-kontrol` · **Bağımlı:** BY2.1, BY2.2, BY2.3 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 2 için. Ek: ana sayfadaki hafta ile hafta detay ekranındaki hafta aynı mı (GC2.3 birleştiyse).
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
 
 ## Hafta 3 (2–8 Kasım)
 

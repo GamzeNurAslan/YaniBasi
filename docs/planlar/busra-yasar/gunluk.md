@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY2.K · chore/by2k-kontrol
+- **Yapılan:** Hafta 2 kontrolü `main` üzerinde (9d6ef3e). BY2.2: `url_launcher`, manifest sorgusu, kaynak/görünüm/ekran dosyaları ve `/ana-sayfa/hafta/:hafta` rotası var; yalnızca `published` hafta gösteriliyor (görünüm, ekran ve rota testleriyle kapsanıyor). BY2.3: `docs/icerik/esik-teyidi.md` var, `[x]`. BY2.1: 9 haftanın metni birleşti ama hepsi `draft`; içerik doğrulama testi (taslaklar dahil yapı ve yasaklı ifade denetimi) geçiyor.
+- **Testler:** `flutter test` → 269/269 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A
+- **Sorun / karar:** Açılan F görevleri: **BY2.F1** (Gülbahar incelemesi ve `published`; BY2.1'in "9 hafta published" ölçütü bu yüzden açık), **BY2.F2** (kaynak bağlantısının cihazda denenmesi; yayımlı hafta olmadan denenemiyor). Atlanan kontrol: "ana sayfadaki hafta ile hafta detayındaki hafta aynı mı" — GC2.3 `main`'de yok, atlandı. Not: BY2.3'ün kendi başlıklı commit'i yok (BY2.3 #10 birleşik commit'inde geldi); dosya mevcut.
+- **Sıradaki:** BY2.F1 (Gülbahar incelemesi bekleniyor); BY2.4 bu oturumun kapsamı dışında
+
 ## 2026-10-26 · BY2.1 · content/by2-demo-haftalari
 - **Yapılan:** Haftalar 8, 12, 16, 20, 24, 28, 32, 36, 40 için özgün Türkçe metin yazıldı (`weekly_tr.json`), hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (başlıklar ve gelişim bilgisi, kopyalama yok); izlem penceresi cümlesi 8, 12, 20, 24, 28, 36. haftalarda, Sağlık Bakanlığı rehberi izlem aralıklarına (ilk 14 hafta, 18–24, 24–28, 36–38) dayanıyor. NHS kaynak adresi taşınan sayfaya güncellendi (`accessed_on` 2026-10-26). İçerik testine taslaklar dahil yapı ve yasaklı ifade denetimi eklendi.
 - **Testler:** `flutter test test/unit/content` → 12/12 geçti; yasaklı kelime denetimi "normal" eklenince kırmızı oldu, geri alındı.
