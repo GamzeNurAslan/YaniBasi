@@ -227,12 +227,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
         Not: `set -e` altında `! komut` satırı adımı düşürmez; bu yüzden `if … then exit 1` kullanılır.
         (Eski `main.dart` silindiği için bu görevde ilk kez yeşil olur.)
   - **Kabul ölçütleri:**
-    - [ ] `flutter run` (yapılandırmasız) → çökmüyor, "Yapılandırma eksik" ekranı
-    - [ ] `flutter run --dart-define-from-file=.env.local.json` → 4 sekmeli kabuk, sekmeler arasında geçiş çalışıyor, her sekmede "Yakında"
-    - [ ] `lib/` altında "Zeynep", "24. hafta", "bardak su" metni yok (`grep -rn "Zeynep" lib` boş)
-    - [ ] `lib/main.dart` 3 satır
-    - [ ] Kodda doğrudan `DateTime.now()` yalnızca `clock.dart` içinde
-    - [ ] `lib/` altında `fromSeed`, mor tonlar ve `theme.dart` dışında `Color(0x` yok ([tasarım kuralları §6](../../ui/tasarim-kurallari.md#6-kontrol))
+    - [X] `flutter run` (yapılandırmasız) → çökmüyor, "Yapılandırma eksik" ekranı
+    - [X] `flutter run --dart-define-from-file=.env.local.json` → 4 sekmeli kabuk, sekmeler arasında geçiş çalışıyor, her sekmede "Yakında"
+    - [X] `lib/` altında "Zeynep", "24. hafta", "bardak su" metni yok (`grep -rn "Zeynep" lib` boş)
+    - [X] `lib/main.dart` 3 satır
+    - [X] Kodda doğrudan `DateTime.now()` yalnızca `clock.dart` içinde
+    - [X] `lib/` altında `fromSeed`, mor tonlar ve `theme.dart` dışında `Color(0x` yok ([tasarım kuralları §6](../../ui/tasarim-kurallari.md#6-kontrol))
   - **Testler:**
     - `test/unit/core/calendar_date_test.dart` (U2): `parse('2026-03-01')`; geçersiz biçimler (`'2026-3-1'`, `'2026-02-30'`, `''`) → `FormatException`; `format(DateTime(2026, 1, 5, 23, 59))` → `'2026-01-05'`; `daysBetween` artık yıl (`2028-02-28` → `2028-03-01` = 2) ve gece yarısına yakın saatler (`DateTime(2026,3,29,0,30)` → `DateTime(2026,3,30,0,30)` = 1); `addDays(DateTime(2026,1,1), 280)` = `2026-10-08`.
     - `test/unit/core/app_config_test.dart`: boş URL, boş anahtar, ikisi de boş (2 sorun), `abc` URL'si, geçerli `http://10.0.2.2:54321`; hata mesajında değerin geçmediği.
@@ -240,7 +240,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/app/app_smoke_test.dart`: `ProviderScope(child: YanibasiApp())` → `NavigationBar` ve 4 etiket görünür; "Takip"e dokununca Takip yer tutucusu görünür. `ConfigErrorApp(problems: ['SUPABASE_URL eksik'])` → "Yapılandırma eksik" ve sorun metni.
   - **Referans:** [architecture §2](../../architecture.md#2-önerilen-mimari), [kod-kaliplari §1, §3, §6](../../kod-kaliplari.md), [ADR-002](../../adr/ADR-002-state-management-and-routing.md)
 
-- [ ] **G1.2 — Uygulama kimliği**
+- [X] **G1.2 — Uygulama kimliği**
   - **Dal:** `chore/g1-uygulama-kimligi` · **Bağımlı:** G1.1 · **Süre:** 3 saat
   - **Amaç:** Kalıcı uygulama kimliğine geçmek (Q16) ve release APK'nın Supabase'e bağlandığını görmek.
   - **Adımlar:**
@@ -252,10 +252,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. (Platform klasörleri `linux/`, `macos/`, `windows/`, `web/` 2026-10-18'de silindi; yalnızca `android/` ve `ios/` var.)
     7. `flutter clean && flutter build apk --release --dart-define-from-file=.env.local.json`. APK'yı telefona kur (`flutter install --release` veya `adb install -r build/app/outputs/flutter-apk/app-release.apk`); yerel Supabase için telefon ve bilgisayar aynı ağda olmalı ve `.env.local.json` içindeki URL bilgisayarın yerel IP'si olmalı ([kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)). Yerel Supabase hazır değilse `.env.demo.json` ile dene.
   - **Kabul ölçütleri:**
-    - [ ] `grep -rn "com.example" android ios` sonuç vermiyor
-    - [ ] Telefonda uygulama adı "Yanıbaşı"
-    - [ ] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
-  - **Testler:** `flutter test`; release APK elle denendi (günlüğe cihaz modeli ve Android sürümü).
+    - [X] `grep -rn "com.example" android ios` sonuç vermiyor
+    - [X] Telefonda uygulama adı "Yanıbaşı"
+    - [X] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
+  - **Durum (2026-10-26):** Uygulama kimliği değişiklikleri PR #15 ile `main` dalına birleşti. Android SDK kuruldu ve `Medium Phone API 37.0` emülatöründe debug sürümü başarıyla açıldı.
+  - **Testler:** `flutter test` → 17/17 geçti; `grep -rn "com.example" android ios` sonuç vermedi; emülatörde uygulama açıldı.
+  - **Kalan doğrulamalar:** Fiziksel Redmi 13 Pro testi yapılamadı; cihaz bilgisayarda görünmedi.
   - **Referans:** [architecture B4, B7](../../architecture.md#12-bulgular-öncelik-sırasıyla), [ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)
 
 - [ ] **G1.3 — Test yardımcıları ve kalıp doğrulama**

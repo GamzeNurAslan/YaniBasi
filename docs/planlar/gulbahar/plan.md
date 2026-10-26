@@ -70,7 +70,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim)
 
-- [ ] **GC1.0 — Ekran akışları**
+- [x] **GC1.0 — Ekran akışları**
   - **Dal:** `docs/gc1-ekran-akislari` · **Bağımlı:** GC0.1 · **Süre:** 1 gün
   - **Amaç:** Herkesin aynı ekranları, aynı metinleri ve aynı durumları hedeflemesi.
   - **Adımlar:** `docs/ui/ekran-akislari.md`:
@@ -79,11 +79,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Ortak metin kılavuzu: "sen" dili, buton adları ("Kaydet", "Vazgeç", "Sil", "Tekrar dene"), onay diyalogları, hata mesajı biçimi.
     4. Her ekran için zemin ve vurgu renklerini [tasarım kuralları](../../ui/tasarim-kurallari.md) §1'deki sabit adlarıyla yaz.
     5. Basit tel çerçeveler (ASCII veya Figma/Excalidraw ekran görüntüsü `docs/ui/` altına PNG) — ana sayfa, ölçüm listesi, randevu detayı için.
-  - **Kabul ölçütleri:** [ ] bütün MVP rotaları belgede · [ ] her ekranın dört durum metni yazılı
+  - **Kabul ölçütleri:** [x] bütün MVP rotaları belgede · [x] her ekranın dört durum metni yazılı
   - **Testler:** —
   - **Referans:** [mvp-scope](../../mvp-scope.md), [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 
-- [ ] **GC1.1 — Tema ve ortak bileşenler**
+- [x] **GC1.1 — Tema ve ortak bileşenler**
   - **Dal:** `feature/gc1-bilesenler` · **Bağımlı:** G1.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/app/theme.dart` (`AppColors` ve açık `ColorScheme` G1.1'den; [tasarım kuralları](../../ui/tasarim-kurallari.md) §3'e göre): `textTheme` (başlık/gövde boyutları, `FontWeight`), `cardTheme` (elevation 0, köşe 20), `inputDecorationTheme` (dolu, yuvarlak kenar), `filledButtonTheme` (min yükseklik 48), `navigationBarTheme` (`paper` zemin, `seafoam` gösterge), `chipTheme`, `dialogTheme`, `snackBarTheme` (`ink` zemin, `cream` metin). **Palet dışına çıkma:** yeni renk gerekiyorsa önce `docs/ui/tasarim-kurallari.md` dosyasını güncelleyen bir PR aç.
@@ -96,7 +96,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `error_state.dart`: `ErrorState({required String message, VoidCallback? onRetry})` ("Tekrar dene").
        - `section_header.dart`: `SectionHeader({required String title, String? actionLabel, VoidCallback? onAction})`.
        - `info_banner.dart`: `InfoBanner({required String text, InfoBannerTone tone = InfoBannerTone.info})` (uyarı ve sorumluluk notları için; `warning` tonu sarı, kırmızı **yok**).
-  - **Kabul ölçütleri:** [ ] bileşenler Riverpod/Supabase import etmiyor (`AsyncValueView` yalnızca `flutter_riverpod`'un `AsyncValue` türünü ve `core/errors`'u kullanır) · [ ] 1.3 yazı ölçeğinde taşma yok
+  - **Kabul ölçütleri:** [x] bileşenler Riverpod/Supabase import etmiyor (`AsyncValueView` yalnızca `flutter_riverpod`'un `AsyncValue` türünü ve `core/errors`'u kullanır) · [x] 1.3 yazı ölçeğinde taşma yok
   - **Testler:** `test/widget/core/widgets/app_button_test.dart` (`isLoading` iken dokunma callback'i çağırmaz, gösterge görünür), `async_value_view_test.dart` (dört durum + `onRetry`), `empty_state_test.dart`, `error_state_test.dart`, `app_text_field_test.dart` (şifre göster/gizle). Ölçek testi: `MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(1.3)))` altında `tester.takeException()` null.
   - **Referans:** [kod-kaliplari §7](../../kod-kaliplari.md#7-ortak-widgetlar-gülbahar-gc11)
 

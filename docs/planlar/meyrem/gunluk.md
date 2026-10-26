@@ -18,6 +18,18 @@ En yeni girdi en üstte. Biçim:
 - **Sorun / karar:** M1.3 `[ ]` kaldı: adım 3–5 (`consent_screen`, `redirect.dart`, ProfileView geri alma) BT1.5 ve G1.4'ü bekliyor. Karar notu: Commit başlığı bilerek `M1.3 (kısmi):`; `/durum` `M1.3:` aradığı için görevi bitmiş saymasın. Karar notu: Testlerde 360x640 ve 1.3 yazı ölçeğinde kutu ve düğme ekran dışına kaydığı için `ensureVisible` kullanıldı.
 - **Sıradaki:** BT1.5 ve G1.4 birleşince M1.3 adım 3–5.
 
+## 2026-10-26 · M2.2 · chore/m2-ci-veritabani
+- **Yapılan:** `ci.yml`'e `database` işi (CLI 2.122.0, `dorny/paths-filter`; `supabase db start` + `supabase test db`) eklendi; dal M1 dalının üstüne alınıp push edildi.
+- **Testler:** CI `database` işi yeşil (24/24). Bilerek `020-profiles` içindeki bir beklenen değer bozuldu → `database` işi kırmızı ("Failed 1/19 subtests", run 40301007205); geri alındı → yeşil (run 40301405275). `flutter` işi bu dalda kırmızı: `lib/main.dart` içindeki `ColorScheme.fromSeed` tasarım yasağı adımına takılıyor; bu #7 tabanında G1.1 temasının olmamasından, M1/M2 değişikliğiyle ilgisi yok, main'e rebase sonrası kaybolması beklenir.
+- **Sorun / karar:** `supabase db start` bu CLI sürümünde migration'ları uyguladı (devir notundaki çekince gerekmedi). Gamze'den `database` işini zorunlu status check yapması istenecek (dal koruması onun).
+- **Sıradaki:** M1.3.
+
+## 2026-10-25 · M1.1, M1.2 · feature/m1-profiles-rls
+- **Yapılan:** BT1.2 dalının (`feature/bt1-profiles-tablosu`, PR #7) üstüne yazıldı: `supabase/tests/database/` altında `000-setup-tests-hooks.sql` (basejump yardımcıları 0.0.6 gömülü), `001-smoke`, `010-rls-enabled`, `020-profiles` (19 test), test klasörü README'si; `20261025120000_rls_profiles.sql` (grant + `profiles_select_own`, `profiles_update_own`).
+- **Testler:** 2026-10-26, Wi-Fi'de `supabase db reset && supabase test db` → 4 dosya, 24/24 geçti (000: 1, 001: 3, 010: 1, 020: 19); ikinci üst üste çalıştırma da 24/24 (iz bırakmıyor). `supabase start` ilk kez ~4,9 dk sürdü. İlk çalıştırmada iki hata çıktı, ikisi de düzeltildi: (1) `000-setup-tests-hooks.sql` TAP planı üretmediği için pg_prove "No plan found" verdi → dosyanın sonuna `plan(1)` + `has_function('tests','create_supabase_user',…)` bloğu eklendi (plan M1.1 adım 1'deki "tek testlik doğrulama bloğu" da buydu); (2) `020-profiles` `plan(20)` diyordu ama dosyada 19 doğrulama var → plan 19 yapıldı; hiçbir doğrulama silinmedi/zayıflatılmadı, sayım hatası idi.
+- **Sorun / karar:** Karar notu: dbdev yerine yardımcı SQL'i (basejump 0.0.6, MIT) gömdüm; dbdev her çalıştırmada ağ ister. Karar notu: Test klasörü açıklaması `supabase/tests/database/README.md`'de (`supabase/README.md` BT1.1'in dosyası, henüz yok); BT1.1 bitince oraya bağlantı eklenir. Dal PR #7'nin üstünde; #7 birleşince `git rebase --onto origin/main <eski-bt-ucu>` ile main'e taşınacak.
+- **Sıradaki:** PR (#7 birleşmediği için `feature/bt1-profiles-tablosu` tabanına), ardından M2.2.
+
 ## 2026-10-25 · Plan dışı: `baslat.bat` · chore/baslat-bat
 - **Yapılan:** Kökte tek tıkla başlatıcı `baslat.bat`: [1] geliştirme (yerel Supabase + `.env.local.json`, debug), [2] demo (bulut + `.env.demo.json`, `--release`), [3] görünüm galerisi (`lib/main_gorunumler.dart`, Supabase gerekmez). Flutter 3.47.7 değilse en başta durur; Docker, Supabase CLI, ortam dosyası, cihaz ve cihaz izni için ne yapılacağını yazan hata mesajları var. `.gitattributes`'a `*.bat text eol=crlf` eklendi.
 - **Testler:** Gerçek Flutter 3.47.7 ile sürüm kontrolü ve galeri yolu cihaz adımına kadar çalıştı. Cihaz bulundu, `adb reverse`, Supabase başlat/başlamadı, demo dosyası yok/yerel adres ve cihaz izni verilmemiş dalları sahte `flutter`/`adb`/`docker`/`supabase` ile sınandı. Gerçek telefonda ve gerçek yerel Supabase'le henüz denenmedi.

@@ -1,19 +1,9 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-// Projede tanımlı genel AppFailure ve alt türleri olduğunu varsayıyoruz
-abstract class AppFailure {
-  final String message;
-  const AppFailure(this.message);
-}
+import '../../../core/errors/app_failure.dart';
 
-class AuthFailure extends AppFailure {
-  const AuthFailure([super.message = 'Bir kimlik doğrulama hatası oluştu.']);
-}
-
-class NetworkFailure extends AppFailure {
-  const NetworkFailure([super.message = 'İnternet bağlantınızı kontrol edin.']);
-}
-
+/// Supabase Auth hatalarını kullanıcıya gösterilecek güvenli mesajlara çevirir.
+/// Sunucudan gelen e.message kullanıcıya hiçbir zaman gösterilmez.
 AppFailure mapAuthException(AuthException e) {
   if (e is AuthRetryableFetchException) {
     return const NetworkFailure();
