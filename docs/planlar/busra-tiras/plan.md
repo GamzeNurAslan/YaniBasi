@@ -284,7 +284,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset`; `supabase test db` (mevcut testler bozulmadı).
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 
-- [ ] **BT2.2 — Gebelik modeli, repository ve controller**
+- [~] **BT2.2 — Gebelik modeli, repository ve controller**
   - **Dal:** `feature/bt2-gebelik-verisi` · **Bağımlı:** M2.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/domain/pregnancy.dart`: [kod-kaliplari §3](../../kod-kaliplari.md#3-model) örneği **aynen** (`PregnancyStatus`, `fromJson`, `toWriteJson`).
@@ -294,7 +294,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `Future<void> end({required String id, required PregnancyStatus status, required DateTime endedOn})`: `status` yalnızca `completed`/`ended` (aksi `ArgumentError`), `ended_on` = `CalendarDate.format(endedOn)`.
     3. `lib/features/pregnancy/presentation/active_pregnancy_controller.dart`: [kod-kaliplari §5](../../kod-kaliplari.md#5-controller-riverpod-3-kod-üretimi-yok) örneği + `updateDates` ve `end` metotları (sonunda `fetchActive()`).
     4. `test/fakes/fake_pregnancy_repository.dart`: [kod-kaliplari §8](../../kod-kaliplari.md#8-testler) örneği, bütün metotlarla.
-  - **Kabul ölçütleri:** [ ] `user_id` gönderilmiyor · [ ] tarih alanları `CalendarDate` ile
+  - **Kabul ölçütleri:** [x] `user_id` gönderilmiyor · [x] tarih alanları `CalendarDate` ile
   - **Testler:** `test/unit/pregnancy/pregnancy_test.dart` (U5: gidiş-dönüş, `null` tarihler, bilinmeyen `status` → hata); `test/unit/pregnancy/active_pregnancy_controller_test.dart`: oluşturma sonrası veri; çakışmada mesaj "Zaten aktif bir gebelik kaydın var."; `currentUserIdProvider` değişince yeniden yükleme.
   - **Referans:** [ADR-003](../../adr/ADR-003-data-access-and-data-models.md)
 

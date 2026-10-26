@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · BT2.2 · feature/bt2-gebelik-verisi
+- **Yapılan:** `Pregnancy` modeli, `PregnancyRepository` (`fetchActive`, `create`, `updateDates`, `end`), `ActivePregnancyController` ve `FakePregnancyRepository`; ATDD `atdd/BT2.2.md`. Büşra Tıraş'ın yerine Meyrem'in isteğiyle yapıldı.
+- **Testler:** `flutter test` → 201/201 geçti (yeni: `pregnancy_test.dart` 5, `active_pregnancy_controller_test.dart` 9); `flutter analyze` → No issues found; `dart format` temiz. `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: sahte repository planda `test/fakes/` yazıyor ama mevcut klasör `test/fake/`; ona uyuldu. Karar notu: oturum yoksa controller `null` döner (`ProfileController` gibi). Karar notu: testte `ProviderContainer(retry: (_, _) => null)`; Riverpod 3 hatalı sağlayıcıyı varsayılan olarak yeniden denediği için hata testi zaman aşımına düşüyordu. Gerçek `PregnancyRepository` Supabase ister, `end(status: active)` → `ArgumentError` dalı yalnızca kodla doğrulandı.
+- **Sıradaki:** BT2.3 (BY1.1, G2.2 bekliyor)
+
 ## 2026-10-26 · BT2.1 · feature/bt2-pregnancies-tablosu
 - **Yapılan:** `create_pregnancies` migration'ı kod-kaliplari §9'dan aynen (kısıt adları dahil). Büşra Tıraş'ın yerine Meyrem'in isteğiyle yapıldı.
 - **Testler:** `supabase db reset` temiz; `supabase test db` → 24/24 geçti; katalog sorgusu: RLS açık, `anon`/`authenticated` için GRANT yok.
