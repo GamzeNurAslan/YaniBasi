@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · GC1.F1 · chore/gc1-f1-cihaz
+- **Yapılan:** Uygulama gerçek cihazda çalıştırıldı: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Giriş, kayıt, şifre sıfırlama, ana sayfa ve profil ekranları elle gezildi; ekranlar telefonun genişliğinde sığıyor, büyütülmüş yazı boyutunda taşma görülmedi. Profilde "Rızamı geri al" metni cihazda doğrulandı. GC0.1 `[x]`.
+- **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 75/75, `flutter analyze` → sorun yok (GC1.K). Ana sayfa ve profil ekran görüntüleri alındı.
+- **Sorun / karar:** İlk derlemede Android NDK 28.2.13676358 eksikti; Android Studio → SDK Manager → SDK Tools → NDK (Side by side) ile kuruldu, derleme tekrar çalıştı (~6 dk). Emülatör bu makinede hâlâ çalışmıyor; denemeler telefonla yapılıyor. Karar notu: büyük yazı denemesi 1,3 ölçeğine yakın bir telefon ayarıyla elle yapıldı. Cila notu (GC6.1): profilde "Rızamı geri al" düğmesi karttaki diğer metinlerden biraz içeride duruyor.
+- **Sıradaki:** GC2.1–GC2.3 için G2.2 ve BY2.2 birleşmeli; sonra `/durum gulbahar`
+
 ## 2026-10-26 · GC1.K · chore/gc1k-kontrol
 - **Yapılan:** Hafta 1 kontrolü `main` (8f59e10) üzerinde yapıldı: GC1.0 (#13), GC1.1 (#14, #18) ve GC1.2 (#10) birleşmiş, kabul ölçütleri işaretli. Profil ekranındaki "Rızamı geri çek" metni belgeye uygun "Rızamı geri al" yapıldı (`profile_view.dart`, tek satır). `docs/ui/ekran-akislari.md` açık noktası güncellendi. Haftalık özet: GC1.0, GC1.1, GC1.2 ve GC1.K tamam; GC0.1 cihazda `flutter run` bekliyor.
 - **Testler:** `dart format lib test` → değişiklik yok; `flutter analyze` → sorun yok; `flutter test` → 75/75 geçti; `supabase/` değişmedi.

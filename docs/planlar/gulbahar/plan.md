@@ -53,7 +53,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **GC0.1 — Kurulum ve ilk PR**
+- [x] **GC0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/gulbahar-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable** kur (gerekirse FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
@@ -64,7 +64,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Android Studio ile bir emülatör oluştur; gerçek Android telefonunda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)). Bildirim (GC4.2) ve APK (GC7.2) testleri gerçek telefonda yapılacak.
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md §1, §2, §7, §8`, `docs/architecture.md §3`, `docs/content-strategy.md §5`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `GC0.1: Kurulum ve günlük başlangıcı`; push; PR; Büşra Yaşar onaylasın; squash merge.
-  - **Kabul ölçütleri:** [ ] `flutter test` geçiyor · [ ] kanca kurulu · [ ] emülatör veya telefonda `flutter run` çalışıyor · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [x] emülatör veya telefonda `flutter run` çalışıyor · [x] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
@@ -113,7 +113,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/auth/auth_validators_test.dart`; `test/widget/auth/sign_in_view_test.dart` (W2: boş/geçersiz e-posta, kısa şifre, gönderimde buton devre dışı, `errorMessage` görünür), `sign_up_view_test.dart` (uyarı görünür, şifre tekrar uyuşmazlığı), `reset_password_view_test.dart` (iki adım), `test/widget/home/home_view_test.dart` (ad var/yok, bölüm `null` iken gizli).
   - **Referans:** [karar kaydı Q4, Q5](../../open-questions.md), [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **GC1.F1 — Cihazda çalıştırma ve ekran denemesi**
+- [x] **GC1.F1 — Cihazda çalıştırma ve ekran denemesi**
   - **Dal:** `chore/gc1-f1-cihaz` · **Bağımlı:** GC1.K · **Süre:** 2 saat
   - **Amaç:** Emülatör bu makinede çöktüğü için GC0.1 ve GC1.K'nin elle yapılacak kısımları açıkta kaldı.
   - **Adımlar:**
@@ -121,7 +121,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `flutter run` ile uygulamayı aç; giriş, kayıt, şifre sıfırlama, profil ve ana sayfa ekranlarını 360 dp genişlikte ve 1,3 yazı ölçeğinde gez.
     3. Taşan ya da okunmayan yer varsa ekran görüntüsü al ve ayrı görev yaz.
     4. GC0.1 `[x]` yap.
-  - **Kabul ölçütleri:** [ ] `flutter run` cihazda çalışıyor · [ ] ekranlar 360 dp ve 1,3 ölçekte elle denendi
+  - **Kabul ölçütleri:** [x] `flutter run` cihazda çalışıyor · [x] ekranlar 360 dp ve 1,3 ölçekte elle denendi
   - **Testler:** —
 
 - [x] **GC1.K — Hafta 1 kontrolü**
