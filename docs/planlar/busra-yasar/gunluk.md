@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY2.2 · feature/by2-hafta-detay
+- **Yapılan:** `url_launcher` eklendi, manifest `<queries>` https VIEW intent'i eklendi. `weekly_content_source.dart` (`WeeklyContentSource`, `weeklyContentSourceProvider`, `weeklyContentProvider`), `week_detail_view.dart`, `week_detail_screen.dart` ve `/ana-sayfa/hafta/:hafta` rotası yazıldı. ATDD: `atdd/BY2.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
+- **Testler:** `flutter test` → 268/268 geçti (yeni 13: görünüm 5, ekran 6, rota 2); `flutter analyze` → No issues found!; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: Ekran yalnızca `https` bağlantıları açar (AC-S2); `launchUrl` testte değiştirilebilsin diye ekrana isteğe bağlı `openUrl` parametresi eklendi. Karar notu: geçersiz hafta numarası rotada "hazırlanıyor" görünümünü gösterir. Açık: "kaynak bağlantısı tarayıcıda açılıyor" ölçütü cihazda elle denenmeli (Meyrem).
+- **Sıradaki:** BY2.1 (içerik)
+
 ## 2026-10-26 · BY1.2 · feature/by1-icerik-semasi
 - **Yapılan:** `assets/content/weekly_tr.json` (şema v1, 3 kaynak, `weeks: []`), `pubspec.yaml` assets, `weekly_content.dart` (`ContentStatus`, `ContentSource`, `WeekContent`, `WeeklyContentFile`) ve içerik doğrulama testi yazıldı. ATDD: `atdd/BY1.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
 - **Testler:** `flutter test` → 217/217 geçti (yeni 11); `flutter analyze` → No issues found!; `supabase test db` → N/A. Bozulmuş kopya denemesi: hafta 3 (aralık dışı), boş başlık ve olmayan `source_ids` ile içerik testi kırmızı oldu; dosya geri yüklendi, yeşil.

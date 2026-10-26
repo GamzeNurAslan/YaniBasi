@@ -143,7 +143,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–5](../../content-strategy.md#4-gözden-geçirme-süreci)
 
-- [ ] **BY2.2 — Haftalık içerik kaynağı ve hafta detay ekranı**
+- [~] **BY2.2 — Haftalık içerik kaynağı ve hafta detay ekranı**
   - **Dal:** `feature/by2-hafta-detay` · **Bağımlı:** BY1.2, GC1.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `flutter pub add url_launcher`. `android/app/src/main/AndroidManifest.xml` içindeki `<queries>` bloğuna:
@@ -157,7 +157,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `lib/features/content/presentation/week_detail_view.dart`: parametreler `int week`, `WeekContent? content`, `List<ContentSource> sources`, `void Function(Uri) onOpenSource`. İçerik varsa başlık, "Bebeğin", "Sen", "Öneriler" bölümleri, kaynak listesi (dokununca `onOpenSource`), "Son gözden geçirme: 5 Kasım 2026", altında `Disclaimers.contentReview` ve `Disclaimers.general`. İçerik yoksa veya `draft` ise "Bu hafta için içerik hazırlanıyor."
     4. `week_detail_screen.dart` (`ConsumerWidget`): `weeklyContentProvider` + `AsyncValueView`; `onOpenSource` → `launchUrl(uri, mode: LaunchMode.externalApplication)`; açılamazsa SnackBar "Bağlantı açılamadı."
     5. Router: `/ana-sayfa/hafta/:hafta` → `WeekDetailScreen(week: int.parse(...))`; geçersiz sayı → "Bu hafta için içerik hazırlanıyor." (Gamze gözden geçirir).
-  - **Kabul ölçütleri:** [ ] yalnızca `published` hafta gösteriliyor · [ ] kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)
+  - **Kabul ölçütleri:** [x] yalnızca `published` hafta gösteriliyor · [ ] kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)
   - **Testler:** `test/widget/content/week_detail_view_test.dart`: yayımlanmış hafta, taslak hafta, olmayan hafta; kaynak dokunuşu `onOpenSource`'u çağırıyor.
   - **Referans:** [ADR-006 karar 3](../../adr/ADR-006-content-strategy.md#karar)
 
