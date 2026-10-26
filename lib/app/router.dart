@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
-import '../features/auth/presentation/sign_out_button.dart';
 import '../features/auth/presentation/sign_up_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
 import 'app_shell.dart';
 import 'placeholder_screen.dart';
 
@@ -82,10 +82,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/profil',
-                builder: (context, state) => const PlaceholderScreen(
-                  title: 'Profil',
-                  action: SignOutButton(),
-                ),
+                builder: (context, state) => const ProfileScreen(),
               ),
             ],
           ),
