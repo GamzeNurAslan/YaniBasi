@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M1.3 (galeri) · feature/m1-riza-galeri
+- **Yapılan:** Görünüm galerisine (`lib/main_gorunumler.dart`) rıza akışı eklendi: giriş/kayıt → `ConsentView` (kutu işaretsiz, işaretlenmeden "Onayla" kapalı) → ana sayfa. Profil'de "Rızamı geri al" → onay diyaloğu → onaylanınca rıza ekranı; "Çıkış yap" giriş ekranına döner. Rıza durumu yalnızca bellekte (sentetik, kalıcı değil): aynı oturumda çıkış yapıp tekrar giren demo hesap rıza ekranını görmez, yeni kayıt görür. Onay diyaloğu `ProfileScreen`'den `withdraw_consent_dialog.dart`'a taşındı; galeri ve ekran aynı diyaloğu kullanıyor. `ProfileView`, `redirect.dart`, router ve controller'lara dokunulmadı; paket eklenmedi.
+- **Testler:** `dart format` → değişiklik yok; `flutter analyze` → No issues found; `flutter test` → 192/192 geçti (`gorunum_galerisi_test.dart`: 3 → 8 test; rıza adımı, kapalı "Onayla", kayıt sonrası rıza, rıza ekranında çıkış, geri almada vazgeç/onayla, çıkış sonrası rızanın bellekte kalması). `profile_screen_test.dart` diyalog testleri değişmeden geçiyor.
+- **Sorun / karar:** Karar notu: Galeri bu akışı sunum için gösterir; gerçek yönlendirme main'deki M1.3 ile çalışır.
+- **Sıradaki:** M2.1 (BT2.1 bekliyor)
+
 ## 2026-10-26 · M1.K · chore/m1k-kontrol
 - **Yapılan:** M1.1–M1.4 `main` üzerinde denendi. M1.4 (#33) birleşmişti, planda `[x]` yapıldı. M1.3'ün "DB'de rıza damgası" ölçütü yerel Supabase'de REST ile denendi: demo hesapla `PATCH profiles` → `consent_version = '2026-10-v1'`, `health_data_consent_at` dolu; deneme hesabı silindi. Docker Desktop kapalıydı, açıldı (container/imaj silinmedi).
 - **Testler:** `supabase db reset && supabase test db` → 24/24 geçti; `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 187/187 geçti.

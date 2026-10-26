@@ -9,6 +9,7 @@ import '../../auth/presentation/sign_out_button.dart';
 import '../domain/profile.dart';
 import 'profile_controller.dart';
 import 'profile_view.dart';
+import 'withdraw_consent_dialog.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -48,27 +49,8 @@ class ProfileScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmWithdraw(BuildContext context, WidgetRef ref) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Rızanı geri almak istiyor musun?'),
-        content: const Text(
-          'Rızanı geri alırsan uygulamayı kullanmaya devam etmek için '
-          'yeniden onay vermen gerekir.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Vazgeç'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Rızamı geri al'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !context.mounted) return;
+    final confirmed = await confirmWithdrawConsent(context);
+    if (!confirmed || !context.mounted) return;
     try {
       await ref.read(profileControllerProvider.notifier).withdrawConsent();
     } catch (e) {
