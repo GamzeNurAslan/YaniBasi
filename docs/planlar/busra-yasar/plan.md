@@ -193,7 +193,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Emülatörde veya telefonda bir yayımlı haftanın detay ekranını aç (`/ana-sayfa/hafta/12`), kaynağa dokun, tarayıcının açıldığını gör; ağ kapalıyken "Bağlantı açılamadı." mesajını gör. Sonucu günlüğe yaz.
   - **Kabul ölçütleri:** [ ] bağlantı tarayıcıda açılıyor · [ ] açılamayınca SnackBar görünüyor
 
-- [~] **BY2.K — Hafta 2 kontrolü**
+- [x] **BY2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/by2k-kontrol` · **Bağımlı:** BY2.1, BY2.2, BY2.3 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 2 için. Ek: ana sayfadaki hafta ile hafta detay ekranındaki hafta aynı mı (GC2.3 birleştiyse).
   - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
