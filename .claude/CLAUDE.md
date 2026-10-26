@@ -19,6 +19,10 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 ## Kurallar (pazarlıksız)
 
 1. **`main` dalına doğrudan push YOK**, merge YOK, force push YOK. Her iş planda yazan dalda yapılır ve PR ile birleşir. Kendi dalında yalnızca `git push --force-with-lease` kullanılabilir.
+   - **PR'ı sahibi birleştirir, kimse kimseyi beklemez.** Push'tan hemen sonra PR açılır ve CI yeşil olunca PR sahibi kendisi squash ile birleştirir (`gh pr merge --squash --delete-branch`). Gözden geçirici onayı beklenmez.
+   - **Çakışma varsa birleştirme:** önce `git fetch && git merge origin/main`, çakışmayı çöz, `/verify` çalıştır, push et. Çakışma yoksa doğrudan birleştir. CI kırmızıysa düzelt, birleştirme.
+   - Birleştirmeden sonra: `git switch main && git pull`; planda görevi `[x]` yap (sonraki küçük PR'da).
+   - `/red-team` isteğe bağlıdır; riskli işlerde (RLS, auth, sağlık verisi) birleştirmeden önce kendin çalıştır. Gözden geçirici sonradan bulgu açarsa düzeltmesi yeni PR ile yapılır.
 2. Her görevden önce: `git switch main && git pull && git switch -c <plandaki dal>`.
 3. Push'tan önce: `dart format lib test`, `flutter analyze`, `flutter test`. `supabase/` değiştiyse ek olarak `supabase db reset && supabase test db`.
 4. Commit ve PR başlığı `<ID>: <özet>` biçimindedir (örn. `BT1.3: Auth repository ve controller`). Birleştirme squash ile yapılır; `/durum` biten işi bu başlıktan anlar.
@@ -29,6 +33,7 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 9. Uygulanmış (main'e birleşmiş) migration dosyası değiştirilmez; düzeltme yeni migration ile yapılır. Tablo migration'ı (`*_create_*`) Büşra Tıraş'ın, RLS migration'ı (`*_rls_*`) Meyrem'indir.
 10. Paket yalnızca planda o paketi ekleyen görevde eklenir (`flutter pub add …`).
 11. Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle. `ANA-PLAN.md` kilometre taşlarını yalnızca Gamze işaretler.
+    - **İstisna — Meyrem (proje yöneticisi):** Meyrem'in bütün dosyalara, planlara, günlüklere ve `ANA-PLAN.md` kilometre taşlarına erişimi ve düzenleme yetkisi vardır; onun adına çalışan Claude Code da bu dosyaları düzenleyebilir. Bu, kural 1 (main'e doğrudan push yok, PR ile birleşir) ve kural 5'i (secret yok) kaldırmaz.
 12. **Tasarım:** renkler yalnızca `AppColors` / `colorScheme` rollerinden ([docs/ui/tasarim-kurallari.md](../docs/ui/tasarim-kurallari.md)). Mor/eflatun/lavanta/indigo tonlar (`AppColors.rose` dışında), `ColorScheme.fromSeed`, degrade, cam/bulanıklık/parlama efekti, yapay zekâ çağrıştıran ikonlar (`Icons.auto_awesome`, `smart_toy`, `psychology`) ve "AI / yapay zekâ / akıllı öneri" ifadeleri **yasak**. Sağlık değerleri renklendirilmez.
 13. Belgede olmayan bir karar gerekiyorsa ADR'lerle tutarlı seçeneği seç ve günlüğe "Karar notu" olarak yaz. Kararı sessizce değiştirme.
 

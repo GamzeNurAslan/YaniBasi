@@ -1,3 +1,12 @@
+## 2026-10-26 · G2.1 · feature/g2-gebelik-hesabi
+
+- **Yapılan:** `gestational_age.dart` ve 13 birim test; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı. G1.4 de aynı şekilde yapıldı (#27).
+- **Testler:** `flutter test` → 179/179 geçti; analyze temiz.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** G1.K, G2.2 (BT2.2 bekliyor)
+
+---
+
 ## 2026-10-19 · G0.1 · chore/gamze-baslangic
 
 - **Yapılan:** Repo güncellendi. Flutter bağımlılıkları yüklendi. Pre-push kancası kontrol edildi.
@@ -46,3 +55,31 @@
 - **PR:** `G1.1: Uygulama iskeleti` başlığıyla `feature/g1-iskelet` dalından PR açıldı. Birincil gözden geçirici ANA-PLAN §8'e göre Büşra Tıraş.
 - **Eksik:** Yapılandırılmış ve yapılandırılmamış `flutter run` akışı emülatör/cihaz üzerinde ayrıca kontrol edilecek.
 - **Sıradaki:** G1.2
+
+---
+
+## 2026-10-26 · G1.2 · chore/g1-uygulama-kimligi
+
+- **Yapılan:** Android namespace ve applicationId `com.yanibasi.app` olarak güncellendi. `MainActivity` yeni package konumuna taşındı. iOS bundle identifier ve uygulama adı güncellendi. `pubspec.yaml` açıklaması düzenlendi.
+- **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti. Release APK başarıyla oluşturuldu, emülatöre kuruldu ve açıldı. Uygulama adı `Yanıbaşı` olarak doğrulandı.
+- **Eksik:** Fiziksel Redmi 13 Pro bilgisayarda görünmediği için gerçek cihaz testi yapılamadı.
+- **Sıradaki:** G1.3 — Test yardımcıları ve kalıp doğrulama.
+
+---
+
+## 2026-10-26 · G1.3 · test/g1-test-yardimcilari
+
+- **Yapılan:** `pumpApp` ve `pumpRouterApp` test yardımcıları eklendi. `app_smoke_test.dart` bu yardımcıları kullanacak şekilde güncellendi. Riverpod 3.4 kalıplarını doğrulayan dört test eklendi.
+- **Testler:** `dart format` başarılı. `flutter analyze` → No issues found. `flutter test` → 75/75 geçti. `riverpod_patterns_test.dart` → 4/4 geçti.
+- **Sorun / karar:** `Override` türü için `flutter_riverpod/misc.dart` importu kullanıldı. Kod kalıpları Riverpod 3.4 ile doğrulandı.
+- **Sıradaki:** G1.4 — Auth yönlendirmesi.
+
+---
+
+## 2026-10-26 · G1.4 · feature/g1-yonlendirme
+
+- **Yapılan:** Giriş, kayıt, şifre sıfırlama ve profil çıkış akışları router’a bağlandı.
+- **Testler:** `flutter analyze` → sorun yok. `flutter test` → 125/125 geçti.
+- **Manuel test:** Android emülatörü API 37 üzerinde giriş, çıkış, geri tuşu, şifre sıfırlama ve uygulama yeniden açılışında oturum korunması başarıyla test edildi.
+- **Durum:** G1.4 kabul ölçütlerinin tamamı karşılandı.
+- **Sıradaki:** G1.K — Hafta 1 kontrolü (`chore/g1k-kontrol`): `main` üzerinde G1.1–G1.4 kabul ölçütlerini yeniden kontrol etmek, `flutter analyze` ve `flutter test` çalıştırmak, yerel Supabase testlerini yapmak, hafta 1 demosunu baştan sona denemek ve ANA-PLAN Hafta 0–1 kilometre taşlarını işaretlemek.

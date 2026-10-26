@@ -12,6 +12,30 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · GC1.F1 · chore/gc1-f1-cihaz
+- **Yapılan:** Uygulama gerçek cihazda çalıştırıldı: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Giriş, kayıt, şifre sıfırlama, ana sayfa ve profil ekranları elle gezildi; ekranlar telefonun genişliğinde sığıyor, büyütülmüş yazı boyutunda taşma görülmedi. Profilde "Rızamı geri al" metni cihazda doğrulandı. GC0.1 `[x]`.
+- **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 75/75, `flutter analyze` → sorun yok (GC1.K). Ana sayfa ve profil ekran görüntüleri alındı.
+- **Sorun / karar:** İlk derlemede Android NDK 28.2.13676358 eksikti; Android Studio → SDK Manager → SDK Tools → NDK (Side by side) ile kuruldu, derleme tekrar çalıştı (~6 dk). Emülatör bu makinede hâlâ çalışmıyor; denemeler telefonla yapılıyor. Karar notu: büyük yazı denemesi 1,3 ölçeğine yakın bir telefon ayarıyla elle yapıldı. Cila notu (GC6.1): profilde "Rızamı geri al" düğmesi karttaki diğer metinlerden biraz içeride duruyor.
+- **Sıradaki:** GC2.1–GC2.3 için G2.2 ve BY2.2 birleşmeli; sonra `/durum gulbahar`
+
+## 2026-10-26 · GC1.K · chore/gc1k-kontrol
+- **Yapılan:** Hafta 1 kontrolü `main` (8f59e10) üzerinde yapıldı: GC1.0 (#13), GC1.1 (#14, #18) ve GC1.2 (#10) birleşmiş, kabul ölçütleri işaretli. Profil ekranındaki "Rızamı geri çek" metni belgeye uygun "Rızamı geri al" yapıldı (`profile_view.dart`, tek satır). `docs/ui/ekran-akislari.md` açık noktası güncellendi. Haftalık özet: GC1.0, GC1.1, GC1.2 ve GC1.K tamam; GC0.1 cihazda `flutter run` bekliyor.
+- **Testler:** `dart format lib test` → değişiklik yok; `flutter analyze` → sorun yok; `flutter test` → 75/75 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Emülatör bu makinede çökmeye devam ediyor (WHPX açık); kontrolün elle ekran denemesi ve GC0.1'in `flutter run` ölçütü yapılamadı, `GC1.F1` olarak plana yazıldı. Karar notu: PR'lar ekip kararıyla (Meyrem'in değiştirdiği kural) sahipleri tarafından birleştiriliyor; ANA-PLAN §8 bu kurala göre güncellenmeli.
+- **Sıradaki:** GC1.F1 (Android telefon bulununca); GC2.1–GC2.3 için G2.2 ve BY2.2 birleşmeli
+
+## 2026-10-26 · GC1.1 · feature/gc1-bilesenler
+- **Yapılan:** `lib/core/widgets/async_value_view.dart` eklendi (yükleniyor, hata + "Tekrar dene", boş, veri; yeniden yüklemede eski veri görünmeye devam eder; yalnızca `AsyncValue` türü ve `core/errors` kullanılır). Testler: `async_value_view_test.dart`, `empty_state_test.dart` ve `error_state_test.dart` (eski `states_test.dart` ikiye ayrıldı), `text_scale_test.dart` (8 bileşen, 1,3 yazı ölçeği, taşma yok). Tema ve diğer 7 bileşen G1.1'den hazırdı, değişmedi. GC1.0 (#13) ve GC1.1 (#14) `main`'e birleşti; plan maddeleri `[x]` yapıldı.
+- **Testler:** `flutter test` → 75/75 geçti; `flutter analyze` → sorun yok; `dart format` değişiklik bırakmadı; `supabase/` değişmedi.
+- **Sorun / karar:** Riverpod 3.4'te `AsyncValue.hasValue` yok; önceki veri `value.value` ile okunuyor. `copyWithPrevious` dışarıdan kullanılamadığı için yeniden yükleme testi gerçek bir `FutureProvider` ve `ref.invalidate` ile yazıldı. Karar notu: boş durumun varsayılan metni "Henüz kayıt yok." Ortam notu: emülatör bu makinede çökmeye devam ediyor (WHPX açık, Pixel 8 API 35); cihaz denemesi için Android telefon gerekecek, widget testleri bileşen davranışını kapsıyor. Birleştirme: ekip kararıyla (Meyrem'in değiştirdiği kural) PR sahibi kendi PR'ını birleştirdi; ANA-PLAN §8 bu kurala göre güncellenmeli (Gülbahar'ın PR'ını Büşra Yaşar incelerdi).
+- **Sıradaki:** GC1.2 `[~]` kaldı (birleşme doğrulanınca `[x]`), sonra GC1.K; GC2.x için G2.2 ve BY2.2 beklenir
+
+## 2026-10-25 · GC1.0 · docs/gc1-ekran-akislari
+- **Yapılan:** `docs/ui/ekran-akislari.md` yazıldı: 24 rotanın hepsini içeren gezinme haritası ve "hangi ekrandan nereye" tablosu; ortak metin kılavuzu (sen dili, düğme adları, onay diyalogları, hata biçimi, sabit sağlık notları, tarih/sayı biçimleri); 22 satırlık ekran envanteri (rota, amaç, görünüm dosyası, yazan/bağlayan, görev kimliği, paket); her ekran için yükleniyor/boş/hata/veri metinleri; ekran bazında `AppColors` adlarıyla renkler; ana sayfa, ölçüm listesi ve randevu detayı için ASCII tel çerçeve.
+- **Testler:** Yok (belge görevi). Betikle denetlendi: 24 rota hem ağaçta hem envanterde, belgedeki bağlantılar kırık değil, yasaklı renk/ifade/emoji yok. `lib/`, `test/`, `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: planlarda olmayan metinler belgede † ile işaretlendi (ör. onay diyalog gövdeleri, ek boş durumlar); ilgili görünümü yazan kişi bunları kullanır, değiştirmek isterse önce bu belge güncellenir. Karar notu: profil ekranında kodda "Rızamı geri çek", M1.3 planında "Rızamı geri al" yazıyor; belge "Rızamı geri al"ı esas aldı, kod GC1.K'de düzeltilecek. Ortam notu: `/durum` bu çalışmada git deposu olmayan bir zip üzerinde çalıştı; `git fetch`, `origin/main` bağımlılık denetimi (GC0.1) ve dal/push adımları yapılamadı, dal ve push elle yapılmalı. GC0.1'in `main`'e birleştiği doğrulanmadı.
+- **Sıradaki:** GC1.1 (G1.1 `[x]`; GC1.1 dalı `feature/gc1-bilesenler`), sonra GC1.2'nin `[x]`'e dönmesi ve GC1.K
+
 ## 2026-10-20 · GC1.2 · feature/gc1-gorunumler
 - **Yapılan:** Büşra Tıraş, sunum öncesi ekran gösterebilmek için Gülbahar'ın GC1.2 işini G1.1'den önce yaptı: doğrulayıcılar, giriş/kayıt/şifre sıfırlama/profil/ana sayfa görünümleri, [atdd/GC1.2.md](atdd/GC1.2.md). Gereken GC1.1 parçaları (tema, AppButton, AppTextField, AppCard, InfoBanner, EmptyState, ErrorState, SectionHeader) plandaki yollarda geçici yazıldı. Sunum için `lib/main_gorunumler.dart` + `lib/showcase/` (Supabase gerektirmez).
 - **Testler:** `flutter test` → 42/42 geçti; `flutter analyze` → sorun yok; `supabase/` değişmedi.

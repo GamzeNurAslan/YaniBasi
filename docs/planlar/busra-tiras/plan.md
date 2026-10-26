@@ -56,7 +56,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **BT0.1 — Kurulum ve ilk PR**
+- [x] **BT0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/busra-tiras-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
   - **Amaç:** Herkesle aynı araçlarla çalışmak; Supabase'i yerelde çalıştırabilecek ortamı kurmak.
   - **Adımlar:**
@@ -78,7 +78,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim): Auth ve profil
 
-- [~] **BT1.1 — Yerel Supabase**
+- [x] **BT1.1 — Yerel Supabase**
   - **Dal:** `feature/bt1-supabase-yerel` · **Bağımlı:** BT0.1 · **Süre:** 4 saat
   - **Amaç:** Herkesin aynı yerel veritabanıyla geliştirmesi; e-posta doğrulaması kapalı, şifre sıfırlama kodla (Q4).
   - **Adımlar:**
@@ -108,7 +108,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset` hatasız; `flutter test`.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)
 
-- [~] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
+- [x] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
   - **Dal:** `feature/bt1-profiles-tablosu` · **Bağımlı:** BT1.1, G0.4 · **Süre:** 4 saat
   - **Amaç:** İlk tabloyu, kayıt anında profil oluşturan trigger'ı ve eski şemanın temizliğini migration olarak yazmak.
   - **Adımlar:**
@@ -163,13 +163,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `supabase db reset` → hatasız. Studio → SQL: `insert into auth.users …` yerine Studio → Authentication → "Add user" ile bir deneme kullanıcısı ekle → `select * from public.profiles` bir satır döner. Deneme kullanıcısını sil → profil de silinir (cascade).
     5. PR'da Meyrem'i etiketle: M1.2 bu PR birleşince başlayacak.
   - **Kabul ölçütleri:**
-    - [~] `supabase db reset` hatasız
-    - [~] Kullanıcı eklenince profil oluşuyor; silinince profil siliniyor
-    - [~] `profiles` için `anon` ve `authenticated` yetkisi yok (Studio SQL: `select grantee, privilege_type from information_schema.role_table_grants where table_name = 'profiles';` → `anon`/`authenticated` satırı yok)
+    - [x] `supabase db reset` hatasız
+    - [x] Kullanıcı eklenince profil oluşuyor; silinince profil siliniyor
+    - [x] `profiles` için `anon` ve `authenticated` yetkisi yok (Studio SQL: `select grantee, privilege_type from information_schema.role_table_grants where table_name = 'profiles';` → `anon`/`authenticated` satırı yok)
   - **Testler:** pgTAP testlerini Meyrem M1.2'de yazar; sen `supabase test db`'nin (M1.1 birleştiyse) geçtiğini kontrol et.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.3](../../security-and-privacy.md#33-fonksiyonlar-ve-görünümler)
 
-- [~] **BT1.3 — Auth repository ve controller**
+- [x] **BT1.3 — Auth repository ve controller**
   - **Dal:** `feature/bt1-auth` · **Bağımlı:** G1.1 · **Süre:** 1 gün
   - **Amaç:** Kayıt, giriş, çıkış ve kodla şifre sıfırlama işlemlerini test edilebilir bir katmanda toplamak.
   - **Adımlar:**
@@ -200,15 +200,15 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `lib/features/auth/presentation/password_reset_controller.dart`: `enum PasswordResetStep { enterEmail, enterCode, done }`; `class PasswordResetState { final PasswordResetStep step; final String email; final bool isSubmitting; final String? errorMessage; final String? infoMessage; }`; `class PasswordResetController extends Notifier<PasswordResetState>` metotları: `sendCode(String email)` → başarıda `enterCode` + bilgi "E-posta adresin kayıtlıysa 6 haneli bir kod gönderdik."; `confirm({required String code, required String newPassword})` → `verifyPasswordResetCode` sonra `updatePassword`, başarıda `done`; `resendCode()`; `reset()`. Hatalarda `errorMessage = userMessageOf(e)`.
     5. `test/fakes/fake_auth_repository.dart`: `class FakeAuthRepository implements AuthRepository` — çağrı sayaçları (`signInCalls`), `Object? errorToThrow`, son girilen değerler.
   - **Kabul ölçütleri:**
-    - [x] Repository dışında `supabase_flutter` import'u yok (`lib/features/auth/presentation/` içinde Supabase kullanılmıyor)
-    - [x] Kullanıcıya giden hiçbir mesaj `e.message` veya `toString()` değil
+    - [ ] Repository dışında `supabase_flutter` import'u yok (`lib/features/auth/presentation/` içinde Supabase kullanılmıyor)
+    - [ ] Kullanıcıya giden hiçbir mesaj `e.message` veya `toString()` değil
   - **Testler:**
     - `test/unit/auth/auth_error_mapper_test.dart`: listedeki her kod + bilinmeyen kod + `AuthRetryableFetchException` (`AuthException('x', code: 'invalid_credentials')` biçiminde oluşturulur).
     - `test/unit/auth/auth_controller_test.dart` (W2 mantığı): `ProviderContainer(overrides: [authRepositoryProvider.overrideWithValue(fake)])`; başarı → `AsyncData`; hata → `AsyncError` ve `AuthFailure`; yükleniyorken ikinci `signIn` çağrısı fake'e ulaşmıyor.
     - `test/unit/auth/password_reset_controller_test.dart`: adımlar `enterEmail → enterCode → done`; hatalı kodda `enterCode`'da kalır ve mesaj gösterir; `updatePassword` yalnızca kod doğrulanınca çağrılır.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §4–6](../../kod-kaliplari.md#4-repository)
 
-- [ ] **BT1.4 — Auth ekranlarını bağlama**
+- [x] **BT1.4 — Auth ekranlarını bağlama**
   - **Dal:** `feature/bt1-auth-ekranlari` · **Bağımlı:** BT1.3, GC1.2 · **Süre:** 1 gün
   - **Amaç:** Gülbahar'ın görünümlerini controller'lara bağlayıp çalışan giriş, kayıt ve şifre sıfırlama ekranları elde etmek.
   - **Adımlar:**
@@ -225,7 +225,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
   - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **BT1.5 — Profil verisi ve ekranı**
+- [x] **BT1.5 — Profil verisi ve ekranı**
   - **Dal:** `feature/bt1-profil` · **Bağımlı:** BT1.2, M1.2, GC1.2, BT1.4 · **Süre:** 1 gün
   - **Amaç:** Profilin okunması, adın düzenlenmesi ve rıza kaydının yazılabilmesi.
   - **Adımlar:**

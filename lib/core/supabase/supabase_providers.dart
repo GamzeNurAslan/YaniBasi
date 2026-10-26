@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+enum SessionStatus { loading, signedOut, signedIn }
+
 final supabaseClientProvider = Provider<SupabaseClient>((ref) {
   return Supabase.instance.client;
 });
@@ -14,4 +16,16 @@ final currentUserIdProvider = Provider<String?>((ref) {
 
   return session?.user.id ??
       ref.watch(supabaseClientProvider).auth.currentUser?.id;
+});
+
+final sessionStatusProvider = Provider<SessionStatus>((ref) {
+  final auth = ref.watch(authStateProvider);
+
+  if (auth.isLoading && !auth.hasValue) {
+    return SessionStatus.loading;
+  }
+
+  return ref.watch(currentUserIdProvider) == null
+      ? SessionStatus.signedOut
+      : SessionStatus.signedIn;
 });

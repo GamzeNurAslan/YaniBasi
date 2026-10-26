@@ -1,0 +1,1 @@
+   -- Sentetik demo verisi BT7.2'de eklenecek. Gerçek kişi verisi YOK.

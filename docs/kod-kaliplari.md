@@ -4,7 +4,7 @@
 - **Kime:** Ekibin beş üyesi ve onların kullandığı AI asistanları (Claude Code, Sonnet vb.)
 - **Kural:** Yeni bir dosya yazmadan önce bu belgedeki kalıba bakın. Kalıp dışına çıkmanız gerekirse PR açıklamasında nedenini yazın.
 
-> Dart parçaları Riverpod 3.4, go_router 18 ve supabase_flutter 2.18 API'lerine göre yazıldı. İlk gerçek uygulama Gamze'nin **G1.3** görevinde derleyiciyle doğrulanacak; bir parça derlenmezse önce bu belge düzeltilir.
+> Dart parçaları Riverpod 3.4, go_router 18 ve supabase_flutter 2.18 API'lerine göre yazıldı. İlk gerçek uygulama Gamze'nin **G1.3** görevinde derleyiciyle doğrulandı (2026-10-26); Riverpod 3.4 ve go_router 18 kalıpları derlendi.
 
 ---
 

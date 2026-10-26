@@ -53,7 +53,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **GC0.1 — Kurulum ve ilk PR**
+- [x] **GC0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/gulbahar-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable** kur (gerekirse FVM: `fvm install 3.47.7 && fvm use 3.47.7`). `flutter --version` → 3.47.7.
@@ -64,13 +64,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Android Studio ile bir emülatör oluştur; gerçek Android telefonunda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)). Bildirim (GC4.2) ve APK (GC7.2) testleri gerçek telefonda yapılacak.
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md §1, §2, §7, §8`, `docs/architecture.md §3`, `docs/content-strategy.md §5`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `GC0.1: Kurulum ve günlük başlangıcı`; push; PR; Büşra Yaşar onaylasın; squash merge.
-  - **Kabul ölçütleri:** [ ] `flutter test` geçiyor · [ ] kanca kurulu · [ ] emülatör veya telefonda `flutter run` çalışıyor · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [x] emülatör veya telefonda `flutter run` çalışıyor · [x] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
 ## Hafta 1 (19–25 Ekim)
 
-- [ ] **GC1.0 — Ekran akışları**
+- [x] **GC1.0 — Ekran akışları**
   - **Dal:** `docs/gc1-ekran-akislari` · **Bağımlı:** GC0.1 · **Süre:** 1 gün
   - **Amaç:** Herkesin aynı ekranları, aynı metinleri ve aynı durumları hedeflemesi.
   - **Adımlar:** `docs/ui/ekran-akislari.md`:
@@ -79,11 +79,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Ortak metin kılavuzu: "sen" dili, buton adları ("Kaydet", "Vazgeç", "Sil", "Tekrar dene"), onay diyalogları, hata mesajı biçimi.
     4. Her ekran için zemin ve vurgu renklerini [tasarım kuralları](../../ui/tasarim-kurallari.md) §1'deki sabit adlarıyla yaz.
     5. Basit tel çerçeveler (ASCII veya Figma/Excalidraw ekran görüntüsü `docs/ui/` altına PNG) — ana sayfa, ölçüm listesi, randevu detayı için.
-  - **Kabul ölçütleri:** [ ] bütün MVP rotaları belgede · [ ] her ekranın dört durum metni yazılı
+  - **Kabul ölçütleri:** [x] bütün MVP rotaları belgede · [x] her ekranın dört durum metni yazılı
   - **Testler:** —
   - **Referans:** [mvp-scope](../../mvp-scope.md), [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 
-- [ ] **GC1.1 — Tema ve ortak bileşenler**
+- [x] **GC1.1 — Tema ve ortak bileşenler**
   - **Dal:** `feature/gc1-bilesenler` · **Bağımlı:** G1.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/app/theme.dart` (`AppColors` ve açık `ColorScheme` G1.1'den; [tasarım kuralları](../../ui/tasarim-kurallari.md) §3'e göre): `textTheme` (başlık/gövde boyutları, `FontWeight`), `cardTheme` (elevation 0, köşe 20), `inputDecorationTheme` (dolu, yuvarlak kenar), `filledButtonTheme` (min yükseklik 48), `navigationBarTheme` (`paper` zemin, `seafoam` gösterge), `chipTheme`, `dialogTheme`, `snackBarTheme` (`ink` zemin, `cream` metin). **Palet dışına çıkma:** yeni renk gerekiyorsa önce `docs/ui/tasarim-kurallari.md` dosyasını güncelleyen bir PR aç.
@@ -96,11 +96,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `error_state.dart`: `ErrorState({required String message, VoidCallback? onRetry})` ("Tekrar dene").
        - `section_header.dart`: `SectionHeader({required String title, String? actionLabel, VoidCallback? onAction})`.
        - `info_banner.dart`: `InfoBanner({required String text, InfoBannerTone tone = InfoBannerTone.info})` (uyarı ve sorumluluk notları için; `warning` tonu sarı, kırmızı **yok**).
-  - **Kabul ölçütleri:** [ ] bileşenler Riverpod/Supabase import etmiyor (`AsyncValueView` yalnızca `flutter_riverpod`'un `AsyncValue` türünü ve `core/errors`'u kullanır) · [ ] 1.3 yazı ölçeğinde taşma yok
+  - **Kabul ölçütleri:** [x] bileşenler Riverpod/Supabase import etmiyor (`AsyncValueView` yalnızca `flutter_riverpod`'un `AsyncValue` türünü ve `core/errors`'u kullanır) · [x] 1.3 yazı ölçeğinde taşma yok
   - **Testler:** `test/widget/core/widgets/app_button_test.dart` (`isLoading` iken dokunma callback'i çağırmaz, gösterge görünür), `async_value_view_test.dart` (dört durum + `onRetry`), `empty_state_test.dart`, `error_state_test.dart`, `app_text_field_test.dart` (şifre göster/gizle). Ölçek testi: `MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(1.3)))` altında `tester.takeException()` null.
   - **Referans:** [kod-kaliplari §7](../../kod-kaliplari.md#7-ortak-widgetlar-gülbahar-gc11)
 
-- [~] **GC1.2 — Auth, profil ve ana sayfa görünümleri**
+- [x] **GC1.2 — Auth, profil ve ana sayfa görünümleri**
   - **Dal:** `feature/gc1-gorunumler` · **Bağımlı:** GC1.1 · **Süre:** 2 gün
   - **Adımlar:**
     1. `lib/features/auth/domain/auth_validators.dart`: `emailError(String?)` ("E-posta adresini yaz." / "Geçerli bir e-posta adresi gir."; basit `^[^@\s]+@[^@\s]+\.[^@\s]+$`), `passwordError(String?)` (en az 8 karakter: "Şifre en az 8 karakter olmalı."), `passwordConfirmError(String? password, String? confirm)` ("Şifreler aynı değil."), `displayNameError(String?)` (boş: "Adını yaz."; 50'den uzun: "Ad en fazla 50 karakter olabilir."; `trim` sonrası).
@@ -113,13 +113,24 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/auth/auth_validators_test.dart`; `test/widget/auth/sign_in_view_test.dart` (W2: boş/geçersiz e-posta, kısa şifre, gönderimde buton devre dışı, `errorMessage` görünür), `sign_up_view_test.dart` (uyarı görünür, şifre tekrar uyuşmazlığı), `reset_password_view_test.dart` (iki adım), `test/widget/home/home_view_test.dart` (ad var/yok, bölüm `null` iken gizli).
   - **Referans:** [karar kaydı Q4, Q5](../../open-questions.md), [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **GC1.K — Hafta 1 kontrolü**
+- [x] **GC1.F1 — Cihazda çalıştırma ve ekran denemesi**
+  - **Dal:** `chore/gc1-f1-cihaz` · **Bağımlı:** GC1.K · **Süre:** 2 saat
+  - **Amaç:** Emülatör bu makinede çöktüğü için GC0.1 ve GC1.K'nin elle yapılacak kısımları açıkta kaldı.
+  - **Adımlar:**
+    1. Android telefonda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)) ya da çalışan bir emülatör bul; `flutter devices` listesinde görünmeli.
+    2. `flutter run` ile uygulamayı aç; giriş, kayıt, şifre sıfırlama, profil ve ana sayfa ekranlarını 360 dp genişlikte ve 1,3 yazı ölçeğinde gez.
+    3. Taşan ya da okunmayan yer varsa ekran görüntüsü al ve ayrı görev yaz.
+    4. GC0.1 `[x]` yap.
+  - **Kabul ölçütleri:** [x] `flutter run` cihazda çalışıyor · [x] ekranlar 360 dp ve 1,3 ölçekte elle denendi
+  - **Testler:** —
+
+- [x] **GC1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/gc1k-kontrol` · **Bağımlı:** GC1.0, GC1.1, GC1.2 · **Süre:** 1 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/gc1k-kontrol`.
     2. GC1.0–GC1.2 kabul ölçütlerini `main` üzerinde dene; emülatörde giriş, kayıt, şifre sıfırlama ekranlarını küçük ekranda (360 dp) ve 1.3 yazı ölçeğinde aç.
     3. `flutter analyze && flutter test`; eksikler için `GC1.F1 — …`; günlüğe haftalık özet.
-  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 1 maddeleri `[x]` veya F görevi
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 

@@ -10,7 +10,37 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M1.4 · docs/m1-guvenlik-testi-sonuclari
+- **Yapılan:** Yerel Supabase'de iki demo hesapla 9 deneme (anon, çapraz select/PATCH/DELETE/INSERT); sonuçlar `docs/guvenlik/test-sonuclari.md`. Docker Desktop yeniden başlatıldı (imaj/container silinmedi).
+- **Testler:** `supabase test db` → 24/24 geçti; tüm denemeler beklenen sonucu verdi.
+- **Sorun / karar:** Arayüzden (emülatör) kontrol yapılmadı. Plandaki dal adı `docs/m1-guvenlik-testi` eski bir worktree tarafından tutulduğu için `docs/m1-guvenlik-testi-sonuclari` kullanıldı.
+- **Sıradaki:** M1.K (M1.1–M1.4 bitti), M2.1 (BT2.1 bekliyor)
+
+## 2026-10-26 · M1.3 · feature/m1-riza
+- **Yapılan:** Adım 3–5: `ConsentScreen` (recordConsent, çıkış), `redirectFor`'a `ConsentGate consent` ve kural 4, `router.dart`'ta `consentGateProvider` + refresh, ProfileScreen'de "Rızamı geri al" onay diyaloğu ve `withdrawConsent`. Bağımlılıklar Meyrem'in isteğiyle onun adına yapıldı: BT1.4 (#25), BT1.5 (#26), G1.4 (#27). Planda M0.1, M1.1, M1.2, M2.2 `[x]` yapıldı (birleşmişlerdi).
+- **Testler:** `flutter test` → 166/166 geçti; analyze ve format temiz. `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: `redirectFor(consent:)` zorunlu parametre (varsayılan yok). Profil okunamazsa rıza "yok" sayılır, rıza ekranı gösterilir. Test yardımcısı `pumpRouterApp` oturum ve rıza durumunu `session`/`consent` parametreleri ve `tester.setSession/setConsent` ile yönetir. Eksik: "DB'de damga ve sürüm yazılı" kabul ölçütü yerel Supabase ile elle denenmedi, bu yüzden `[ ]`; kayıt→rıza→ana sayfa akışı cihazda denenmedi. BT1.4, BT1.5, G1.4 satırlarını sahipleri kendi planında `[x]` yapmalı (kural 11).
+- **Sıradaki:** M1.4
+
 ---
+
+## 2026-10-25 · M1.3 (kısmi: adım 1–2) · feature/m1-riza
+- **Yapılan:** `consent_texts.dart` (sürüm `2026-10-v1`, metin, onay kutusu etiketi) ve `ConsentView` (işaretsiz kutu, kutu işaretlenene kadar devre dışı "Onayla", "Çıkış yap", öğrenci projesi uyarısı, hata ve gönderiliyor durumları) + 7 widget testi. Bölge `docs/ortam.md`'den (Tokyo).
+- **Testler:** `flutter test` → 65/65 geçti; `flutter analyze` → No issues found. Yerel Flutter 3.47.7.
+- **Sorun / karar:** M1.3 `[ ]` kaldı: adım 3–5 (`consent_screen`, `redirect.dart`, ProfileView geri alma) BT1.5 ve G1.4'ü bekliyor. Karar notu: Commit başlığı bilerek `M1.3 (kısmi):`; `/durum` `M1.3:` aradığı için görevi bitmiş saymasın. Karar notu: Testlerde 360x640 ve 1.3 yazı ölçeğinde kutu ve düğme ekran dışına kaydığı için `ensureVisible` kullanıldı.
+- **Sıradaki:** BT1.5 ve G1.4 birleşince M1.3 adım 3–5.
+
+## 2026-10-26 · M2.2 · chore/m2-ci-veritabani
+- **Yapılan:** `ci.yml`'e `database` işi (CLI 2.122.0, `dorny/paths-filter`; `supabase db start` + `supabase test db`) eklendi; dal M1 dalının üstüne alınıp push edildi.
+- **Testler:** CI `database` işi yeşil (24/24). Bilerek `020-profiles` içindeki bir beklenen değer bozuldu → `database` işi kırmızı ("Failed 1/19 subtests", run 40301007205); geri alındı → yeşil (run 40301405275). `flutter` işi bu dalda kırmızı: `lib/main.dart` içindeki `ColorScheme.fromSeed` tasarım yasağı adımına takılıyor; bu #7 tabanında G1.1 temasının olmamasından, M1/M2 değişikliğiyle ilgisi yok, main'e rebase sonrası kaybolması beklenir.
+- **Sorun / karar:** `supabase db start` bu CLI sürümünde migration'ları uyguladı (devir notundaki çekince gerekmedi). Gamze'den `database` işini zorunlu status check yapması istenecek (dal koruması onun).
+- **Sıradaki:** M1.3.
+
+## 2026-10-25 · M1.1, M1.2 · feature/m1-profiles-rls
+- **Yapılan:** BT1.2 dalının (`feature/bt1-profiles-tablosu`, PR #7) üstüne yazıldı: `supabase/tests/database/` altında `000-setup-tests-hooks.sql` (basejump yardımcıları 0.0.6 gömülü), `001-smoke`, `010-rls-enabled`, `020-profiles` (19 test), test klasörü README'si; `20261025120000_rls_profiles.sql` (grant + `profiles_select_own`, `profiles_update_own`).
+- **Testler:** 2026-10-26, Wi-Fi'de `supabase db reset && supabase test db` → 4 dosya, 24/24 geçti (000: 1, 001: 3, 010: 1, 020: 19); ikinci üst üste çalıştırma da 24/24 (iz bırakmıyor). `supabase start` ilk kez ~4,9 dk sürdü. İlk çalıştırmada iki hata çıktı, ikisi de düzeltildi: (1) `000-setup-tests-hooks.sql` TAP planı üretmediği için pg_prove "No plan found" verdi → dosyanın sonuna `plan(1)` + `has_function('tests','create_supabase_user',…)` bloğu eklendi (plan M1.1 adım 1'deki "tek testlik doğrulama bloğu" da buydu); (2) `020-profiles` `plan(20)` diyordu ama dosyada 19 doğrulama var → plan 19 yapıldı; hiçbir doğrulama silinmedi/zayıflatılmadı, sayım hatası idi.
+- **Sorun / karar:** Karar notu: dbdev yerine yardımcı SQL'i (basejump 0.0.6, MIT) gömdüm; dbdev her çalıştırmada ağ ister. Karar notu: Test klasörü açıklaması `supabase/tests/database/README.md`'de (`supabase/README.md` BT1.1'in dosyası, henüz yok); BT1.1 bitince oraya bağlantı eklenir. Dal PR #7'nin üstünde; #7 birleşince `git rebase --onto origin/main <eski-bt-ucu>` ile main'e taşınacak.
+- **Sıradaki:** PR (#7 birleşmediği için `feature/bt1-profiles-tablosu` tabanına), ardından M2.2.
 
 ## 2026-10-25 · Plan dışı: `baslat.bat` · chore/baslat-bat
 - **Yapılan:** Kökte tek tıkla başlatıcı `baslat.bat`: [1] geliştirme (yerel Supabase + `.env.local.json`, debug), [2] demo (bulut + `.env.demo.json`, `--release`), [3] görünüm galerisi (`lib/main_gorunumler.dart`, Supabase gerekmez). Flutter 3.47.7 değilse en başta durur; Docker, Supabase CLI, ortam dosyası, cihaz ve cihaz izni için ne yapılacağını yazan hata mesajları var. `.gitattributes`'a `*.bat text eol=crlf` eklendi.
@@ -23,6 +53,12 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** Yerel sürüm farkı nedeniyle kopyada doğrulandı (Flutter 3.44.7; yalnızca kopyada SDK `^3.12.0`, `intl` `^0.20.2`): `dart format` → değişiklik yok; `flutter analyze` → No issues found; `flutter test` → 58/58 geçti. Kesin kanıt CI'dır.
 - **Sorun / karar:** Karar notu: GC1.2 ile G1.1 çakışmasında `lib/app/theme.dart` ve `lib/core/widgets/app_card.dart` için GC1.2 sürümü alındı — ANA-PLAN'a göre dosya sahibi Gülbahar, renk rolleri `tasarim-kurallari.md` ile birebir (main'deki sürümde `primaryContainer`/`surfaceContainerHighest` kurala aykırıydı), `AppColors`/`buildAppTheme()` adları korundu; main'deki ikonlu `AppCard` hiçbir yerde kullanılmıyordu. Geçici `lib/core/constants/disclaimers.dart` silindi, görünümler G1.1'in `lib/features/content/domain/disclaimers.dart` dosyasını kullanıyor (profildeki genel uyarı metni G1.1 sürümüne döndü). Karar notu: #8'deki `docker.env` içindeki JWT secret Supabase CLI'nın herkesçe bilinen varsayılan değeri, URL Docker iç adresi; gerçek anahtar sızmadı, anahtar yenilemeye gerek yok.
 - **Sıradaki:** Planımdaki sıradaki iş (`/durum meyrem`)
+
+## 2026-10-25 · M0.1 · chore/meyrem-baslangic
+- **Yapılan:** Kurulum tamamlandı: Flutter 3.47.7 (bu makinede doğrudan kurulu, FVM gerekmedi), `core.hooksPath`, `.env.local.json`, Docker Desktop (motor 29.6.2), Supabase CLI 2.122.0 (scoop ile). Okuma listesi (security-and-privacy, testing-strategy §4, kod-kaliplari §9–10) sonraki görevlerde ilgili bölümler gerektikçe yeniden okunacak.
+- **Testler:** `flutter test` → 58/58 geçti; `supabase --version` → 2.122.0; `docker info` → Server 29.6.2.
+- **Sorun / karar:** Karar notu: Mobil internet olmadığı için `supabase start` ve Docker imaj indirmeleri Wi-Fi'li ortama bırakıldı; M1.1/M1.2 SQL'i internetsiz yazılır, çalıştırma Wi-Fi'de yapılır. Karar notu: Meyrem'in PR'ları yalnızca kendisi tarafından incelenip birleştirilir (Büşra Tıraş onayı beklenmez).
+- **Sıradaki:** M1.1 (BT1.1 birleşince)
 
 ## 2026-10-18 · Proje temeli kuruldu · main (ekip kuralı öncesi, izinli doğrudan push)
 - **Yapılan:**
