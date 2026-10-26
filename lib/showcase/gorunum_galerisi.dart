@@ -1,17 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../app/theme.dart';
+import '../core/time/clock.dart';
 import '../core/widgets/app_button.dart';
 import '../core/widgets/app_card.dart';
 import '../core/widgets/info_banner.dart';
 import '../features/auth/presentation/reset_password_view.dart';
 import '../features/auth/presentation/sign_in_view.dart';
 import '../features/auth/presentation/sign_up_view.dart';
+import '../features/consent/presentation/consent_view.dart';
 import '../features/home/presentation/home_view.dart';
 import '../features/profile/presentation/profile_view.dart';
+import '../features/profile/presentation/withdraw_consent_dialog.dart';
 
 /// Sunum için: görünümleri veri/Supabase olmadan gezilebilir gösterir.
 /// Gerçek bağlama BT1.4'te yapılır; bu dosya o zaman silinebilir.
+/// Rıza akışını sunum için gösterir; gerçek yönlendirme `redirect.dart` ile
+/// çalışır. Rıza durumu yalnızca bellekte tutulur (sentetik, kalıcı değil).
 class GorunumGalerisi extends StatelessWidget {
   const GorunumGalerisi({super.key});
 
@@ -30,7 +35,7 @@ class GorunumGalerisi extends StatelessWidget {
 const demoEposta = 'ayse.demo@example.com';
 const demoSifre = 'demo12345';
 
-enum _Sayfa { girisYap, kayit, sifre, ana, profil }
+enum _Sayfa { girisYap, kayit, sifre, riza, ana, profil }
 
 class _Akis extends StatefulWidget {
   const _Akis();
@@ -44,6 +49,9 @@ class _AkisState extends State<_Akis> {
   bool _kodGitti = false;
   String _ad = 'Ayşe';
   String? _girisHatasi;
+  DateTime? _rizaTarihi;
+
+  bool get _rizaVar => _rizaTarihi != null;
 
   void _git(_Sayfa s) => setState(() {
     _sayfa = s;
@@ -59,7 +67,7 @@ class _AkisState extends State<_Akis> {
         onSubmit: (eposta, sifre) async {
           if (eposta.toLowerCase() == demoEposta && sifre == demoSifre) {
             _ad = 'Ayşe';
-            _git(_Sayfa.ana);
+            _git(_rizaVar ? _Sayfa.ana : _Sayfa.riza);
           } else {
             setState(() => _girisHatasi = 'E-posta veya şifre hatalı.');
           }
@@ -70,7 +78,8 @@ class _AkisState extends State<_Akis> {
       _Sayfa.kayit => SignUpView(
         onSubmit: (ad, _, _) async {
           _ad = ad;
-          _git(_Sayfa.ana);
+          _rizaTarihi = null;
+          _git(_Sayfa.riza);
         },
         onGoToSignIn: () => _git(_Sayfa.girisYap),
       ),
@@ -83,6 +92,13 @@ class _AkisState extends State<_Akis> {
         onBackToSignIn: () => _git(_Sayfa.girisYap),
         infoMessage: _kodGitti ? 'Kodu e-postana gönderdik.' : null,
       ),
+      _Sayfa.riza => ConsentView(
+        onAccept: () {
+          _rizaTarihi = const SystemClock().now();
+          _git(_Sayfa.ana);
+        },
+        onSignOut: () => _git(_Sayfa.girisYap),
+      ),
       _Sayfa.ana => HomeView(
         displayName: _ad,
         pregnancySection: const _Yer('Gebelik kartı', 'Hafta 2’de gelecek.'),
@@ -92,11 +108,15 @@ class _AkisState extends State<_Akis> {
       _Sayfa.profil => ProfileView(
         displayName: _ad,
         email: 'ayse.demo@example.com',
-        hasConsent: true,
-        consentAt: DateTime(2026, 10, 20),
+        hasConsent: _rizaVar,
+        consentAt: _rizaTarihi,
         onSaveDisplayName: (ad) async => setState(() => _ad = ad),
         onEditPregnancy: () {},
-        onWithdrawConsent: () {},
+        onWithdrawConsent: () async {
+          if (!await confirmWithdrawConsent(context) || !mounted) return;
+          _rizaTarihi = null;
+          _git(_Sayfa.riza);
+        },
         signOutButton: AppButton(
           label: 'Çıkış yap',
           variant: AppButtonVariant.secondary,
