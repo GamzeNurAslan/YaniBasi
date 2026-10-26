@@ -70,7 +70,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim)
 
-- [ ] **GC1.0 — Ekran akışları**
+- [~] **GC1.0 — Ekran akışları**
   - **Dal:** `docs/gc1-ekran-akislari` · **Bağımlı:** GC0.1 · **Süre:** 1 gün
   - **Amaç:** Herkesin aynı ekranları, aynı metinleri ve aynı durumları hedeflemesi.
   - **Adımlar:** `docs/ui/ekran-akislari.md`:
@@ -79,7 +79,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Ortak metin kılavuzu: "sen" dili, buton adları ("Kaydet", "Vazgeç", "Sil", "Tekrar dene"), onay diyalogları, hata mesajı biçimi.
     4. Her ekran için zemin ve vurgu renklerini [tasarım kuralları](../../ui/tasarim-kurallari.md) §1'deki sabit adlarıyla yaz.
     5. Basit tel çerçeveler (ASCII veya Figma/Excalidraw ekran görüntüsü `docs/ui/` altına PNG) — ana sayfa, ölçüm listesi, randevu detayı için.
-  - **Kabul ölçütleri:** [ ] bütün MVP rotaları belgede · [ ] her ekranın dört durum metni yazılı
+  - **Kabul ölçütleri:** [x] bütün MVP rotaları belgede · [x] her ekranın dört durum metni yazılı
   - **Testler:** —
   - **Referans:** [mvp-scope](../../mvp-scope.md), [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 
