@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yanibasi_app/app/redirect.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
+import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -44,5 +46,30 @@ void main() {
     tester.setSession(SessionStatus.signedOut);
     await tester.pumpAndSettle();
     expect(find.text('Hoş geldin'), findsOneWidget);
+  });
+
+  testWidgets('rıza yokken ana sayfa yerine rıza ekranı açılır', (
+    tester,
+  ) async {
+    await tester.pumpRouterApp(consent: ConsentGate.missing);
+    await tester.pumpAndSettle();
+    expect(find.text(consentTitle), findsOneWidget);
+    expect(find.text('Takip'), findsNothing);
+  });
+
+  testWidgets('rıza geri alınınca rıza ekranına, verilince ana sayfaya', (
+    tester,
+  ) async {
+    await tester.pumpRouterApp();
+    await tester.pumpAndSettle();
+    expect(find.text('Takip'), findsOneWidget);
+
+    tester.setConsent(ConsentGate.missing);
+    await tester.pumpAndSettle();
+    expect(find.text(consentTitle), findsOneWidget);
+
+    tester.setConsent(ConsentGate.given);
+    await tester.pumpAndSettle();
+    expect(find.text('Takip'), findsOneWidget);
   });
 }

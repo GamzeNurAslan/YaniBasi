@@ -53,7 +53,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [~] **M0.1 — Kurulum ve ilk PR**
+- [x] **M0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/meyrem-baslangic` · **Bağımlı:** — · **Süre:** 2–3 saat
   - **Adımlar:**
     1. Flutter **3.47.7 stable**. Bu bilgisayarda başka projeler için Flutter 3.44.7 kurulu: global kurulumu **değiştirme**; FVM kullan (`dart pub global activate fvm`, ardından repo kökünde `fvm install 3.47.7 && fvm use 3.47.7`, komutları `fvm flutter …` ile çalıştır) veya 3.47.7'yi ayrı bir klasöre kurup bu repoda o klasörün `bin/flutter` yolunu kullan. `fvm use` bir `.fvmrc` dosyası oluşturursa onu commit'leme (kök temiz kalsın; gerekiyorsa `.gitignore`'a `.fvmrc` ve `.fvm/` ekle).
@@ -70,7 +70,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim): Profil güvenliği ve rıza
 
-- [~] **M1.1 — pgTAP altyapısı**
+- [x] **M1.1 — pgTAP altyapısı**
   - **Dal:** `test/m1-pgtap-altyapi` · **Bağımlı:** BT1.1 · **Süre:** 4 saat
   - **Amaç:** Supabase'in iki kullanıcılı test yardımcılarını kurmak ve ilk testleri yeşile çıkarmak.
   - **Adımlar:**
@@ -84,7 +84,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki üç dosya.
   - **Referans:** [testing-strategy §4](../../testing-strategy.md#4-veritabanı-ve-rls-testleri-pgtap)
 
-- [~] **M1.2 — `profiles` yetki, politika ve testleri**
+- [x] **M1.2 — `profiles` yetki, politika ve testleri**
   - **Dal:** `feature/m1-profiles-rls` · **Bağımlı:** BT1.2, M1.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_profiles`:
@@ -116,7 +116,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `020-profiles.test.sql`
   - **Referans:** [security-and-privacy §3–4, §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları), [data-model §5.1](../../data-model.md#51-profiles)
 
-- [ ] **M1.3 — Açık rıza ekranı ve öğrenci projesi uyarısı**
+- [~] **M1.3 — Açık rıza ekranı ve öğrenci projesi uyarısı**
   - **Dal:** `feature/m1-riza` · **Bağımlı:** BT1.5, G1.4 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/consent/domain/consent_texts.dart`: `const currentConsentVersion = '2026-10-v1';`, `consentTitle` ("Sağlık verilerinin işlenmesi"), `consentBody` (kısa ve anlaşılır: hangi veriler — gebelik tarihleri, ölçümler, randevu notları; amaç — yalnızca senin takibin; nerede — Supabase, bölge `docs/ortam.md`'den; kim görür — yalnızca sen, ekip verilerine erişmez; üçüncü taraf/analitik yok; rızanı Profil'den geri alabilirsin; **"Bu bir öğrenci projesidir; gerçek sağlık bilgilerini girme. Bu ekran, gerçek bir uygulamada açık rızanın nasıl alınacağını göstermek içindir."**), `consentCheckboxLabel` ("Okudum; sağlık verilerimin bu uygulamada işlenmesine açık rıza veriyorum.").
@@ -125,9 +125,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `redirect.dart`'a isimli parametre `ConsentGate consent` (`enum ConsentGate { loading, missing, given }`); kural 4 ([architecture §3](../../architecture.md#3-navigasyon-akışı)): oturum açık ve `loading` → `/acilis`; `missing` ve konum `/riza` değil (ve `/sifre-sifirla` değil) → `/riza`; `given` ve konum `/riza` → `/ana-sayfa`. `router.dart`'ta `consentGateProvider` (`profileControllerProvider`'dan, `hasConsentFor(currentConsentVersion)`) ve `ref.listen` ile `refresh`. Router PR'ı Gamze'ye de gözden geçirtilir.
     5. `ProfileView`'a (Gülbahar'ın dosyası) "Rızamı geri al" seçeneği ve `onWithdrawConsent` callback'i: onay diyaloğu ("Rızanı geri alırsan uygulamayı kullanmaya devam etmek için yeniden onay vermen gerekir.") → `profileController.withdrawConsent()` → yönlendirme `/riza`'ya götürür.
   - **Kabul ölçütleri:**
-    - [ ] Yeni kullanıcı kayıttan sonra rıza ekranını görüyor; onaylamadan uygulamaya geçemiyor
-    - [ ] Onay kutusu başlangıçta işaretsiz
-    - [ ] Rıza geri alınınca yeniden rıza ekranı
+    - [x] Yeni kullanıcı kayıttan sonra rıza ekranını görüyor; onaylamadan uygulamaya geçemiyor
+    - [x] Onay kutusu başlangıçta işaretsiz
+    - [x] Rıza geri alınınca yeniden rıza ekranı
     - [ ] DB'de `health_data_consent_at` ve `consent_version = '2026-10-v1'` yazılı
   - **Testler:** `test/unit/app/redirect_test.dart` (kural 4 için ≥ 4 test); `test/widget/consent/consent_view_test.dart`: kutu işaretsizken buton devre dışı, işaretleyince `onAccept` çağrılıyor, öğrenci projesi uyarısı görünüyor.
   - **Referans:** [security-and-privacy §10](../../security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular), [karar kaydı Q5](../../open-questions.md#q5-gerçek-kullanıcı-ve-veri-sorumlusu)
@@ -162,7 +162,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `030-pregnancies.test.sql`
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 
-- [~] **M2.2 — CI veritabanı işi**
+- [x] **M2.2 — CI veritabanı işi**
   - **Dal:** `chore/m2-ci-veritabani` · **Bağımlı:** M1.2 · **Süre:** 3 saat
   - **Adımlar:**
     1. `.github/workflows/ci.yml`'e (Gamze'nin dosyası; PR'a onu da ekle) ikinci iş:

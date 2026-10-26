@@ -121,4 +121,47 @@ void main() {
 
     expect(find.text('Bağlantı kurulamadı.'), findsOneWidget);
   });
+
+  testWidgets('Rızamı geri al: onaylanınca withdrawConsent çağrılır', (
+    tester,
+  ) async {
+    final repo = FakeProfileRepository(
+      profile: Profile(
+        id: 'u1',
+        displayName: 'Ayşe',
+        healthDataConsentAt: DateTime(2026, 10, 20),
+        consentVersion: '2026-10-v1',
+      ),
+    );
+    await pumpScreen(tester, repo);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rızamı geri al'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('yeniden onay vermen gerekir'), findsOneWidget);
+    expect(repo.withdrawCalls, 0);
+
+    await tester.tap(find.text('Rızamı geri al').last);
+    await tester.pumpAndSettle();
+    expect(repo.withdrawCalls, 1);
+    expect(find.text('Rızamı geri al'), findsNothing);
+  });
+
+  testWidgets('Rızamı geri al: vazgeçince hiçbir şey olmaz', (tester) async {
+    final repo = FakeProfileRepository(
+      profile: Profile(
+        id: 'u1',
+        healthDataConsentAt: DateTime(2026, 10, 20),
+        consentVersion: '2026-10-v1',
+      ),
+    );
+    await pumpScreen(tester, repo);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Rızamı geri al'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(repo.withdrawCalls, 0);
+  });
 }

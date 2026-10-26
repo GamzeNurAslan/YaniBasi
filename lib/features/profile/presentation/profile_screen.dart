@@ -30,6 +30,7 @@ class ProfileScreen extends ConsumerWidget {
           hasConsent: p.healthDataConsentAt != null,
           consentAt: p.healthDataConsentAt,
           signOutButton: const SignOutButton(),
+          onWithdrawConsent: () => _confirmWithdraw(context, ref),
           onSaveDisplayName: (name) async {
             try {
               await ref
@@ -44,5 +45,36 @@ class ProfileScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmWithdraw(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Rızanı geri almak istiyor musun?'),
+        content: const Text(
+          'Rızanı geri alırsan uygulamayı kullanmaya devam etmek için '
+          'yeniden onay vermen gerekir.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Rızamı geri al'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await ref.read(profileControllerProvider.notifier).withdrawConsent();
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(userMessageOf(e))));
+    }
   }
 }

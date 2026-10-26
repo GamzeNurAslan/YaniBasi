@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/presentation/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/sign_up_screen.dart';
+import '../features/consent/domain/consent_texts.dart';
+import '../features/consent/presentation/consent_screen.dart';
+import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../core/supabase/supabase_providers.dart';
 import 'app_shell.dart';
@@ -15,9 +18,19 @@ final initialLocationProvider = Provider<String>((ref) {
   return '/ana-sayfa';
 });
 
+final consentGateProvider = Provider<ConsentGate>((ref) {
+  final profile = ref.watch(profileControllerProvider);
+  if (profile.isLoading && !profile.hasValue) return ConsentGate.loading;
+  // Profil okunamazsa rıza yok sayılır; yanlışlıkla "var" denmez.
+  return profile.value?.hasConsentFor(currentConsentVersion) ?? false
+      ? ConsentGate.given
+      : ConsentGate.missing;
+});
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionStatusProvider, (_, _) => refresh.value++);
+  ref.listen(consentGateProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -26,6 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     redirect: (context, state) => redirectFor(
       location: state.matchedLocation,
       session: ref.read(sessionStatusProvider),
+      consent: ref.read(consentGateProvider),
     ),
     routes: [
       GoRoute(
@@ -62,7 +76,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/riza',
-        builder: (context, state) => const PlaceholderScreen(title: 'Rıza'),
+        builder: (context, state) => const ConsentScreen(),
       ),
       GoRoute(
         path: '/baslangic',
