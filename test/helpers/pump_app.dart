@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:yanibasi_app/app/app.dart';
+import 'package:yanibasi_app/app/redirect.dart';
 import 'package:yanibasi_app/app/router.dart';
 import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
@@ -25,6 +26,19 @@ class TestSession extends Notifier<SessionStatus> {
   SessionStatus build() => ref.watch(_initialSession);
 
   void set(SessionStatus s) => state = s;
+}
+
+final _initialConsent = Provider<ConsentGate>((ref) => ConsentGate.given);
+
+final testConsentProvider = NotifierProvider<TestConsent, ConsentGate>(
+  TestConsent.new,
+);
+
+class TestConsent extends Notifier<ConsentGate> {
+  @override
+  ConsentGate build() => ref.watch(_initialConsent);
+
+  void set(ConsentGate c) => state = c;
 }
 
 extension PumpApp on WidgetTester {
@@ -51,6 +65,7 @@ extension PumpApp on WidgetTester {
   Future<void> pumpRouterApp({
     String initialLocation = '/ana-sayfa',
     SessionStatus session = SessionStatus.signedIn,
+    ConsentGate consent = ConsentGate.given,
     List<Override> overrides = const [],
   }) async {
     await initializeDateFormatting('tr_TR');
@@ -59,6 +74,10 @@ extension PumpApp on WidgetTester {
       ProviderScope(
         overrides: [
           _initialSession.overrideWithValue(session),
+          _initialConsent.overrideWithValue(consent),
+          consentGateProvider.overrideWith(
+            (ref) => ref.watch(testConsentProvider),
+          ),
           sessionStatusProvider.overrideWith(
             (ref) => ref.watch(testSessionProvider),
           ),
@@ -72,6 +91,13 @@ extension PumpApp on WidgetTester {
 }
 
 extension SessionControl on WidgetTester {
+  void setConsent(ConsentGate gate) {
+    final container = ProviderScope.containerOf(
+      element(find.byType(YanibasiApp)),
+    );
+    container.read(testConsentProvider.notifier).set(gate);
+  }
+
   void setSession(SessionStatus status) {
     final container = ProviderScope.containerOf(
       element(find.byType(YanibasiApp)),
