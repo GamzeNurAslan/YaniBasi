@@ -132,14 +132,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [ ] **BY2.1 — Demo haftalarının içeriği**
+- [~] **BY2.1 — Demo haftalarının içeriği**
   - **Dal:** `content/by2-demo-haftalari` · **Bağımlı:** BY1.2 · **Süre:** 2 gün
   - **Amaç:** Sunumda kullanılacak haftaların kaynaklı, incelenmiş içeriği.
   - **Adımlar:**
     1. Haftalar: **8, 12, 16, 20, 24, 28, 32, 36, 40**. Her hafta için `title` (kısa), `baby` (bebeğin gelişimi, 2–3 cümle), `mother` (annede olası değişiklikler, 2–3 cümle), `tips` (2–3 genel öneri; tanı/tedavi yok; "doktoruna danış" dili), `source_ids`, `written_by: "Büşra Yaşar"`, `status: "draft"`.
     2. Türkiye izlem takvimine uyan haftalarda (ilk 14 hafta, 18–24, 24–28, 36–38) "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin." gibi uygulama içi yönlendirme cümlesi (kaynak: Sağlık Bakanlığı rehberi).
     3. PR'ı Gülbahar'a ata. Gülbahar her haftayı kaynağıyla karşılaştırır; onaylanan haftalarda `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır (aynı PR'da, onaydan sonra).
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] içerik doğrulama testi geçiyor · [ ] tanı/tedavi ifadesi yok
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` (Gülbahar incelemesinden sonra) · [x] içerik doğrulama testi geçiyor · [x] tanı/tedavi ifadesi yok
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–5](../../content-strategy.md#4-gözden-geçirme-süreci)
 

@@ -63,6 +63,31 @@ void main() {
     }
   });
 
+  test('taslaklar dahil her haftada yapı ve tıbbi sınır kuralları', () {
+    // content-strategy §5: tanı, tedavi, doz ve değer yorumu yok.
+    final forbidden = RegExp(
+      r'(?<!\p{L})(normal|yüksek|düşük|riskli|tehlikeli|tanı|tedavi|ilaç|doz)(?!\p{L})',
+      unicode: true,
+      caseSensitive: false,
+    );
+    final sourceIds = file.sources.map((s) => s.id).toSet();
+    for (final w in file.weeks) {
+      final reason = 'hafta ${w.week}';
+      expect(w.tips.length, inInclusiveRange(2, 3), reason: reason);
+      expect(sourceIds.containsAll(w.sourceIds), isTrue, reason: reason);
+      expect(w.sourceIds, isNotEmpty, reason: reason);
+      final text = [w.title, w.baby, w.mother, ...w.tips].join(' ');
+      expect(forbidden.hasMatch(text), isFalse, reason: reason);
+      if (w.status == ContentStatus.draft) {
+        expect(
+          w.reviewedBy,
+          isNull,
+          reason: '$reason: taslak incelenmiş değil',
+        );
+      }
+    }
+  });
+
   test('pubspec içerik klasörünü asset olarak tanımlar', () {
     expect(
       File('pubspec.yaml').readAsStringSync(),
