@@ -1,12 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/errors/app_failure.dart';
+import '../../../core/supabase/supabase_providers.dart';
 import 'auth_error_mapper.dart';
-
-// Projedeki supabaseClientProvider referansı
-final supabaseClientProvider = Provider<SupabaseClient>(
-  (ref) => Supabase.instance.client,
-);
 
 class AuthRepository {
   AuthRepository(this._auth);
@@ -16,7 +13,7 @@ class AuthRepository {
     required String email,
     required String password,
     required String displayName,
-  }) async {
+  }) => guardSupabase(() async {
     try {
       await _auth.signUp(
         email: email.trim(),
@@ -25,45 +22,41 @@ class AuthRepository {
       );
     } on AuthException catch (e) {
       throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
     }
-  }
+  });
 
-  Future<void> signIn({required String email, required String password}) async {
-    try {
-      await _auth.signInWithPassword(email: email.trim(), password: password);
-    } on AuthException catch (e) {
-      throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
-    }
-  }
+  Future<void> signIn({required String email, required String password}) =>
+      guardSupabase(() async {
+        try {
+          await _auth.signInWithPassword(
+            email: email.trim(),
+            password: password,
+          );
+        } on AuthException catch (e) {
+          throw mapAuthException(e);
+        }
+      });
 
-  Future<void> signOut() async {
+  Future<void> signOut() => guardSupabase(() async {
     try {
       await _auth.signOut();
     } on AuthException catch (e) {
       throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
     }
-  }
+  });
 
-  Future<void> sendPasswordResetCode(String email) async {
+  Future<void> sendPasswordResetCode(String email) => guardSupabase(() async {
     try {
       await _auth.resetPasswordForEmail(email.trim());
     } on AuthException catch (e) {
       throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
     }
-  }
+  });
 
   Future<void> verifyPasswordResetCode({
     required String email,
     required String code,
-  }) async {
+  }) => guardSupabase(() async {
     try {
       await _auth.verifyOTP(
         email: email.trim(),
@@ -72,20 +65,16 @@ class AuthRepository {
       );
     } on AuthException catch (e) {
       throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
     }
-  }
+  });
 
-  Future<void> updatePassword(String newPassword) async {
+  Future<void> updatePassword(String newPassword) => guardSupabase(() async {
     try {
       await _auth.updateUser(UserAttributes(password: newPassword));
     } on AuthException catch (e) {
       throw mapAuthException(e);
-    } catch (e) {
-      rethrow;
     }
-  }
+  });
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
