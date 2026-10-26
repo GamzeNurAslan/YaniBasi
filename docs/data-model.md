@@ -108,12 +108,12 @@ Bu bölüm inceleme sonrasında doldurulacaktır. Şablon:
 
 | Önerilen tablo | Mevcut karşılığı | Fark | Önerilen işlem | Geçiş riski |
 |---|---|---|---|---|
-| `profiles` | ? | ? | Korunmalı / Değiştirilmeli / … | Örn. veri varsa kolon türü değişikliği veri dönüşümü gerektirir |
-| `pregnancies` | ? | ? | | |
-| `health_measurements` | ? | ? | | |
-| `appointments` | ? | ? | | |
-| `appointment_questions` | ? | ? | | |
-| `checklist_progress` | ? | ? | | |
+| `profiles` | `public.profiles` | PK ve auth FK uyumlu; ancak `full_name`, `email`, `pregnancy_week`, `due_date` mevcut. `display_name`, onay alanları, `updated_at`, CHECK kısıtları ve önerilen trigger eksik. RLS politikaları `authenticated` ile sınırlı değil; `anon` tablo yetkileri geniş. | İlk migration'da yeniden kurulmalı. E-posta `auth.users` içinde tutulmalı. | Veri yok (`0` kayıt); düşük |
+| `pregnancies` | Yok | Önerilen tablo mevcut değil. | Oluşturulmalı. | Yok |
+| `health_measurements` | Yok | Önerilen tablo mevcut değil. | Oluşturulmalı. | Yok |
+| `appointments` | Yok | Önerilen tablo mevcut değil. | Oluşturulmalı. | Yok |
+| `appointment_questions` | Yok | Önerilen tablo mevcut değil. | Oluşturulmalı. | Yok |
+| `checklist_progress` | Yok | Önerilen tablo mevcut değil. | Oluşturulmalı. | Yok |
 
 **Karar kuralı (Q1, 2026-10-18):** Gerçek veri olmadığı için, bu belgedeki modele **birebir** uyan (ad, kolonlar, türler, kısıtlar) tablo korunur; uymayan her tablo, eski trigger ve fonksiyonlarla birlikte ilk migration'da kaldırılır (BT1.2) ve şema migration'larla sıfırdan kurulur. Silme listesini Gamze onaylar.
 

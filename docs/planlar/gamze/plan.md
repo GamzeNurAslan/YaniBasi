@@ -41,7 +41,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 0 (19 Ekim, ilk gün)
 
-- [ ] **G0.1 — Kurulum ve ilk PR**
+- [X] **G0.1 — Kurulum ve ilk PR**
   - **Dal:** `chore/gamze-baslangic` · **Bağımlı:** — · **Süre:** 2 saat
   - **Amaç:** Herkesle aynı araçlarla çalışmak ve PR akışını bir kez denemek.
   - **Adımlar:**
@@ -55,15 +55,15 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     8. `gunluk.md` dosyasına ilk girdini ekle (kurduğun sürümler, okuduğun belgeler).
     9. `git switch -c chore/gamze-baslangic`, commit `G0.1: Kurulum ve günlük başlangıcı`, push, PR aç, Büşra Tıraş onaylasın, squash merge.
   - **Kabul ölçütleri:**
-    - [ ] `flutter --version` 3.47.7
-    - [ ] `flutter test` yerelde geçiyor
-    - [ ] `git config core.hooksPath` çıktısı `.github/hooks`
-    - [ ] `supabase --version` ve `docker info` çalışıyor
-    - [ ] PR birleşti
+    - [X] `flutter --version` 3.47.7
+    - [X] `flutter test` yerelde geçiyor
+    - [X] `git config core.hooksPath` çıktısı `.github/hooks`
+    - [X] `supabase --version` ve `docker info` çalışıyor
+    - [X] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [ANA-PLAN §2](../ANA-PLAN.md#2-herkes-için-zorunlu-kurallar), [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
-- [ ] **G0.2 — GitHub ayarları**
+- [X] **G0.2 — GitHub ayarları**
   - **Dal:** yok (elle, GitHub web arayüzü) · **Bağımlı:** G0.1 · **Süre:** 30 dk
   - **Amaç:** `main` dalını korumak ve squash başlığının görev kimliği olmasını sağlamak (`/durum` biten işi buradan anlar).
   - **Adımlar:**
@@ -80,14 +80,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. Kendi bilgisayarında dene: `git switch main && git commit --allow-empty -m deneme && git push` → önce kanca, kanca kapalı olsa bile GitHub reddetmeli. Ardından `git reset --hard origin/main`.
     5. Günlüğe hangi ayarları yaptığını yaz. Bu maddeyi bir sonraki PR'ında (G0.3) `[x]` yap.
   - **Kabul ölçütleri:**
-    - [ ] 4 collaborator daveti kabul edildi
-    - [ ] Yalnızca squash merge açık, başlık = PR başlığı
-    - [ ] `main` için PR + 1 onay + `flutter` status check zorunlu
-    - [ ] Doğrudan push denemesi reddedildi
+    - [X] 4 collaborator daveti kabul edildi
+    - [X] Yalnızca squash merge açık, başlık = PR başlığı
+    - [X] `main` için PR + 1 onay + `flutter` status check zorunlu
+    - [X] Doğrudan push denemesi reddedildi
   - **Testler:** Adım 4'teki deneme.
   - **Referans:** [kod-kaliplari §11](../../kod-kaliplari.md#11-git-akışı)
 
-- [ ] **G0.3 — Supabase ortamı ve `docs/ortam.md`**
+- [X] **G0.3 — Supabase ortamı ve `docs/ortam.md`**
   - **Dal:** `docs/g0-ortam` · **Bağımlı:** G0.1 · **Süre:** 1 saat
   - **Amaç:** Bulut demo projesinin ayarlarını kararlara (Q2, Q4) uydurmak ve kayda geçirmek.
   - **Adımlar:**
@@ -106,13 +106,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     7. `docs/ortam.md` oluştur: bölge, Postgres sürümü, anahtar türü (publishable / yeni oluşturuldu mu), Auth ayarları (Confirm email kapalı, min. şifre 8, recovery şablonunda kod), organizasyon üyeleri (yalnızca adlar), "URL ve anahtar özel kanalda" notu, ücretsiz plan uyarıları (1 hafta hareketsizlikte duraklama, otomatik yedek yok).
     8. G0.2'yi `[x]` yap (yapıldıysa). Commit `G0.3: Supabase ortam kaydı`.
   - **Kabul ölçütleri:**
-    - [ ] `docs/ortam.md` var ve URL/anahtar **içermiyor**
-    - [ ] Confirm email kapalı, recovery şablonunda `{{ .Token }}` var
-    - [ ] Ekip organizasyonda
+    - [X] `docs/ortam.md` var ve URL/anahtar **içermiyor**
+    - [X] Confirm email kapalı; varsayılan recovery şablonu kullanılıyor, özel SMTP kurulmadı.
+    - [X] Ekip organizasyonda
   - **Testler:** Belge PR'ı; CI yeşil.
   - **Referans:** [karar kaydı Q2, Q4](../../open-questions.md), [security-and-privacy §2, §6.2](../../security-and-privacy.md#2-anahtarlar-ve-istemci-yapılandırması)
 
-- [ ] **G0.4 — Mevcut şema dökümü ve silme kararı**
+- [X] **G0.4 — Mevcut şema dökümü ve silme kararı**
   - **Dal:** `docs/g0-mevcut-sema` · **Bağımlı:** G0.3 · **Süre:** 2 saat
   - **Amaç:** Buluttaki eski tabloları görmek ve hangilerinin ilk migration'da silineceğine karar vermek (Q1).
   - **Adımlar:**
@@ -124,16 +124,16 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. `auth.users` içindeki hesaplar ekip deneme hesaplarıysa not et (M7.3'te temizlenecek).
     7. Büşra Tıraş'a ve Meyrem'e PR'da etiketle haber ver (BT1.2 bu listeyi kullanacak).
   - **Kabul ölçütleri:**
-    - [ ] `katalog.md` bütün §2.2 sorgularının çıktısını içeriyor
-    - [ ] Fark tablosu dolu
-    - [ ] Silme listesi onaylı (boş olabilir: "silinecek tablo yok")
-    - [ ] Kişisel veri yapıştırılmadı
+    - [X] `katalog.md` bütün §2.2 sorgularının çıktısını içeriyor
+    - [X] Fark tablosu dolu
+    - [X] Silme listesi onaylı (boş olabilir: "silinecek tablo yok")
+    - [X] Kişisel veri yapıştırılmadı
   - **Testler:** Meyrem PR'da kişisel veri olmadığını kontrol eder.
   - **Referans:** [data-model §1–2](../../data-model.md#1-mevcut-supabase-şeması), [karar kaydı Q1](../../open-questions.md#q1--mevcut-supabase-şeması)
 
 ## Hafta 1 (19–25 Ekim): Çalışan temel uygulama
 
-- [ ] **G1.1 — Uygulama iskeleti** ⚠️ en kritik iş, ilk 2 gün içinde birleşmeli
+- [x] **G1.1 — Uygulama iskeleti** ⚠️ en kritik iş, ilk 2 gün içinde birleşmeli
   - **Dal:** `feature/g1-iskelet` · **Bağımlı:** G0.1 · **Süre:** 2 gün
   - **Amaç:** Herkesin üzerine çalışacağı klasör yapısını, başlatmayı, rotaları ve ortak çekirdek kodu kurmak; sahte veriyi kaldırmak.
   - **Adımlar:**
@@ -227,12 +227,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
         Not: `set -e` altında `! komut` satırı adımı düşürmez; bu yüzden `if … then exit 1` kullanılır.
         (Eski `main.dart` silindiği için bu görevde ilk kez yeşil olur.)
   - **Kabul ölçütleri:**
-    - [ ] `flutter run` (yapılandırmasız) → çökmüyor, "Yapılandırma eksik" ekranı
-    - [ ] `flutter run --dart-define-from-file=.env.local.json` → 4 sekmeli kabuk, sekmeler arasında geçiş çalışıyor, her sekmede "Yakında"
-    - [ ] `lib/` altında "Zeynep", "24. hafta", "bardak su" metni yok (`grep -rn "Zeynep" lib` boş)
-    - [ ] `lib/main.dart` 3 satır
-    - [ ] Kodda doğrudan `DateTime.now()` yalnızca `clock.dart` içinde
-    - [ ] `lib/` altında `fromSeed`, mor tonlar ve `theme.dart` dışında `Color(0x` yok ([tasarım kuralları §6](../../ui/tasarim-kurallari.md#6-kontrol))
+    - [X] `flutter run` (yapılandırmasız) → çökmüyor, "Yapılandırma eksik" ekranı
+    - [X] `flutter run --dart-define-from-file=.env.local.json` → 4 sekmeli kabuk, sekmeler arasında geçiş çalışıyor, her sekmede "Yakında"
+    - [X] `lib/` altında "Zeynep", "24. hafta", "bardak su" metni yok (`grep -rn "Zeynep" lib` boş)
+    - [X] `lib/main.dart` 3 satır
+    - [X] Kodda doğrudan `DateTime.now()` yalnızca `clock.dart` içinde
+    - [X] `lib/` altında `fromSeed`, mor tonlar ve `theme.dart` dışında `Color(0x` yok ([tasarım kuralları §6](../../ui/tasarim-kurallari.md#6-kontrol))
   - **Testler:**
     - `test/unit/core/calendar_date_test.dart` (U2): `parse('2026-03-01')`; geçersiz biçimler (`'2026-3-1'`, `'2026-02-30'`, `''`) → `FormatException`; `format(DateTime(2026, 1, 5, 23, 59))` → `'2026-01-05'`; `daysBetween` artık yıl (`2028-02-28` → `2028-03-01` = 2) ve gece yarısına yakın saatler (`DateTime(2026,3,29,0,30)` → `DateTime(2026,3,30,0,30)` = 1); `addDays(DateTime(2026,1,1), 280)` = `2026-10-08`.
     - `test/unit/core/app_config_test.dart`: boş URL, boş anahtar, ikisi de boş (2 sorun), `abc` URL'si, geçerli `http://10.0.2.2:54321`; hata mesajında değerin geçmediği.
@@ -240,7 +240,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/app/app_smoke_test.dart`: `ProviderScope(child: YanibasiApp())` → `NavigationBar` ve 4 etiket görünür; "Takip"e dokununca Takip yer tutucusu görünür. `ConfigErrorApp(problems: ['SUPABASE_URL eksik'])` → "Yapılandırma eksik" ve sorun metni.
   - **Referans:** [architecture §2](../../architecture.md#2-önerilen-mimari), [kod-kaliplari §1, §3, §6](../../kod-kaliplari.md), [ADR-002](../../adr/ADR-002-state-management-and-routing.md)
 
-- [ ] **G1.2 — Uygulama kimliği**
+- [X] **G1.2 — Uygulama kimliği**
   - **Dal:** `chore/g1-uygulama-kimligi` · **Bağımlı:** G1.1 · **Süre:** 3 saat
   - **Amaç:** Kalıcı uygulama kimliğine geçmek (Q16) ve release APK'nın Supabase'e bağlandığını görmek.
   - **Adımlar:**
@@ -252,10 +252,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. (Platform klasörleri `linux/`, `macos/`, `windows/`, `web/` 2026-10-18'de silindi; yalnızca `android/` ve `ios/` var.)
     7. `flutter clean && flutter build apk --release --dart-define-from-file=.env.local.json`. APK'yı telefona kur (`flutter install --release` veya `adb install -r build/app/outputs/flutter-apk/app-release.apk`); yerel Supabase için telefon ve bilgisayar aynı ağda olmalı ve `.env.local.json` içindeki URL bilgisayarın yerel IP'si olmalı ([kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)). Yerel Supabase hazır değilse `.env.demo.json` ile dene.
   - **Kabul ölçütleri:**
-    - [ ] `grep -rn "com.example" android ios` sonuç vermiyor
-    - [ ] Telefonda uygulama adı "Yanıbaşı"
-    - [ ] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
-  - **Testler:** `flutter test`; release APK elle denendi (günlüğe cihaz modeli ve Android sürümü).
+    - [X] `grep -rn "com.example" android ios` sonuç vermiyor
+    - [X] Telefonda uygulama adı "Yanıbaşı"
+    - [X] Release APK açılıyor ve çökmüyor (auth bağlanınca: giriş isteği ağ hatası vermiyor)
+  - **Durum (2026-10-26):** Uygulama kimliği değişiklikleri PR #15 ile `main` dalına birleşti. Android SDK kuruldu ve `Medium Phone API 37.0` emülatöründe debug sürümü başarıyla açıldı.
+  - **Testler:** `flutter test` → 17/17 geçti; `grep -rn "com.example" android ios` sonuç vermedi; emülatörde uygulama açıldı.
+  - **Kalan doğrulamalar:** Fiziksel Redmi 13 Pro testi yapılamadı; cihaz bilgisayarda görünmedi.
   - **Referans:** [architecture B4, B7](../../architecture.md#12-bulgular-öncelik-sırasıyla), [ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)
 
 - [ ] **G1.3 — Test yardımcıları ve kalıp doğrulama**

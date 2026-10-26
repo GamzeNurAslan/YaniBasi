@@ -6,3 +6,52 @@
 - **Sıradaki:** G0.2
 
 ---
+
+---
+
+## 2026-10-21 · G0.2 · GitHub ayarları
+
+- **Yapılan:** Ekip üyeleri GitHub reposuna eklendi. `main-koruma` ruleset’i oluşturuldu. Yalnızca squash merge, PR, 1 onay ve `CI / flutter (pull_request)` zorunlu yapıldı.
+- **Testler:** `main` dalına doğrudan push denendi ve reddedildi.
+- **Sorun / karar:** Bypass listesi boş bırakıldı; force push ve dal silme engellendi.
+- **Sıradaki:** G0.3
+
+---
+
+## 2026-10-21 · G0.3 · docs/g0-ortam
+
+- **Yapılan:** Supabase ekip davetleri ve ortam bilgileri doğrulandı. Region `ap-northeast-1`, PostgreSQL `17.11.0.003`. Auth ayarları yapılandırıldı ve `docs/ortam.md` oluşturuldu.
+- **Testler:** Dashboard ayarları kontrol edildi; Flutter ve veritabanı testi gerekmedi.
+- **Sorun / karar:** URL, API key, şifre ve token repoya eklenmedi.
+- **Sıradaki:** G0.4
+
+---
+
+## 2026-10-21 · G0.4 · docs/g0-mevcut-sema
+
+- **Yapılan:** Supabase şeması read-only SQL sorgularıyla incelendi.
+- **Sonuç:** `public.profiles` mevcut; 0 kayıt var. `auth.users` içinde 1 test hesabı var.
+- **Eksikler:** Önerilen diğer tablolar, triggerlar, public fonksiyonlar ve storage bucket yok.
+- **Karar:** `profiles` ilk migration'da yeniden kurulacak; diğer önerilen tablolar oluşturulacak.
+- **Güvenlik:** Kişisel veri, e-posta, API key veya token repoya eklenmedi.
+- **Testler:** SQL sorguları başarılı; migration geçmişi tablosu mevcut değil.
+
+---
+
+## 2026-10-24 · G1.1 · feature/g1-iskelet
+
+- **Yapılan:** Riverpod, go_router, intl ve Türkçe localization paketleri eklendi. Uygulama bootstrap'i, yapılandırma hata ekranı, dört sekmeli yönlendirme kabuğu, ortak çekirdek yardımcıları ve Supabase provider'ları oluşturuldu. Eski sahte ana ekran kaldırıldı.
+- **Testler:** `flutter analyze` → sorunsuz; `flutter test` → 17/17 geçti; `dart format --output=none --set-exit-if-changed lib test` → değişiklik yok; `git diff --check` → biçim hatası yok.
+- **Güvenlik:** Secret, gerçek kişisel/sağlık verisi, URL veya API anahtarı repoya eklenmedi. `macos/` yerel ve izlenmeyen klasör olarak bırakıldı.
+- **PR:** `G1.1: Uygulama iskeleti` başlığıyla `feature/g1-iskelet` dalından PR açıldı. Birincil gözden geçirici ANA-PLAN §8'e göre Büşra Tıraş.
+- **Eksik:** Yapılandırılmış ve yapılandırılmamış `flutter run` akışı emülatör/cihaz üzerinde ayrıca kontrol edilecek.
+- **Sıradaki:** G1.2
+
+---
+
+## 2026-10-26 · G1.2 · chore/g1-uygulama-kimligi
+
+- **Yapılan:** Android namespace ve applicationId `com.yanibasi.app` olarak güncellendi. `MainActivity` yeni package konumuna taşındı. iOS bundle identifier ve uygulama adı güncellendi. `pubspec.yaml` açıklaması düzenlendi.
+- **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti. Release APK başarıyla oluşturuldu, emülatöre kuruldu ve açıldı. Uygulama adı `Yanıbaşı` olarak doğrulandı.
+- **Eksik:** Fiziksel Redmi 13 Pro bilgisayarda görünmediği için gerçek cihaz testi yapılamadı.
+- **Sıradaki:** G1.3 — Test yardımcıları ve kalıp doğrulama.
