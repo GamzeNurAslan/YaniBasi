@@ -36,6 +36,12 @@ En yeni girdi en üstte. Biçim:
 - **Sorun / karar:** Karar notu: GC1.2 ile G1.1 çakışmasında `lib/app/theme.dart` ve `lib/core/widgets/app_card.dart` için GC1.2 sürümü alındı — ANA-PLAN'a göre dosya sahibi Gülbahar, renk rolleri `tasarim-kurallari.md` ile birebir (main'deki sürümde `primaryContainer`/`surfaceContainerHighest` kurala aykırıydı), `AppColors`/`buildAppTheme()` adları korundu; main'deki ikonlu `AppCard` hiçbir yerde kullanılmıyordu. Geçici `lib/core/constants/disclaimers.dart` silindi, görünümler G1.1'in `lib/features/content/domain/disclaimers.dart` dosyasını kullanıyor (profildeki genel uyarı metni G1.1 sürümüne döndü). Karar notu: #8'deki `docker.env` içindeki JWT secret Supabase CLI'nın herkesçe bilinen varsayılan değeri, URL Docker iç adresi; gerçek anahtar sızmadı, anahtar yenilemeye gerek yok.
 - **Sıradaki:** Planımdaki sıradaki iş (`/durum meyrem`)
 
+## 2026-10-25 · M0.1 · chore/meyrem-baslangic
+- **Yapılan:** Kurulum tamamlandı: Flutter 3.47.7 (bu makinede doğrudan kurulu, FVM gerekmedi), `core.hooksPath`, `.env.local.json`, Docker Desktop (motor 29.6.2), Supabase CLI 2.122.0 (scoop ile). Okuma listesi (security-and-privacy, testing-strategy §4, kod-kaliplari §9–10) sonraki görevlerde ilgili bölümler gerektikçe yeniden okunacak.
+- **Testler:** `flutter test` → 58/58 geçti; `supabase --version` → 2.122.0; `docker info` → Server 29.6.2.
+- **Sorun / karar:** Karar notu: Mobil internet olmadığı için `supabase start` ve Docker imaj indirmeleri Wi-Fi'li ortama bırakıldı; M1.1/M1.2 SQL'i internetsiz yazılır, çalıştırma Wi-Fi'de yapılır. Karar notu: Meyrem'in PR'ları yalnızca kendisi tarafından incelenip birleştirilir (Büşra Tıraş onayı beklenmez).
+- **Sıradaki:** M1.1 (BT1.1 birleşince)
+
 ## 2026-10-18 · Proje temeli kuruldu · main (ekip kuralı öncesi, izinli doğrudan push)
 - **Yapılan:**
   - Açık sorular Q1–Q16 karara bağlandı → `docs/open-questions.md` artık karar kaydı; ADR'ler ve konu belgeleri `Accepted`.

@@ -19,6 +19,10 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 ## Kurallar (pazarlıksız)
 
 1. **`main` dalına doğrudan push YOK**, merge YOK, force push YOK. Her iş planda yazan dalda yapılır ve PR ile birleşir. Kendi dalında yalnızca `git push --force-with-lease` kullanılabilir.
+   - **PR'ı sahibi birleştirir, kimse kimseyi beklemez.** Push'tan hemen sonra PR açılır ve CI yeşil olunca PR sahibi kendisi squash ile birleştirir (`gh pr merge --squash --delete-branch`). Gözden geçirici onayı beklenmez.
+   - **Çakışma varsa birleştirme:** önce `git fetch && git merge origin/main`, çakışmayı çöz, `/verify` çalıştır, push et. Çakışma yoksa doğrudan birleştir. CI kırmızıysa düzelt, birleştirme.
+   - Birleştirmeden sonra: `git switch main && git pull`; planda görevi `[x]` yap (sonraki küçük PR'da).
+   - `/red-team` isteğe bağlıdır; riskli işlerde (RLS, auth, sağlık verisi) birleştirmeden önce kendin çalıştır. Gözden geçirici sonradan bulgu açarsa düzeltmesi yeni PR ile yapılır.
 2. Her görevden önce: `git switch main && git pull && git switch -c <plandaki dal>`.
 3. Push'tan önce: `dart format lib test`, `flutter analyze`, `flutter test`. `supabase/` değiştiyse ek olarak `supabase db reset && supabase test db`.
 4. Commit ve PR başlığı `<ID>: <özet>` biçimindedir (örn. `BT1.3: Auth repository ve controller`). Birleştirme squash ile yapılır; `/durum` biten işi bu başlıktan anlar.
