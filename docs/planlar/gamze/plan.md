@@ -332,7 +332,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım): Gebelik takibi
 
-- [ ] **G2.1 — Gebelik yaşı hesabı**
+- [x] **G2.1 — Gebelik yaşı hesabı**
   - **Dal:** `feature/g2-gebelik-hesabi` · **Bağımlı:** G1.1 · **Süre:** 1 gün
   - **Amaç:** Uygulamanın çekirdek hesabını saf, kapsamlı test edilmiş bir fonksiyonla yapmak.
   - **Adımlar:**
@@ -362,8 +362,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - Fonksiyon `DateTime.now()` çağırmaz.
     2. Her alan için belge yorumu (Türkçe).
   - **Kabul ölçütleri:**
-    - [ ] [data-model §4.5](../../data-model.md#45-zorunlu-birim-test-örnekleri) tablosunun **her** satırı bir testte
-    - [ ] Fonksiyon saf (Flutter/Riverpod/Supabase importu yok)
+    - [x] [data-model §4.5](../../data-model.md#45-zorunlu-birim-test-örnekleri) tablosunun **her** satırı bir testte
+    - [x] Fonksiyon saf (Flutter/Riverpod/Supabase importu yok)
   - **Testler:** `test/unit/pregnancy/gestational_age_test.dart` (U1): yalnızca SAT (2026-01-01 → TDT 2026-10-08, 0+0, trimester 1); artık yıl (SAT 2027-06-01 → 2028-03-07); doktor TDT öncelikli (`eddSource == doctor`); trimester sınırları gaDays 97/98/195/196 → 1/2/2/3; TDT günü (40+0, `daysToEdd == 0`); TDT+3 (`isPastDue`, `daysToEdd == -3`); gaDays 294 ve 295 (`isBeyond42Weeks` false/true); gaDays negatif (weeks 0, days 0); `today` 00:30 ve 23:30 aynı sonucu verir; ikisi de null → `ArgumentError`. Toplam ≥ 12 test.
   - **Referans:** [data-model §4](../../data-model.md#4-gebelik-tarihi-hesaplama-kuralları)
 

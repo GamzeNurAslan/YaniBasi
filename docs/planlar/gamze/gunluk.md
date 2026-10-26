@@ -1,3 +1,12 @@
+## 2026-10-26 · G2.1 · feature/g2-gebelik-hesabi
+
+- **Yapılan:** `gestational_age.dart` ve 13 birim test; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı. G1.4 de aynı şekilde yapıldı (#27).
+- **Testler:** `flutter test` → 179/179 geçti; analyze temiz.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** G1.K, G2.2 (BT2.2 bekliyor)
+
+---
+
 ## 2026-10-19 · G0.1 · chore/gamze-baslangic
 
 - **Yapılan:** Repo güncellendi. Flutter bağımlılıkları yüklendi. Pre-push kancası kontrol edildi.
