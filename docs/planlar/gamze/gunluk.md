@@ -49,9 +49,9 @@
 
 ---
 
-## 2026-10-25 · G1.2 · chore/g1-uygulama-kimligi
+## 2026-10-26 · G1.2 · chore/g1-uygulama-kimligi
 
 - **Yapılan:** Android namespace ve applicationId `com.yanibasi.app` olarak güncellendi. `MainActivity` yeni package konumuna taşındı. iOS bundle identifier ve uygulama adı güncellendi. `pubspec.yaml` açıklaması düzenlendi.
-- **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti.
-- **Eksik:** Release APK testi tamamlanmadı; fiziksel Redmi 13 Pro bilgisayarda görünmedi. Android emülatöründe debug sürümü başarıyla açıldı.
-- **Sıradaki:** Release APK testini tamamlamak; ardından G1.3 test yardımcıları ve kalıp doğrulama görevine geçmek.
+- **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti. Release APK başarıyla oluşturuldu, emülatöre kuruldu ve açıldı. Uygulama adı `Yanıbaşı` olarak doğrulandı.
+- **Eksik:** Fiziksel Redmi 13 Pro bilgisayarda görünmediği için gerçek cihaz testi yapılamadı.
+- **Sıradaki:** G1.3 — Test yardımcıları ve kalıp doğrulama.
