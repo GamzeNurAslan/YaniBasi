@@ -20,9 +20,160 @@
       "id": "nhs-week-by-week",
       "title": "Pregnancy week by week",
       "publisher": "NHS (Birleşik Krallık)",
-      "url": "https://www.nhs.uk/pregnancy/week-by-week/",
-      "accessed_on": "2026-10-17"
+      "url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
+      "accessed_on": "2026-10-26"
     }
   ],
-  "weeks": []
+  "weeks": [
+    {
+      "week": 8,
+      "status": "draft",
+      "title": "Bebeğin şekilleniyor",
+      "baby": "Bebeğinin başı kıvrık duruşundan yavaşça doğrulmaya başlıyor. Kolları uzuyor ve bacaklarından daha uzun görünüyor. Bu haftadan itibaren embriyo artık fetüs olarak adlandırılıyor.",
+      "mother": "Şişkinlik, memelerde hassasiyet, yorgunluk ve mide bulantısı olabilir. Büyüyen rahim mesaneye baskı yaptığı için sık tuvalete gidebilirsin.",
+      "tips": [
+        "Mümkün olduğunca dinlen ve gün içine yayılmış küçük öğünler yemeyi dene.",
+        "Endişelerini ebenle veya doktorunla konuşabilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 12,
+      "status": "draft",
+      "title": "Organlar gelişmeye devam ediyor",
+      "baby": "Bebeğinin iç organları ve kasları büyüdü. Ultrasonda kalp atışı görülebilir. İskelet yumuşak dokudan oluşup yavaş yavaş kemikleşmeye başlıyor.",
+      "mother": "Plasenta bebeği beslemeyi devralmış olabilir; bu yüzden bulantın azalabilir ve iştahın geri gelebilir. Belin kalınlaşabilir, memelerin büyüyebilir.",
+      "tips": [
+        "Çeşitli ve dengeli beslenmeyi dene; iki kişilik yemek gerekmiyor.",
+        "Kısa yürüyüşler gibi hafif ve düzenli hareket edebilirsin; vücudunu dinle.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 16,
+      "status": "draft",
+      "title": "Hareketler başlıyor",
+      "baby": "Bebeğinin yüzünde hareketler başlıyor, ama henüz kontrollü değil. Sinir sistemi geliştiği için kollarını ve bacaklarını oynatabiliyor, yumruk yapabiliyor.",
+      "mother": "Kabızlık, şişkinlik ve bulantı sürebilir. Karnının yanlarında çekilme hissi ve baş ağrısı da olabilir.",
+      "tips": [
+        "Lifli yiyecekler yemek, bol su içmek ve hareket etmek kabızlığa iyi gelebilir.",
+        "Pelvik taban egzersizlerini ebenden veya doktorundan öğrenebilirsin.",
+        "Doğum öncesi sınıfları (çevrim içi olanlar da var) araştırabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 20,
+      "status": "draft",
+      "title": "Yolun yarısı",
+      "baby": "Bebeğinin cildini koruyan beyaz, yağlı bir tabaka (verniks) oluşuyor. Daha hareketli; tekmeliyor, dönüyor, baş parmağını emiyor. Küçük çırpınma gibi hareketleri ilk kez hissedebilirsin.",
+      "mother": "Yorgunluk, uyku sorunları, gerilme çizgileri, diş eti şişmesi ve bel ağrısı olabilir.",
+      "tips": [
+        "Bu hafta civarında ayrıntılı bir ultrason planlanabilir; doktorunla konuş.",
+        "İşverenine ne zaman söyleyeceğine kendin karar verebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 24,
+      "status": "draft",
+      "title": "Bebeğin büyümeye devam ediyor",
+      "baby": "Bebeğinin oranları artık yenidoğana benziyor, ama daha küçük. Büyümesini ve kilo almasını sürdürüyor.",
+      "mother": "İştahın artabilir, kilo alabilir ve karnın belirginleşebilir. Yorgunluk, uyku sorunları, bel ağrısı ve mide yanması görülebilir.",
+      "tips": [
+        "İstersen doğum planı yazmayı düşünebilirsin; ebenle veya doktorunla konuşabilirsin.",
+        "Pelvik taban egzersizlerini ve doğum öncesi sınıfları gözden geçir.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 28,
+      "status": "draft",
+      "title": "Üçüncü trimester başlıyor",
+      "baby": "Bebeğinin kalp atışı steteskopla, bazen kulağını karnına dayayarak duyulabiliyor.",
+      "mother": "Mide yanması ve hazımsızlık olabilir. Eklemler gevşediği için bel ağrısı artabilir. Ayak bileklerinde, ayaklarda ve yüzde şişlik görürsen ebene veya doktoruna söyle.",
+      "tips": [
+        "Bebeğin nerede uyuyacağını planlamaya başlayabilirsin.",
+        "İşyerinde ara vermek ve dinlenmek için işverenine danışabilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 32,
+      "status": "draft",
+      "title": "Doğuma hazırlık",
+      "baby": "Bebeğinin büyük olasılıkla başı aşağıda duruyor; öyle değilse bu bir endişe nedeni değil. Vücut ısısını düzenlemesine yardımcı olacak yağ biriktiriyor ve kilo almaya devam ediyor.",
+      "mother": "Daha çabuk yorulabilir ve yürümekte zorlanabilirsin. Bel ağrısı, mide yanması, şişlik ve karnının yanlarında çekilme hissi olabilir.",
+      "tips": [
+        "Bebeğinin hareketlerini hissetmeye devam et; hareket düzeninde bir değişiklik fark edersen vakit kaybetmeden ebene veya doktoruna başvur.",
+        "Ağır kaldırmaktan kaçın ve sık sık oturup dinlen.",
+        "Yenidoğan taramalarını ebenle konuşabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 36,
+      "status": "draft",
+      "title": "Son düzlüğe yaklaşıyorsun",
+      "baby": "Bebeğinin akciğerleri anne karnının dışında nefes almaya yetecek kadar gelişmiş olabilir. Anne sütünü emip sindirebiliyor.",
+      "mother": "Bebeğin başı aşağıda leğen kemiğine yerleşmiş olabilir, ama doğuma hâlâ haftalar olabilir. Gülerken veya öksürürken idrar kaçırma, ağrısız hazırlık kasılmaları ve bel ağrısı olabilir.",
+      "tips": [
+        "Hastane çantanı hazırlamaya ve önemli telefon numaralarını yanında tutmaya başlayabilirsin.",
+        "Doğum öncesi kontrollerine devam et.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 40,
+      "status": "draft",
+      "title": "Buluşmaya hazırsın",
+      "baby": "Bebeğin karnında epey sıkışık, ama olağan hareket düzenini sürdürmesi bekleniyor. Hareketlerinde azalma ya da durma fark edersen hemen ebene veya doğum birimine haber ver.",
+      "mother": "Hazırlık kasılmaları ağrısızdır; gerçek doğum kasılmaları ağrılıdır ve giderek güçlenir. Adet ağrısına benzer kramplar ve bel ağrısı doğumun ilk belirtileri olabilir.",
+      "tips": [
+        "Kasılmalar geceleri başlarsa dinlenmeye çalış, gündüz hareketli kal ve hafif atıştır.",
+        "Ne hissettiğinden emin değilsen ebene veya doğum birimine danış.",
+        "Doğum sonrası korunma ve yenidoğan taramasını ebenle konuşabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    }
+  ]
 }

@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · BY2.1 · content/by2-demo-haftalari
+- **Yapılan:** Haftalar 8, 12, 16, 20, 24, 28, 32, 36, 40 için özgün Türkçe metin yazıldı (`weekly_tr.json`), hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (başlıklar ve gelişim bilgisi, kopyalama yok); izlem penceresi cümlesi 8, 12, 20, 24, 28, 36. haftalarda, Sağlık Bakanlığı rehberi izlem aralıklarına (ilk 14 hafta, 18–24, 24–28, 36–38) dayanıyor. NHS kaynak adresi taşınan sayfaya güncellendi (`accessed_on` 2026-10-26). İçerik testine taslaklar dahil yapı ve yasaklı ifade denetimi eklendi.
+- **Testler:** `flutter test test/unit/content` → 12/12 geçti; yasaklı kelime denetimi "normal" eklenince kırmızı oldu, geri alındı.
+- **Sorun / karar:** Sorun: Metinler 9 NHS sayfasının özetlerinden hazırlandı (sayfalar bir getirme aracıyla özetlendi, tam metin tek tek okunmadı); bu yüzden her cümlenin Gülbahar tarafından kaynağıyla karşılaştırılması şart, `published` yapılmadı ve `reviewed_by`/`reviewed_on` boş. Karar notu: Beden ölçüsü (cm, meyve karşılaştırması), kalp atış hızı, vitamin/aşı/ilaç ve kalori rakamları bilerek yazılmadı. Karar notu: Hareket azalması uyarısı hafta 32 ve 40'ta yalnızca "ebene/doktoruna başvur" diye yönlendirme olarak var (NHS); tehlike işaretleri listesi BY4.2'nin işi.
+- **Sıradaki:** BY2.K (BY2.1 incelenip birleşince; Gülbahar onayı sonrası bir güncelleme PR'ında `published` yapılacak)
+
 ## 2026-10-26 · BY2.2 · feature/by2-hafta-detay
 - **Yapılan:** `url_launcher` eklendi, manifest `<queries>` https VIEW intent'i eklendi. `weekly_content_source.dart` (`WeeklyContentSource`, `weeklyContentSourceProvider`, `weeklyContentProvider`), `week_detail_view.dart`, `week_detail_screen.dart` ve `/ana-sayfa/hafta/:hafta` rotası yazıldı. ATDD: `atdd/BY2.2.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
 - **Testler:** `flutter test` → 268/268 geçti (yeni 13: görünüm 5, ekran 6, rota 2); `flutter analyze` → No issues found!; `supabase test db` → N/A
