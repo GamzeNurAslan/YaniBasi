@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-25 · M1.3 (kısmi: adım 1–2) · feature/m1-riza
+- **Yapılan:** `consent_texts.dart` (sürüm `2026-10-v1`, metin, onay kutusu etiketi) ve `ConsentView` (işaretsiz kutu, kutu işaretlenene kadar devre dışı "Onayla", "Çıkış yap", öğrenci projesi uyarısı, hata ve gönderiliyor durumları) + 7 widget testi. Bölge `docs/ortam.md`'den (Tokyo).
+- **Testler:** `flutter test` → 65/65 geçti; `flutter analyze` → No issues found. Yerel Flutter 3.47.7.
+- **Sorun / karar:** M1.3 `[ ]` kaldı: adım 3–5 (`consent_screen`, `redirect.dart`, ProfileView geri alma) BT1.5 ve G1.4'ü bekliyor. Karar notu: Commit başlığı bilerek `M1.3 (kısmi):`; `/durum` `M1.3:` aradığı için görevi bitmiş saymasın. Karar notu: Testlerde 360x640 ve 1.3 yazı ölçeğinde kutu ve düğme ekran dışına kaydığı için `ensureVisible` kullanıldı.
+- **Sıradaki:** BT1.5 ve G1.4 birleşince M1.3 adım 3–5.
+
 ## 2026-10-26 · M2.2 · chore/m2-ci-veritabani
 - **Yapılan:** `ci.yml`'e `database` işi (CLI 2.122.0, `dorny/paths-filter`; `supabase db start` + `supabase test db`) eklendi; dal M1 dalının üstüne alınıp push edildi.
 - **Testler:** CI `database` işi yeşil (24/24). Bilerek `020-profiles` içindeki bir beklenen değer bozuldu → `database` işi kırmızı ("Failed 1/19 subtests", run 40301007205); geri alındı → yeşil (run 40301405275). `flutter` işi bu dalda kırmızı: `lib/main.dart` içindeki `ColorScheme.fromSeed` tasarım yasağı adımına takılıyor; bu #7 tabanında G1.1 temasının olmamasından, M1/M2 değişikliğiyle ilgisi yok, main'e rebase sonrası kaybolması beklenir.
