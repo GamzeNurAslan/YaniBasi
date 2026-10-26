@@ -108,7 +108,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset` hatasız; `flutter test`.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)
 
-- [ ] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
+- [~] **BT1.2 — Ortak fonksiyonlar ve `profiles` tablosu**
   - **Dal:** `feature/bt1-profiles-tablosu` · **Bağımlı:** BT1.1, G0.4 · **Süre:** 4 saat
   - **Amaç:** İlk tabloyu, kayıt anında profil oluşturan trigger'ı ve eski şemanın temizliğini migration olarak yazmak.
   - **Adımlar:**
@@ -163,9 +163,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `supabase db reset` → hatasız. Studio → SQL: `insert into auth.users …` yerine Studio → Authentication → "Add user" ile bir deneme kullanıcısı ekle → `select * from public.profiles` bir satır döner. Deneme kullanıcısını sil → profil de silinir (cascade).
     5. PR'da Meyrem'i etiketle: M1.2 bu PR birleşince başlayacak.
   - **Kabul ölçütleri:**
-    - [ ] `supabase db reset` hatasız
-    - [ ] Kullanıcı eklenince profil oluşuyor; silinince profil siliniyor
-    - [ ] `profiles` için `anon` ve `authenticated` yetkisi yok (Studio SQL: `select grantee, privilege_type from information_schema.role_table_grants where table_name = 'profiles';` → `anon`/`authenticated` satırı yok)
+    - [x] `supabase db reset` hatasız
+    - [x] Kullanıcı eklenince profil oluşuyor; silinince profil siliniyor
+    - [x] `profiles` için `anon` ve `authenticated` yetkisi yok (Studio SQL: `select grantee, privilege_type from information_schema.role_table_grants where table_name = 'profiles';` → `anon`/`authenticated` satırı yok)
   - **Testler:** pgTAP testlerini Meyrem M1.2'de yazar; sen `supabase test db`'nin (M1.1 birleştiyse) geçtiğini kontrol et.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.3](../../security-and-privacy.md#33-fonksiyonlar-ve-görünümler)
 
