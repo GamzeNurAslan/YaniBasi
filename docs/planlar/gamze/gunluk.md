@@ -94,5 +94,5 @@
 - `flutter test` ✅ 187 test geçti.
 - `supabase db reset` ✅
 - `supabase test db` ✅ 24/24 test geçti.
-- Release APK ✅ `build/app/outputs/flutter-apk/app-release.apk`
+- Release APK ✅ oluşturuldu, emülatöre kuruldu ve Supabase bağlantısı doğrulandı (`build/app/outputs/flutter-apk/app-release.apk`).
 - Eksik / F görevi: yok.
