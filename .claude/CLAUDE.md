@@ -33,6 +33,7 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 9. Uygulanmış (main'e birleşmiş) migration dosyası değiştirilmez; düzeltme yeni migration ile yapılır. Tablo migration'ı (`*_create_*`) Büşra Tıraş'ın, RLS migration'ı (`*_rls_*`) Meyrem'indir.
 10. Paket yalnızca planda o paketi ekleyen görevde eklenir (`flutter pub add …`).
 11. Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle. `ANA-PLAN.md` kilometre taşlarını yalnızca Gamze işaretler.
+    - **İstisna — Meyrem (proje yöneticisi):** Meyrem'in bütün dosyalara, planlara, günlüklere ve `ANA-PLAN.md` kilometre taşlarına erişimi ve düzenleme yetkisi vardır; onun adına çalışan Claude Code da bu dosyaları düzenleyebilir. Bu, kural 1 (main'e doğrudan push yok, PR ile birleşir) ve kural 5'i (secret yok) kaldırmaz.
 12. **Tasarım:** renkler yalnızca `AppColors` / `colorScheme` rollerinden ([docs/ui/tasarim-kurallari.md](../docs/ui/tasarim-kurallari.md)). Mor/eflatun/lavanta/indigo tonlar (`AppColors.rose` dışında), `ColorScheme.fromSeed`, degrade, cam/bulanıklık/parlama efekti, yapay zekâ çağrıştıran ikonlar (`Icons.auto_awesome`, `smart_toy`, `psychology`) ve "AI / yapay zekâ / akıllı öneri" ifadeleri **yasak**. Sağlık değerleri renklendirilmez.
 13. Belgede olmayan bir karar gerekiyorsa ADR'lerle tutarlı seçeneği seç ve günlüğe "Karar notu" olarak yaz. Kararı sessizce değiştirme.
 
