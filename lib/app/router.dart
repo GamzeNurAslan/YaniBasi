@@ -5,9 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'app_shell.dart';
 import 'placeholder_screen.dart';
 
+final initialLocationProvider = Provider<String>((ref) {
+  return '/ana-sayfa';
+});
+
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: '/ana-sayfa',
+    initialLocation: ref.watch(initialLocationProvider),
     routes: [
       GoRoute(
         path: '/acilis',

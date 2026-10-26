@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:yanibasi_app/app/app.dart';
+import '../../helpers/pump_app.dart';
+
 import 'package:yanibasi_app/app/config_error_app.dart';
 
 void main() {
   testWidgets('uygulama kabuğu ve dört sekme görünür', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: YanibasiApp()));
+    await tester.pumpRouterApp();
 
     await tester.pumpAndSettle();
 
@@ -22,7 +22,7 @@ void main() {
   });
 
   testWidgets('yapılandırma hatası ekranı görünür', (tester) async {
-    await tester.pumpWidget(
+    await tester.pumpApp(
       const ConfigErrorApp(problems: ['SUPABASE_URL eksik']),
     );
 

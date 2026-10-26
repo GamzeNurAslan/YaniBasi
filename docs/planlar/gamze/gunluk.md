@@ -55,3 +55,12 @@
 - **Testler:** `git grep -n "com.example" -- android ios` sonuç vermedi. `flutter test` → 17/17 geçti. Release APK başarıyla oluşturuldu, emülatöre kuruldu ve açıldı. Uygulama adı `Yanıbaşı` olarak doğrulandı.
 - **Eksik:** Fiziksel Redmi 13 Pro bilgisayarda görünmediği için gerçek cihaz testi yapılamadı.
 - **Sıradaki:** G1.3 — Test yardımcıları ve kalıp doğrulama.
+
+---
+
+## 2026-10-26 · G1.3 · test/g1-test-yardimcilari
+
+- **Yapılan:** `pumpApp` ve `pumpRouterApp` test yardımcıları eklendi. `app_smoke_test.dart` bu yardımcıları kullanacak şekilde güncellendi. Riverpod 3.4 kalıplarını doğrulayan dört test eklendi.
+- **Testler:** `dart format` başarılı. `flutter analyze` → No issues found. `flutter test` → 75/75 geçti. `riverpod_patterns_test.dart` → 4/4 geçti.
+- **Sorun / karar:** `Override` türü için `flutter_riverpod/misc.dart` importu kullanıldı. Kod kalıpları Riverpod 3.4 ile doğrulandı.
+- **Sıradaki:** G1.4 — Auth yönlendirmesi.
