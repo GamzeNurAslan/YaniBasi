@@ -154,7 +154,7 @@ class _ProfileViewState extends State<ProfileView> {
                   if (widget.hasConsent && widget.onWithdrawConsent != null)
                     TextButton(
                       onPressed: widget.onWithdrawConsent,
-                      child: const Text('Rızamı geri çek'),
+                      child: const Text('Rızamı geri al'),
                     ),
                 ],
               ),

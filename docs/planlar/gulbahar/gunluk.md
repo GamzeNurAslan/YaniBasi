@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-26 · GC1.K · chore/gc1k-kontrol
+- **Yapılan:** Hafta 1 kontrolü `main` (8f59e10) üzerinde yapıldı: GC1.0 (#13), GC1.1 (#14, #18) ve GC1.2 (#10) birleşmiş, kabul ölçütleri işaretli. Profil ekranındaki "Rızamı geri çek" metni belgeye uygun "Rızamı geri al" yapıldı (`profile_view.dart`, tek satır). `docs/ui/ekran-akislari.md` açık noktası güncellendi. Haftalık özet: GC1.0, GC1.1, GC1.2 ve GC1.K tamam; GC0.1 cihazda `flutter run` bekliyor.
+- **Testler:** `dart format lib test` → değişiklik yok; `flutter analyze` → sorun yok; `flutter test` → 75/75 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Emülatör bu makinede çökmeye devam ediyor (WHPX açık); kontrolün elle ekran denemesi ve GC0.1'in `flutter run` ölçütü yapılamadı, `GC1.F1` olarak plana yazıldı. Karar notu: PR'lar ekip kararıyla (Meyrem'in değiştirdiği kural) sahipleri tarafından birleştiriliyor; ANA-PLAN §8 bu kurala göre güncellenmeli.
+- **Sıradaki:** GC1.F1 (Android telefon bulununca); GC2.1–GC2.3 için G2.2 ve BY2.2 birleşmeli
+
 ## 2026-10-26 · GC1.1 · feature/gc1-bilesenler
 - **Yapılan:** `lib/core/widgets/async_value_view.dart` eklendi (yükleniyor, hata + "Tekrar dene", boş, veri; yeniden yüklemede eski veri görünmeye devam eder; yalnızca `AsyncValue` türü ve `core/errors` kullanılır). Testler: `async_value_view_test.dart`, `empty_state_test.dart` ve `error_state_test.dart` (eski `states_test.dart` ikiye ayrıldı), `text_scale_test.dart` (8 bileşen, 1,3 yazı ölçeği, taşma yok). Tema ve diğer 7 bileşen G1.1'den hazırdı, değişmedi. GC1.0 (#13) ve GC1.1 (#14) `main`'e birleşti; plan maddeleri `[x]` yapıldı.
 - **Testler:** `flutter test` → 75/75 geçti; `flutter analyze` → sorun yok; `dart format` değişiklik bırakmadı; `supabase/` değişmedi.

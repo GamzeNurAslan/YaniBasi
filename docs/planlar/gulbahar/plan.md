@@ -100,7 +100,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/core/widgets/app_button_test.dart` (`isLoading` iken dokunma callback'i çağırmaz, gösterge görünür), `async_value_view_test.dart` (dört durum + `onRetry`), `empty_state_test.dart`, `error_state_test.dart`, `app_text_field_test.dart` (şifre göster/gizle). Ölçek testi: `MediaQuery(data: MediaQueryData(textScaler: TextScaler.linear(1.3)))` altında `tester.takeException()` null.
   - **Referans:** [kod-kaliplari §7](../../kod-kaliplari.md#7-ortak-widgetlar-gülbahar-gc11)
 
-- [~] **GC1.2 — Auth, profil ve ana sayfa görünümleri**
+- [x] **GC1.2 — Auth, profil ve ana sayfa görünümleri**
   - **Dal:** `feature/gc1-gorunumler` · **Bağımlı:** GC1.1 · **Süre:** 2 gün
   - **Adımlar:**
     1. `lib/features/auth/domain/auth_validators.dart`: `emailError(String?)` ("E-posta adresini yaz." / "Geçerli bir e-posta adresi gir."; basit `^[^@\s]+@[^@\s]+\.[^@\s]+$`), `passwordError(String?)` (en az 8 karakter: "Şifre en az 8 karakter olmalı."), `passwordConfirmError(String? password, String? confirm)` ("Şifreler aynı değil."), `displayNameError(String?)` (boş: "Adını yaz."; 50'den uzun: "Ad en fazla 50 karakter olabilir."; `trim` sonrası).
@@ -113,13 +113,24 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/auth/auth_validators_test.dart`; `test/widget/auth/sign_in_view_test.dart` (W2: boş/geçersiz e-posta, kısa şifre, gönderimde buton devre dışı, `errorMessage` görünür), `sign_up_view_test.dart` (uyarı görünür, şifre tekrar uyuşmazlığı), `reset_password_view_test.dart` (iki adım), `test/widget/home/home_view_test.dart` (ad var/yok, bölüm `null` iken gizli).
   - **Referans:** [karar kaydı Q4, Q5](../../open-questions.md), [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
-- [ ] **GC1.K — Hafta 1 kontrolü**
+- [ ] **GC1.F1 — Cihazda çalıştırma ve ekran denemesi**
+  - **Dal:** `chore/gc1-f1-cihaz` · **Bağımlı:** GC1.K · **Süre:** 2 saat
+  - **Amaç:** Emülatör bu makinede çöktüğü için GC0.1 ve GC1.K'nin elle yapılacak kısımları açıkta kaldı.
+  - **Adımlar:**
+    1. Android telefonda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)) ya da çalışan bir emülatör bul; `flutter devices` listesinde görünmeli.
+    2. `flutter run` ile uygulamayı aç; giriş, kayıt, şifre sıfırlama, profil ve ana sayfa ekranlarını 360 dp genişlikte ve 1,3 yazı ölçeğinde gez.
+    3. Taşan ya da okunmayan yer varsa ekran görüntüsü al ve ayrı görev yaz.
+    4. GC0.1 `[x]` yap.
+  - **Kabul ölçütleri:** [ ] `flutter run` cihazda çalışıyor · [ ] ekranlar 360 dp ve 1,3 ölçekte elle denendi
+  - **Testler:** —
+
+- [x] **GC1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/gc1k-kontrol` · **Bağımlı:** GC1.0, GC1.1, GC1.2 · **Süre:** 1 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/gc1k-kontrol`.
     2. GC1.0–GC1.2 kabul ölçütlerini `main` üzerinde dene; emülatörde giriş, kayıt, şifre sıfırlama ekranlarını küçük ekranda (360 dp) ve 1.3 yazı ölçeğinde aç.
     3. `flutter analyze && flutter test`; eksikler için `GC1.F1 — …`; günlüğe haftalık özet.
-  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 1 maddeleri `[x]` veya F görevi
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
