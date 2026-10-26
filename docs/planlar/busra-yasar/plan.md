@@ -66,7 +66,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 1 (19–25 Ekim)
 
-- [ ] **BY1.1 — Başlangıç formu ve doğrulamaları**
+- [x] **BY1.1 — Başlangıç formu ve doğrulamaları**
   - **Dal:** `feature/by1-baslangic-formu` · **Bağımlı:** G1.1, GC1.2 · **Süre:** 1,5 gün
   - **Amaç:** Yeni kullanıcının adını ve gebelik tarihini güvenle girmesi; hatalı tarihlerin kaydedilmeden yakalanması.
   - **Adımlar:**
@@ -94,9 +94,9 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - Altta `Disclaimers.estimate` metni.
        - `AppButton(label: submitLabel, isLoading: isSubmitting)`; `errorMessage` varsa formun üstünde.
   - **Kabul ölçütleri:**
-    - [ ] İki tarih de boşken gönderilemiyor
-    - [ ] Gelecek SAT seçilemiyor / hata veriyor
-    - [ ] Görünümde `flutter_riverpod` ve `supabase_flutter` importu yok
+    - [x] İki tarih de boşken gönderilemiyor
+    - [x] Gelecek SAT seçilemiyor / hata veriyor
+    - [x] Görünümde `flutter_riverpod` ve `supabase_flutter` importu yok
   - **Testler:**
     - `test/unit/pregnancy/pregnancy_validators_test.dart`: her fonksiyon için sınır değerleri (tam sınır, bir gün öncesi/sonrası), `null` girdiler.
     - `test/widget/pregnancy/onboarding_view_test.dart` (W3): boş form → hata metni ve `onSubmit` çağrılmıyor; geçerli SAT seçilip gönderilince `onSubmit` doğru `OnboardingInput` ile çağrılıyor (tarih seçiciyi açmadan test etmek için `initialLmpDate` kullan); `isSubmitting` iken buton devre dışı.

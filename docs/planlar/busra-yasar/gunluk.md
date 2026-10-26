@@ -18,6 +18,12 @@ En yeni girdi en üstte. Biçim:
 - **Sorun / karar:** Karar notu: Kaynak `accessed_on` tarihleri content-strategy §7'deki kontrol tarihi (2026-10-17) olarak yazıldı; WHO sayfası doğrudan açılmamış, NHS kullanım koşulları okunmamıştı. BY6.2'de bağlantılar yeniden açılıp tarih güncellenecek.
 - **Sıradaki:** BY2.1 (BY1.2 birleşince)
 
+## 2026-10-26 · BY1.1 · feature/by1-baslangic-formu
+- **Yapılan:** `pregnancy_validators.dart` (`lmpDateError`, `lmpDateWarning`, `doctorDueDateError`, `pregnancyDatesFormError`; gün hesabı `CalendarDate`) ve `onboarding_view.dart` (`OnboardingInput`, `OnboardingView`: ad alanı, SAT/TDT `SegmentedButton`, tarih seçici, uyarı kutusu, `Disclaimers.estimate`) yazıldı. ATDD: `atdd/BY1.1.md`. Meyrem'in isteğiyle Meyrem'in oturumunda yapıldı.
+- **Testler:** `flutter test` → 244/244 geçti (yeni: 22 birim + 16 widget); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (supabase/ değişmedi)
+- **Sorun / karar:** Karar notu: Başlık "Hoş geldin, birlikte başlayalım" yalnızca `showNameField: true` iken gösterilir; `/profil/gebelik`'te başlığı ekran verir. Karar notu: TDT modunda eski SAT gönderilmez (`lmpDate: null`). Karar notu: seçicinin `initialDate` değeri aralığa sıkıştırılır.
+- **Sıradaki:** BY1.2 (bağımsız, G1.1 main'de)
+
 ## 2026-10-19 · BY2.3 · docs/by2-esik-teyidi
 - **Yapılan:** `docs/icerik/esik-teyidi.md` yazıldı: trimester sınırları ve beş ölçüm aralığı Sağlık Bakanlığı rehberiyle (PDF metni çıkarılıp tarandı) karşılaştırıldı. Rehber trimesterleri hafta numarasıyla tanımlamıyor, yalnızca izlem pencerelerini veriyor (ilk 14 hafta, 18–24, 24–28, 36–38); mevcut sınırlarla çelişki yok. Rehberdeki klinik değerlerin (140/90, 160/110, nabız 60/100, AKŞ 126, rastgele 200) hepsi mevcut giriş aralıklarının içinde.
 - **Testler:** N/A (yalnızca belge; `lib/`, `test/`, `supabase/` değişmedi)
