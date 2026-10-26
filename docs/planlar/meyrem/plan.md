@@ -162,7 +162,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `030-pregnancies.test.sql`
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 
-- [ ] **M2.2 — CI veritabanı işi**
+- [~] **M2.2 — CI veritabanı işi**
   - **Dal:** `chore/m2-ci-veritabani` · **Bağımlı:** M1.2 · **Süre:** 3 saat
   - **Adımlar:**
     1. `.github/workflows/ci.yml`'e (Gamze'nin dosyası; PR'a onu da ekle) ikinci iş:
@@ -190,7 +190,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        İş her zaman çalışır ama adımları yalnızca `supabase/**` değiştiğinde çalışır; böylece zorunlu status check olarak işaretlenebilir.
     2. Bu PR'da `supabase/` altında küçük bir değişiklik yoksa CI adımları atlanır; denemek için PR'a `supabase/tests/database/README.md` (test klasörünün kısa açıklaması) ekle.
     3. CI yeşil olunca Gamze'den `database` işini dal korumasında zorunlu status check yapmasını iste (günlüğe yaz).
-  - **Kabul ölçütleri:** [ ] PR'da `database` işi çalıştı ve yeşil · [ ] bilerek bozulan bir testle kırmızı olduğu görüldü (sonra geri alındı; PR açıklamasında belirt)
+  - **Kabul ölçütleri:** [x] PR'da `database` işi çalıştı ve yeşil · [x] bilerek bozulan bir testle kırmızı olduğu görüldü (sonra geri alındı; PR açıklamasında belirt)
   - **Testler:** CI çalışması.
   - **Referans:** [testing-strategy §8](../../testing-strategy.md#8-statik-analiz-ve-ci)
 
