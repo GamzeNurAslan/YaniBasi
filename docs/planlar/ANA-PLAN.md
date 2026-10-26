@@ -68,16 +68,16 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 ## 4. Hafta kilometre taşları (Gamze, haftalık demo sonunda işaretler)
 
 ### Hafta 0
-- [ ] Herkes Flutter 3.47.7 kurdu, `flutter test` yerelde geçiyor
+- [x] Herkes Flutter 3.47.7 kurdu, `flutter test` yerelde geçiyor
 - [x] Herkesin ilk PR'ı (günlük başlangıcı) birleşti
-- [ ] GitHub: `main` dal koruması açık (PR zorunlu, 1 onay, CI `flutter` işi zorunlu)
+- [ ] GitHub: `main` dal koruması açık (PR zorunlu, 1 onay, CI `flutter` işi zorunlu) (Grup kararıyla etkinleştirilmedi; PR’lar bireysel kontrol edilerek birleştirildi.)
 - [x] Mevcut Supabase şeması dökümlendi, temizlik kararı verildi (G0.4)
 
 ### Hafta 1: Çalışan temel uygulama
-- [ ] Demo: kayıt → giriş → açık rıza → profil → ana sayfa
-- [ ] Demo: şifre sıfırlama kodla çalışıyor (yerelde)
-- [ ] Kanıt: `profiles` pgTAP testleri yeşil; B, A'nın profilini okuyamıyor ve değiştiremiyor
-- [ ] Release APK, Supabase'e bağlanabiliyor
+- [x] Demo: kayıt → giriş → açık rıza → profil → ana sayfa
+- [x] Demo: şifre sıfırlama kodla çalışıyor (yerelde)
+- [x] Kanıt: `profiles` pgTAP testleri yeşil; B, A'nın profilini okuyamıyor ve değiştiremiyor
+- [x] Release APK, Supabase'e bağlanabiliyor
 
 ### Hafta 2: Gebelik takibi
 - [ ] Demo: gebelik bilgisi girilir; hafta+gün, trimester, kalan gün, TDT görünür

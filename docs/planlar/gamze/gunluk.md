@@ -83,3 +83,16 @@
 - **Manuel test:** Android emülatörü API 37 üzerinde giriş, çıkış, geri tuşu, şifre sıfırlama ve uygulama yeniden açılışında oturum korunması başarıyla test edildi.
 - **Durum:** G1.4 kabul ölçütlerinin tamamı karşılandı.
 - **Sıradaki:** G1.K — Hafta 1 kontrolü (`chore/g1k-kontrol`): `main` üzerinde G1.1–G1.4 kabul ölçütlerini yeniden kontrol etmek, `flutter analyze` ve `flutter test` çalıştırmak, yerel Supabase testlerini yapmak, hafta 1 demosunu baştan sona denemek ve ANA-PLAN Hafta 0–1 kilometre taşlarını işaretlemek.
+
+---
+
+## 2026-10-26 — G1.K Hafta 1 kontrolü
+
+- Hafta 1 akışı main üzerinde doğrulandı: giriş, açık rıza, profil, ana sayfa, çıkış ve geri tuşu davranışı.
+- Şifre sıfırlama yerel Mailpit ile doğrulandı; kod ve yeni şifre başarıyla işlendi.
+- `flutter analyze` ✅
+- `flutter test` ✅ 187 test geçti.
+- `supabase db reset` ✅
+- `supabase test db` ✅ 24/24 test geçti.
+- Release APK ✅ oluşturuldu, emülatöre kuruldu ve Supabase bağlantısı doğrulandı (`build/app/outputs/flutter-apk/app-release.apk`).
+- Eksik / F görevi: yok.
