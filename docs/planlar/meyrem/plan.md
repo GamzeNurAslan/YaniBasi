@@ -153,12 +153,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [ ] **M2.1 — `pregnancies` yetki, politika ve testleri**
+- [~] **M2.1 — `pregnancies` yetki, politika ve testleri**
   - **Dal:** `feature/m2-pregnancies-rls` · **Bağımlı:** BT2.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_pregnancies` → [kod-kaliplari §9](../../kod-kaliplari.md#9-migration-büşra-tıraş-ve-rls-meyrem) içindeki RLS migration'ı **aynen** (DELETE yok).
     2. `030-pregnancies.test.sql`: R1 (A kendi gebeliğini görüyor), R2 (B göremiyor), R3 (B güncelleyemiyor, `is_empty … returning`), R5 (A, `user_id = B` ile ekleyemiyor → `42501`), R6 (A kendi kaydının `user_id`'sini B yapamıyor → `42501`), R9 (anon `42501`), R12 (A ikinci aktif gebelik → `23505`), R13 (A `delete` → `42501`); kısıtlar: tarihsiz kayıt → `23514`, `doctor_due_date <= lmp_date` → `23514`, `status = 'completed'` ve `ended_on` boş → `23514`; olumlu: önceki gebelik `completed` yapıldıktan sonra yeni aktif gebelik eklenebiliyor; `user_id` gönderilmeden eklenen kayıt A'ya ait (`default auth.uid()`).
-  - **Kabul ölçütleri:** [ ] listedeki bütün senaryolar yeşil
+  - **Kabul ölçütleri:** [x] listedeki bütün senaryolar yeşil
   - **Testler:** `030-pregnancies.test.sql`
   - **Referans:** [data-model §5.2](../../data-model.md#52-pregnancies)
 

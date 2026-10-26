@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M2.1 · feature/m2-pregnancies-rls
+- **Yapılan:** `rls_pregnancies` migration'ı (kod-kaliplari §9 aynen, DELETE yok) ve `030-pregnancies.test.sql` (18 test: R1, R2, R3, R5, R6, R9, R12, R13, kısıtlar, olumlu senaryolar). ATDD: `atdd/M2.1.md`.
+- **Testler:** `supabase db reset && supabase test db` → 42/42 geçti (iki kez üst üste); `anon` için GRANT yok, `authenticated` yalnızca select/insert/update. Flutter koduna dokunulmadı.
+- **Sorun / karar:** Karar notu: UPDATE yetkisi plandaki gibi tablo geneli (sütun kısıtı yok); `id`/`created_at` istemciden değişebilir, politika `user_id` sahipliğini koruyor. Gerekirse sütun kısıtı sonraki migration'da.
+- **Sıradaki:** M2.3 (G2.2, BT2.2 bekliyor)
+
 ## 2026-10-26 · M1.K · chore/m1k-kontrol
 - **Yapılan:** M1.1–M1.4 `main` üzerinde denendi. M1.4 (#33) birleşmişti, planda `[x]` yapıldı. M1.3'ün "DB'de rıza damgası" ölçütü yerel Supabase'de REST ile denendi: demo hesapla `PATCH profiles` → `consent_version = '2026-10-v1'`, `health_data_consent_at` dolu; deneme hesabı silindi. Docker Desktop kapalıydı, açıldı (container/imaj silinmedi).
 - **Testler:** `supabase db reset && supabase test db` → 24/24 geçti; `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 187/187 geçti.
