@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/presentation/reset_password_screen.dart';
+import '../features/auth/presentation/sign_in_screen.dart';
+import '../features/auth/presentation/sign_out_button.dart';
+import '../features/auth/presentation/sign_up_screen.dart';
 import 'app_shell.dart';
 import 'placeholder_screen.dart';
 
@@ -23,16 +27,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/giris',
-        builder: (context, state) => const PlaceholderScreen(title: 'Giriş'),
+        builder: (context, state) => const SignInScreen(),
       ),
       GoRoute(
         path: '/kayit',
-        builder: (context, state) => const PlaceholderScreen(title: 'Kayıt'),
+        builder: (context, state) => const SignUpScreen(),
       ),
       GoRoute(
         path: '/sifre-sifirla',
-        builder: (context, state) =>
-            const PlaceholderScreen(title: 'Şifre sıfırla'),
+        builder: (context, state) => const ResetPasswordScreen(),
       ),
       GoRoute(
         path: '/riza',
@@ -79,8 +82,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/profil',
-                builder: (context, state) =>
-                    const PlaceholderScreen(title: 'Profil'),
+                builder: (context, state) => const PlaceholderScreen(
+                  title: 'Profil',
+                  action: SignOutButton(),
+                ),
               ),
             ],
           ),
