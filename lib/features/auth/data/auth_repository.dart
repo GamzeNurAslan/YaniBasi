@@ -9,6 +9,8 @@ class AuthRepository {
   AuthRepository(this._auth);
   final GoTrueClient _auth;
 
+  String? get currentEmail => _auth.currentUser?.email;
+
   Future<void> signUp({
     required String email,
     required String password,
