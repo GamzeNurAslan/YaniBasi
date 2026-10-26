@@ -366,7 +366,7 @@ Boş soru alanı: "Doktoruna sormak istediklerini buraya not al."
 
 Bunlar belge ile mevcut kod ya da planlar arasındaki küçük ayrışmalardır; ilgili kişi görevini yaparken uyumlu hâle getirir:
 
-1. **"Rızamı geri al" / "Rızamı geri çek":** Kodda (`profile_view.dart`) "Rızamı geri çek" yazıyor, M1.3 planı "Rızamı geri al" diyor. Bu belge **"Rızamı geri al"** ifadesini esas alır; kod GC1.K kontrolünde ya da M1.3 PR'ında düzeltilir.
+1. **"Rızamı geri al":** Çözüldü (GC1.K). `profile_view.dart` içindeki "Rızamı geri çek" metni belgeye ve M1.3 planına uygun "Rızamı geri al" yapıldı.
 2. **Profilde rıza satırı:** Kodda "Açık rıza verildi", plan "Açık rıza: 20 Ekim 2026'da verildi" diyor. Tarih biliniyorsa tarihli biçim, bilinmiyorsa "Açık rıza verildi" gösterilir.
 3. **Yer tutucu ekranlar:** `PlaceholderScreen` ("Yakında") yalnızca ilgili ekran yazılana kadar kalır; hiçbir ekran sahte veriyle doldurulmaz.
 4. **İçerik incelemesi:** `contentReview` metni, Q14 gereği Gülbahar incelemeyi tamamlayınca BY6.2'de güncellenir.
