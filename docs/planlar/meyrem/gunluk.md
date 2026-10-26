@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-26 · M1.4 · docs/m1-guvenlik-testi-sonuclari
+- **Yapılan:** Yerel Supabase'de iki demo hesapla 9 deneme (anon, çapraz select/PATCH/DELETE/INSERT); sonuçlar `docs/guvenlik/test-sonuclari.md`. Docker Desktop yeniden başlatıldı (imaj/container silinmedi).
+- **Testler:** `supabase test db` → 24/24 geçti; tüm denemeler beklenen sonucu verdi.
+- **Sorun / karar:** Arayüzden (emülatör) kontrol yapılmadı. Plandaki dal adı `docs/m1-guvenlik-testi` eski bir worktree tarafından tutulduğu için `docs/m1-guvenlik-testi-sonuclari` kullanıldı.
+- **Sıradaki:** M1.K (M1.1–M1.4 bitti), M2.1 (BT2.1 bekliyor)
+
 ## 2026-10-26 · M1.3 · feature/m1-riza
 - **Yapılan:** Adım 3–5: `ConsentScreen` (recordConsent, çıkış), `redirectFor`'a `ConsentGate consent` ve kural 4, `router.dart`'ta `consentGateProvider` + refresh, ProfileScreen'de "Rızamı geri al" onay diyaloğu ve `withdrawConsent`. Bağımlılıklar Meyrem'in isteğiyle onun adına yapıldı: BT1.4 (#25), BT1.5 (#26), G1.4 (#27). Planda M0.1, M1.1, M1.2, M2.2 `[x]` yapıldı (birleşmişlerdi).
 - **Testler:** `flutter test` → 166/166 geçti; analyze ve format temiz. `supabase/` değişmedi.

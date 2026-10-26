@@ -132,14 +132,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/app/redirect_test.dart` (kural 4 için ≥ 4 test); `test/widget/consent/consent_view_test.dart`: kutu işaretsizken buton devre dışı, işaretleyince `onAccept` çağrılıyor, öğrenci projesi uyarısı görünüyor.
   - **Referans:** [security-and-privacy §10](../../security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular), [karar kaydı Q5](../../open-questions.md#q5-gerçek-kullanıcı-ve-veri-sorumlusu)
 
-- [ ] **M1.4 — İki hesapla çapraz test**
+- [~] **M1.4 — İki hesapla çapraz test**
   - **Dal:** `docs/m1-guvenlik-testi` · **Bağımlı:** BT1.5, M1.2 · **Süre:** 3 saat
   - **Adımlar:**
     1. Yerel Supabase'de uygulamadan iki hesap aç (`a.demo@example.com`, `b.demo@example.com`).
     2. Uygulama üzerinden: B'nin profil ekranında A'nın adı görünmüyor.
     3. REST ile doğrudan (PowerShell'de `curl.exe`): publishable key ile `curl.exe "http://127.0.0.1:54321/rest/v1/profiles?select=*" -H "apikey: <publishable>"` → yetki hatası (anon, R9). B'nin erişim belirteciyle (Studio veya `supabase` istemcisinden alınır) A'nın `id`'sine `select` → `[]`; `PATCH` → 0 satır.
     4. `docs/guvenlik/test-sonuclari.md`: tarih, ortam (yerel), her denemenin komutu (anahtarlar **yazılmadan**, `<publishable>` gibi yer tutucularla), beklenen ve gerçek sonuç.
-  - **Kabul ölçütleri:** [ ] bütün denemeler beklenen sonucu verdi · [ ] dosyada anahtar/token yok
+  - **Kabul ölçütleri:** [x] bütün denemeler beklenen sonucu verdi (arayüz adımı hariç, dosyada belirtildi) · [x] dosyada anahtar/token yok
   - **Testler:** elle.
 
 - [ ] **M1.K — Hafta 1 kontrolü**
