@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.3 · feature/gc2-icerik-karti
+- **Yapılan:** `WeeklyContentCard` (başlık + `baby` ilk ~120 karakter kelime sınırında + "Devamını oku"; içerik yok/taslak → "{hafta}. hafta için içerik hazırlanıyor."); `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağlandı, dokununca `/ana-sayfa/hafta/<hafta>`. ATDD: `atdd/GC2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 302/302 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: içerik yüklenemezse hata yalnızca bu kartta gösterilir (gebelik kartı kalır); gebelik özeti yokken kart gösterilmez. Bu dal GC2.1 birleşmeden `main`'den ayrıldı: `home_screen.dart` ve `home_screen_test.dart` GC2.1 ile çakışır, ilk birleşen sonrası ikincisinde `git merge origin/main` ile çözülecek. Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.K
+
+---
+
 ## 2026-10-26 · GC1.F1 · chore/gc1-f1-cihaz
 - **Yapılan:** Uygulama gerçek cihazda çalıştırıldı: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Giriş, kayıt, şifre sıfırlama, ana sayfa ve profil ekranları elle gezildi; ekranlar telefonun genişliğinde sığıyor, büyütülmüş yazı boyutunda taşma görülmedi. Profilde "Rızamı geri al" metni cihazda doğrulandı. GC0.1 `[x]`.
 - **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 75/75, `flutter analyze` → sorun yok (GC1.K). Ana sayfa ve profil ekran görüntüleri alındı.
