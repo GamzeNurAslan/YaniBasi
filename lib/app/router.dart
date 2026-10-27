@@ -17,7 +17,9 @@ import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/pregnancy/presentation/active_pregnancy_controller.dart';
+import '../features/pregnancy/presentation/onboarding_screen.dart';
 import '../features/pregnancy/presentation/pregnancy_calendar_screen.dart';
+import '../features/pregnancy/presentation/pregnancy_edit_screen.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_view.dart';
 import 'app_shell.dart';
@@ -122,8 +124,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/baslangic',
-        builder: (context, state) =>
-            const PlaceholderScreen(title: 'Başlangıç'),
+        builder: (context, state) => const OnboardingScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -187,6 +188,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/profil',
                 builder: (context, state) => const _ProfileRoute(),
+                routes: [
+                  GoRoute(
+                    path: 'gebelik',
+                    builder: (context, state) => PregnancyEditScreen(
+                      onSaved: () => context.go('/profil'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -302,6 +311,7 @@ class _ProfileRoute extends ConsumerWidget {
         displayName: displayName,
         email: authRepository.currentEmail,
         hasConsent: ref.watch(consentGateProvider) == ConsentGate.given,
+        onEditPregnancy: () => context.go('/profil/gebelik'),
         onSaveDisplayName: (_) async {},
         signOutButton: const SignOutButton(),
       ),

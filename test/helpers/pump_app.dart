@@ -82,6 +82,7 @@ extension PumpApp on WidgetTester {
     SessionStatus session = SessionStatus.signedIn,
     ConsentGate consent = ConsentGate.given,
     PregnancyGate pregnancy = PregnancyGate.active,
+    bool realPregnancyGate = false,
     List<Override> overrides = const [],
   }) async {
     await initializeDateFormatting('tr_TR');
@@ -92,9 +93,10 @@ extension PumpApp on WidgetTester {
           _initialSession.overrideWithValue(session),
           _initialConsent.overrideWithValue(consent),
           _initialPregnancy.overrideWithValue(pregnancy),
-          pregnancyGateProvider.overrideWith(
-            (ref) => ref.watch(testPregnancyProvider),
-          ),
+          if (!realPregnancyGate)
+            pregnancyGateProvider.overrideWith(
+              (ref) => ref.watch(testPregnancyProvider),
+            ),
           consentGateProvider.overrideWith(
             (ref) => ref.watch(testConsentProvider),
           ),

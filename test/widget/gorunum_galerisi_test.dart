@@ -28,9 +28,23 @@ Future<void> onaylaDokun(WidgetTester tester) async {
 bool onaylaAcik(WidgetTester tester) =>
     tester.widget<FilledButton>(onaylaButonu()).onPressed != null;
 
+/// Başlangıç formu açıksa bugünün tarihiyle doldurup gönderir.
+Future<void> baslangicDoldur(WidgetTester tester) async {
+  if (find.text('Başla').evaluate().isEmpty) return;
+  await tester.ensureVisible(find.text('Son adet tarihi'));
+  await tester.tap(find.text('Son adet tarihi'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Tamam'));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.text('Başla'));
+  await tester.tap(find.text('Başla'));
+  await tester.pumpAndSettle();
+}
+
 Future<void> rizaVer(WidgetTester tester) async {
   await kutuyuIsaretle(tester);
   await onaylaDokun(tester);
+  await baslangicDoldur(tester);
 }
 
 Future<void> profileGit(WidgetTester tester) async {
@@ -71,11 +85,42 @@ void main() {
     expect(onaylaAcik(tester), isTrue);
 
     await onaylaDokun(tester);
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
+    expect(find.text('Merhaba, Ayşe'), findsNothing);
+
+    await baslangicDoldur(tester);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
 
     await profileGit(tester);
     expect(find.text('Ayşe'), findsOneWidget);
     expect(find.text('Rızamı geri al'), findsOneWidget);
+  });
+
+  testWidgets('profilden gebelik düzenlenir ve sonlandırınca başlangıç formu '
+      'döner', (tester) async {
+    await tester.pumpWidget(const GorunumGalerisi());
+    await girisYap(tester, demoEposta, demoSifre);
+    await rizaVer(tester);
+    await profileGit(tester);
+
+    await tester.ensureVisible(find.text('Gebelik bilgilerini düzenle'));
+    await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kaydet'), findsOneWidget);
+
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Gebelik bilgileri'), findsNothing);
+
+    await tester.ensureVisible(find.text('Gebelik bilgilerini düzenle'));
+    await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Gebelik takibini sonlandır'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Takibi sonlandır'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
   });
 
   testWidgets('rıza ekranında çıkış giriş ekranına döner', (tester) async {
