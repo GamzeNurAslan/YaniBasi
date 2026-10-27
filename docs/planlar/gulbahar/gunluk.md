@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.3 · feature/gc2-icerik-karti
+- **Yapılan:** `WeeklyContentCard` (başlık + `baby` ilk ~120 karakter kelime sınırında + "Devamını oku"; içerik yok/taslak → "{hafta}. hafta için içerik hazırlanıyor."); `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağlandı, dokununca `/ana-sayfa/hafta/<hafta>`. ATDD: `atdd/GC2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 324/324 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: içerik yüklenemezse hata yalnızca bu kartta gösterilir (gebelik kartı kalır); gebelik özeti yokken kart gösterilmez. `main` ile birleştirilirken `gunluk.md` çakışması çözüldü; `home_screen.dart` otomatik birleşti. Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.K
+
+---
+
 ## 2026-10-27 · GC2.2 · feature/gc2-gebelik-takvimi
 - **Yapılan:** `PregnancyCalendarView` (1–40. hafta, 5 sütun, trimester başlıkları 1–13/14–27/28–40, geçmiş soluk, bu hafta vurgulu + "Bu hafta" etiketi), `PregnancyCalendarScreen`, `/ana-sayfa/takvim` rotası. ATDD: `atdd/GC2.2.md`. Meyrem'in isteğiyle Claude Code yaptı.
 - **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.

@@ -156,10 +156,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] vurgulu hafta ana sayfa kartıyla aynı (ikisi de `age.weeks`) · [x] dokununca hafta detayı açılıyor
   - **Testler:** widget testi: `currentWeek: 24` vurgulu; dokunma `onOpenWeek(24)`.
 
-- [ ] **GC2.3 — Ana sayfa haftalık içerik kartı**
+- [~] **GC2.3 — Ana sayfa haftalık içerik kartı**
   - **Dal:** `feature/gc2-icerik-karti` · **Bağımlı:** BY2.2, G2.2 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/content/presentation/weekly_content_card.dart`: `WeeklyContentCard({required int week, WeekContent? content, required VoidCallback onOpen})`; yayımlanmış içerik varsa başlık + `baby` metninin ilk ~120 karakteri + "Devamını oku"; yoksa "{hafta}. hafta için içerik hazırlanıyor." `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağla.
-  - **Kabul ölçütleri:** [ ] ana sayfadaki hafta = kartın haftası = detay ekranının haftası
+  - **Kabul ölçütleri:** [x] ana sayfadaki hafta = kartın haftası = detay ekranının haftası
   - **Testler:** widget testi: içerik var / taslak / yok.
 
 - [ ] **GC2.K — Hafta 2 kontrolü**

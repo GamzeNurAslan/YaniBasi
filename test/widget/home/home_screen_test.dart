@@ -1,10 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/core/errors/app_failure.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/core/time/clock.dart';
+import 'package:yanibasi_app/features/content/data/weekly_content_source.dart';
+import 'package:yanibasi_app/features/content/domain/weekly_content.dart';
 import 'package:yanibasi_app/features/home/presentation/home_screen.dart';
 import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
 import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
@@ -15,21 +18,62 @@ import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
 
+WeeklyContentFile contentFile({
+  ContentStatus status24 = ContentStatus.published,
+}) {
+  WeekContent week(int n, ContentStatus status) => WeekContent(
+    week: n,
+    status: status,
+    title: 'Hafta $n başlığı',
+    baby: 'Hafta $n bebek metni.',
+    mother: 'Anne',
+    tips: const [],
+    sourceIds: const [],
+    writtenBy: 'Test',
+  );
+  return WeeklyContentFile(
+    schemaVersion: 1,
+    contentVersion: 'test',
+    sources: const [],
+    weeks: [week(24, status24), week(13, ContentStatus.published)],
+  );
+}
+
+List<Override> homeOverrides(
+  FakePregnancyRepository fake, {
+  FakeProfileRepository? profiles,
+  Object? contentError,
+  WeeklyContentFile? file,
+}) {
+  return [
+    pregnancyRepositoryProvider.overrideWithValue(fake),
+    profileRepositoryProvider.overrideWithValue(
+      profiles ?? FakeProfileRepository(),
+    ),
+    currentUserIdProvider.overrideWithValue('user-a'),
+    clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 1))),
+    weeklyContentProvider.overrideWith((ref) async {
+      if (contentError != null) throw contentError;
+      return file ?? contentFile();
+    }),
+  ];
+}
+
 Future<void> pumpHome(
   WidgetTester tester,
   FakePregnancyRepository fake, {
   FakeProfileRepository? profiles,
+  Object? contentError,
+  WeeklyContentFile? file,
 }) {
   return tester.pumpApp(
     const Scaffold(body: HomeScreen()),
-    overrides: [
-      pregnancyRepositoryProvider.overrideWithValue(fake),
-      profileRepositoryProvider.overrideWithValue(
-        profiles ?? FakeProfileRepository(),
-      ),
-      currentUserIdProvider.overrideWithValue('user-a'),
-      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 1))),
-    ],
+    overrides: homeOverrides(
+      fake,
+      profiles: profiles,
+      contentError: contentError,
+      file: file,
+    ),
   );
 }
 
@@ -93,5 +137,63 @@ void main() {
     expect(find.text('13 hafta 0 gün'), findsOneWidget);
     expect(find.text('1. trimester'), findsOneWidget);
     expect(find.text('24 hafta 0 gün'), findsNothing);
+  });
+
+  testWidgets('haftalık içerik kartı gebelik haftasının içeriğini gösterir', (
+    tester,
+  ) async {
+    final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+    await pumpHome(tester, fake);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('Hafta 24 başlığı'), findsOneWidget);
+    expect(find.text('Hafta 24 bebek metni.'), findsOneWidget);
+    expect(find.text('Hafta 13 başlığı'), findsNothing);
+  });
+
+  testWidgets('taslak içerik gösterilmez, hazırlanıyor yazar', (tester) async {
+    final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+    await pumpHome(
+      tester,
+      fake,
+      file: contentFile(status24: ContentStatus.draft),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('24. hafta için içerik hazırlanıyor.'), findsOneWidget);
+    expect(find.text('Hafta 24 başlığı'), findsNothing);
+  });
+
+  testWidgets(
+    'içerik yüklenemezse yalnızca o kartta hata, gebelik kartı kalır',
+    (tester) async {
+      final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+      await pumpHome(tester, fake, contentError: const NetworkFailure());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Tekrar dene'), findsOneWidget);
+      expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
+    },
+  );
+
+  testWidgets('gebelik yokken içerik kartı gösterilmez', (tester) async {
+    await pumpHome(tester, FakePregnancyRepository());
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('hazırlanıyor'), findsNothing);
+    expect(find.text('Devamını oku'), findsNothing);
+  });
+
+  testWidgets('Devamını oku aynı haftanın detay ekranını açar', (tester) async {
+    final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+    await tester.pumpRouterApp(overrides: homeOverrides(fake));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Devamını oku'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Haftalık içerik'), findsOneWidget);
+    expect(find.textContaining('24'), findsWidgets);
   });
 }
