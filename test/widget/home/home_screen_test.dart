@@ -190,6 +190,8 @@ void main() {
     await tester.pumpRouterApp(overrides: homeOverrides(fake));
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Devamını oku'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Devamını oku'));
     await tester.pumpAndSettle();
 

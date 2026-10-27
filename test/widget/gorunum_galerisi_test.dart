@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
 import 'package:yanibasi_app/showcase/gorunum_galerisi.dart';
 
@@ -44,6 +45,8 @@ Future<void> rizayiGeriAlDugmesi(WidgetTester tester) async {
 }
 
 void main() {
+  setUpAll(() => initializeDateFormatting('tr_TR'));
+
   testWidgets('demo bilgileri ekranda yazar', (tester) async {
     await tester.pumpWidget(const GorunumGalerisi());
     expect(find.textContaining(demoEposta), findsOneWidget);
