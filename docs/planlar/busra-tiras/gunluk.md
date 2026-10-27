@@ -10,6 +10,14 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-27 · BT2.3 · feature/bt2-baslangic-formu
+- **Yapılan:** `OnboardingScreen` (ad değiştiyse `updateDisplayName`, sonra `create`), `PregnancyEditScreen` (`showNameField: false`, "Kaydet" → `updateDates` → `/profil`; "Gebelik takibini sonlandır" → `end_pregnancy_dialog.dart`: Doğum gerçekleşti / Takibi sonlandır / Vazgeç), router'da `/baslangic` ve `/profil/gebelik`, profilden "Gebelik bilgilerini düzenle" bağlantısı. Demo galerisine başlangıç formu, gebelik düzenleme ve sonlandırma eklendi. ATDD: `atdd/BT2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 343/343 geçti (yeni: `onboarding_screen_test.dart` 6, `pregnancy_edit_screen_test.dart` 7, `pregnancy_flow_test.dart` 5 — gerçek `pregnancyGateProvider` ile uçtan uca; galeri testleri); `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: ad kaydı başarılıysa ama gebelik kaydı başarısızsa form açık kalır ve hata görünür (ad kalıcı). Karar notu: düzenleme ekranı gönderim sırasında formu korumak için son bilinen gebeliği tutar. Açılışta gebelik yüklenirken konum `/acilis`'a düştüğü için derin bağlantı `/ana-sayfa`'ya döner (G2.2 davranışı). Bilinen eksik: `_ProfileRoute.onSaveDisplayName` router'da hâlâ boş (profildeki ad kaydı çalışmıyor, BT1.5 `ProfileScreen` router'a bağlanmamış). Gerçek Supabase'e karşı ve cihazda elle denenmedi.
+- **Sıradaki:** BT2.K
+
+---
+
 ## 2026-10-26 · BT2.2 · feature/bt2-gebelik-verisi
 - **Yapılan:** `Pregnancy` modeli, `PregnancyRepository` (`fetchActive`, `create`, `updateDates`, `end`), `ActivePregnancyController` ve `FakePregnancyRepository`; ATDD `atdd/BT2.2.md`. Büşra Tıraş'ın yerine Meyrem'in isteğiyle yapıldı.
 - **Testler:** `flutter test` → 201/201 geçti (yeni: `pregnancy_test.dart` 5, `active_pregnancy_controller_test.dart` 9); `flutter analyze` → No issues found; `dart format` temiz. `supabase/` değişmedi.

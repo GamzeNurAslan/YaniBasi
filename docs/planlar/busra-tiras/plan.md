@@ -298,13 +298,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/pregnancy/pregnancy_test.dart` (U5: gidiş-dönüş, `null` tarihler, bilinmeyen `status` → hata); `test/unit/pregnancy/active_pregnancy_controller_test.dart`: oluşturma sonrası veri; çakışmada mesaj "Zaten aktif bir gebelik kaydın var."; `currentUserIdProvider` değişince yeniden yükleme.
   - **Referans:** [ADR-003](../../adr/ADR-003-data-access-and-data-models.md)
 
-- [ ] **BT2.3 — Başlangıç formu ve gebelik düzenleme**
+- [~] **BT2.3 — Başlangıç formu ve gebelik düzenleme**
   - **Dal:** `feature/bt2-baslangic-formu` · **Bağımlı:** BY1.1, BT2.2, BT1.5, G2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/onboarding_screen.dart`: `OnboardingView` (BY1.1) ile; `today` = `clock.today()`; `initialDisplayName` profilden. `onSubmit(input)`: ad değiştiyse `profileController.updateDisplayName`, sonra `activePregnancyController.create(...)`. Yönlendirme (G2.2) kullanıcıyı ana sayfaya götürür.
     2. `pregnancy_edit_screen.dart` (`/profil/gebelik`): aynı görünüm, `showNameField: false`, `submitLabel: 'Kaydet'`, mevcut tarihlerle → `updateDates`. Altında "Gebelik takibini sonlandır" butonu → diyalog: iki seçenek "Doğum gerçekleşti" (`completed`) ve "Takibi sonlandır" (`ended`), ek açıklama istemez, metin nazik ve yargısız; onay → `end(status:, endedOn: today)`.
     3. Router: `/baslangic` → `OnboardingScreen`; `/profil/gebelik` → `PregnancyEditScreen`. `ProfileView`'daki "Gebelik bilgilerini düzenle" → `context.go('/profil/gebelik')`.
-  - **Kabul ölçütleri:** [ ] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [ ] düzenleme kalıcı · [ ] sonlandırınca başlangıç formuna dönülüyor
+  - **Kabul ölçütleri:** [x] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [x] düzenleme kalıcı (fake repository'de; gerçek veritabanında elle denenmedi) · [x] sonlandırınca başlangıç formuna dönülüyor
   - **Testler:** `test/widget/pregnancy/onboarding_screen_test.dart` (W3): kaydetme fake'e doğru tarihleri iletiyor; çakışma hatası mesajı görünüyor.
   - **Referans:** [data-model §5.2 durum anlamı](../../data-model.md#52-pregnancies)
 

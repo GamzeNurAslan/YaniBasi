@@ -2,8 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/app/redirect.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
+import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
+import 'package:yanibasi_app/features/profile/data/profile_repository.dart';
 
+import '../../fake/fake_pregnancy_repository.dart';
+import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+
+final onboardingOverrides = [
+  pregnancyRepositoryProvider.overrideWithValue(FakePregnancyRepository()),
+  profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+  currentUserIdProvider.overrideWithValue('user-a'),
+];
 
 void main() {
   testWidgets('oturumsuz kullanıcı giriş ekranına yönlendirilir', (
@@ -102,28 +112,34 @@ void main() {
   });
 
   testWidgets('aktif gebelik yokken başlangıç ekranı açılır', (tester) async {
-    await tester.pumpRouterApp(pregnancy: PregnancyGate.none);
+    await tester.pumpRouterApp(
+      pregnancy: PregnancyGate.none,
+      overrides: onboardingOverrides,
+    );
     await tester.pumpAndSettle();
 
-    expect(find.text('Başlangıç'), findsOneWidget);
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
     expect(find.text('Takip'), findsNothing);
   });
 
   testWidgets('gebelik oluşunca ana sayfaya, bitince başlangıca gider', (
     tester,
   ) async {
-    await tester.pumpRouterApp(pregnancy: PregnancyGate.none);
+    await tester.pumpRouterApp(
+      pregnancy: PregnancyGate.none,
+      overrides: onboardingOverrides,
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Başlangıç'), findsOneWidget);
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
 
     tester.setPregnancy(PregnancyGate.active);
     await tester.pumpAndSettle();
     expect(find.text('Takip'), findsOneWidget);
-    expect(find.text('Başlangıç'), findsNothing);
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsNothing);
 
     tester.setPregnancy(PregnancyGate.none);
     await tester.pumpAndSettle();
-    expect(find.text('Başlangıç'), findsOneWidget);
+    expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
   });
 
   testWidgets('gebelik yüklenirken açılış ekranı görünür', (tester) async {
