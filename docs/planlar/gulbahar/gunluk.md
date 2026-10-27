@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.K · chore/gc2k-kontrol
+- **Yapılan:** Hafta 2 kontrolü `main` (dd2264e) üzerinde yapıldı: GC2.1 (#50), GC2.2 (#51), GC2.3 (#52) birleşmiş, dosyalar var, kabul ölçütleri testlerle kanıtlı (kart değerleri `GestationalAge`'den; TDT günü/geçmiş/42 hafta durumları; takvimde vurgu = `age.weeks`; ana sayfa gebelik kartı, içerik kartı ve detay aynı haftaya gidiyor; "Takvim" düğmesi `/ana-sayfa/takvim`'e bağlı). Üç plan maddesi `[x]` yapıldı. Haftalık özet: GC2.1, GC2.2, GC2.3 tamam; açık: GC2.F1 (cihazda deneme).
+- **Testler:** `dart format` değişiklik yok; `flutter analyze` → sorun yok; `flutter test` → 324/324 geçti; CI `main` üzerinde yeşil; `supabase/` değişmedi.
+- **Sorun / karar:** Ekranlar telefonda gezilmedi (bu oturum kod ortamında çalıştı) → `GC2.F1` yazıldı. Karar notu: PR'lar ekip kararıyla sahipleri tarafından birleştirildi; üç iş Meyrem'in isteğiyle Claude Code tarafından yapıldı. BT2.3 (başlangıç formu) henüz yok; yeni kullanıcı akışının tamamı o birleşince denenebilir.
+- **Sıradaki:** GC2.F1, sonra GC3.1
+
+---
+
 ## 2026-10-27 · GC2.3 · feature/gc2-icerik-karti
 - **Yapılan:** `WeeklyContentCard` (başlık + `baby` ilk ~120 karakter kelime sınırında + "Devamını oku"; içerik yok/taslak → "{hafta}. hafta için içerik hazırlanıyor."); `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağlandı, dokununca `/ana-sayfa/hafta/<hafta>`. ATDD: `atdd/GC2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
 - **Testler:** `flutter test` → 324/324 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
