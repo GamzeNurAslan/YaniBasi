@@ -29,7 +29,7 @@ class HomeScreen extends ConsumerWidget {
           age: age!,
           onOpenWeek: () =>
               context.go('/ana-sayfa/hafta/${age.weeks.clamp(0, 42)}'),
-          // Takvim rotası GC2.2'de eklenince bağlanacak.
+          onOpenCalendar: () => context.go('/ana-sayfa/takvim'),
         ),
       ),
     );

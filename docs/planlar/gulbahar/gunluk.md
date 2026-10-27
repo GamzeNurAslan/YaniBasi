@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.2 · feature/gc2-gebelik-takvimi
+- **Yapılan:** `PregnancyCalendarView` (1–40. hafta, 5 sütun, trimester başlıkları 1–13/14–27/28–40, geçmiş soluk, bu hafta vurgulu + "Bu hafta" etiketi), `PregnancyCalendarScreen`, `/ana-sayfa/takvim` rotası. ATDD: `atdd/GC2.2.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: vurgulu hafta tamamlanan haftadır (`age.weeks`), kart ve hafta detayıyla aynı; 0 veya 40'tan büyükse vurgu yok. GC2.1 birleştikten sonra ana sayfa kartındaki "Takvim" düğmesi bağlandı (`HomeScreen`'de `onOpenCalendar` → `/ana-sayfa/takvim`); `main` ile birleştirme sırasında `gunluk.md` çakışması çözüldü. Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.3
+
+---
+
 ## 2026-10-27 · GC2.1 · feature/gc2-gebelik-karti
 - **Yapılan:** `PregnancyProgressCard` (hafta rozeti, trimester, kalan gün, TDT + kaynak, ilerleme çubuğu, TDT günü/geçmiş/42 hafta sonrası durumları, `Disclaimers.estimate`); `HomeScreen` G2.2'nin basit kartı yerine bunu kullanıyor. ATDD: `atdd/GC2.1.md`. Gülbahar'ın işi Meyrem'in isteğiyle Claude Code tarafından yapıldı.
 - **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.

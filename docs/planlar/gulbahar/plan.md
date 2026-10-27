@@ -148,12 +148,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/pregnancy/pregnancy_progress_card_test.dart`: 0+0, 24+3, TDT günü (40+0, "Tahmini doğuma 0 gün" yerine "Tahmini doğum tarihi bugün"), TDT+3, gaDays 300.
   - **Referans:** [data-model §4.4](../../data-model.md#44-girdi-doğrulama-uygulama-tarafı)
 
-- [ ] **GC2.2 — Gebelik takvimi**
+- [~] **GC2.2 — Gebelik takvimi**
   - **Dal:** `feature/gc2-gebelik-takvimi` · **Bağımlı:** G2.2, BY2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/pregnancy_calendar_view.dart`: `PregnancyCalendarView({required int currentWeek, required void Function(int week) onOpenWeek})`; 1–40. haftalar ızgara (`GridView`, 5 sütun), trimester başlıkları, geçmiş haftalar soluk, mevcut hafta vurgulu (renk + kalın + "Bu hafta" `Semantics`).
     2. `pregnancy_calendar_screen.dart` (`ConsumerWidget`): `pregnancySummaryProvider` + `AsyncValueView`; `onOpenWeek` → `context.push('/ana-sayfa/hafta/$week')`. Router: `/ana-sayfa/takvim`.
-  - **Kabul ölçütleri:** [ ] vurgulu hafta ana sayfa kartıyla aynı · [ ] dokununca hafta detayı açılıyor
+  - **Kabul ölçütleri:** [x] vurgulu hafta ana sayfa kartıyla aynı (ikisi de `age.weeks`) · [x] dokununca hafta detayı açılıyor
   - **Testler:** widget testi: `currentWeek: 24` vurgulu; dokunma `onOpenWeek(24)`.
 
 - [ ] **GC2.3 — Ana sayfa haftalık içerik kartı**

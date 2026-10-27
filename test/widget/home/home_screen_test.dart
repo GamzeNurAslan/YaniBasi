@@ -79,7 +79,7 @@ void main() {
     expect(find.text('24 hafta 0 gün'), findsOneWidget);
     expect(find.text('2. trimester'), findsOneWidget);
     expect(find.text('Bu haftayı oku'), findsOneWidget);
-    expect(find.text('Takvim'), findsNothing);
+    expect(find.text('Takvim'), findsOneWidget);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
   });
 
