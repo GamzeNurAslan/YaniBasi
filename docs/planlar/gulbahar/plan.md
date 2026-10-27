@@ -134,7 +134,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [~] **GC2.1 — Gebelik ilerleme kartı**
+- [x] **GC2.1 — Gebelik ilerleme kartı**
   - **Dal:** `feature/gc2-gebelik-karti` · **Bağımlı:** G2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/pregnancy_progress_card.dart`: `PregnancyProgressCard({required GestationalAge age, VoidCallback? onOpenWeek, VoidCallback? onOpenCalendar})`.
@@ -148,7 +148,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/pregnancy/pregnancy_progress_card_test.dart`: 0+0, 24+3, TDT günü (40+0, "Tahmini doğuma 0 gün" yerine "Tahmini doğum tarihi bugün"), TDT+3, gaDays 300.
   - **Referans:** [data-model §4.4](../../data-model.md#44-girdi-doğrulama-uygulama-tarafı)
 
-- [~] **GC2.2 — Gebelik takvimi**
+- [x] **GC2.2 — Gebelik takvimi**
   - **Dal:** `feature/gc2-gebelik-takvimi` · **Bağımlı:** G2.2, BY2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/pregnancy_calendar_view.dart`: `PregnancyCalendarView({required int currentWeek, required void Function(int week) onOpenWeek})`; 1–40. haftalar ızgara (`GridView`, 5 sütun), trimester başlıkları, geçmiş haftalar soluk, mevcut hafta vurgulu (renk + kalın + "Bu hafta" `Semantics`).
@@ -156,16 +156,26 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] vurgulu hafta ana sayfa kartıyla aynı (ikisi de `age.weeks`) · [x] dokununca hafta detayı açılıyor
   - **Testler:** widget testi: `currentWeek: 24` vurgulu; dokunma `onOpenWeek(24)`.
 
-- [~] **GC2.3 — Ana sayfa haftalık içerik kartı**
+- [x] **GC2.3 — Ana sayfa haftalık içerik kartı**
   - **Dal:** `feature/gc2-icerik-karti` · **Bağımlı:** BY2.2, G2.2 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/content/presentation/weekly_content_card.dart`: `WeeklyContentCard({required int week, WeekContent? content, required VoidCallback onOpen})`; yayımlanmış içerik varsa başlık + `baby` metninin ilk ~120 karakteri + "Devamını oku"; yoksa "{hafta}. hafta için içerik hazırlanıyor." `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağla.
   - **Kabul ölçütleri:** [x] ana sayfadaki hafta = kartın haftası = detay ekranının haftası
   - **Testler:** widget testi: içerik var / taslak / yok.
 
-- [ ] **GC2.K — Hafta 2 kontrolü**
+- [ ] **GC2.F1 — Hafta 2 ekranlarını cihazda deneme**
+  - **Dal:** `chore/gc2-f1-cihaz` · **Bağımlı:** GC2.K · **Süre:** 1 saat
+  - **Amaç:** GC2.1–GC2.3 yalnızca widget testleriyle doğrulandı; telefonda gezilmedi.
+  - **Adımlar:**
+    1. `flutter run --dart-define-from-file=.env.local.json` ile telefonda aç; yeni kullanıcıyla başlangıç formundan gebelik oluştur (BT2.3 birleşince).
+    2. Ana sayfada gebelik kartı, haftalık içerik kartı; "Takvim" ve "Bu haftayı oku" düğmelerini 360 dp ve 1,3 yazı ölçeğinde dene. Taşan ya da okunmayan yer varsa ekran görüntüsü alıp ayrı görev yaz.
+    3. Takvimde bu hafta vurgusu ana sayfadaki hafta ile aynı mı bak.
+  - **Kabul ölçütleri:** [ ] ekranlar telefonda elle denendi · [ ] vurgulu hafta = kart haftası = içerik kartı haftası
+  - **Testler:** —
+
+- [~] **GC2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/gc2k-kontrol` · **Bağımlı:** GC2.1, GC2.2, GC2.3 · **Süre:** 1 saat
   - **Adımlar:** GC1.K adımları, hafta 2 için.
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
 
 ## Hafta 3 (2–8 Kasım)
 
