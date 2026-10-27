@@ -6,8 +6,14 @@ String? r(
   String location,
   SessionStatus session, [
   ConsentGate consent = ConsentGate.given,
+  PregnancyGate pregnancy = PregnancyGate.active,
 ]) {
-  return redirectFor(location: location, session: session, consent: consent);
+  return redirectFor(
+    location: location,
+    session: session,
+    consent: consent,
+    pregnancy: pregnancy,
+  );
 }
 
 void main() {
@@ -134,6 +140,81 @@ void main() {
 
     test('oturum yokken rıza durumu önemsenmez', () {
       expect(r('/giris', SessionStatus.signedOut, ConsentGate.missing), isNull);
+    });
+  });
+
+  group('gebelik kontrolü', () {
+    String? p(String location, PregnancyGate gate) =>
+        r(location, SessionStatus.signedIn, ConsentGate.given, gate);
+
+    test('gebelik yoksa korunan konumdan başlangıca gider', () {
+      for (final location in [
+        '/ana-sayfa',
+        '/takip',
+        '/profil',
+        '/riza',
+        '/giris',
+        '/acilis',
+      ]) {
+        expect(p(location, PregnancyGate.none), '/baslangic', reason: location);
+      }
+    });
+
+    test('gebelik yoksa başlangıçta kalır', () {
+      expect(p('/baslangic', PregnancyGate.none), isNull);
+    });
+
+    test('gebelik yüklenirken açılışa gider, açılıştaysa kalır', () {
+      expect(p('/ana-sayfa', PregnancyGate.loading), '/acilis');
+      expect(p('/baslangic', PregnancyGate.loading), '/acilis');
+      expect(p('/acilis', PregnancyGate.loading), isNull);
+    });
+
+    test('aktif gebelik varken başlangıçtan ana sayfaya gider', () {
+      expect(p('/baslangic', PregnancyGate.active), '/ana-sayfa');
+    });
+
+    test('aktif gebelik varken açılıştan ana sayfaya gider', () {
+      expect(p('/acilis', PregnancyGate.active), '/ana-sayfa');
+    });
+
+    test('aktif gebelik varken korunan konumlarda kalır', () {
+      for (final location in ['/ana-sayfa', '/takip', '/profil/gebelik']) {
+        expect(p(location, PregnancyGate.active), isNull, reason: location);
+      }
+    });
+
+    test('rıza yokken gebelik durumu önemsenmez', () {
+      expect(
+        r(
+          '/ana-sayfa',
+          SessionStatus.signedIn,
+          ConsentGate.missing,
+          PregnancyGate.none,
+        ),
+        '/riza',
+      );
+    });
+
+    test('şifre sıfırlama ve oturumsuz durumda gebelik önemsenmez', () {
+      expect(
+        r(
+          '/sifre-sifirla',
+          SessionStatus.signedIn,
+          ConsentGate.given,
+          PregnancyGate.none,
+        ),
+        isNull,
+      );
+      expect(
+        r(
+          '/giris',
+          SessionStatus.signedOut,
+          ConsentGate.given,
+          PregnancyGate.none,
+        ),
+        isNull,
+      );
     });
   });
 }

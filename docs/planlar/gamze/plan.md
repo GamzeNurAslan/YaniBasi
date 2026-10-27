@@ -367,7 +367,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/pregnancy/gestational_age_test.dart` (U1): yalnızca SAT (2026-01-01 → TDT 2026-10-08, 0+0, trimester 1); artık yıl (SAT 2027-06-01 → 2028-03-07); doktor TDT öncelikli (`eddSource == doctor`); trimester sınırları gaDays 97/98/195/196 → 1/2/2/3; TDT günü (40+0, `daysToEdd == 0`); TDT+3 (`isPastDue`, `daysToEdd == -3`); gaDays 294 ve 295 (`isBeyond42Weeks` false/true); gaDays negatif (weeks 0, days 0); `today` 00:30 ve 23:30 aynı sonucu verir; ikisi de null → `ArgumentError`. Toplam ≥ 12 test.
   - **Referans:** [data-model §4](../../data-model.md#4-gebelik-tarihi-hesaplama-kuralları)
 
-- [ ] **G2.2 — Gebelik özeti ve başlangıç yönlendirmesi**
+- [~] **G2.2 — Gebelik özeti ve başlangıç yönlendirmesi**
   - **Dal:** `feature/g2-gebelik-ozeti` · **Bağımlı:** G2.1, BT2.2, M1.3 · **Süre:** 1 gün
   - **Amaç:** Ana sayfanın gerçek gebelik verisinden beslenmesi; aktif gebeliği olmayan kullanıcının başlangıç formuna gitmesi.
   - **Adımlar:**
@@ -384,8 +384,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `router.dart`: `pregnancyGateProvider` (oturum açık ve rıza var iken `activePregnancyProvider`'dan türetilir; aksi hâlde `loading` değil `none` dönmemeli — oturum yoksa kural 2 zaten önce çalışır) ve `ref.listen` ile `refresh`'e bağla.
     4. `lib/features/home/presentation/home_screen.dart` (`ConsumerWidget`): `HomeView` (GC1.2) çağırır; `displayName` profilden, gebelik bölümü için `AsyncValueView` ile `pregnancySummaryProvider`. Şimdilik bölüm basit bir `AppCard`: "24 hafta 3 gün · 2. trimester" biçiminde gerçek değer (GC2.1 kartı gelince değişecek). Router'da `/ana-sayfa` → `HomeScreen`.
   - **Kabul ölçütleri:**
-    - [ ] Yeni kullanıcı rıza sonrası başlangıç formuna gidiyor, kayıt sonrası ana sayfada hesaplanan hafta görünüyor
-    - [ ] Sabit "24. hafta" yok; değer fake repository'deki tarihten hesaplanıyor
+    - [x] Yeni kullanıcı rıza sonrası başlangıç formuna gidiyor, kayıt sonrası ana sayfada hesaplanan hafta görünüyor (yönlendirme testli; form ekranı BT2.3'te)
+    - [x] Sabit "24. hafta" yok; değer fake repository'deki tarihten hesaplanıyor
   - **Testler:**
     - `test/unit/app/redirect_test.dart`: kural 5 için ≥ 4 yeni test.
     - `test/widget/home/home_screen_test.dart` (W4): fake `PregnancyRepository` + `FixedClock(DateTime(2026, 11, 1))` → yükleniyor, hata (tekrar dene), veri (SAT 2026-05-17 → "24 hafta" metni) durumları.

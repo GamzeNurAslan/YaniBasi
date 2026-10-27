@@ -2,6 +2,8 @@ import '../core/supabase/supabase_providers.dart';
 
 enum ConsentGate { loading, missing, given }
 
+enum PregnancyGate { loading, none, active }
+
 const _authLocations = {'/giris', '/kayit', '/sifre-sifirla'};
 const _signedInLandingFrom = {'/acilis', '/giris', '/kayit', '/riza'};
 
@@ -9,6 +11,7 @@ String? redirectFor({
   required String location,
   required SessionStatus session,
   required ConsentGate consent,
+  PregnancyGate pregnancy = PregnancyGate.active,
 }) {
   switch (session) {
     case SessionStatus.loading:
@@ -30,7 +33,19 @@ String? redirectFor({
           return location == '/riza' ? null : '/riza';
 
         case ConsentGate.given:
-          return _signedInLandingFrom.contains(location) ? '/ana-sayfa' : null;
+          switch (pregnancy) {
+            case PregnancyGate.loading:
+              return location == '/acilis' ? null : '/acilis';
+
+            case PregnancyGate.none:
+              return location == '/baslangic' ? null : '/baslangic';
+
+            case PregnancyGate.active:
+              return _signedInLandingFrom.contains(location) ||
+                      location == '/baslangic'
+                  ? '/ana-sayfa'
+                  : null;
+          }
       }
   }
 }

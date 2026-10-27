@@ -15,6 +15,8 @@ import '../features/consent/domain/consent_texts.dart';
 import '../features/consent/presentation/consent_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
+import '../features/home/presentation/home_screen.dart';
+import '../features/pregnancy/presentation/active_pregnancy_controller.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_view.dart';
 import 'app_shell.dart';
@@ -37,6 +39,24 @@ final consentGateProvider = Provider<ConsentGate>((ref) {
       : ConsentGate.missing;
 });
 
+/// Gebelik sorgusu yalnızca oturum açık ve rıza tamamken çalışır.
+/// Önceki değer varsa (yenileme sırasında) ekran açılışa dönmez; ilk yüklemede
+/// hata olursa kullanıcı başlangıç formunda takılmaz, `none` sayılır.
+final pregnancyGateProvider = Provider<PregnancyGate>((ref) {
+  if (ref.watch(sessionStatusProvider) != SessionStatus.signedIn ||
+      ref.watch(consentGateProvider) != ConsentGate.given) {
+    return PregnancyGate.none;
+  }
+
+  final pregnancy = ref.watch(activePregnancyProvider);
+
+  if (pregnancy.hasValue) {
+    return pregnancy.value == null ? PregnancyGate.none : PregnancyGate.active;
+  }
+
+  return pregnancy.isLoading ? PregnancyGate.loading : PregnancyGate.none;
+});
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
 
@@ -45,6 +65,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
 
   ref.listen<ConsentGate>(consentGateProvider, (_, _) {
+    refresh.value++;
+  });
+
+  ref.listen<PregnancyGate>(pregnancyGateProvider, (_, _) {
     refresh.value++;
   });
 
@@ -58,6 +82,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         location: state.matchedLocation,
         session: ref.read(sessionStatusProvider),
         consent: ref.read(consentGateProvider),
+        pregnancy: ref.read(pregnancyGateProvider),
       );
     },
     routes: [
@@ -108,8 +133,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/ana-sayfa',
-                builder: (context, state) =>
-                    const PlaceholderScreen(title: 'Ana sayfa'),
+                builder: (context, state) => const HomeScreen(),
                 routes: [
                   GoRoute(
                     path: 'hafta/:hafta',
