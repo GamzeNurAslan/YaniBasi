@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.1 · feature/gc2-gebelik-karti
+- **Yapılan:** `PregnancyProgressCard` (hafta rozeti, trimester, kalan gün, TDT + kaynak, ilerleme çubuğu, TDT günü/geçmiş/42 hafta sonrası durumları, `Disclaimers.estimate`); `HomeScreen` G2.2'nin basit kartı yerine bunu kullanıyor. ATDD: `atdd/GC2.1.md`. Gülbahar'ın işi Meyrem'in isteğiyle Claude Code tarafından yapıldı.
+- **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: 42 hafta sonrası ana satır "42 haftayı geçti". `onOpenWeek` → `/ana-sayfa/hafta/<hafta>` (en çok 42); `onOpenCalendar` takvim rotası olmadığı için `null` (GC2.2'de bağlanacak). Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.2
+
+---
+
 ## 2026-10-26 · GC1.F1 · chore/gc1-f1-cihaz
 - **Yapılan:** Uygulama gerçek cihazda çalıştırıldı: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Giriş, kayıt, şifre sıfırlama, ana sayfa ve profil ekranları elle gezildi; ekranlar telefonun genişliğinde sığıyor, büyütülmüş yazı boyutunda taşma görülmedi. Profilde "Rızamı geri al" metni cihazda doğrulandı. GC0.1 `[x]`.
 - **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 75/75, `flutter analyze` → sorun yok (GC1.K). Ana sayfa ve profil ekran görüntüleri alındı.
