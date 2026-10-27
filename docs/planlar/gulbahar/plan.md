@@ -172,7 +172,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] ekranlar telefonda elle denendi · [x] vurgulu hafta = kart haftası = içerik kartı haftası
   - **Testler:** —
 
-- [~] **GC2.K — Hafta 2 kontrolü**
+- [x] **GC2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/gc2k-kontrol` · **Bağımlı:** GC2.1, GC2.2, GC2.3 · **Süre:** 1 saat
   - **Adımlar:** GC1.K adımları, hafta 2 için.
   - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
