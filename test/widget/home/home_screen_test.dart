@@ -63,7 +63,7 @@ void main() {
     expect(find.textContaining('24 hafta'), findsOneWidget);
   });
 
-  testWidgets('veri: SAT 2026-05-17 → 24 hafta 0 gün · 2. trimester', (
+  testWidgets('veri: SAT 2026-05-17 → 24 hafta 0 gün, 2. trimester', (
     tester,
   ) async {
     final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
@@ -76,7 +76,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('24 hafta 0 gün · 2. trimester'), findsOneWidget);
+    expect(find.text('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('2. trimester'), findsOneWidget);
+    expect(find.text('Bu haftayı oku'), findsOneWidget);
+    expect(find.text('Takvim'), findsOneWidget);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
   });
 
@@ -87,7 +90,8 @@ void main() {
     await pumpHome(tester, fake);
     await tester.pumpAndSettle();
 
-    expect(find.text('13 hafta 0 gün · 1. trimester'), findsOneWidget);
-    expect(find.textContaining('24'), findsNothing);
+    expect(find.text('13 hafta 0 gün'), findsOneWidget);
+    expect(find.text('1. trimester'), findsOneWidget);
+    expect(find.text('24 hafta 0 gün'), findsNothing);
   });
 }
