@@ -171,10 +171,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] her eşiğin kaynağı veya "kabul" gerekçesi var · [x] değişiklik varsa issue açıldı (değişiklik yok, issue gerekmedi)
   - **Testler:** —
 
-- [ ] **BY2.4 — Haftalar 4–22 içeriği**
+- [~] **BY2.4 — Haftalar 4–22 içeriği**
   - **Dal:** `content/by2-haftalar-4-22` · **Bağımlı:** BY2.1 · **Süre:** 2 gün
   - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gülbahar). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
-  - **Kabul ölçütleri:** [ ] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY2.F1 — Demo haftalarının incelenip yayımlanması**

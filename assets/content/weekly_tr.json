@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_version": "2026-10-26",
+  "content_version": "2026-10-27",
   "sources": [
     {
       "id": "saglik-bakanligi-dobr-2018",
@@ -21,10 +21,78 @@
       "title": "Pregnancy week by week",
       "publisher": "NHS (Birleşik Krallık)",
       "url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
-      "accessed_on": "2026-10-26"
+      "accessed_on": "2026-10-27"
     }
   ],
   "weeks": [
+    {
+      "week": 4,
+      "status": "draft",
+      "title": "Gebelik yeni başlıyor",
+      "baby": "Bebeğin henüz çok küçük bir embriyo ve hızla büyüyor. Etrafında onu koruyan sıvı dolu bir kese, yanında da besinini sağlayan küçük bir kese var. Dış tabaka ileride plasentaya dönüşecek.",
+      "mother": "Henüz gebe gibi görünmeyebilirsin; bazı kişilerde hiç belirti olmaz. Adet gecikmesi, memelerde hassasiyet, yorgunluk, sık idrara çıkma veya bulantı görülebilir. Hafif lekelenme olursa doktoruna haber ver.",
+      "tips": [
+        "Bir hekime ya da ebeye başvurup gebelik izlemini başlatabilirsin.",
+        "Sigarayı bırakmak ve alkolden uzak durmak için gerekirse destek isteyebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 5,
+      "status": "draft",
+      "title": "Sinir sistemi şekilleniyor",
+      "baby": "Bebeğinin beyni ve omuriliği hızla şekilleniyor. Kalbi oluşmaya başlıyor ve bu hafta civarında ilk kez atmaya başlayabilir. Gözler ve burun için küçük yapılar belirmeye başlıyor.",
+      "mother": "Birçok kişi gebeliğini bu sıralarda fark ediyor. Aşırı yorgunluk, ağızda metalik tat, bulantı, ruh hâli değişimleri ve koku duyusunda artış olabilir. Her gebelik farklı olduğundan belirtilerin biçimi kişiden kişiye değişir.",
+      "tips": [
+        "Kaygılı hissedersen bunu ebenle veya doktorunla paylaşabilirsin.",
+        "Kendini nasıl hissettiğini kısa notlarla takip edebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 6,
+      "status": "draft",
+      "title": "Kollar ve bacaklar belirmeye başlıyor",
+      "baby": "Bebeğinin kolları ve bacakları küçük tomurcuklar hâlinde belirmeye başlıyor. Kulakların oluşacağı yerlerde küçük çukurlar var. Karaciğer, beyin ve kas-iskelet sistemi de gelişiyor.",
+      "mother": "Bulantı, yorgunluk, memelerde hassasiyet ve ruh hâli değişimleri sürebilir. Birçok kişi ilk üç aydan sonra kendini daha iyi hisseder.",
+      "tips": [
+        "Bulantı için gün içine yayılmış küçük öğünler denemek ve bol su içmek yardımcı olabilir.",
+        "Yemek yiyip içemiyorsan ebene veya doktoruna başvur.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 7,
+      "status": "draft",
+      "title": "Beyin hızla gelişiyor",
+      "baby": "Bebeğinin beyni vücudunun geri kalanından daha hızlı büyüyor, bu yüzden alın büyük görünüyor. Burun ve kulakların oluşacağı yerler belirginleşiyor, kol tomurcukları uzuyor ve ucu yassılaşarak ellere dönüşecek.",
+      "mother": "Vücudundaki kan miktarı gebelik boyunca artıyor; bu yüzden daha çok susayabilirsin. Bulantı, yorgunluk ve ruh hâli değişimleri sürebilir. Alışılmadık bir belirti fark edersen, örneğin tüm vücutta kaşıntı, ebene veya doktoruna sor.",
+      "tips": [
+        "Gün içinde yeterince sıvı almaya çalışabilirsin.",
+        "Beğendiğin ve iyi gelen yiyecekleri küçük porsiyonlarla deneyebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
     {
       "week": 8,
       "status": "draft",
@@ -34,6 +102,57 @@
       "tips": [
         "Mümkün olduğunca dinlen ve gün içine yayılmış küçük öğünler yemeyi dene.",
         "Endişelerini ebenle veya doktorunla konuşabilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 9,
+      "status": "draft",
+      "title": "Yüz hatları belirginleşiyor",
+      "baby": "Bebeğinin yüzü daha tanınır hâle geliyor: göz kapakları, küçük bir ağız ve tat tomurcukları olan bir dil oluşuyor. Ellerde ve ayaklarda parmakların ayrılacağı çizgiler var. Kalp, akciğerler, böbrekler ve bağırsaklar gelişiyor.",
+      "mother": "Hormon düzeylerin hızla değişiyor. Memelerin büyüyebilir, belin biraz kalınlaşabilir. Aşırı yorgunluk, bulantı ve duygusal iniş çıkışlar yaşayabilirsin.",
+      "tips": [
+        "Sık ve az yemek, kan şekerini dengede tutmana yardımcı olabilir.",
+        "Hafif lekelenme veya kanama olursa doktoruna haber ver.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 10,
+      "status": "draft",
+      "title": "Bebeğin hareket etmeye başladı",
+      "baby": "Bebeğinin hareketleri ultrasonda görülebiliyor, ama sen henüz hissetmiyorsun. Kulaklar, üst dudak ve burun deliklerinin şekli oluşuyor. Çene kemiğinde süt dişlerinin küçük tohumları bulunuyor.",
+      "mother": "Rahmin büyüdükçe pantolonların sıkabilir. Hormonlar sindirim kaslarını gevşettiği için şişkinlik, geğirme ve mide yanması görülebilir.",
+      "tips": [
+        "Mide yanması için küçük öğünler yemeyi ve yemek sonrası kısa yürüyüş yapmayı deneyebilirsin.",
+        "Seni endişelendiren bir belirti varsa ebene veya doktoruna anlat.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 11,
+      "status": "draft",
+      "title": "Parmaklar ayrılıyor",
+      "baby": "Bebeğinin parmakları birbirinden ayrılıyor; tırnaklar ve kulaklar şekilleniyor. Başı vücuduna göre hâlâ büyük, ancak gövde hızla büyüyor. Rahminde hareket ediyor, fakat bunu henüz hissedemezsin.",
+      "mother": "Kan dolaşımın arttığı için sıcak basması, terleme veya baş dönmesi hissedebilirsin. Büyüyen rahmin bağları gerildiği için karnında ağrı olabilir; ağrı şiddetliyse hemen ebene veya doktoruna başvur.",
+      "tips": [
+        "Yorgunluk hissettiğinde dinlenmeyi ve hafif yürüyüşleri deneyebilirsin.",
+        "Gebelik izleminde seni bekleyen kontrolleri takvimine ekleyebilirsin.",
         "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
       ],
       "source_ids": [
@@ -60,6 +179,55 @@
       "written_by": "Büşra Yaşar"
     },
     {
+      "week": 13,
+      "status": "draft",
+      "title": "İkinci üç ay başlıyor",
+      "baby": "Bebeğinin yumurtalıkları ya da testisleri iç tarafta oluştu, dış cinsel organlar şekilleniyor. Hareketleri daha bilinçli hâle geliyor. Bazı bebekler başparmaklarını emiyor; bu emme refleksinin gelişmesine yardım ediyor.",
+      "mother": "En zor belirtiler hafifleyebilir. Rahmin büyüyüp mesaneden yukarı çıktığı için sık idrara çıkma azalabilir; küçük bir karın çıkıntısı görünebilir. Diş etlerinde şişme veya kanama olabilir.",
+      "tips": [
+        "Dişlerini yumuşak fırçayla nazikçe fırçalamak diş eti sorunlarına yardımcı olabilir.",
+        "Pelvik taban egzersizleri idrar kaçırmayı önlemeye yardımcı olabilir.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 14,
+      "status": "draft",
+      "title": "Bebeğin tekme atıyor",
+      "baby": "Bebeğinin başı yuvarlaklaşıyor ve gövdesiyle daha uyumlu görünüyor. Tekme atıyor, ama sen henüz hissetmeyebilirsin. Amniyon sıvısını yutuyor, böbrekleri bunu işleyip idrar olarak dışarı veriyor.",
+      "mother": "Plasenta bebeği besliyor ve atıklarını uzaklaştırıyor; senin kanın ile bebeğinin kanı karışmıyor. Sütyeninde sarımsı lekeler fark edebilirsin, bu ilk süt olabilir. Karnının yanlarında batma tarzı ağrılar görülebilir.",
+      "tips": [
+        "Gebelikte duygusal olarak zorlandığında doktorunla veya ebenle konuşabilirsin.",
+        "Düzenli ve hafif hareket etmeyi deneyebilirsin; vücudunu dinle.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 15,
+      "status": "draft",
+      "title": "Bebeğin duymaya başlıyor",
+      "baby": "Bebeğinin vücudunu ince tüyler kaplıyor, kaşlar ve kirpikler oluşuyor. Gözler ışığa duyarlı hâle geliyor. Kendisine konuşulduğunda sesini duyabilir; kalp atışını ve sindirim seslerini de algılayabilir.",
+      "mother": "Karnının yanlarında bir batma hissi olabilir; dinlenmek rahatlatabilir. Cilt kaşıntısı, artan akıntı veya diş eti hassasiyeti görülebilir. Akıntının rengi, kokusu veya kaşıntısı değişirse ebene veya doktoruna söyle.",
+      "tips": [
+        "Cildin kaşınıyorsa kokusuz nemlendirici ve pamuklu kıyafetler deneyebilirsin.",
+        "Bebeğinle konuşmak için bu hafta güzel bir zaman olabilir."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
       "week": 16,
       "status": "draft",
       "title": "Hareketler başlıyor",
@@ -76,6 +244,55 @@
       "written_by": "Büşra Yaşar"
     },
     {
+      "week": 17,
+      "status": "draft",
+      "title": "Parmak izleri oluşuyor",
+      "baby": "Bebeğinin gözleri hareket edebiliyor ama göz kapakları hâlâ kapalı. Gürültülü seslere tepki verebilir, ağzını açıp kapatabilir. Tırnakları büyümeye başlıyor ve her bebeğin parmak izi kendine özgü.",
+      "mother": "Rahmin pelvisinden yukarı çıkarken belin belirginliğini yitirmeye başlayabilir. Birçok kişi ilk hareketleri 18–24. haftalar arasında hisseder. Cilt değişiklikleri, örneğin çatlaklar veya yüzde koyu lekeler görülebilir.",
+      "tips": [
+        "Doğum yapmak istediğin yeri düşünmeye başlayabilirsin.",
+        "Üzgün veya endişeli hissediyorsan doktorunla ya da ebenle konuşabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 18,
+      "status": "draft",
+      "title": "İlk hareketleri hissedebilirsin",
+      "baby": "Bebeğinin işitme, dokunma, yutma ve emme refleksleri gelişiyor. Kollarını ve bacaklarını hareket ettiriyor. Bu haftalarda ayrıntılı bir ultrason planlanabilir.",
+      "mother": "Karnın büyüdükçe kendini daha beceriksiz hissedebilirsin. Tansiyonun değişebilir, bu yüzden yavaş kalkmak baş dönmesini önlemeye yardımcı olabilir. İlk hareketleri karnında kabarcık ya da çırpınma gibi hissedebilirsin. Karnında koyu bir çizgi belirebilir, bu cilt renginin değişmesidir.",
+      "tips": [
+        "Ayrıntılı ultrason hakkında doktorundan bilgi alabilirsin.",
+        "Bebeğinin cinsiyetini öğrenmek istemiyorsan bunu önceden söyleyebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 19,
+      "status": "draft",
+      "title": "Bebeğin kilo alıyor",
+      "baby": "Bebeğinin kalıcı dişleri süt dişlerinin arkasında dizilmeye başlıyor. Bebeğin kilo alıyor ve doğuma hazırlanıyor.",
+      "mother": "Gevşeten bir hormon (relaksin) yüzünden bağların esniyor; bel, diz ve ayak bileklerin eskisi kadar desteklenmeyebilir. Uyku sorunları ve yorgunluk olabilir. Karnının yanlarında batma şeklinde ağrılar görülebilir.",
+      "tips": [
+        "Yan yatmak ve karnını ya da ağrıyan kasları yastıkla desteklemek uykuya yardımcı olabilir.",
+        "Kanama gibi seni endişelendiren bir durumda ebene veya doktoruna başvur.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
       "week": 20,
       "status": "draft",
       "title": "Yolun yarısı",
@@ -84,6 +301,40 @@
       "tips": [
         "Bu hafta civarında ayrıntılı bir ultrason planlanabilir; doktorunla konuş.",
         "İşverenine ne zaman söyleyeceğine kendin karar verebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 21,
+      "status": "draft",
+      "title": "Bebeğin duyuyor ve alıştırma yapıyor",
+      "baby": "Bebeğin artık plasentadan ağır. Vücudunu saran ince tüyler ısısını düzenlemeye yardım ediyor olabilir. Dışarıdaki sesleri duyabiliyor; emmeyi ve nefes almayı deniyor, uyku ve uyanıklık düzeni oluşuyor.",
+      "mother": "Ağırlık merkezin değiştiği ve eklemlerin gevşediği için dengeni biraz kaybedebilirsin. Sırt ağrısı, uyku sorunları, ayak ve ellerde şişlik görülebilir. Cildinde çatlaklar veya koyu lekeler çıkabilir.",
+      "tips": [
+        "Hafif ve düzenli hareket etmeyi, taze meyve ve sebze ağırlıklı beslenmeyi deneyebilirsin.",
+        "Seni endişelendiren bir belirtiyi ebene veya doktoruna söyleyebilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 22,
+      "status": "draft",
+      "title": "Bebeğin nefes alıştırması yapıyor",
+      "baby": "Bebeğinin akciğerleri gelişiyor ve nefes alma alıştırması yapıyor. Küçük miktarlarda amniyon sıvısı yutuyor. Tat tomurcukları gelişiyor ve senin yediklerinden etkilenebilir.",
+      "mother": "Karnında, uyluklarında ya da memelerinde çatlaklar belirebilir; genellikle doğumdan sonra solar. Hemoroid yaygındır. Karnının yanlarındaki ağrılar rahmin büyümesinden kaynaklanabilir. Şiddetli ağrı ya da kanama olursa hemen ebene veya doktoruna başvur.",
+      "tips": [
+        "Sigarayı bırakmak bebeğinin akciğerlerini korumaya yardımcı olabilir; destek için ebene veya doktoruna danışabilirsin.",
+        "Pelvik taban egzersizleri idrar kaçırmayı önlemeye yardımcı olabilir.",
         "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
       ],
       "source_ids": [

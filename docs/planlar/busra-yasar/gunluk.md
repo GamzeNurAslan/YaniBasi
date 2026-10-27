@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · BY2.4 · content/by2-haftalar-4-22
+- **Yapılan:** Demo haftaları dışındaki 4–22. haftalar için 15 hafta (4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22) özgün Türkçe metin `weekly_tr.json`'a eklendi, hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (bu kez her sayfa ayrı ayrı çekildi); izlem cümlesi Sağlık Bakanlığı rehberindeki aralıklara (ilk 14 hafta, 18–24) denk gelen 4–7, 9–11, 13, 14, 18, 19, 21, 22. haftalarda, 15 ve 17'de yok. `content_version` ve NHS `accessed_on` 2026-10-27 yapıldı.
+- **Testler:** `flutter test test/unit/content` → 12/12 geçti; `flutter test` → 324/324 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A. Yasaklı kelime denetimi 17. haftada "yüksek" yüzünden kırmızı oldu, metin düzeltildi.
+- **Sorun / karar:** Karar notu: Beden ölçüsü, meyve karşılaştırması, vitamin/aşı/destek hattı bilgileri BY2.1'deki gibi bilerek yazılmadı. Karar notu: Hiçbir hafta `published` yapılmadı; "yayımlanan her hafta incelendi" ölçütü Gülbahar incelemesine bağlı (BY2.F1 ile aynı süreç). Sorun: Sayfalar bir getirme aracıyla özetlendi, tam metin okunmadı; Gülbahar'ın cümle cümle karşılaştırması şart.
+- **Sıradaki:** BY2.F1 (Gülbahar incelemesi bekleniyor); sonra BY3.1
+
 ## 2026-10-26 · BY2.K · chore/by2k-kontrol
 - **Yapılan:** Hafta 2 kontrolü `main` üzerinde (9d6ef3e). BY2.2: `url_launcher`, manifest sorgusu, kaynak/görünüm/ekran dosyaları ve `/ana-sayfa/hafta/:hafta` rotası var; yalnızca `published` hafta gösteriliyor (görünüm, ekran ve rota testleriyle kapsanıyor). BY2.3: `docs/icerik/esik-teyidi.md` var, `[x]`. BY2.1: 9 haftanın metni birleşti ama hepsi `draft`; içerik doğrulama testi (taslaklar dahil yapı ve yasaklı ifade denetimi) geçiyor.
 - **Testler:** `flutter test` → 269/269 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A
