@@ -134,7 +134,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 2 (26 Ekim – 1 Kasım)
 
-- [ ] **GC2.1 — Gebelik ilerleme kartı**
+- [~] **GC2.1 — Gebelik ilerleme kartı**
   - **Dal:** `feature/gc2-gebelik-karti` · **Bağımlı:** G2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/pregnancy_progress_card.dart`: `PregnancyProgressCard({required GestationalAge age, VoidCallback? onOpenWeek, VoidCallback? onOpenCalendar})`.
@@ -144,7 +144,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `isPastDue`: "Tahmini tarih 3 gün önceydi."; `isBeyond42Weeks`: `InfoBanner` "Tahmini doğum tarihi geçti. Bilgilerini güncelle ya da gebelik takibini sonlandır." Negatif sayaç gösterilmez.
        - Altta küçük yazıyla `Disclaimers.estimate`.
     2. `HomeScreen`'de (G2.2'nin dosyası) `pregnancySection` olarak bu kartı ver; `onOpenWeek` → `/ana-sayfa/hafta/<weeks>`, `onOpenCalendar` → `/ana-sayfa/takvim` (rotalar henüz yoksa callback'i `null` bırak).
-  - **Kabul ölçütleri:** [ ] değerler `GestationalAge`'den, kartta hesap yok · [ ] TDT günü, sonrası ve 42 hafta sonrası durumları doğru
+  - **Kabul ölçütleri:** [x] değerler `GestationalAge`'den, kartta hesap yok · [x] TDT günü, sonrası ve 42 hafta sonrası durumları doğru
   - **Testler:** `test/widget/pregnancy/pregnancy_progress_card_test.dart`: 0+0, 24+3, TDT günü (40+0, "Tahmini doğuma 0 gün" yerine "Tahmini doğum tarihi bugün"), TDT+3, gaDays 300.
   - **Referans:** [data-model §4.4](../../data-model.md#44-girdi-doğrulama-uygulama-tarafı)
 
