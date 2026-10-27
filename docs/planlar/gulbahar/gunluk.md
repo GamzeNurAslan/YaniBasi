@@ -12,6 +12,14 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-27 · GC2.2 · feature/gc2-gebelik-takvimi
+- **Yapılan:** `PregnancyCalendarView` (1–40. hafta, 5 sütun, trimester başlıkları 1–13/14–27/28–40, geçmiş soluk, bu hafta vurgulu + "Bu hafta" etiketi), `PregnancyCalendarScreen`, `/ana-sayfa/takvim` rotası. ATDD: `atdd/GC2.2.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: vurgulu hafta tamamlanan haftadır (`age.weeks`), kart ve hafta detayıyla aynı; 0 veya 40'tan büyükse vurgu yok. GC2.1 henüz `main`'de olmadığı için ana sayfa kartındaki "Takvim" düğmesinin bağlanması GC2.1 birleşince ayrı küçük adımda yapılacak (`HomeScreen`'de `onOpenCalendar` → `/ana-sayfa/takvim`). Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.3
+
+---
+
 ## 2026-10-26 · GC1.F1 · chore/gc1-f1-cihaz
 - **Yapılan:** Uygulama gerçek cihazda çalıştırıldı: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Giriş, kayıt, şifre sıfırlama, ana sayfa ve profil ekranları elle gezildi; ekranlar telefonun genişliğinde sığıyor, büyütülmüş yazı boyutunda taşma görülmedi. Profilde "Rızamı geri al" metni cihazda doğrulandı. GC0.1 `[x]`.
 - **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 75/75, `flutter analyze` → sorun yok (GC1.K). Ana sayfa ve profil ekran görüntüleri alındı.
