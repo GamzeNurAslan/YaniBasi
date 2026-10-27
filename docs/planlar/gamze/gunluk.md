@@ -1,3 +1,12 @@
+## 2026-10-27 · G2.2 · feature/g2-gebelik-ozeti
+
+- **Yapılan:** `pregnancySummaryProvider`, `PregnancyGate` ve `redirectFor` kural 5, `pregnancyGateProvider` (router'a bağlı), `HomeScreen` (`/ana-sayfa`), ATDD G2.2; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 289/289 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: gebelik sorgusu ilk yüklemede hata verirse kapı `none` olur (kullanıcı açılışta takılmaz); yenilemede önceki değer varsa `loading` olmaz. `redirectFor`'un `pregnancy` parametresi varsayılan `active`. Test yardımcısı `pump_app.dart`'a `pregnancy` parametresi eklendi.
+- **Sıradaki:** G2.K (BT2.3, M2.1 ✓, GC2.1 bekliyor)
+
+---
+
 ## 2026-10-26 · G2.1 · feature/g2-gebelik-hesabi
 
 - **Yapılan:** `gestational_age.dart` ve 13 birim test; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı. G1.4 de aynı şekilde yapıldı (#27).

@@ -41,6 +41,21 @@ class TestConsent extends Notifier<ConsentGate> {
   void set(ConsentGate c) => state = c;
 }
 
+final _initialPregnancy = Provider<PregnancyGate>(
+  (ref) => PregnancyGate.active,
+);
+
+final testPregnancyProvider = NotifierProvider<TestPregnancy, PregnancyGate>(
+  TestPregnancy.new,
+);
+
+class TestPregnancy extends Notifier<PregnancyGate> {
+  @override
+  PregnancyGate build() => ref.watch(_initialPregnancy);
+
+  void set(PregnancyGate g) => state = g;
+}
+
 extension PumpApp on WidgetTester {
   Future<void> pumpApp(
     Widget widget, {
@@ -66,6 +81,7 @@ extension PumpApp on WidgetTester {
     String initialLocation = '/ana-sayfa',
     SessionStatus session = SessionStatus.signedIn,
     ConsentGate consent = ConsentGate.given,
+    PregnancyGate pregnancy = PregnancyGate.active,
     List<Override> overrides = const [],
   }) async {
     await initializeDateFormatting('tr_TR');
@@ -75,6 +91,10 @@ extension PumpApp on WidgetTester {
         overrides: [
           _initialSession.overrideWithValue(session),
           _initialConsent.overrideWithValue(consent),
+          _initialPregnancy.overrideWithValue(pregnancy),
+          pregnancyGateProvider.overrideWith(
+            (ref) => ref.watch(testPregnancyProvider),
+          ),
           consentGateProvider.overrideWith(
             (ref) => ref.watch(testConsentProvider),
           ),
@@ -96,6 +116,13 @@ extension SessionControl on WidgetTester {
       element(find.byType(YanibasiApp)),
     );
     container.read(testConsentProvider.notifier).set(gate);
+  }
+
+  void setPregnancy(PregnancyGate gate) {
+    final container = ProviderScope.containerOf(
+      element(find.byType(YanibasiApp)),
+    );
+    container.read(testPregnancyProvider.notifier).set(gate);
   }
 
   void setSession(SessionStatus status) {

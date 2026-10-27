@@ -100,4 +100,37 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Takip'), findsOneWidget);
   });
+
+  testWidgets('aktif gebelik yokken başlangıç ekranı açılır', (tester) async {
+    await tester.pumpRouterApp(pregnancy: PregnancyGate.none);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Başlangıç'), findsOneWidget);
+    expect(find.text('Takip'), findsNothing);
+  });
+
+  testWidgets('gebelik oluşunca ana sayfaya, bitince başlangıca gider', (
+    tester,
+  ) async {
+    await tester.pumpRouterApp(pregnancy: PregnancyGate.none);
+    await tester.pumpAndSettle();
+    expect(find.text('Başlangıç'), findsOneWidget);
+
+    tester.setPregnancy(PregnancyGate.active);
+    await tester.pumpAndSettle();
+    expect(find.text('Takip'), findsOneWidget);
+    expect(find.text('Başlangıç'), findsNothing);
+
+    tester.setPregnancy(PregnancyGate.none);
+    await tester.pumpAndSettle();
+    expect(find.text('Başlangıç'), findsOneWidget);
+  });
+
+  testWidgets('gebelik yüklenirken açılış ekranı görünür', (tester) async {
+    await tester.pumpRouterApp(pregnancy: PregnancyGate.loading);
+    await tester.pump();
+
+    expect(find.text('Yanıbaşı'), findsOneWidget);
+    expect(find.text('Takip'), findsNothing);
+  });
 }
