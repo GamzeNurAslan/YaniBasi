@@ -162,14 +162,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] ana sayfadaki hafta = kartın haftası = detay ekranının haftası
   - **Testler:** widget testi: içerik var / taslak / yok.
 
-- [ ] **GC2.F1 — Hafta 2 ekranlarını cihazda deneme**
+- [x] **GC2.F1 — Hafta 2 ekranlarını cihazda deneme**
   - **Dal:** `chore/gc2-f1-cihaz` · **Bağımlı:** GC2.K · **Süre:** 1 saat
   - **Amaç:** GC2.1–GC2.3 yalnızca widget testleriyle doğrulandı; telefonda gezilmedi.
   - **Adımlar:**
     1. `flutter run --dart-define-from-file=.env.local.json` ile telefonda aç; yeni kullanıcıyla başlangıç formundan gebelik oluştur (BT2.3 birleşince).
     2. Ana sayfada gebelik kartı, haftalık içerik kartı; "Takvim" ve "Bu haftayı oku" düğmelerini 360 dp ve 1,3 yazı ölçeğinde dene. Taşan ya da okunmayan yer varsa ekran görüntüsü alıp ayrı görev yaz.
     3. Takvimde bu hafta vurgusu ana sayfadaki hafta ile aynı mı bak.
-  - **Kabul ölçütleri:** [ ] ekranlar telefonda elle denendi · [ ] vurgulu hafta = kart haftası = içerik kartı haftası
+  - **Kabul ölçütleri:** [x] ekranlar telefonda elle denendi · [x] vurgulu hafta = kart haftası = içerik kartı haftası
   - **Testler:** —
 
 - [~] **GC2.K — Hafta 2 kontrolü**

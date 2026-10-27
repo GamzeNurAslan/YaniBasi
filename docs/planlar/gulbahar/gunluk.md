@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-28 · GC2.F1 · chore/gc2-f1-cihaz
+- **Yapılan:** Hafta 2 ekranları gerçek cihazda denendi: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Ana sayfada gebelik ilerleme kartı ve haftalık içerik kartı, "Takvim" ve hafta detayı gezildi; ana sayfadaki hafta, takvimdeki vurgulu hafta ve içerik kartı/detay aynı haftayı gösteriyor; büyütülmüş yazı boyutunda taşma görülmedi.
+- **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 324/324 (GC2.K). Cihaz denemesi elle yapıldı.
+- **Sorun / karar:** Karar notu: deneme galeri sürümüyle (sentetik veri) yapıldı; gerçek Supabase akışı (yeni kullanıcıyla başlangıç formu, BT2.3) BT2.3 birleşmediği için denenmedi. BT2.3 birleşince aynı ekranlar `flutter run --dart-define-from-file=.env.local.json` ile bir kez daha gezilmeli.
+- **Sıradaki:** GC3.1 (BT3.2 ve G3.2 birleşince); BT2.3 sonrası gerçek akış denemesi
+
 ## 2026-10-27 · GC2.K · chore/gc2k-kontrol
 - **Yapılan:** Hafta 2 kontrolü `main` (dd2264e) üzerinde yapıldı: GC2.1 (#50), GC2.2 (#51), GC2.3 (#52) birleşmiş, dosyalar var, kabul ölçütleri testlerle kanıtlı (kart değerleri `GestationalAge`'den; TDT günü/geçmiş/42 hafta durumları; takvimde vurgu = `age.weeks`; ana sayfa gebelik kartı, içerik kartı ve detay aynı haftaya gidiyor; "Takvim" düğmesi `/ana-sayfa/takvim`'e bağlı). Üç plan maddesi `[x]` yapıldı. Haftalık özet: GC2.1, GC2.2, GC2.3 tamam; açık: GC2.F1 (cihazda deneme).
 - **Testler:** `dart format` değişiklik yok; `flutter analyze` → sorun yok; `flutter test` → 324/324 geçti; CI `main` üzerinde yeşil; `supabase/` değişmedi.
