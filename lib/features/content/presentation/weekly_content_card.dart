@@ -38,27 +38,47 @@ class WeeklyContentCard extends StatelessWidget {
 
     return AppCard(
       onTap: onOpen,
-      child: Column(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (published == null)
-            Text(
-              '$week. hafta için içerik hazırlanıyor.',
-              style: theme.textTheme.bodyLarge,
-            )
-          else ...[
-            Text(published.title, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(excerpt(published.baby)),
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                onPressed: onOpen,
-                child: const Text('Devamını oku'),
-              ),
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.tertiaryContainer,
+              shape: BoxShape.circle,
             ),
-          ],
+            child: Icon(
+              Icons.menu_book_outlined,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (published == null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Text(
+                      '$week. hafta için içerik hazırlanıyor.',
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                  )
+                else ...[
+                  Text(published.title, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(excerpt(published.baby)),
+                  const SizedBox(height: 4),
+                  TextButton(
+                    onPressed: onOpen,
+                    child: const Text('Devamını oku'),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ],
       ),
     );

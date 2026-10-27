@@ -9,7 +9,13 @@ import '../features/auth/presentation/reset_password_view.dart';
 import '../features/auth/presentation/sign_in_view.dart';
 import '../features/auth/presentation/sign_up_view.dart';
 import '../features/consent/presentation/consent_view.dart';
+import '../features/content/domain/weekly_content.dart';
+import '../features/content/presentation/week_detail_view.dart';
+import '../features/content/presentation/weekly_content_card.dart';
 import '../features/home/presentation/home_view.dart';
+import '../features/pregnancy/domain/gestational_age.dart';
+import '../features/pregnancy/presentation/pregnancy_calendar_view.dart';
+import '../features/pregnancy/presentation/pregnancy_progress_card.dart';
 import '../features/profile/presentation/profile_view.dart';
 import '../features/profile/presentation/withdraw_consent_dialog.dart';
 
@@ -52,6 +58,43 @@ class _AkisState extends State<_Akis> {
   DateTime? _rizaTarihi;
 
   bool get _rizaVar => _rizaTarihi != null;
+
+  static const _demoHafta = WeekContent(
+    week: 24,
+    status: ContentStatus.published,
+    title: '24. hafta',
+    baby: 'Bebeğin gelişimi sürüyor. Bu metin sunum için uydurulmuş örnek metindir.',
+    mother: 'Bu metin de sunum için uydurulmuş örnek metindir.',
+    tips: ['Su içmeyi ihmal etme.', 'Doktorunla görüşmelerini aksatma.'],
+    sourceIds: [],
+    writtenBy: 'demo',
+  );
+
+  void _ac(String baslik, Widget govde) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: Text(baslik)),
+          body: govde,
+        ),
+      ),
+    );
+  }
+
+  void _haftayiAc() => _ac(
+    'Haftalık içerik',
+    WeekDetailView(
+      week: 24,
+      content: _demoHafta,
+      sources: const [],
+      onOpenSource: (_) {},
+    ),
+  );
+
+  void _takvimiAc() => _ac(
+    'Gebelik takvimi',
+    PregnancyCalendarView(currentWeek: 24, onOpenWeek: (_) => _haftayiAc()),
+  );
 
   void _git(_Sayfa s) => setState(() {
     _sayfa = s;
@@ -101,7 +144,22 @@ class _AkisState extends State<_Akis> {
       ),
       _Sayfa.ana => HomeView(
         displayName: _ad,
-        pregnancySection: const _Yer('Gebelik kartı', 'Hafta 2’de gelecek.'),
+        // Sentetik demo verisi: SAT bugünden 171 gün önce → 24 hafta 3 gün.
+        pregnancySection: PregnancyProgressCard(
+          age: calculateGestationalAge(
+            lmpDate: const SystemClock().today().subtract(
+              const Duration(days: 171),
+            ),
+            today: const SystemClock().today(),
+          ),
+          onOpenWeek: _haftayiAc,
+          onOpenCalendar: _takvimiAc,
+        ),
+        weeklyContentSection: WeeklyContentCard(
+          week: 24,
+          onOpen: _haftayiAc,
+          content: _demoHafta,
+        ),
         appointmentSection: const _Yer('Randevular', 'Hafta 4’te gelecek.'),
         onOpenDangerSigns: () {},
       ),
