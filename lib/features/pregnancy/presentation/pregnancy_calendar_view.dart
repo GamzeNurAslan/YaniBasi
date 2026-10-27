@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+
+/// 1–40. haftaları trimester başlıklarıyla 5 sütunlu ızgarada gösterir.
+/// Trimester sınırları `GestationalAge.trimester` ile aynıdır (1–13, 14–27, 28–40).
+class PregnancyCalendarView extends StatelessWidget {
+  const PregnancyCalendarView({
+    super.key,
+    required this.currentWeek,
+    required this.onOpenWeek,
+  });
+
+  /// Tamamlanan hafta (ana sayfa kartındaki sayı). 1–40 dışındaysa vurgu yok.
+  final int currentWeek;
+  final void Function(int week) onOpenWeek;
+
+  static const _trimesters = [(1, 13), (14, 27), (28, 40)];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        for (var i = 0; i < _trimesters.length; i++) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              '${i + 1}. trimester',
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.secondary,
+              ),
+            ),
+          ),
+          GridView.count(
+            crossAxisCount: 5,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (var w = _trimesters[i].$1; w <= _trimesters[i].$2; w++)
+                _WeekTile(
+                  week: w,
+                  isCurrent: w == currentWeek,
+                  isPast: w < currentWeek,
+                  onTap: () => onOpenWeek(w),
+                ),
+            ],
+          ),
+          const SizedBox(height: 24),
+        ],
+      ],
+    );
+  }
+}
+
+class _WeekTile extends StatelessWidget {
+  const _WeekTile({
+    required this.week,
+    required this.isCurrent,
+    required this.isPast,
+    required this.onTap,
+  });
+
+  final int week;
+  final bool isCurrent;
+  final bool isPast;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final background = isCurrent
+        ? scheme.tertiaryContainer
+        : isPast
+        ? scheme.surfaceContainerLow
+        : scheme.surface;
+
+    return Semantics(
+      label: isCurrent ? '$week. hafta, Bu hafta' : '$week. hafta',
+      button: true,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: background,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: isCurrent ? scheme.primary : scheme.outlineVariant,
+            width: isCurrent ? 2 : 1,
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Center(
+            child: Text(
+              '$week',
+              style: TextStyle(
+                color: isPast
+                    ? scheme.onSurface.withValues(alpha: 0.7)
+                    : scheme.onSurface,
+                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

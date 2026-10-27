@@ -14,9 +14,25 @@ En yeni girdi en üstte. Biçim:
 
 ## 2026-10-27 · GC2.3 · feature/gc2-icerik-karti
 - **Yapılan:** `WeeklyContentCard` (başlık + `baby` ilk ~120 karakter kelime sınırında + "Devamını oku"; içerik yok/taslak → "{hafta}. hafta için içerik hazırlanıyor."); `HomeScreen`'de `weeklyContentSection` olarak `weeklyContentProvider` + `pregnancySummaryProvider` ile bağlandı, dokununca `/ana-sayfa/hafta/<hafta>`. ATDD: `atdd/GC2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
-- **Testler:** `flutter test` → 302/302 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
-- **Sorun / karar:** Karar notu: içerik yüklenemezse hata yalnızca bu kartta gösterilir (gebelik kartı kalır); gebelik özeti yokken kart gösterilmez. Bu dal GC2.1 birleşmeden `main`'den ayrıldı: `home_screen.dart` ve `home_screen_test.dart` GC2.1 ile çakışır, ilk birleşen sonrası ikincisinde `git merge origin/main` ile çözülecek. Cihazda elle bakılmadı.
+- **Testler:** `flutter test` → 324/324 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: içerik yüklenemezse hata yalnızca bu kartta gösterilir (gebelik kartı kalır); gebelik özeti yokken kart gösterilmez. `main` ile birleştirilirken `gunluk.md` çakışması çözüldü; `home_screen.dart` otomatik birleşti. Cihazda elle bakılmadı.
 - **Sıradaki:** GC2.K
+
+---
+
+## 2026-10-27 · GC2.2 · feature/gc2-gebelik-takvimi
+- **Yapılan:** `PregnancyCalendarView` (1–40. hafta, 5 sütun, trimester başlıkları 1–13/14–27/28–40, geçmiş soluk, bu hafta vurgulu + "Bu hafta" etiketi), `PregnancyCalendarScreen`, `/ana-sayfa/takvim` rotası. ATDD: `atdd/GC2.2.md`. Meyrem'in isteğiyle Claude Code yaptı.
+- **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: vurgulu hafta tamamlanan haftadır (`age.weeks`), kart ve hafta detayıyla aynı; 0 veya 40'tan büyükse vurgu yok. GC2.1 birleştikten sonra ana sayfa kartındaki "Takvim" düğmesi bağlandı (`HomeScreen`'de `onOpenCalendar` → `/ana-sayfa/takvim`); `main` ile birleştirme sırasında `gunluk.md` çakışması çözüldü. Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.3
+
+---
+
+## 2026-10-27 · GC2.1 · feature/gc2-gebelik-karti
+- **Yapılan:** `PregnancyProgressCard` (hafta rozeti, trimester, kalan gün, TDT + kaynak, ilerleme çubuğu, TDT günü/geçmiş/42 hafta sonrası durumları, `Disclaimers.estimate`); `HomeScreen` G2.2'nin basit kartı yerine bunu kullanıyor. ATDD: `atdd/GC2.1.md`. Gülbahar'ın işi Meyrem'in isteğiyle Claude Code tarafından yapıldı.
+- **Testler:** `flutter test` → 300/300 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: 42 hafta sonrası ana satır "42 haftayı geçti". `onOpenWeek` → `/ana-sayfa/hafta/<hafta>` (en çok 42); `onOpenCalendar` takvim rotası olmadığı için `null` (GC2.2'de bağlanacak). Cihazda elle bakılmadı.
+- **Sıradaki:** GC2.2
 
 ---
 

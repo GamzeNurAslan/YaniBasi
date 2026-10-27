@@ -17,6 +17,7 @@ import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/pregnancy/presentation/active_pregnancy_controller.dart';
+import '../features/pregnancy/presentation/pregnancy_calendar_screen.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_view.dart';
 import 'app_shell.dart';
@@ -135,6 +136,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/ana-sayfa',
                 builder: (context, state) => const HomeScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'takvim',
+                    builder: (context, state) =>
+                        const PregnancyCalendarScreen(),
+                  ),
                   GoRoute(
                     path: 'hafta/:hafta',
                     builder: (context, state) {
