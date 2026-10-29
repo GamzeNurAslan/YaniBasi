@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT3.1 · feature/bt3-olcum-tablosu
+- **Yapılan:** `supabase/migrations/20261029173051_create_health_measurements.sql`: plandaki tablo aynen (data-model §5.3 ile birebir; tansiyonda `pulse_bpm` isteğe bağlı), iki indeks, `updated_at` trigger'ı, RLS açık ve kilitli (GRANT yok). `test/unit/measurements/measurement_limits_sync_test.dart`: beş aralık ve not sınırı `MeasurementLimits` (G3.1) ile aynı mı. ATDD: `atdd/BT3.1.md`.
+- **Testler:** `supabase db reset` hatasız; `supabase test db` → 42/42; eşleşme testi migration yokken 7 kırmızı, varken 8/8; `flutter test` → 362/362; `flutter analyze` temiz. Yerelde geri alınan işlemle elle denendi: RLS açık, `anon`/`authenticated` yetkisi 0; geçerli kilo, tansiyon+nabız, kan şekeri girildi; kilo 19, sistolik = diyastolik, kilo+nabız, bağlamsız şeker, 501 karakter not → `23514`; A'nın ölçümü B'nin gebeliğine → `23503`; gebelik silinince ölçümler silindi.
+- **Sorun / karar:** Yok. M3.1 (Meyrem) bu PR birleşince başlar; BT3.2 M3.1'i bekler. Buluta uygulama BT3.K'de.
+- **Sıradaki:** BT2.K
+
 ## 2026-10-29 · Plan durum denetimi · feature/bt1-f1-router-ekranlari
 - **Yapılan:** BT0.1–BT2.3 alt kabul ölçütleri gözden geçirildi; üst maddesi `[x]` olup kutusu boş kalan ve komutla kanıtlanan 12 ölçüt işaretlendi: BT0.1 (Flutter 3.47.7, `core.hooksPath`, Docker 29.9.1 / Supabase CLI 2.122.0, PR #4), BT1.1 (`supabase start`/`db reset` hatasız, `config.toml` `enable_confirmations = false`, README'de bütün komutlar, `.env.local.json` izlenmiyor), BT1.3 (`auth/presentation`'da `supabase_flutter` yok, `e.message`/`toString()` kullanıcıya gitmiyor), BT1.4 (yanlış şifre mesajı `sign_in_screen_test`), BT1.5 (51 karakter: `profile_screen_test` + pgTAP `23514`).
 - **Testler:** `main` (cf94059) üzerinde `flutter analyze` temiz, `flutter test` → 352/352; `supabase db reset && supabase test db` → 42/42; `supabase migration list --linked` → 6/6 yerel = uzak.
