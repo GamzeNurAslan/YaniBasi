@@ -219,8 +219,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     5. `lib/app/router.dart`: `/giris`, `/kayit`, `/sifre-sifirla` yer tutucularını bu ekranlarla değiştir (Gamze gözden geçirir).
     6. Yerelde dene: kayıt → giriş → çıkış; şifre sıfırlama: kodu e-posta yakalayıcıdan (`http://127.0.0.1:54324`) al.
   - **Kabul ölçütleri:**
-    - [ ] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor
-    - [ ] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor
+    - [x] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor (BT2.K'de gerçek Android cihazda denendi)
+    - [x] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor (BT2.K'de gerçek Android cihazda denendi)
     - [x] Yanlış şifrede "E-posta veya şifre hatalı." görünüyor
   - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
   - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
@@ -241,7 +241,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     5. Router: `/profil` → `ProfileScreen`.
     6. `test/fakes/fake_profile_repository.dart`.
   - **Kabul ölçütleri:**
-    - [ ] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı
+    - [x] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı (BT2.K'de gerçek Android cihazda denendi)
     - [x] 51 karakterlik ad arayüzde engelleniyor (görünüm doğrulaması) ve DB'de reddediliyor
   - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
@@ -314,18 +314,18 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. `lib/features/pregnancy/presentation/onboarding_screen.dart`: `OnboardingView` (BY1.1) ile; `today` = `clock.today()`; `initialDisplayName` profilden. `onSubmit(input)`: ad değiştiyse `profileController.updateDisplayName`, sonra `activePregnancyController.create(...)`. Yönlendirme (G2.2) kullanıcıyı ana sayfaya götürür.
     2. `pregnancy_edit_screen.dart` (`/profil/gebelik`): aynı görünüm, `showNameField: false`, `submitLabel: 'Kaydet'`, mevcut tarihlerle → `updateDates`. Altında "Gebelik takibini sonlandır" butonu → diyalog: iki seçenek "Doğum gerçekleşti" (`completed`) ve "Takibi sonlandır" (`ended`), ek açıklama istemez, metin nazik ve yargısız; onay → `end(status:, endedOn: today)`.
     3. Router: `/baslangic` → `OnboardingScreen`; `/profil/gebelik` → `PregnancyEditScreen`. `ProfileView`'daki "Gebelik bilgilerini düzenle" → `context.go('/profil/gebelik')`.
-  - **Kabul ölçütleri:** [x] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [x] düzenleme kalıcı (fake repository'de; gerçek veritabanında elle denenmedi) · [x] sonlandırınca başlangıç formuna dönülüyor
+  - **Kabul ölçütleri:** [x] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [x] düzenleme kalıcı (fake repository'de; BT2.K'de yerel veritabanına gerçek istekle doğrulandı) · [x] sonlandırınca başlangıç formuna dönülüyor
   - **Testler:** `test/widget/pregnancy/onboarding_screen_test.dart` (W3): kaydetme fake'e doğru tarihleri iletiyor; çakışma hatası mesajı görünüyor.
   - **Referans:** [data-model §5.2 durum anlamı](../../data-model.md#52-pregnancies)
 
-- [ ] **BT2.K — Hafta 2 kontrolü**
+- [~] **BT2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/bt2k-kontrol` · **Bağımlı:** BT2.1, BT2.2, BT2.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 2 için; `pregnancies` migration'larını buluta uygula (BT1.6 prosedürü).
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi · [ ] bulut güncel
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi · [x] bulut güncel
 
 ## Hafta 3 (2–8 Kasım): Ölçümler
 
-- [~] **BT3.1 — `health_measurements` tablosu**
+- [x] **BT3.1 — `health_measurements` tablosu**
   - **Dal:** `feature/bt3-olcum-tablosu` · **Bağımlı:** BT2.1, G3.1 · **Süre:** 3 saat
   - **Adımlar:**
     1. `supabase migration new create_health_measurements`:

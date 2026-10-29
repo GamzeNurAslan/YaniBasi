@@ -10,6 +10,18 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT2.K elle deneme · chore/bt2k-kontrol
+- **Yapılan:** Hafta 1'den açık kalan üç arayüz ölçütü gerçek Android cihazda, yerel Supabase'e karşı elle denendi ve hepsi geçti: sentetik `ayse.demo@example.com` ile kayıt → rıza → başlangıç formu → ana sayfada gebelik haftası; profilde ad "Ayşe Demo" yapılıp kaydedildi, çıkış ve tekrar girişten sonra ad korundu; yanlış şifrede "E-posta veya şifre hatalı." göründü; şifremi unuttum akışında kod Mailpit'ten (127.0.0.1:54324) alındı, şifre yenilendi, yeni şifreyle giriş yapıldı. BT1.4'teki iki ölçüt ve BT1.5'teki ad kalıcılığı ölçütü `[x]` yapıldı.
+- **Testler:** Elle deneme (gerçek cihaz); kod değişmedi, otomatik test sonuçları bir önceki girdideki gibi.
+- **Sorun / karar:** Yok. `.env.local.json` cihaz için yerelde değiştirildi; dosya commit'lenmez.
+- **Sıradaki:** BT2.K PR'ını birleştir, BT3.1 PR'ı
+
+## 2026-10-29 · BT2.K · chore/bt2k-kontrol
+- **Yapılan:** Hafta 2 özeti: BT2.1–BT2.3 `main`'de `[x]`; F görevi gerekmedi. Bulut: `supabase migration list --linked` → 6/6 yerel = uzak (`create_pregnancies`, `rls_pregnancies` BT1.6'da uygulanmıştı). Hafta 1'den açık kalan elle denemeler için yerel Supabase'e, uygulamanın kullandığı Auth/REST uç noktalarıyla gerçek istek atıldı (sentetik `@test.com` kullanıcı, sonra `db reset`): 20/20 geçti — kayıt oturum açar; yanlış şifre `invalid_credentials`; giriş; çıkış ve çıkış sonrası eski oturum yenilenemez; kayıtta profil ve ad oluşur; ad güncellemesi yeni oturumda kalıcı; 51 karakter `23514`; gebelik `user_id` gönderilmeden oluşur; ikinci aktif `23505`; tarih düzenleme kalıcı; sonlandırınca aktif gebelik kalmaz; Mailpit'te "Yanıbaşı şifre sıfırlama kodun" konulu e-postada 6 haneli kod; hatalı kod `403`; doğru kodla oturum, yeni şifre kaydı, eski şifre reddedilir, yeni şifreyle giriş. BT2.3 "düzenleme kalıcı" ölçütündeki "gerçek veritabanında denenmedi" notu güncellendi.
+- **Testler:** `supabase db reset && supabase test db` → 42/42; `flutter analyze` temiz; `flutter test` → 354/354.
+- **Sorun / karar:** Bu makinede Android emülatörü (AVD) yok; `flutter devices` yalnızca Chrome/Edge. `.env.local.json` `127.0.0.1` gösteriyor (emülatör için `10.0.2.2` gerekir). Bu yüzden BT1.4 (kayıt/giriş/çıkış, kodla sıfırlama) ve BT1.5 (ad kalıcı) ölçütleri veri katmanında doğrulandı ama arayüzde elle denenmedi; kutular arayüz denemesine kadar açık.
+- **Sıradaki:** Arayüzde elle deneme (cihaz veya emülatör), sonra BT3.K hazırlığı
+
 ## 2026-10-29 · BT3.1 · feature/bt3-olcum-tablosu
 - **Yapılan:** `supabase/migrations/20261029173051_create_health_measurements.sql`: plandaki tablo aynen (data-model §5.3 ile birebir; tansiyonda `pulse_bpm` isteğe bağlı), iki indeks, `updated_at` trigger'ı, RLS açık ve kilitli (GRANT yok). `test/unit/measurements/measurement_limits_sync_test.dart`: beş aralık ve not sınırı `MeasurementLimits` (G3.1) ile aynı mı. ATDD: `atdd/BT3.1.md`.
 - **Testler:** `supabase db reset` hatasız; `supabase test db` → 42/42; eşleşme testi migration yokken 7 kırmızı, varken 8/8; `flutter test` → 362/362; `flutter analyze` temiz. Yerelde geri alınan işlemle elle denendi: RLS açık, `anon`/`authenticated` yetkisi 0; geçerli kilo, tansiyon+nabız, kan şekeri girildi; kilo 19, sistolik = diyastolik, kilo+nabız, bağlamsız şeker, 501 karakter not → `23514`; A'nın ölçümü B'nin gebeliğine → `23503`; gebelik silinince ölçümler silindi.
