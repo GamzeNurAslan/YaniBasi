@@ -10,6 +10,18 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · Plan durum denetimi · feature/bt1-f1-router-ekranlari
+- **Yapılan:** BT0.1–BT2.3 alt kabul ölçütleri gözden geçirildi; üst maddesi `[x]` olup kutusu boş kalan ve komutla kanıtlanan 12 ölçüt işaretlendi: BT0.1 (Flutter 3.47.7, `core.hooksPath`, Docker 29.9.1 / Supabase CLI 2.122.0, PR #4), BT1.1 (`supabase start`/`db reset` hatasız, `config.toml` `enable_confirmations = false`, README'de bütün komutlar, `.env.local.json` izlenmiyor), BT1.3 (`auth/presentation`'da `supabase_flutter` yok, `e.message`/`toString()` kullanıcıya gitmiyor), BT1.4 (yanlış şifre mesajı `sign_in_screen_test`), BT1.5 (51 karakter: `profile_screen_test` + pgTAP `23514`).
+- **Testler:** `main` (cf94059) üzerinde `flutter analyze` temiz, `flutter test` → 352/352; `supabase db reset && supabase test db` → 42/42; `supabase migration list --linked` → 6/6 yerel = uzak.
+- **Sorun / karar:** Açık bırakılanlar (elle deneme gerekir): BT1.4 "yerel Supabase'e karşı kayıt/giriş/çıkış" ve "şifre sıfırlama kodla"; BT1.5 "ad değişikliği kalıcı" (BT1.F1 birleşince gerçek veritabanında denenecek). Üçü BT2.K'de emülatörde denenecek.
+- **Sıradaki:** BT1.F1 birleştir, BT2.K
+
+## 2026-10-29 · BT1.F1 · feature/bt1-f1-router-ekranlari
+- **Yapılan:** `router.dart`: `/giris`, `/kayit`, `/sifre-sifirla`, `/profil` artık `SignInScreen`, `SignUpScreen`, `ResetPasswordScreen`, `ProfileScreen` kullanıyor; özel kopyalar (`_SignInRoute`, `_SignUpRoute`, `_ResetPasswordRoute`, `_ProfileRoute`) ve kullanılmayan import'lar silindi. `ProfileScreen`'e `onEditPregnancy` → `/profil/gebelik` eklendi (kopyada vardı, ekranda yoktu). Böylece profilde ad kaydı ve rızayı geri alma uygulamada çalışıyor; şifre sıfırlamada `codeSent` plandaki gibi `step != enterEmail`. ATDD: `atdd/BT1.F1.md`.
+- **Testler:** Yeni `test/widget/app/profile_route_test.dart` (2; ad kaydı testi değişiklikten önce kırmızıydı); `flutter test` → 354/354 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: giriş ve kayıt ekranları başarıda `context.go('/ana-sayfa')` da çağırıyor; yönlendirme (G1.4/G2.2) gerekirse `/riza` veya `/baslangic`'a çevirir, akış testleri bunu doğruluyor. `router.dart` Gamze'nin dosyası; PR'da Gamze gözden geçirsin.
+- **Sıradaki:** BT2.K
+
 ## 2026-10-29 · BT1.K · chore/bt1k-kontrol
 - **Yapılan:** Hafta 1 özeti: BT0.1, BT1.1–BT1.6 `main`'de. BT1.6 bulut adımlarını Büşra elle yaptı (`supabase db push`); `supabase migration list --linked` → 6/6 migration yerel = uzak (Hafta 2'nin `create_pregnancies` ve `rls_pregnancies` dahil). BT1.6 `[x]`. Eksik için `BT1.F1 — Router'ı ekran dosyalarına bağlama` eklendi.
 - **Testler:** `supabase db reset && supabase test db` → 42/42; `flutter analyze` temiz; `flutter test` → 352/352 geçti.
