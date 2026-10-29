@@ -263,15 +263,15 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** Adım 6'daki elle kayıt denemesi.
   - **Referans:** [karar kaydı Q12](../../open-questions.md#q12-migration-ve-ortak-dosya-sahipliği)
 
-- [ ] **BT1.F1 — Router'ı ekran dosyalarına bağlama**
+- [~] **BT1.F1 — Router'ı ekran dosyalarına bağlama**
   - **Dal:** `feature/bt1-f1-router-ekranlari` · **Bağımlı:** BT1.K · **Süre:** 2 saat
   - **Amaç:** BT1.K'de bulundu: `/giris`, `/kayit`, `/sifre-sifirla` ve `/profil` rotaları BT1.4/BT1.5 ekranlarını değil, `router.dart` içindeki özel kopyaları (`_SignInRoute`, `_SignUpRoute`, `_ResetPasswordRoute`, `_ProfileRoute`) kullanıyor. Sonuç: profilde ad kaydı çalışmıyor (`onSaveDisplayName: (_) async {}`), rızayı geri alma bağlı değil, şifre sıfırlamada `codeSent` `step == enterCode` (plan: `!= enterEmail`); ekran testleri gerçek akışı sınamıyor.
   - **Adımlar:**
     1. `ProfileScreen`'e `onEditPregnancy: () => context.go('/profil/gebelik')` ekle (kopyada var, ekranda yok).
     2. `router.dart`: dört rotayı `SignInScreen`, `SignUpScreen`, `ResetPasswordScreen`, `ProfileScreen` ile değiştir; özel kopyaları ve kullanılmayan import'ları sil (Gamze gözden geçirir).
     3. Yönlendirme ve akış testleri (`router_redirect_test`, `pregnancy_flow_test`, `app_smoke_test`) geçmeye devam etmeli.
-  - **Kabul ölçütleri:** [ ] profilde ad kaydı fake repository'ye ulaşıyor (router üzerinden) · [ ] "Gebelik bilgilerini düzenle" `/profil/gebelik`'e gidiyor · [ ] `router.dart` içinde `_SignInRoute`/`_SignUpRoute`/`_ResetPasswordRoute`/`_ProfileRoute` yok
-  - **Testler:** `test/widget/profile/profile_screen_test.dart`: gebelik düzenleme bağlantısı; router üzerinden `/profil` ad kaydı testi.
+  - **Kabul ölçütleri:** [x] profilde ad kaydı fake repository'ye ulaşıyor (router üzerinden) · [x] "Gebelik bilgilerini düzenle" `/profil/gebelik`'e gidiyor · [x] `router.dart` içinde `_SignInRoute`/`_SignUpRoute`/`_ResetPasswordRoute`/`_ProfileRoute` yok
+  - **Testler:** `test/widget/app/profile_route_test.dart`: router üzerinden `/profil` ad kaydı ve gebelik düzenleme bağlantısı.
 
 - [~] **BT1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/bt1k-kontrol` · **Bağımlı:** BT1.1, BT1.2, BT1.3, BT1.4, BT1.5, BT1.6 · **Süre:** 2 saat

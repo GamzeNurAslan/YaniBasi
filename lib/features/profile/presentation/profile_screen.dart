@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/errors/app_failure.dart';
 import '../../../core/widgets/async_value_view.dart';
@@ -31,6 +32,7 @@ class ProfileScreen extends ConsumerWidget {
           hasConsent: p.healthDataConsentAt != null,
           consentAt: p.healthDataConsentAt,
           signOutButton: const SignOutButton(),
+          onEditPregnancy: () => context.go('/profil/gebelik'),
           onWithdrawConsent: () => _confirmWithdraw(context, ref),
           onSaveDisplayName: (name) async {
             try {
