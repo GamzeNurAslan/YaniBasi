@@ -246,7 +246,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
-- [ ] **BT1.6 — Buluta ilk uygulama**
+- [~] **BT1.6 — Buluta ilk uygulama**
   - **Dal:** `docs/bt1-bulut-proseduru` (yalnızca `supabase/README.md` için) · **Bağımlı:** BT1.2, M1.2 · **Süre:** 2 saat
   - **Amaç:** Bulut demo projesinin şemasını migration'larla kurmak ve prosedürü yazmak.
   - **Adımlar:**
@@ -259,7 +259,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     7. Yeni dalda `supabase/README.md` → "Buluta uygulama" bölümü: adım 1–5, "yalnızca Büşra Tıraş (yedek Gamze), yalnızca main'den, önce --dry-run" kuralı. Commit `BT1.6: Bulut uygulama prosedürü`.
   - **Kabul ölçütleri:**
     - [ ] `supabase migration list --linked` yerel ve uzak sütunları aynı
-    - [ ] Prosedür README'de
+    - [x] Prosedür README'de
   - **Testler:** Adım 6'daki elle kayıt denemesi.
   - **Referans:** [karar kaydı Q12](../../open-questions.md#q12-migration-ve-ortak-dosya-sahipliği)
 

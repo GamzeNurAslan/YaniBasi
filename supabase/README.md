@@ -25,4 +25,50 @@
 - Gerçek telefon: `SUPABASE_URL = http://<bilgisayarın yerel IP'si>:54321`
 
 ## Buluta gönderme
-Buluta yalnızca Büşra Tıraş main'den push eder. (Bu bölüm BT1.6'da doldurulacak.)
+
+### Kurallar
+- Buluta **yalnızca Büşra Tıraş** (yedek: Gamze) migration uygular.
+- **Yalnızca `main` dalından** ve temiz çalışma ağacından uygulanır; açık bir daldaki migration buluta gönderilmez.
+- Her zaman **önce `--dry-run`**, sonra gerçek `db push`.
+- Bulutta elle (Studio SQL ile) tablo, politika veya fonksiyon değiştirilmez; her değişiklik migration ile gelir.
+- Veritabanı şifresi, erişim belirteci ve `.env.demo.json` repoya girmez. Şifre Gamze'den özel kanaldan istenir.
+
+### Adımlar
+1. `main`'i güncelle ve çalışma ağacının temiz olduğunu gör:
+   ```bash
+   git switch main && git pull
+   git status            # "nothing to commit, working tree clean"
+   ```
+2. Supabase'e giriş yap (bir kez; tarayıcı açılır, kişisel erişim belirteci oluşur):
+   ```bash
+   supabase login
+   ```
+3. Bulut projesine bağlan (bir kez; `<ref>` bulut URL'sindeki alt alan adıdır, `https://<ref>.supabase.co`):
+   ```bash
+   supabase link --project-ref <ref>
+   ```
+   Veritabanı şifresi sorulur. Bağlantı bilgisi `supabase/.temp/` altında tutulur ve commit'lenmez.
+4. Uygulanacak migration'ları kontrol et, sonra uygula:
+   ```bash
+   supabase migration list --linked   # Local / Remote sütunları
+   supabase db push --dry-run         # yalnızca listeler, değiştirmez
+   supabase db push
+   ```
+   `--dry-run` listesinde `drop_legacy_tables` varsa silinecek tabloların G0.4 listesiyle (`docs/mevcut-sema/katalog.md`) aynı olduğunu kontrol et. Beklenmeyen bir migration görürsen push etme, ekibe sor.
+5. Dashboard'da kontrol et:
+   - Table Editor: yeni tablolar var, eski tablolar yok; her tabloda RLS açık.
+   - Authentication → Sign In / Providers: "Confirm email" kapalı.
+   - Authentication → Emails → Reset password şablonunda `{{ .Token }}` var (G0.3).
+   - `supabase migration list --linked` → Local ve Remote sütunları aynı.
+6. Uygulamada dene: kökte `.env.demo.json` (commit'lenmez) bulut URL'si ve publishable key ile:
+   ```json
+   {
+     "SUPABASE_URL": "https://<ref>.supabase.co",
+     "SUPABASE_PUBLISHABLE_KEY": "<dashboard'daki publishable key>"
+   }
+   ```
+   `flutter run --dart-define-from-file=.env.demo.json` ile `<ad>.demo@example.com` biçiminde bir hesapla kayıt ol; Dashboard → `profiles` tablosunda satır oluştuğunu gör.
+
+### Ne zaman uygulanır?
+- Her haftanın K maddesinde (BT1.K, BT2.K, …) o haftanın `main`'e birleşmiş migration'ları için.
+- Bir migration hatayla yarıda kalırsa uygulanmış dosya değiştirilmez; düzeltme yeni migration ile `main`'e birleşir ve yeniden push edilir.
