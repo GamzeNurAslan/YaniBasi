@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT2.K · chore/bt2k-kontrol
+- **Yapılan:** Hafta 2 özeti: BT2.1–BT2.3 `main`'de `[x]`; F görevi gerekmedi. Bulut: `supabase migration list --linked` → 6/6 yerel = uzak (`create_pregnancies`, `rls_pregnancies` BT1.6'da uygulanmıştı). Hafta 1'den açık kalan elle denemeler için yerel Supabase'e, uygulamanın kullandığı Auth/REST uç noktalarıyla gerçek istek atıldı (sentetik `@test.com` kullanıcı, sonra `db reset`): 20/20 geçti — kayıt oturum açar; yanlış şifre `invalid_credentials`; giriş; çıkış ve çıkış sonrası eski oturum yenilenemez; kayıtta profil ve ad oluşur; ad güncellemesi yeni oturumda kalıcı; 51 karakter `23514`; gebelik `user_id` gönderilmeden oluşur; ikinci aktif `23505`; tarih düzenleme kalıcı; sonlandırınca aktif gebelik kalmaz; Mailpit'te "Yanıbaşı şifre sıfırlama kodun" konulu e-postada 6 haneli kod; hatalı kod `403`; doğru kodla oturum, yeni şifre kaydı, eski şifre reddedilir, yeni şifreyle giriş. BT2.3 "düzenleme kalıcı" ölçütündeki "gerçek veritabanında denenmedi" notu güncellendi.
+- **Testler:** `supabase db reset && supabase test db` → 42/42; `flutter analyze` temiz; `flutter test` → 354/354.
+- **Sorun / karar:** Bu makinede Android emülatörü (AVD) yok; `flutter devices` yalnızca Chrome/Edge. `.env.local.json` `127.0.0.1` gösteriyor (emülatör için `10.0.2.2` gerekir). Bu yüzden BT1.4 (kayıt/giriş/çıkış, kodla sıfırlama) ve BT1.5 (ad kalıcı) ölçütleri veri katmanında doğrulandı ama arayüzde elle denenmedi; kutular arayüz denemesine kadar açık.
+- **Sıradaki:** Arayüzde elle deneme (cihaz veya emülatör), sonra BT3.K hazırlığı
+
 ## 2026-10-29 · Plan durum denetimi · feature/bt1-f1-router-ekranlari
 - **Yapılan:** BT0.1–BT2.3 alt kabul ölçütleri gözden geçirildi; üst maddesi `[x]` olup kutusu boş kalan ve komutla kanıtlanan 12 ölçüt işaretlendi: BT0.1 (Flutter 3.47.7, `core.hooksPath`, Docker 29.9.1 / Supabase CLI 2.122.0, PR #4), BT1.1 (`supabase start`/`db reset` hatasız, `config.toml` `enable_confirmations = false`, README'de bütün komutlar, `.env.local.json` izlenmiyor), BT1.3 (`auth/presentation`'da `supabase_flutter` yok, `e.message`/`toString()` kullanıcıya gitmiyor), BT1.4 (yanlış şifre mesajı `sign_in_screen_test`), BT1.5 (51 karakter: `profile_screen_test` + pgTAP `23514`).
 - **Testler:** `main` (cf94059) üzerinde `flutter analyze` temiz, `flutter test` → 352/352; `supabase db reset && supabase test db` → 42/42; `supabase migration list --linked` → 6/6 yerel = uzak.

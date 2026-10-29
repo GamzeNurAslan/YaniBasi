@@ -314,14 +314,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. `lib/features/pregnancy/presentation/onboarding_screen.dart`: `OnboardingView` (BY1.1) ile; `today` = `clock.today()`; `initialDisplayName` profilden. `onSubmit(input)`: ad değiştiyse `profileController.updateDisplayName`, sonra `activePregnancyController.create(...)`. Yönlendirme (G2.2) kullanıcıyı ana sayfaya götürür.
     2. `pregnancy_edit_screen.dart` (`/profil/gebelik`): aynı görünüm, `showNameField: false`, `submitLabel: 'Kaydet'`, mevcut tarihlerle → `updateDates`. Altında "Gebelik takibini sonlandır" butonu → diyalog: iki seçenek "Doğum gerçekleşti" (`completed`) ve "Takibi sonlandır" (`ended`), ek açıklama istemez, metin nazik ve yargısız; onay → `end(status:, endedOn: today)`.
     3. Router: `/baslangic` → `OnboardingScreen`; `/profil/gebelik` → `PregnancyEditScreen`. `ProfileView`'daki "Gebelik bilgilerini düzenle" → `context.go('/profil/gebelik')`.
-  - **Kabul ölçütleri:** [x] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [x] düzenleme kalıcı (fake repository'de; gerçek veritabanında elle denenmedi) · [x] sonlandırınca başlangıç formuna dönülüyor
+  - **Kabul ölçütleri:** [x] yeni kullanıcı formu doldurunca ana sayfada hafta görünüyor · [x] düzenleme kalıcı (fake repository'de; BT2.K'de yerel veritabanına gerçek istekle doğrulandı) · [x] sonlandırınca başlangıç formuna dönülüyor
   - **Testler:** `test/widget/pregnancy/onboarding_screen_test.dart` (W3): kaydetme fake'e doğru tarihleri iletiyor; çakışma hatası mesajı görünüyor.
   - **Referans:** [data-model §5.2 durum anlamı](../../data-model.md#52-pregnancies)
 
-- [ ] **BT2.K — Hafta 2 kontrolü**
+- [~] **BT2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/bt2k-kontrol` · **Bağımlı:** BT2.1, BT2.2, BT2.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 2 için; `pregnancies` migration'larını buluta uygula (BT1.6 prosedürü).
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi · [ ] bulut güncel
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi · [x] bulut güncel
 
 ## Hafta 3 (2–8 Kasım): Ölçümler
 
