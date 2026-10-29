@@ -246,7 +246,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
-- [~] **BT1.6 — Buluta ilk uygulama**
+- [x] **BT1.6 — Buluta ilk uygulama**
   - **Dal:** `docs/bt1-bulut-proseduru` (yalnızca `supabase/README.md` için) · **Bağımlı:** BT1.2, M1.2 · **Süre:** 2 saat
   - **Amaç:** Bulut demo projesinin şemasını migration'larla kurmak ve prosedürü yazmak.
   - **Adımlar:**
@@ -258,12 +258,22 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. `.env.demo.json` (commit'lenmez) ile uygulamada kayıt ol → Dashboard'da profil satırı oluştu mu bak. Hesabın e-postası `<ad>.demo@example.com` biçiminde olsun.
     7. Yeni dalda `supabase/README.md` → "Buluta uygulama" bölümü: adım 1–5, "yalnızca Büşra Tıraş (yedek Gamze), yalnızca main'den, önce --dry-run" kuralı. Commit `BT1.6: Bulut uygulama prosedürü`.
   - **Kabul ölçütleri:**
-    - [ ] `supabase migration list --linked` yerel ve uzak sütunları aynı
+    - [x] `supabase migration list --linked` yerel ve uzak sütunları aynı
     - [x] Prosedür README'de
   - **Testler:** Adım 6'daki elle kayıt denemesi.
   - **Referans:** [karar kaydı Q12](../../open-questions.md#q12-migration-ve-ortak-dosya-sahipliği)
 
-- [ ] **BT1.K — Hafta 1 kontrolü**
+- [ ] **BT1.F1 — Router'ı ekran dosyalarına bağlama**
+  - **Dal:** `feature/bt1-f1-router-ekranlari` · **Bağımlı:** BT1.K · **Süre:** 2 saat
+  - **Amaç:** BT1.K'de bulundu: `/giris`, `/kayit`, `/sifre-sifirla` ve `/profil` rotaları BT1.4/BT1.5 ekranlarını değil, `router.dart` içindeki özel kopyaları (`_SignInRoute`, `_SignUpRoute`, `_ResetPasswordRoute`, `_ProfileRoute`) kullanıyor. Sonuç: profilde ad kaydı çalışmıyor (`onSaveDisplayName: (_) async {}`), rızayı geri alma bağlı değil, şifre sıfırlamada `codeSent` `step == enterCode` (plan: `!= enterEmail`); ekran testleri gerçek akışı sınamıyor.
+  - **Adımlar:**
+    1. `ProfileScreen`'e `onEditPregnancy: () => context.go('/profil/gebelik')` ekle (kopyada var, ekranda yok).
+    2. `router.dart`: dört rotayı `SignInScreen`, `SignUpScreen`, `ResetPasswordScreen`, `ProfileScreen` ile değiştir; özel kopyaları ve kullanılmayan import'ları sil (Gamze gözden geçirir).
+    3. Yönlendirme ve akış testleri (`router_redirect_test`, `pregnancy_flow_test`, `app_smoke_test`) geçmeye devam etmeli.
+  - **Kabul ölçütleri:** [ ] profilde ad kaydı fake repository'ye ulaşıyor (router üzerinden) · [ ] "Gebelik bilgilerini düzenle" `/profil/gebelik`'e gidiyor · [ ] `router.dart` içinde `_SignInRoute`/`_SignUpRoute`/`_ResetPasswordRoute`/`_ProfileRoute` yok
+  - **Testler:** `test/widget/profile/profile_screen_test.dart`: gebelik düzenleme bağlantısı; router üzerinden `/profil` ad kaydı testi.
+
+- [~] **BT1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/bt1k-kontrol` · **Bağımlı:** BT1.1, BT1.2, BT1.3, BT1.4, BT1.5, BT1.6 · **Süre:** 2 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/bt1k-kontrol`.
@@ -271,7 +281,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `flutter analyze && flutter test`.
     4. Bu haftanın yeni migration'ları buluta uygulandı mı? (`supabase migration list --linked`). Uygulanmadıysa BT1.6 adımlarıyla uygula.
     5. Eksikler için bu maddenin üstüne `BT1.F1 — …` görevleri ekle; günlüğe haftalık özet.
-  - **Kabul ölçütleri:** [ ] Hafta 1 maddeleri `[x]` veya F görevi · [ ] bulut ve yerel migration listesi aynı
+  - **Kabul ölçütleri:** [x] Hafta 1 maddeleri `[x]` veya F görevi · [x] bulut ve yerel migration listesi aynı
 
 ## Hafta 2 (26 Ekim – 1 Kasım): Gebelik
 

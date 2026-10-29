@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT1.K · chore/bt1k-kontrol
+- **Yapılan:** Hafta 1 özeti: BT0.1, BT1.1–BT1.6 `main`'de. BT1.6 bulut adımlarını Büşra elle yaptı (`supabase db push`); `supabase migration list --linked` → 6/6 migration yerel = uzak (Hafta 2'nin `create_pregnancies` ve `rls_pregnancies` dahil). BT1.6 `[x]`. Eksik için `BT1.F1 — Router'ı ekran dosyalarına bağlama` eklendi.
+- **Testler:** `supabase db reset && supabase test db` → 42/42; `flutter analyze` temiz; `flutter test` → 352/352 geçti.
+- **Sorun / karar:** `/giris`, `/kayit`, `/sifre-sifirla`, `/profil` rotaları BT1.4/BT1.5 ekranlarını değil `router.dart` içindeki kopyaları kullanıyor; profilde ad kaydı çalışmıyor (BT1.5 ölçütü "ad değişikliği kalıcı" uygulamada karşılanmıyor). BT1.F1'de düzeltilecek.
+- **Sıradaki:** BT1.F1
+
 ## 2026-10-29 · BT1.6 · docs/bt1-bulut-proseduru
 - **Yapılan:** `supabase/README.md` → "Buluta gönderme" bölümü: kurallar (yalnızca Büşra Tıraş / yedek Gamze, yalnızca `main`'den, önce `--dry-run`, bulutta elle şema değişikliği yok, şifre ve `.env.demo.json` repoya girmez), adımlar (`login`, `link`, `migration list --linked`, `db push --dry-run`, `db push`, Dashboard kontrolü, `.env.demo.json` ile kayıt denemesi), ne zaman uygulanacağı.
 - **Testler:** Yalnızca belge değişti; `lib/`, `test/`, `supabase/migrations/` değişmedi.
