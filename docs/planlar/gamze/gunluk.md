@@ -105,3 +105,11 @@
 - `supabase test db` ✅ 24/24 test geçti.
 - Release APK ✅ oluşturuldu, emülatöre kuruldu ve Supabase bağlantısı doğrulandı (`build/app/outputs/flutter-apk/app-release.apk`).
 - Eksik / F görevi: yok.
+
+---
+
+## 2026-10-29 · G2.K · chore/g2k-kontrol
+- **Yapılan:** G2.1 gebelik yaşı hesabı, G2.2 gebelik özeti ve başlangıç yönlendirmesi kontrol edildi. Hafta 2 kapanış kontrolü tamamlandı.
+- **Testler:** GitHub Actions CI #238 → `flutter` ve `database` işleri başarıyla geçti.
+- **Karar:** CI sonucu başarılı.
+- **Sıradaki:** G3.1

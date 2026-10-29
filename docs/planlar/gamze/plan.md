@@ -367,7 +367,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/pregnancy/gestational_age_test.dart` (U1): yalnızca SAT (2026-01-01 → TDT 2026-10-08, 0+0, trimester 1); artık yıl (SAT 2027-06-01 → 2028-03-07); doktor TDT öncelikli (`eddSource == doctor`); trimester sınırları gaDays 97/98/195/196 → 1/2/2/3; TDT günü (40+0, `daysToEdd == 0`); TDT+3 (`isPastDue`, `daysToEdd == -3`); gaDays 294 ve 295 (`isBeyond42Weeks` false/true); gaDays negatif (weeks 0, days 0); `today` 00:30 ve 23:30 aynı sonucu verir; ikisi de null → `ArgumentError`. Toplam ≥ 12 test.
   - **Referans:** [data-model §4](../../data-model.md#4-gebelik-tarihi-hesaplama-kuralları)
 
-- [~] **G2.2 — Gebelik özeti ve başlangıç yönlendirmesi**
+- [x] **G2.2 — Gebelik özeti ve başlangıç yönlendirmesi**
   - **Dal:** `feature/g2-gebelik-ozeti` · **Bağımlı:** G2.1, BT2.2, M1.3 · **Süre:** 1 gün
   - **Amaç:** Ana sayfanın gerçek gebelik verisinden beslenmesi; aktif gebeliği olmayan kullanıcının başlangıç formuna gitmesi.
   - **Adımlar:**
@@ -391,10 +391,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - `test/widget/home/home_screen_test.dart` (W4): fake `PregnancyRepository` + `FixedClock(DateTime(2026, 11, 1))` → yükleniyor, hata (tekrar dene), veri (SAT 2026-05-17 → "24 hafta" metni) durumları.
   - **Referans:** [kod-kaliplari §5, §8](../../kod-kaliplari.md#5-controller-riverpod-3-kod-üretimi-yok)
 
-- [ ] **G2.K — Hafta 2 kontrolü**
+- [x] **G2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/g2k-kontrol` · **Bağımlı:** G2.1, G2.2, BT2.3, M2.1, GC2.1 · **Süre:** 2 saat
   - **Adımlar:** G1.K'deki 1–6. adımlar, bu kez hafta 2 görevleri için. Ek olarak: ana sayfadaki hafta, takvimdeki vurgulu hafta ve haftalık içerik aynı haftayı mı gösteriyor? CI'da `database` işi (M2.2) çalışıyor mu? [ANA-PLAN §4 Hafta 2](../ANA-PLAN.md#hafta-2-gebelik-takibi) kilometre taşlarını işaretle.
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi açılmış · [ ] ANA-PLAN hafta 2 işaretlendi
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi açılmış · [x] ANA-PLAN hafta 2 işaretlendi
 
 ## Hafta 3 (2–8 Kasım): Sağlık günlüğü
 
