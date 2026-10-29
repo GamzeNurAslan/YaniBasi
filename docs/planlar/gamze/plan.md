@@ -398,7 +398,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım): Sağlık günlüğü
 
-- [ ] **G3.1 — Ölçüm türleri ve sınırları**
+- [x] **G3.1 — Ölçüm türleri ve sınırları**
   - **Dal:** `feature/g3-olcum-sinirlari` · **Bağımlı:** G1.1 · **Süre:** 2 saat
   - **Amaç:** Ölçüm türlerini ve giriş aralıklarını tek bir Dart kaynağında tanımlamak (Q15). SQL `CHECK` değerleri bunlarla aynı olacak.
   - **Adımlar:**
@@ -406,7 +406,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `enum MeasurementType { weight('weight'), bloodPressure('blood_pressure'), pulse('pulse'), bloodGlucose('blood_glucose'); const MeasurementType(this.dbValue); final String dbValue; static MeasurementType fromDb(String v) => …; }` (bilinmeyen değer → `ArgumentError`). Türkçe etiket: `String get label` → "Kilo", "Tansiyon", "Nabız", "Kan şekeri".
        - `enum GlucoseContext { fasting('fasting'), afterMeal('after_meal'), random('random') }` aynı kalıpla; etiketler "Açlık", "Tokluk", "Rastgele".
     2. `lib/features/measurements/domain/measurement_limits.dart`: `abstract final class MeasurementLimits` → `weightKgMin = 20.0`, `weightKgMax = 300.0`, `systolicMin = 50`, `systolicMax = 260`, `diastolicMin = 30`, `diastolicMax = 160`, `pulseMin = 30`, `pulseMax = 220`, `glucoseMin = 20`, `glucoseMax = 600`, `noteMaxLength = 500`. Dosya başına yorum: "SQL CHECK değerleri (supabase/migrations/*_create_health_measurements.sql) bunlarla aynı olmalı."
-  - **Kabul ölçütleri:** [ ] değerler [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı · [ ] enum'lar bilinmeyen değerde hata veriyor
+  - **Kabul ölçütleri:** [x] değerler [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı · [x] enum'lar bilinmeyen değerde hata veriyor
   - **Testler:** `test/unit/measurements/measurement_type_test.dart`: her `dbValue` gidiş-dönüş, bilinmeyen değer hatası.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar)
 
