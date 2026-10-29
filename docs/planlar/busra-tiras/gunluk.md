@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT2.K elle deneme · chore/bt2k-kontrol
+- **Yapılan:** Hafta 1'den açık kalan üç arayüz ölçütü gerçek Android cihazda, yerel Supabase'e karşı elle denendi ve hepsi geçti: sentetik `ayse.demo@example.com` ile kayıt → rıza → başlangıç formu → ana sayfada gebelik haftası; profilde ad "Ayşe Demo" yapılıp kaydedildi, çıkış ve tekrar girişten sonra ad korundu; yanlış şifrede "E-posta veya şifre hatalı." göründü; şifremi unuttum akışında kod Mailpit'ten (127.0.0.1:54324) alındı, şifre yenilendi, yeni şifreyle giriş yapıldı. BT1.4'teki iki ölçüt ve BT1.5'teki ad kalıcılığı ölçütü `[x]` yapıldı.
+- **Testler:** Elle deneme (gerçek cihaz); kod değişmedi, otomatik test sonuçları bir önceki girdideki gibi.
+- **Sorun / karar:** Yok. `.env.local.json` cihaz için yerelde değiştirildi; dosya commit'lenmez.
+- **Sıradaki:** BT2.K PR'ını birleştir, BT3.1 PR'ı
+
 ## 2026-10-29 · BT2.K · chore/bt2k-kontrol
 - **Yapılan:** Hafta 2 özeti: BT2.1–BT2.3 `main`'de `[x]`; F görevi gerekmedi. Bulut: `supabase migration list --linked` → 6/6 yerel = uzak (`create_pregnancies`, `rls_pregnancies` BT1.6'da uygulanmıştı). Hafta 1'den açık kalan elle denemeler için yerel Supabase'e, uygulamanın kullandığı Auth/REST uç noktalarıyla gerçek istek atıldı (sentetik `@test.com` kullanıcı, sonra `db reset`): 20/20 geçti — kayıt oturum açar; yanlış şifre `invalid_credentials`; giriş; çıkış ve çıkış sonrası eski oturum yenilenemez; kayıtta profil ve ad oluşur; ad güncellemesi yeni oturumda kalıcı; 51 karakter `23514`; gebelik `user_id` gönderilmeden oluşur; ikinci aktif `23505`; tarih düzenleme kalıcı; sonlandırınca aktif gebelik kalmaz; Mailpit'te "Yanıbaşı şifre sıfırlama kodun" konulu e-postada 6 haneli kod; hatalı kod `403`; doğru kodla oturum, yeni şifre kaydı, eski şifre reddedilir, yeni şifreyle giriş. BT2.3 "düzenleme kalıcı" ölçütündeki "gerçek veritabanında denenmedi" notu güncellendi.
 - **Testler:** `supabase db reset && supabase test db` → 42/42; `flutter analyze` temiz; `flutter test` → 354/354.

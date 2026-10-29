@@ -219,8 +219,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     5. `lib/app/router.dart`: `/giris`, `/kayit`, `/sifre-sifirla` yer tutucularını bu ekranlarla değiştir (Gamze gözden geçirir).
     6. Yerelde dene: kayıt → giriş → çıkış; şifre sıfırlama: kodu e-posta yakalayıcıdan (`http://127.0.0.1:54324`) al.
   - **Kabul ölçütleri:**
-    - [ ] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor
-    - [ ] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor
+    - [x] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor (BT2.K'de gerçek Android cihazda denendi)
+    - [x] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor (BT2.K'de gerçek Android cihazda denendi)
     - [x] Yanlış şifrede "E-posta veya şifre hatalı." görünüyor
   - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
   - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
@@ -241,7 +241,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     5. Router: `/profil` → `ProfileScreen`.
     6. `test/fakes/fake_profile_repository.dart`.
   - **Kabul ölçütleri:**
-    - [ ] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı
+    - [x] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı (BT2.K'de gerçek Android cihazda denendi)
     - [x] 51 karakterlik ad arayüzde engelleniyor (görünüm doğrulaması) ve DB'de reddediliyor
   - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
