@@ -273,7 +273,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] profilde ad kaydı fake repository'ye ulaşıyor (router üzerinden) · [x] "Gebelik bilgilerini düzenle" `/profil/gebelik`'e gidiyor · [x] `router.dart` içinde `_SignInRoute`/`_SignUpRoute`/`_ResetPasswordRoute`/`_ProfileRoute` yok
   - **Testler:** `test/widget/app/profile_route_test.dart`: router üzerinden `/profil` ad kaydı ve gebelik düzenleme bağlantısı.
 
-- [~] **BT1.K — Hafta 1 kontrolü**
+- [x] **BT1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/bt1k-kontrol` · **Bağımlı:** BT1.1, BT1.2, BT1.3, BT1.4, BT1.5, BT1.6 · **Süre:** 2 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/bt1k-kontrol`.
