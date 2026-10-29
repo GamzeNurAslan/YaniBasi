@@ -69,10 +69,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md`, `docs/data-model.md`, `docs/security-and-privacy.md §3–6`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `BT0.1: Kurulum ve günlük başlangıcı`; push; PR; Gamze onaylasın; squash merge.
   - **Kabul ölçütleri:**
-    - [ ] `flutter --version` 3.47.7, `flutter test` geçiyor
-    - [ ] `git config core.hooksPath` → `.github/hooks`
-    - [ ] `docker info` ve `supabase --version` çalışıyor
-    - [ ] PR birleşti
+    - [x] `flutter --version` 3.47.7, `flutter test` geçiyor
+    - [x] `git config core.hooksPath` → `.github/hooks`
+    - [x] `docker info` ve `supabase --version` çalışıyor
+    - [x] PR birleşti
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
@@ -101,10 +101,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     7. `supabase/README.md` yaz (Türkçe): kurulum (Docker + CLI), `supabase start`, `supabase stop`, `supabase status`, `supabase db reset` (bütün migration'lar + seed), `supabase test db`, `supabase migration new <ad>`, Studio ve e-posta yakalayıcı adresleri, emülatör/telefon URL farkı, "buluta yalnızca Büşra Tıraş `main`'den push eder" bölümü (BT1.6'da doldurulacak başlık).
     8. `flutter run --dart-define-from-file=.env.local.json` → uygulama açılıyor (yapılandırma hatası yok).
   - **Kabul ölçütleri:**
-    - [ ] Temiz bir klonda `supabase start` hatasız
-    - [ ] Studio'da Authentication → Users boş; Auth ayarlarında e-posta doğrulaması kapalı
-    - [ ] `supabase/README.md` bütün komutları içeriyor
-    - [ ] `.env.local.json` commit'lenmedi (`git status` göstermiyor)
+    - [x] Temiz bir klonda `supabase start` hatasız
+    - [x] Studio'da Authentication → Users boş; Auth ayarlarında e-posta doğrulaması kapalı
+    - [x] `supabase/README.md` bütün komutları içeriyor
+    - [x] `.env.local.json` commit'lenmedi (`git status` göstermiyor)
   - **Testler:** `supabase db reset` hatasız; `flutter test`.
   - **Referans:** [karar kaydı Q4](../../open-questions.md#q4-e-posta-doğrulama-ve-şifre-sıfırlama), [kod-kaliplari §12](../../kod-kaliplari.md#12-yerel-çalıştırma)
 
@@ -200,8 +200,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `lib/features/auth/presentation/password_reset_controller.dart`: `enum PasswordResetStep { enterEmail, enterCode, done }`; `class PasswordResetState { final PasswordResetStep step; final String email; final bool isSubmitting; final String? errorMessage; final String? infoMessage; }`; `class PasswordResetController extends Notifier<PasswordResetState>` metotları: `sendCode(String email)` → başarıda `enterCode` + bilgi "E-posta adresin kayıtlıysa 6 haneli bir kod gönderdik."; `confirm({required String code, required String newPassword})` → `verifyPasswordResetCode` sonra `updatePassword`, başarıda `done`; `resendCode()`; `reset()`. Hatalarda `errorMessage = userMessageOf(e)`.
     5. `test/fakes/fake_auth_repository.dart`: `class FakeAuthRepository implements AuthRepository` — çağrı sayaçları (`signInCalls`), `Object? errorToThrow`, son girilen değerler.
   - **Kabul ölçütleri:**
-    - [ ] Repository dışında `supabase_flutter` import'u yok (`lib/features/auth/presentation/` içinde Supabase kullanılmıyor)
-    - [ ] Kullanıcıya giden hiçbir mesaj `e.message` veya `toString()` değil
+    - [x] Repository dışında `supabase_flutter` import'u yok (`lib/features/auth/presentation/` içinde Supabase kullanılmıyor)
+    - [x] Kullanıcıya giden hiçbir mesaj `e.message` veya `toString()` değil
   - **Testler:**
     - `test/unit/auth/auth_error_mapper_test.dart`: listedeki her kod + bilinmeyen kod + `AuthRetryableFetchException` (`AuthException('x', code: 'invalid_credentials')` biçiminde oluşturulur).
     - `test/unit/auth/auth_controller_test.dart` (W2 mantığı): `ProviderContainer(overrides: [authRepositoryProvider.overrideWithValue(fake)])`; başarı → `AsyncData`; hata → `AsyncError` ve `AuthFailure`; yükleniyorken ikinci `signIn` çağrısı fake'e ulaşmıyor.
@@ -221,7 +221,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:**
     - [ ] Yerel Supabase'e karşı kayıt, giriş, çıkış çalışıyor
     - [ ] Şifre sıfırlama kodla çalışıyor, yeni şifreyle giriş yapılabiliyor
-    - [ ] Yanlış şifrede "E-posta veya şifre hatalı." görünüyor
+    - [x] Yanlış şifrede "E-posta veya şifre hatalı." görünüyor
   - **Testler:** `test/widget/auth/sign_in_screen_test.dart` (W2): fake repository ile başarı ve hata; gönderim sırasında buton devre dışı. `sign_up_screen_test.dart`, `reset_password_screen_test.dart`: iki adım ve hata mesajı.
   - **Referans:** [kod-kaliplari §2](../../kod-kaliplari.md#2-view--screen-ayrımı-paralel-çalışmanın-temeli)
 
@@ -242,7 +242,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. `test/fakes/fake_profile_repository.dart`.
   - **Kabul ölçütleri:**
     - [ ] Profil sekmesi gerçek adı ve e-postayı gösteriyor; ad değişikliği kalıcı
-    - [ ] 51 karakterlik ad arayüzde engelleniyor (görünüm doğrulaması) ve DB'de reddediliyor
+    - [x] 51 karakterlik ad arayüzde engelleniyor (görünüm doğrulaması) ve DB'de reddediliyor
   - **Testler:** `test/unit/profile/profile_test.dart` (U5: `fromJson`, `hasConsentFor`); `test/widget/profile/profile_screen_test.dart`: yükleniyor/hata/veri, ad kaydetme fake'e ulaşıyor.
   - **Referans:** [data-model §5.1](../../data-model.md#51-profiles), [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
