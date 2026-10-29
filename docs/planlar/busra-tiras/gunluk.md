@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT1.6 · docs/bt1-bulut-proseduru
+- **Yapılan:** `supabase/README.md` → "Buluta gönderme" bölümü: kurallar (yalnızca Büşra Tıraş / yedek Gamze, yalnızca `main`'den, önce `--dry-run`, bulutta elle şema değişikliği yok, şifre ve `.env.demo.json` repoya girmez), adımlar (`login`, `link`, `migration list --linked`, `db push --dry-run`, `db push`, Dashboard kontrolü, `.env.demo.json` ile kayıt denemesi), ne zaman uygulanacağı.
+- **Testler:** Yalnızca belge değişti; `lib/`, `test/`, `supabase/migrations/` değişmedi.
+- **Sorun / karar:** Buluta uygulama (adım 2–6) henüz yapılmadı: `supabase login` tarayıcı ister, veritabanı şifresi Gamze'den alınacak. `migration list --linked` kabul ölçütü açık; push sonrası işaretlenecek.
+- **Sıradaki:** BT1.6 adım 2–6 (bulut), sonra BT1.K
+
 ## 2026-10-27 · BT2.3 · feature/bt2-baslangic-formu
 - **Yapılan:** `OnboardingScreen` (ad değiştiyse `updateDisplayName`, sonra `create`), `PregnancyEditScreen` (`showNameField: false`, "Kaydet" → `updateDates` → `/profil`; "Gebelik takibini sonlandır" → `end_pregnancy_dialog.dart`: Doğum gerçekleşti / Takibi sonlandır / Vazgeç), router'da `/baslangic` ve `/profil/gebelik`, profilden "Gebelik bilgilerini düzenle" bağlantısı. Demo galerisine başlangıç formu, gebelik düzenleme ve sonlandırma eklendi. ATDD: `atdd/BT2.3.md`. Meyrem'in isteğiyle Claude Code yaptı.
 - **Testler:** `flutter test` → 343/343 geçti (yeni: `onboarding_screen_test.dart` 6, `pregnancy_edit_screen_test.dart` 7, `pregnancy_flow_test.dart` 5 — gerçek `pregnancyGateProvider` ile uçtan uca; galeri testleri); `flutter analyze` temiz; `supabase/` değişmedi.
