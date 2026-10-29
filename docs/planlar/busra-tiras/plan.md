@@ -263,7 +263,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** Adım 6'daki elle kayıt denemesi.
   - **Referans:** [karar kaydı Q12](../../open-questions.md#q12-migration-ve-ortak-dosya-sahipliği)
 
-- [~] **BT1.F1 — Router'ı ekran dosyalarına bağlama**
+- [x] **BT1.F1 — Router'ı ekran dosyalarına bağlama**
   - **Dal:** `feature/bt1-f1-router-ekranlari` · **Bağımlı:** BT1.K · **Süre:** 2 saat
   - **Amaç:** BT1.K'de bulundu: `/giris`, `/kayit`, `/sifre-sifirla` ve `/profil` rotaları BT1.4/BT1.5 ekranlarını değil, `router.dart` içindeki özel kopyaları (`_SignInRoute`, `_SignUpRoute`, `_ResetPasswordRoute`, `_ProfileRoute`) kullanıyor. Sonuç: profilde ad kaydı çalışmıyor (`onSaveDisplayName: (_) async {}`), rızayı geri alma bağlı değil, şifre sıfırlamada `codeSent` `step == enterCode` (plan: `!= enterEmail`); ekran testleri gerçek akışı sınamıyor.
   - **Adımlar:**
@@ -325,7 +325,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım): Ölçümler
 
-- [ ] **BT3.1 — `health_measurements` tablosu**
+- [x] **BT3.1 — `health_measurements` tablosu**
   - **Dal:** `feature/bt3-olcum-tablosu` · **Bağımlı:** BT2.1, G3.1 · **Süre:** 3 saat
   - **Adımlar:**
     1. `supabase migration new create_health_measurements`:
@@ -367,7 +367,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        ```
     2. `test/unit/measurements/measurement_limits_sync_test.dart`: `supabase/migrations/` içinde adı `_create_health_measurements.sql` ile biten dosyayı `File` ile oku; `MeasurementLimits` değerlerinden üretilen `'weight_kg between 20 and 300'` gibi beş metnin dosyada geçtiğini ve `char_length(note) <= 500` olduğunu doğrula. (Sayılar `MeasurementLimits`'ten okunur; `20.0` → `20` biçimlendirmesine dikkat.)
     3. PR'da Meyrem'i etiketle (M3.1).
-  - **Kabul ölçütleri:** [ ] [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile birebir · [ ] eşleşme testi geçiyor
+  - **Kabul ölçütleri:** [x] [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile birebir · [x] eşleşme testi geçiyor
   - **Testler:** yukarıdaki; `supabase db reset`.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
