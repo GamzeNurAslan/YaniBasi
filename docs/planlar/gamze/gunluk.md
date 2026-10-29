@@ -113,3 +113,14 @@
 - **Testler:** GitHub Actions CI #238 → `flutter` ve `database` işleri başarıyla geçti.
 - **Karar:** CI sonucu başarılı.
 - **Sıradaki:** G3.1
+
+---
+
+## 2026-10-29 · G3.1 · feature/g3-olcum-sinirlari
+
+- **Yapılan:** Ölçüm türleri ve kan şekeri bağlamları için veritabanı değerleri, Türkçe etiketler ve güvenli dönüştürme fonksiyonları eklendi. Kilo, tansiyon, nabız, kan şekeri ve not sınırları tek kaynakta tanımlandı.
+- **Testler:** `measurement_type_test.dart` → 9/9 geçti; `flutter test` → 352/352 geçti.
+- **Sorun / karar:** SQL migration bu görevde değiştirilmedi; BT3.1 migration’ındaki SQL CHECK değerleri bu sabitlerle aynı olmalı.
+- **Sıradaki:** G3.2, BT3.2 tamamlandığında başlanacak. G3.S kararı 2026-11-04’te kontrol edilecek.
+
+---
