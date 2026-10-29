@@ -298,7 +298,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/pregnancy/pregnancy_test.dart` (U5: gidiş-dönüş, `null` tarihler, bilinmeyen `status` → hata); `test/unit/pregnancy/active_pregnancy_controller_test.dart`: oluşturma sonrası veri; çakışmada mesaj "Zaten aktif bir gebelik kaydın var."; `currentUserIdProvider` değişince yeniden yükleme.
   - **Referans:** [ADR-003](../../adr/ADR-003-data-access-and-data-models.md)
 
-- [~] **BT2.3 — Başlangıç formu ve gebelik düzenleme**
+- [x] **BT2.3 — Başlangıç formu ve gebelik düzenleme**
   - **Dal:** `feature/bt2-baslangic-formu` · **Bağımlı:** BY1.1, BT2.2, BT1.5, G2.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/pregnancy/presentation/onboarding_screen.dart`: `OnboardingView` (BY1.1) ile; `today` = `clock.today()`; `initialDisplayName` profilden. `onSubmit(input)`: ad değiştiyse `profileController.updateDisplayName`, sonra `activePregnancyController.create(...)`. Yönlendirme (G2.2) kullanıcıyı ana sayfaya götürür.
