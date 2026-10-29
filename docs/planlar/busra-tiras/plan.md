@@ -318,7 +318,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/pregnancy/onboarding_screen_test.dart` (W3): kaydetme fake'e doğru tarihleri iletiyor; çakışma hatası mesajı görünüyor.
   - **Referans:** [data-model §5.2 durum anlamı](../../data-model.md#52-pregnancies)
 
-- [~] **BT2.K — Hafta 2 kontrolü**
+- [x] **BT2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/bt2k-kontrol` · **Bağımlı:** BT2.1, BT2.2, BT2.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 2 için; `pregnancies` migration'larını buluta uygula (BT1.6 prosedürü).
   - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi · [x] bulut güncel
@@ -418,14 +418,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 
-- [ ] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
+- [~] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
   - **Dal:** `feature/bt4-randevu-tablolari` · **Bağımlı:** BT2.1 · **Süre:** 4 saat
   - **Adımlar:** Üç ayrı migration ([data-model §5.4–5.6](../../data-model.md#54-appointments)), her biri ortak alanlar + `set_updated_at` trigger + RLS açık ve kilitli:
     1. `create_appointments`: alanlar §5.4; `title` `char_length(btrim(title)) between 1 and 120`; `doctor_name <= 120`, `location <= 200`, `notes <= 2000`; `status default 'planned' check in ('planned','completed','cancelled')`; `reminder_offset_minutes smallint check (between 0 and 10080)`; bileşik FK → `pregnancies`; `constraint appointments_id_user_unique unique (id, user_id)`; indeks `(user_id, scheduled_at)`.
     2. `create_appointment_questions`: §5.5; bileşik FK `(appointment_id, user_id) → appointments(id, user_id) on delete cascade`; `question` 1–500, `answer_note <= 2000`, `is_asked boolean not null default false`, `position smallint not null default 0`; indeks `(appointment_id, position)`.
     3. `create_checklist_progress`: §5.6; `list_key check in ('hospital_bag')`, `item_key check (item_key ~ '^[a-z0-9_]{1,64}$')`, `completed_at timestamptz not null default now()`, `unique (pregnancy_id, list_key, item_key)`, bileşik FK → `pregnancies`. (`updated_at` gerekmez; satır güncellenmez. Ortak alanlardan yalnızca `id` ve `created_at`.)
     PR'da Meyrem'i etiketle (M4.1).
-  - **Kabul ölçütleri:** [ ] üç tablo data-model ile birebir · [ ] kilitli
+  - **Kabul ölçütleri:** [x] üç tablo data-model ile birebir · [x] kilitli
   - **Testler:** `supabase db reset`, `supabase test db`.
 
 - [ ] **BT4.2 — Randevu ve soru verisi**
