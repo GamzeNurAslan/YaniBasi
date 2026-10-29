@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-10-29 · BT3.2 hazırlık · feature/bt3-olcum-verisi
+- **Yapılan:** Planda BT4.1 `[x]` (#67 birleşti). M3.1 ve BY3.1 beklenirken `atdd/BT3.2.md` taslağı yazıldı: model `fromJson` (`toLocal`, `num` → `double`, bilinmeyen tür/bağlam → `ArgumentError`), yazma gövdesi (türe ait olmayan kolonlar açıkça `null`, UTC ISO, `user_id` yok), `list` (≤ 100, `measured_at` azalan, filtreler), `update`/`delete` 0 satır → `UnauthorizedFailure`, hata eşlemesi ve test eşlemesi. Kod yazılmadı.
+- **Testler:** Yok (yalnızca belge).
+- **Sorun / karar:** Karar notu: yazma gövdesi testten erişilebilsin diye `@visibleForTesting static toWriteJson` olacak (plan `_toWriteJson` diyor). `MeasurementInput` (BY3.1) ve M3.1 GRANT'ları birleşince ATDD kontrol edilip gerekirse güncellenecek.
+- **Sıradaki:** BT3.2 (M3.1, BY3.1 birleşince)
+
 ## 2026-10-29 · BT4.1 · feature/bt4-randevu-tablolari
 - **Yapılan:** Üç migration (data-model §5.4–5.6 ile birebir): `20261029201244_create_appointments.sql` (bileşik FK → `pregnancies`, `appointments_id_user_unique`, indeks `(user_id, scheduled_at)`, `updated_at` trigger'ı), `20261029201246_create_appointment_questions.sql` (bileşik FK `(appointment_id, user_id) → appointments`, indeks `(appointment_id, position)`, trigger), `20261029201248_create_checklist_progress.sql` (yalnızca `id`, `created_at`; `unique (pregnancy_id, list_key, item_key)`; trigger yok). Üçünde RLS açık ve kilitli (GRANT yok). Planda BT2.K `[x]` yapıldı (#66 birleşti). ATDD: `atdd/BT4.1.md`.
 - **Testler:** `supabase db reset` hatasız; `supabase test db` → 42/42 (`010-rls-enabled` yeni tabloları da kapsıyor); `flutter analyze` temiz; `flutter test` → 362/362. Yerelde geri alınan işlemle elle denendi, 35/35: RLS açık, `anon`/`authenticated` yetkisi 0, `authenticated`/`anon` → `42501`; yalnız boşluk/121 karakter başlık, sınır aşan `doctor_name`/`location`/`notes`/soru/`answer_note`, geçersiz `status`, hatırlatma -1 ve 10081, geçersiz `list_key`/`item_key`, 65 karakter `item_key` → `23514`; 120 karakter başlık ve 10080 dakika geçer; A'nın randevusu/işareti B'nin gebeliğine, B'nin sorusu A'nın randevusuna → `23503`; aynı madde iki kez → `23505`; varsayılanlar (`planned`, `false`, `0`, `completed_at`) doğru; iki trigger çalışıyor; randevu silinince sorular, gebelik silinince randevu ve işaretler siliniyor.

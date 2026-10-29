@@ -418,7 +418,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 
-- [~] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
+- [x] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
   - **Dal:** `feature/bt4-randevu-tablolari` · **Bağımlı:** BT2.1 · **Süre:** 4 saat
   - **Adımlar:** Üç ayrı migration ([data-model §5.4–5.6](../../data-model.md#54-appointments)), her biri ortak alanlar + `set_updated_at` trigger + RLS açık ve kilitli:
     1. `create_appointments`: alanlar §5.4; `title` `char_length(btrim(title)) between 1 and 120`; `doctor_name <= 120`, `location <= 200`, `notes <= 2000`; `status default 'planned' check in ('planned','completed','cancelled')`; `reminder_offset_minutes smallint check (between 0 and 10080)`; bileşik FK → `pregnancies`; `constraint appointments_id_user_unique unique (id, user_id)`; indeks `(user_id, scheduled_at)`.
