@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-30 · BY2.F1 · content/by2-f1-yayimla
+- **Yapılan:** Demo haftalarının (8, 12, 16, 20, 24, 28, 32, 36, 40) metni NHS hafta sayfalarıyla karşılaştırıldı; kaynakta karşılığı olmayan 11 cümle düzeltildi (8, 12, 16, 20, 24, 28, 32, 40. haftalar; 36. hafta olduğu gibi). BY3.1 (#68) birleştiği için planda `[x]` yapıldı.
+- **Testler:** `flutter test test/unit/content` → 12/12 geçti; `flutter analyze` → değişen Dart dosyası yok; `supabase test db` → N/A
+- **Sorun / karar:** Sorun: Sayfalar bir getirme aracıyla özetlendi, tam metin okunmadı; karşılaştırma özetlerle çapraz kontroldür, tam sayfa okuması değildir. Karar notu: Haftalar `draft` bırakıldı; `weekly_content_file_test.dart` yayımlanan haftada gözden geçirenin yazandan farklı olmasını şart koşuyor (`written_by` Büşra Yaşar). Yazandan farklı bir gözden geçiren onaylayana kadar `published` yapılmadı, BY2.F1 `[~]`. Onay gelince `reviewed_by`, `reviewed_on`, `status: published` küçük bir PR'la eklenecek; ardından BY2.F2.
+- **Sıradaki:** BY3.3; BY2.F1'in kalanı (onay) ve BY2.F2 onaya bağlı
+
 ## 2026-10-30 · BY3.1 · feature/by3-olcum-formu
 - **Yapılan:** `MeasurementInput`, `measurement_validators.dart` (`parseDecimal`, `parseInteger`, tür başına hata fonksiyonları, `optionalPulseError`, `bloodPressurePairError`, `noteError`, `measuredAtError`) ve `measurement_form_view.dart` (tür seçimi, türe göre alanlar, tarih/saat seçici, not, sorumluluk notu) yazıldı. ATDD: `atdd/BY3.1.md`. BY2.4 (#56) birleşmişti; planda `[x]` yapıldı.
 - **Testler:** `flutter test` → 395/395 geçti (yeni: U3 doğrulayıcılar + W5 form görünümü); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (`supabase/` değişmedi).

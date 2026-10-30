@@ -177,14 +177,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
+- [~] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
   - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat (+ Gülbahar incelemesi)
   - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü Gülbahar incelemesine bağlı.
   - **Adımlar:**
     1. Gülbahar her haftayı NHS sayfasıyla ([PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesi) cümle cümle karşılaştırır; metinler sayfa özetlerinden hazırlandığı için tam sayfa okunur.
     2. Onaylanan her hafta için `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır; düzeltme istenen metinler güncellenir.
     3. `flutter test test/unit/content/` çalıştırılır; PR'da Gülbahar'ın onayı yazılır.
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] içerik doğrulama testi geçiyor · [ ] düzeltme istenen cümle kalmadı
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` (yazandan farklı gözden geçiren onayı bekleniyor) · [x] içerik doğrulama testi geçiyor · [x] düzeltme istenen cümle kalmadı (kaynak özetleriyle çapraz kontrolde 11 cümle düzeltildi)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
@@ -200,7 +200,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [~] **BY3.1 — Ölçüm doğrulamaları ve formu**
+- [x] **BY3.1 — Ölçüm doğrulamaları ve formu**
   - **Dal:** `feature/by3-olcum-formu` · **Bağımlı:** G3.1, GC1.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/features/measurements/domain/measurement_input.dart`: `class MeasurementInput { final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` (BT3.2 repository bunu JSON'a çevirir).
