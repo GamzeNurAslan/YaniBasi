@@ -291,7 +291,6 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
                     label: 'Tarih',
                     value: DateFormat('d MMMM y', 'tr_TR').format(_measuredAt),
                     icon: Icons.calendar_today_outlined,
-                    errorText: dateError,
                     onTap: _pickDate,
                   ),
                   const SizedBox(height: 16),
@@ -333,8 +332,8 @@ class _PickerField extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    required this.errorText,
     required this.onTap,
+    this.errorText,
   });
 
   final String label;

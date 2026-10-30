@@ -13,9 +13,20 @@ void main() {
       expect(parseDecimal('72.5'), 72.5);
       expect(parseDecimal(' 65,5 '), 65.5);
       expect(parseDecimal('70'), 70.0);
+      expect(parseDecimal('65,55'), 65.55);
     });
     test('geçersiz girdi null', () {
-      for (final s in ['', ' ', 'abc', '1e2', '-5', '7,2,1', '7,', ',5']) {
+      for (final s in [
+        '',
+        ' ',
+        'abc',
+        '1e2',
+        '-5',
+        '7,2,1',
+        '7,',
+        ',5',
+        '65,555',
+      ]) {
         expect(parseDecimal(s), isNull, reason: s);
       }
     });

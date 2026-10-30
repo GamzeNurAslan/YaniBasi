@@ -181,6 +181,20 @@ void main() {
     expect(calls.single.note, 'iyiyim');
   });
 
+  testWidgets('gelecekteki zaman hata verir, gönderilmez', (tester) async {
+    final calls = await pump(
+      tester,
+      initial: MeasurementInput(
+        type: MeasurementType.weight,
+        measuredAt: now.add(const Duration(hours: 1)),
+        weightKg: 70,
+      ),
+    );
+    await tapText(tester, 'Kaydet');
+    expect(find.text('Gelecekteki bir zaman seçilemez.'), findsOneWidget);
+    expect(calls, isEmpty);
+  });
+
   testWidgets('düzenleme: alanlar dolu, tür kilitli', (tester) async {
     await pump(
       tester,

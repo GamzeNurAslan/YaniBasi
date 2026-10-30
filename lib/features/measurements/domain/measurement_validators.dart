@@ -5,10 +5,12 @@ const _notNumberMessage = 'Geçerli bir sayı gir.';
 const _outOfRangeMessage =
     'Bu değer geçerli bir ölçüm aralığında değil, kontrol et.';
 
-final _decimalPattern = RegExp(r'^\d+(\.\d+)?$');
+// Kilo kolonu numeric(5,2): en fazla 2 ondalık basamak.
+final _decimalPattern = RegExp(r'^\d+(\.\d{1,2})?$');
 final _integerPattern = RegExp(r'^\d+$');
 
-/// `72,5` ve `72.5` kabul edilir; geçersiz girdi (üstel, negatif, boş) `null`.
+/// `72,5` ve `72.5` kabul edilir; geçersiz girdi (üstel, negatif, boş,
+/// 2'den fazla ondalık basamak) `null`.
 double? parseDecimal(String text) {
   final normalized = text.trim().replaceAll(',', '.');
   if (!_decimalPattern.hasMatch(normalized)) return null;

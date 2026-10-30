@@ -14,8 +14,8 @@ En yeni girdi en üstte. Biçim:
 
 ## 2026-10-30 · BY3.1 · feature/by3-olcum-formu
 - **Yapılan:** `MeasurementInput`, `measurement_validators.dart` (`parseDecimal`, `parseInteger`, tür başına hata fonksiyonları, `optionalPulseError`, `bloodPressurePairError`, `noteError`, `measuredAtError`) ve `measurement_form_view.dart` (tür seçimi, türe göre alanlar, tarih/saat seçici, not, sorumluluk notu) yazıldı. ATDD: `atdd/BY3.1.md`. BY2.4 (#56) birleşmişti; planda `[x]` yapıldı.
-- **Testler:** `flutter test` → 394/394 geçti (yeni: U3 doğrulayıcılar + W5 form görünümü); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (`supabase/` değişmedi).
-- **Sorun / karar:** Karar notu: Tansiyondaki nabız isteğe bağlı (`optionalPulseError`). Karar notu: Kan şekerinde bağlam seçimi zorunlu ve varsayılan yok ("Bir seçenek seç."), çünkü DB `health_measurements_shape` bağlamı zorunlu kılıyor. Karar notu: tarih seçici en fazla 2 yıl geriye gidiyor; gelecek zaman hem seçicide hem `measuredAtError` ile engelli. Kırmızı test aşamasının çıktısı kaydedilmedi (doğrulayıcı dosyası yokken testler derlenmiyordu).
+- **Testler:** `flutter test` → 395/395 geçti (yeni: U3 doğrulayıcılar + W5 form görünümü); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (`supabase/` değişmedi).
+- **Sorun / karar:** Karar notu: Tansiyondaki nabız isteğe bağlı (`optionalPulseError`). Karar notu: Kan şekerinde bağlam seçimi zorunlu ve varsayılan yok ("Bir seçenek seç."), çünkü DB `health_measurements_shape` bağlamı zorunlu kılıyor. Karar notu: tarih seçici en fazla 2 yıl geriye gidiyor; gelecek zaman hem seçicide hem `measuredAtError` ile engelli. Öz-inceleme (/red-team) sonrası: kilo en fazla 2 ondalık basamak (DB numeric(5,2)), gelecek zaman hatası yalnızca Saat alanında, gelecek zaman için widget testi eklendi. Kırmızı test aşamasının çıktısı kaydedilmedi (doğrulayıcı dosyası yokken testler derlenmiyordu).
 - **Sıradaki:** BY2.F1 (Gülbahar incelemesi bekleniyor); BY3.2 (S) paket kararı bekliyor; BY3.3 (BY2.4 birleşti, uygun)
 
 ## 2026-10-27 · BY2.4 · content/by2-haftalar-4-22
