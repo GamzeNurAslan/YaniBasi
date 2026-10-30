@@ -171,7 +171,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] her eşiğin kaynağı veya "kabul" gerekçesi var · [x] değişiklik varsa issue açıldı (değişiklik yok, issue gerekmedi)
   - **Testler:** —
 
-- [~] **BY2.4 — Haftalar 4–22 içeriği**
+- [x] **BY2.4 — Haftalar 4–22 içeriği**
   - **Dal:** `content/by2-haftalar-4-22` · **Bağımlı:** BY2.1 · **Süre:** 2 gün
   - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gülbahar). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
@@ -200,7 +200,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [ ] **BY3.1 — Ölçüm doğrulamaları ve formu**
+- [~] **BY3.1 — Ölçüm doğrulamaları ve formu**
   - **Dal:** `feature/by3-olcum-formu` · **Bağımlı:** G3.1, GC1.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/features/measurements/domain/measurement_input.dart`: `class MeasurementInput { final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` (BT3.2 repository bunu JSON'a çevirir).
@@ -210,7 +210,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `String? bloodPressurePairError(int? systolic, int? diastolic)`: `systolic <= diastolic` → "Büyük tansiyon küçük tansiyondan büyük olmalı."
        - `String? noteError(String? text)`: 500 karakterden uzun → "Not en fazla 500 karakter olabilir."
     3. `lib/features/measurements/presentation/measurement_form_view.dart` (`StatefulWidget`): parametreler `DateTime now`, `MeasurementInput? initial` (düzenleme), `Future<void> Function(MeasurementInput) onSubmit`, `bool isSubmitting`, `String? errorMessage`. Tür seçimi `SegmentedButton<MeasurementType>` (düzenlemede kilitli); türe göre alanlar: kilo (kg) / büyük-küçük tansiyon (mmHg) + isteğe bağlı nabız / nabız (atım/dk) / kan şekeri (mg/dl) + bağlam seçimi (Açlık, Tokluk, Rastgele); tarih ve saat seçici (varsayılan `now`, gelecek zaman seçilemez); not alanı; `Disclaimers.measurements`. Klavye: `TextInputType.numberWithOptions(decimal: true)`.
-  - **Kabul ölçütleri:** [ ] `65,5` kabul ediliyor · [ ] sınırlar `MeasurementLimits`'ten · [ ] değer yorumu ("yüksek" vb.) yok
+  - **Kabul ölçütleri:** [x] `65,5` kabul ediliyor · [x] sınırlar `MeasurementLimits`'ten · [x] değer yorumu ("yüksek" vb.) yok
   - **Testler:** `test/unit/measurements/measurement_validators_test.dart` (U3): her tür için alt−1, alt, üst, üst+1; virgül; boş; `systolic == diastolic`. `test/widget/measurements/measurement_form_view_test.dart` (W5): tür değişince doğru alanlar; aralık dışı değer hatası; geçerli giriş `onSubmit`'i doğru `MeasurementInput` ile çağırıyor.
   - **Referans:** [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 

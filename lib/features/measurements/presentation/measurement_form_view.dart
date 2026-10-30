@@ -1,0 +1,362 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/dates/calendar_date.dart';
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_text_field.dart';
+import '../../content/domain/disclaimers.dart';
+import '../domain/measurement_input.dart';
+import '../domain/measurement_limits.dart';
+import '../domain/measurement_type.dart';
+import '../domain/measurement_validators.dart';
+
+/// Ölçüm ekleme (`/takip/yeni`) ve düzenleme (`/takip/:id`) görünümü.
+///
+/// Düzenlemede (`initial != null`) ölçüm türü değiştirilemez.
+class MeasurementFormView extends StatefulWidget {
+  const MeasurementFormView({
+    super.key,
+    required this.now,
+    required this.onSubmit,
+    this.initial,
+    this.isSubmitting = false,
+    this.errorMessage,
+  });
+
+  final DateTime now;
+  final MeasurementInput? initial;
+  final Future<void> Function(MeasurementInput input) onSubmit;
+  final bool isSubmitting;
+  final String? errorMessage;
+
+  @override
+  State<MeasurementFormView> createState() => _MeasurementFormViewState();
+}
+
+class _MeasurementFormViewState extends State<MeasurementFormView> {
+  final _formKey = GlobalKey<FormState>();
+  late MeasurementType _type = widget.initial?.type ?? MeasurementType.weight;
+  late DateTime _measuredAt = widget.initial?.measuredAt ?? widget.now;
+  late GlucoseContext? _context = widget.initial?.glucoseContext;
+  bool _submitted = false;
+
+  late final _weight = TextEditingController(
+    text: _decimalText(widget.initial?.weightKg),
+  );
+  late final _systolic = TextEditingController(
+    text: widget.initial?.systolicMmhg?.toString(),
+  );
+  late final _diastolic = TextEditingController(
+    text: widget.initial?.diastolicMmhg?.toString(),
+  );
+  late final _pulse = TextEditingController(
+    text: widget.initial?.pulseBpm?.toString(),
+  );
+  late final _glucose = TextEditingController(
+    text: widget.initial?.glucoseMgDl?.toString(),
+  );
+  late final _note = TextEditingController(text: widget.initial?.note);
+
+  static String? _decimalText(double? value) =>
+      value?.toString().replaceAll('.', ',');
+
+  @override
+  void dispose() {
+    _weight.dispose();
+    _systolic.dispose();
+    _diastolic.dispose();
+    _pulse.dispose();
+    _glucose.dispose();
+    _note.dispose();
+    super.dispose();
+  }
+
+  String? get _contextError =>
+      _type == MeasurementType.bloodGlucose && _context == null
+      ? 'Bir seçenek seç.'
+      : null;
+
+  String? get _measuredAtError => measuredAtError(_measuredAt, now: widget.now);
+
+  Future<void> _pickDate() async {
+    final today = CalendarDate.dateOnly(widget.now);
+    final picked = await showDatePicker(
+      context: context,
+      locale: const Locale('tr', 'TR'),
+      initialDate: CalendarDate.dateOnly(_measuredAt),
+      firstDate: CalendarDate.addDays(today, -730),
+      lastDate: today,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _measuredAt = DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        _measuredAt.hour,
+        _measuredAt.minute,
+      );
+    });
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_measuredAt),
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _measuredAt = DateTime(
+        _measuredAt.year,
+        _measuredAt.month,
+        _measuredAt.day,
+        picked.hour,
+        picked.minute,
+      );
+    });
+  }
+
+  void _submit() {
+    setState(() => _submitted = true);
+    final fieldsValid = _formKey.currentState?.validate() ?? false;
+    if (!fieldsValid || _contextError != null || _measuredAtError != null) {
+      return;
+    }
+    final note = _note.text.trim();
+    widget.onSubmit(
+      MeasurementInput(
+        type: _type,
+        measuredAt: _measuredAt,
+        note: note.isEmpty ? null : note,
+        weightKg: _type == MeasurementType.weight
+            ? parseDecimal(_weight.text)
+            : null,
+        systolicMmhg: _type == MeasurementType.bloodPressure
+            ? parseInteger(_systolic.text)
+            : null,
+        diastolicMmhg: _type == MeasurementType.bloodPressure
+            ? parseInteger(_diastolic.text)
+            : null,
+        pulseBpm:
+            _type == MeasurementType.pulse ||
+                _type == MeasurementType.bloodPressure
+            ? parseInteger(_pulse.text)
+            : null,
+        glucoseMgDl: _type == MeasurementType.bloodGlucose
+            ? parseInteger(_glucose.text)
+            : null,
+        glucoseContext: _type == MeasurementType.bloodGlucose ? _context : null,
+      ),
+    );
+  }
+
+  List<Widget> _typeFields() {
+    const gap = SizedBox(height: 16);
+    const number = TextInputType.number;
+    const decimal = TextInputType.numberWithOptions(decimal: true);
+    switch (_type) {
+      case MeasurementType.weight:
+        return [
+          AppTextField(
+            label: 'Kilo (kg)',
+            controller: _weight,
+            validator: (v) => weightError(v ?? ''),
+            keyboardType: decimal,
+          ),
+        ];
+      case MeasurementType.bloodPressure:
+        return [
+          AppTextField(
+            label: 'Büyük tansiyon (mmHg)',
+            controller: _systolic,
+            validator: (v) => systolicError(v ?? ''),
+            keyboardType: number,
+          ),
+          gap,
+          AppTextField(
+            label: 'Küçük tansiyon (mmHg)',
+            controller: _diastolic,
+            validator: (v) =>
+                diastolicError(v ?? '') ??
+                bloodPressurePairError(
+                  parseInteger(_systolic.text),
+                  parseInteger(v ?? ''),
+                ),
+            keyboardType: number,
+          ),
+          gap,
+          AppTextField(
+            label: 'Nabız (atım/dk) - isteğe bağlı',
+            controller: _pulse,
+            validator: (v) => optionalPulseError(v ?? ''),
+            keyboardType: number,
+          ),
+        ];
+      case MeasurementType.pulse:
+        return [
+          AppTextField(
+            label: 'Nabız (atım/dk)',
+            controller: _pulse,
+            validator: (v) => pulseError(v ?? ''),
+            keyboardType: number,
+          ),
+        ];
+      case MeasurementType.bloodGlucose:
+        final theme = Theme.of(context);
+        final contextError = _submitted ? _contextError : null;
+        return [
+          AppTextField(
+            label: 'Kan şekeri (mg/dl)',
+            controller: _glucose,
+            validator: (v) => glucoseError(v ?? ''),
+            keyboardType: number,
+          ),
+          gap,
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final option in GlucoseContext.values)
+                ChoiceChip(
+                  label: Text(option.label),
+                  selected: _context == option,
+                  onSelected: (_) => setState(() => _context = option),
+                ),
+            ],
+          ),
+          if (contextError != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              contextError,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.error,
+              ),
+            ),
+          ],
+        ];
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final locked = widget.initial != null;
+    final dateError = _measuredAtError;
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.errorMessage != null) ...[
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.error_outline, color: theme.colorScheme.error),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        widget.errorMessage!,
+                        style: TextStyle(color: theme.colorScheme.error),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+            SegmentedButton<MeasurementType>(
+              showSelectedIcon: false,
+              segments: [
+                for (final type in MeasurementType.values)
+                  ButtonSegment(value: type, label: Text(type.label)),
+              ],
+              selected: {_type},
+              onSelectionChanged: locked
+                  ? null
+                  : (selection) => setState(() => _type = selection.first),
+            ),
+            const SizedBox(height: 24),
+            Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ..._typeFields(),
+                  const SizedBox(height: 16),
+                  _PickerField(
+                    label: 'Tarih',
+                    value: DateFormat('d MMMM y', 'tr_TR').format(_measuredAt),
+                    icon: Icons.calendar_today_outlined,
+                    errorText: dateError,
+                    onTap: _pickDate,
+                  ),
+                  const SizedBox(height: 16),
+                  _PickerField(
+                    label: 'Saat',
+                    value: DateFormat('HH:mm').format(_measuredAt),
+                    icon: Icons.schedule_outlined,
+                    errorText: dateError,
+                    onTap: _pickTime,
+                  ),
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: 'Not',
+                    controller: _note,
+                    validator: noteError,
+                    maxLength: MeasurementLimits.noteMaxLength,
+                    maxLines: 3,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            AppButton(
+              label: 'Kaydet',
+              onPressed: _submit,
+              isLoading: widget.isSubmitting,
+            ),
+            const SizedBox(height: 16),
+            Text(Disclaimers.measurements, style: theme.textTheme.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PickerField extends StatelessWidget {
+  const _PickerField({
+    required this.label,
+    required this.value,
+    required this.icon,
+    required this.errorText,
+    required this.onTap,
+  });
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final String? errorText;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: InputDecorator(
+        decoration: InputDecoration(
+          labelText: label,
+          errorText: errorText,
+          errorMaxLines: 3,
+          suffixIcon: Icon(icon),
+        ),
+        child: Text(value),
+      ),
+    );
+  }
+}
