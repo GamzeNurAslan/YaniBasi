@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-31 · BY4.2 · content/by4-hazirlik-ve-tehlike
+- **Yapılan:** `assets/checklists/hospital_bag_tr.json` (3 grup, 30 madde, anahtarlar `[a-z0-9_]`), `pubspec.yaml` assets, `Disclaimers.dangerSignsTitle/dangerSigns/emergencyCall`, `DangerSignsScreen` ve `/ana-sayfa/tehlike-isaretleri` rotası. Tehlike işaretleri Sağlık Bakanlığı rehberinin (WHO kopyası, PDF 2026-10-31'de okundu) madde 6.2 listesinin 13 maddesidir. BY3.K planda `[x]` yapıldı (#71).
+- **Testler:** `flutter test` → 404/404 geçti; `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: `content/` dalı olduğu için ATDD dosyası yazılmadı, testler önce yazıldı. Karar notu: "ateş" rehberdeki gibi sayısal eşik verilmeden yazıldı. Gülbahar incelemesi bekliyor; hazırlık listesi maddeleri genel içeriktir, kaynak gerektiren tıbbi iddia yok.
+- **Sıradaki:** BY4.1 (BT4.2 bekliyor); BY2.F2 elle deneme
+
 ## 2026-10-31 · BY3.K · chore/by3k-kontrol
 - **Yapılan:** Hafta 3 `main` üzerinde kontrol edildi. BY3.1: `MeasurementInput`, doğrulayıcılar ve form görünümü var; `65,5` kabul ediliyor, sınırlar `MeasurementLimits`'ten geliyor, değer yorumu yok, `Disclaimers.measurements` formda görünüyor, `measurements/domain` ve `presentation` içinde Supabase/Riverpod, `DateTime.now`, log yok. BY3.3: 13 hafta `weekly_tr.json`'da (hepsi `draft`), içerik testleri geçiyor. BY3.2 (S): Gamze'nin paket kararı yok, yapılmadı. BY3.3 planda `[x]` yapıldı (#70 birleşti).
 - **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A. Elle deneme gerektiren madde yok.

@@ -8,6 +8,7 @@ import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/sign_up_screen.dart';
 import '../features/consent/domain/consent_texts.dart';
 import '../features/consent/presentation/consent_screen.dart';
+import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -136,6 +137,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'takvim',
                     builder: (context, state) =>
                         const PregnancyCalendarScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tehlike-isaretleri',
+                    builder: (context, state) => const DangerSignsScreen(),
                   ),
                   GoRoute(
                     path: 'hafta/:hafta',

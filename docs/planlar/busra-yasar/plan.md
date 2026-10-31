@@ -229,7 +229,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [~] **BY3.K — Hafta 3 kontrolü**
+- [x] **BY3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/by3k-kontrol` · **Bağımlı:** BY3.1 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 3 için (paket S yapıldıysa BY3.2 de).
   - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BY3.1, BY3.3 `[x]`; BY3.2 (S) paket kararı bekliyor, karar çıkana kadar `[ ]`; yeni F görevi gerekmedi)
@@ -242,14 +242,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] boş soru eklenemiyor · [ ] sıralama callback'i yeni sırayı veriyor · [ ] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
 
-- [ ] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
+- [~] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
   - **Dal:** `content/by4-hazirlik-ve-tehlike` · **Bağımlı:** BY1.2 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `assets/checklists/hospital_bag_tr.json`: `{ "list_key": "hospital_bag", "version": 1, "groups": [{"key": "anne", "title": "Senin için"}, {"key": "bebek", "title": "Bebek için"}, {"key": "belgeler", "title": "Belgeler"}], "items": [{ "key": "kimlik_karti", "title": "Kimlik kartı", "group": "belgeler" }, …] }`. 25–35 madde; `key` yalnızca `[a-z0-9_]`, benzersiz ve **asla yeniden kullanılmaz** (silinen madde kimliği yeni maddeye verilmez). `pubspec.yaml` assets'e `- assets/checklists/`.
     2. `test/unit/checklist/hospital_bag_template_test.dart`: anahtarlar benzersiz, regex'e uyuyor, her maddenin grubu `groups` içinde.
     3. `lib/features/content/domain/disclaimers.dart`'a ekle: `dangerSignsTitle` "Ne zaman hemen yardım almalısın?", `dangerSigns` (liste: Sağlık Bakanlığı rehberindeki tehlike işaretleri — vajinal kanama, su gelmesi, şiddetli baş ağrısı veya bulanık görme, yüksek ateş, şiddetli karın ağrısı, nefes darlığı, bebek hareketlerinde belirgin azalma, nöbet vb.; listeyi rehberden **doğrula** ve kaynağını yorumda belirt), `emergencyCall` "Bu belirtilerden biri varsa 112'yi ara veya en yakın sağlık kuruluşuna başvur. Bu uygulama acil yardım sağlamaz."
     4. `lib/features/content/presentation/danger_signs_screen.dart` (statik, veri yok): başlık, liste, 112 metni, kaynak bağlantısı. Router: `/ana-sayfa/tehlike-isaretleri`.
-  - **Kabul ölçütleri:** [ ] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve Gülbahar incelemesinden geçti · [ ] uygulama yardım vaat etmiyor
+  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve Gülbahar incelemesinden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; Gülbahar incelemesi bekliyor) · [x] uygulama yardım vaat etmiyor
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 

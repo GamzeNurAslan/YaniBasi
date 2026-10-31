@@ -1,0 +1,170 @@
+{
+  "list_key": "hospital_bag",
+  "version": 1,
+  "groups": [
+    {
+      "key": "anne",
+      "title": "Senin için"
+    },
+    {
+      "key": "bebek",
+      "title": "Bebek için"
+    },
+    {
+      "key": "belgeler",
+      "title": "Belgeler"
+    }
+  ],
+  "items": [
+    {
+      "key": "kimlik_karti",
+      "title": "Kimlik kartı",
+      "group": "belgeler"
+    },
+    {
+      "key": "gebelik_takip_dosyasi",
+      "title": "Gebelik takip dosyası / gebe kartı",
+      "group": "belgeler"
+    },
+    {
+      "key": "tahlil_ve_ultrason_sonuclari",
+      "title": "Tahlil ve ultrason sonuçları",
+      "group": "belgeler"
+    },
+    {
+      "key": "kan_grubu_belgesi",
+      "title": "Kan grubu bilgisi",
+      "group": "belgeler"
+    },
+    {
+      "key": "saglik_guvencesi_belgesi",
+      "title": "Sağlık güvencesi bilgileri",
+      "group": "belgeler"
+    },
+    {
+      "key": "kullanilan_ilac_listesi",
+      "title": "Kullandığın ilaçların listesi",
+      "group": "belgeler"
+    },
+    {
+      "key": "telefon_sarj_aleti",
+      "title": "Telefon ve şarj aleti",
+      "group": "belgeler"
+    },
+    {
+      "key": "sabahlik",
+      "title": "Sabahlık veya rahat bir gecelik",
+      "group": "anne"
+    },
+    {
+      "key": "onu_acik_pijama",
+      "title": "Önü açık pijama veya gecelik",
+      "group": "anne"
+    },
+    {
+      "key": "emzirme_sutyeni",
+      "title": "Emzirme sutyeni",
+      "group": "anne"
+    },
+    {
+      "key": "emzirme_pedi",
+      "title": "Emzirme pedi",
+      "group": "anne"
+    },
+    {
+      "key": "ic_camasiri",
+      "title": "Rahat iç çamaşırı",
+      "group": "anne"
+    },
+    {
+      "key": "lohusa_pedi",
+      "title": "Lohusa bağı veya geniş ped",
+      "group": "anne"
+    },
+    {
+      "key": "terlik",
+      "title": "Kaymayan terlik",
+      "group": "anne"
+    },
+    {
+      "key": "corap",
+      "title": "Çorap",
+      "group": "anne"
+    },
+    {
+      "key": "tuvalet_malzemeleri",
+      "title": "Diş fırçası, diş macunu, tarak",
+      "group": "anne"
+    },
+    {
+      "key": "havlu",
+      "title": "Havlu",
+      "group": "anne"
+    },
+    {
+      "key": "sac_bagi",
+      "title": "Saç tokası veya bandı",
+      "group": "anne"
+    },
+    {
+      "key": "rahat_kiyafet",
+      "title": "Çıkışta giyeceğin rahat kıyafet",
+      "group": "anne"
+    },
+    {
+      "key": "atistirmalik",
+      "title": "Hafif atıştırmalık ve su",
+      "group": "anne"
+    },
+    {
+      "key": "bebek_body",
+      "title": "Body (kısa ve uzun kollu)",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_zibin",
+      "title": "Zıbın",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_tulum",
+      "title": "Tulum veya pijama takımı",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_corap_eldiven",
+      "title": "Çorap ve eldiven",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_bone",
+      "title": "Bere",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_bezi",
+      "title": "Yenidoğan bezi",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_islak_mendil",
+      "title": "Hassas ıslak mendil",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_battaniye",
+      "title": "Battaniye",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_kundak",
+      "title": "Kundak bezi veya müslin örtü",
+      "group": "bebek"
+    },
+    {
+      "key": "bebek_arac_koltugu",
+      "title": "Araç içi bebek koltuğu",
+      "group": "bebek"
+    }
+  ]
+}
