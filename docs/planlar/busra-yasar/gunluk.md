@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-31 · BY3.K · chore/by3k-kontrol
+- **Yapılan:** Hafta 3 `main` üzerinde kontrol edildi. BY3.1: `MeasurementInput`, doğrulayıcılar ve form görünümü var; `65,5` kabul ediliyor, sınırlar `MeasurementLimits`'ten geliyor, değer yorumu yok, `Disclaimers.measurements` formda görünüyor, `measurements/domain` ve `presentation` içinde Supabase/Riverpod, `DateTime.now`, log yok. BY3.3: 13 hafta `weekly_tr.json`'da (hepsi `draft`), içerik testleri geçiyor. BY3.2 (S): Gamze'nin paket kararı yok, yapılmadı. BY3.3 planda `[x]` yapıldı (#70 birleşti).
+- **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A. Elle deneme gerektiren madde yok.
+- **Sorun / karar:** Sorun: Haftalık içeriklerin hiçbiri `published` değil (37 hafta `draft`); Gülbahar'ın cümle cümle incelemesi bekliyor, BY2.F1'in kalan şartı ve BY2.F2 buna bağlı. F görevi açılmadı. Not: ilk `dart format` kontrolü sistem tarafından sonlandırıldı (çıkış 137), yeniden çalıştırılınca temiz çıktı.
+- **Sıradaki:** BY4.2 (BY1.2 birleşti, uygun); BY4.1 BT4.2'yi (Büşra Tıraş) bekliyor
+
 ## 2026-10-31 · BY3.3 · content/by3-haftalar-23-40
 - **Yapılan:** Demo haftaları dışındaki 23–40. haftalar için 13 hafta (23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39) özgün Türkçe metin `weekly_tr.json`'a eklendi, hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (her sayfa ayrı çekildi); izlem cümlesi Sağlık Bakanlığı rehberindeki aralıklara (24–28, 36–38, 18–24) denk gelen 23, 25, 26, 27, 37, 38. haftalarda. `content_version` ve NHS `accessed_on` 2026-10-31 yapıldı. BY2.F1 (#69) birleştiği için planda `[x]` yapıldı.
 - **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A
