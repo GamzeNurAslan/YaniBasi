@@ -177,7 +177,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [~] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
+- [x] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
   - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat (+ Gülbahar incelemesi)
   - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü Gülbahar incelemesine bağlı.
   - **Adımlar:**
@@ -223,10 +223,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] uyarı her zaman görünür · [ ] renkli risk göstergesi yok
   - **Testler:** widget testleri: gönderim, boş durum.
 
-- [ ] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
+- [~] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
   - **Dal:** `content/by3-haftalar-23-40` · **Bağımlı:** BY2.4 · **Süre:** 2 gün
   - **Adımlar:** BY2.1 kurallarıyla, demo haftaları dışındaki 23–40. haftalar; Gülbahar incelemesi.
-  - **Kabul ölçütleri:** [ ] içerik doğrulama testi geçiyor
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY3.K — Hafta 3 kontrolü**

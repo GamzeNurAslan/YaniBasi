@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "content_version": "2026-10-27",
+  "content_version": "2026-10-31",
   "sources": [
     {
       "id": "saglik-bakanligi-dobr-2018",
@@ -21,7 +21,7 @@
       "title": "Pregnancy week by week",
       "publisher": "NHS (Birleşik Krallık)",
       "url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
-      "accessed_on": "2026-10-27"
+      "accessed_on": "2026-10-31"
     }
   ],
   "weeks": [
@@ -344,6 +344,23 @@
       "written_by": "Büşra Yaşar"
     },
     {
+      "week": 23,
+      "status": "draft",
+      "title": "Bebeğin uyku ve uyanıklık düzeni oluşuyor",
+      "baby": "Bebeğinin uzuvları artık gövdesiyle orantılı. Nefes alma alıştırması yapıyor ve uyku-uyanıklık düzeni oluşmaya başlıyor. Önümüzdeki haftalarda tekmeleri daha belirgin hissedilecek.",
+      "mother": "Kaburga ağrısı başlayabilir ve bebek akciğerlerine baskı yaptığı için nefesin daralabilir. Memelerinden süte benzeyen ilk sıvı (kolostrum) gelebilir. Yorgunluk, bel ağrısı, mide yanması ve ayak şişliği görülebilir.",
+      "tips": [
+        "Güneşte kalacaksan örtünmeye ve gölgeyi tercih etmeye özen göster; cildin bu dönemde daha hassas olabilir.",
+        "Hafif pelvik taban egzersizleri gülerken, hapşırırken ya da öksürürken idrar kaçırmayı önlemeye yardımcı olabilir.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
       "week": 24,
       "status": "draft",
       "title": "Bebeğin büyümeye devam ediyor",
@@ -352,6 +369,57 @@
       "tips": [
         "İstersen doğum planı yazmayı düşünebilirsin; ebenle veya doktorunla konuşabilirsin.",
         "Pelvik taban egzersizlerini ve doğum öncesi sınıfları gözden geçir.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 25,
+      "status": "draft",
+      "title": "Bebeğin hareketli ve sesleri duyuyor",
+      "baby": "Bebeğin hareketli; ani bir ses onu sıçratabilir ve hıçkırığını hissedebilirsin. Etrafındaki amniyon sıvısının büyük kısmı artık bebeğin idrarından oluşuyor. Bu sıvı bebeği korur ve ısısını dengede tutar.",
+      "mother": "Yüzünde, ellerinde ve ayaklarında şişlik olabilir; bunu ebene veya doktoruna söyle ki tansiyonunu kontrol etsin. Geğirme, şişkinlik, çabuk doyma ve mide yanması sık görülür, çünkü büyüyen bebek midenin yerini daraltır.",
+      "tips": [
+        "Küçük öğünler yemek ve yemek sırasında dik oturmak mide yanmasını hafifletmeye yardımcı olabilir.",
+        "Doğumda kimin yanında olmasını istediğini düşünmeye başlayabilirsin; ebenle veya doktorunla konuşabilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 26,
+      "status": "draft",
+      "title": "Bebeğin gözlerini açıyor",
+      "baby": "Bebeğin gözleri ilk kez açılıyor ve göz kırpmayı öğreniyor. Göz rengi kalıtıma bağlı ve zamanla değişebilir. Karnında çok hareket hissedebilirsin.",
+      "mother": "Karnın büyüdükçe ağırlık merkezin kayar; yorgunluk, sakarlık ve dengesizlik olabilir. Geceleri bacak krampları sık görülür. Unutkanlık yaşayabilirsin; yorgunluk ve aklındaki çok şey buna yol açıyor olabilir.",
+      "tips": [
+        "Bacağın kramplandığında ayak parmaklarını kendine doğru çekmek veya kası ovmak yardımcı olabilir.",
+        "Bebeğinin hareketlerinin azaldığını ya da durduğunu fark edersen hemen ebene veya doğum birimine haber ver.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 27,
+      "status": "draft",
+      "title": "İkinci trimesterin son haftası",
+      "baby": "Bebeğinin akciğerleri nefes almaya uygun hâle geliyor. Deri kıvrımları yağla dolduğu için daha dolgun görünüyor. Bütün organları anne karnı dışındaki yaşama hazırlanmak için olgunlaşıyor.",
+      "mother": "Kilo alabilir, şişkinlik ve kabızlık yaşayabilirsin. Burun tıkanıklığına bağlı horlama, bel ağrısı, mide yanması ve bacak krampları görülebilir.",
+      "tips": [
+        "Bol su içmek ve lifli besinler yemek kabızlığa yardımcı olabilir.",
+        "28. haftadan sonra sırtüstü yatmak yerine yan yatmaya başla; karnını ve bacaklarının arasını yastıkla destekleyebilirsin.",
         "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
       ],
       "source_ids": [
@@ -378,6 +446,54 @@
       "written_by": "Büşra Yaşar"
     },
     {
+      "week": 29,
+      "status": "draft",
+      "title": "Bebeğinin tamamen şekillendi",
+      "baby": "Bebeğinin organları artık tamamen şekillenmiş; önümüzdeki haftalarda olgunlaşmaya ve yağ biriktirmeye devam edecek. Derisini koruyan beyaz, yağlı tabaka bu hafta kaybolmaya başlıyor.",
+      "mother": "Bebek akciğerlerine ve mesaneye baskı yaptığı için nefesin daralabilir ve geceleri tuvalete sık kalkabilirsin. Uyumak zorlaşabilir, bacak krampları ve denge sorunları olabilir.",
+      "tips": [
+        "Bebeğinin hareket düzenini öğren; düzende bir değişiklik fark edersen ebene veya hastaneye haber ver.",
+        "Gün içinde dinlen; yan yatıp karnının altına ve bacaklarının arasına yastık koyabilirsin.",
+        "Doğum planı yazmayı ve ağrı yönetimi tercihlerini düşünmeyi deneyebilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 30,
+      "status": "draft",
+      "title": "Bebeğinin gözleri odaklanabiliyor",
+      "baby": "Bebeğinin gözleri artık odaklanabiliyor ve görme gelişmeye devam ediyor. Doğumdan sonra yüzüne yakın mesafedeki bir yüze bakabilecek.",
+      "mother": "Hormonlar ve yaklaşan değişikliklerle ilgili kaygılar nedeniyle uykun bölünebilir, canlı rüyalar görebilirsin. Bebek akciğerlerine baskı yaptığı için merdiven çıkarken daha çabuk nefesin kesilebilir.",
+      "tips": [
+        "Bebek kıyafetlerinden az sayıda almak yeterli olabilir; bebekler çabuk büyür.",
+        "Doğum eyleminin nasıl ilerlediğini öğrenmek için ebene sorular sorabilirsin.",
+        "Yenidoğan taramalarını ebenle veya doktorunla konuşabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 31,
+      "status": "draft",
+      "title": "Bebeğin sesleri tanımaya başlıyor",
+      "baby": "Bebeğin çok hareketli; parmağını emiyor ve emmeyi alıştırıyor. Dışarıdan gelen sesleri tanımaya başlıyor; partnerin veya diğer çocukların karnına konuşması bağ kurmaya yardımcı olabilir. Birkaç hafta içinde son büyüme atağı bekleniyor.",
+      "mother": "Karnın büyümeye devam ediyor. Ebe veya doktor bebeğin pozisyonunu karnına dokunarak kontrol edebilir. Kasılmaya benzer sıkışmalar (Braxton Hicks) 20–30 saniye sürebilir ve acı vermemelidir.",
+      "tips": [
+        "Bebeğini emzirmeyi veya biberonla beslemeyi düşünmeye başlayabilirsin; sorularını ebene veya doktoruna sorabilirsin.",
+        "Bebek taşıma aracı kullanacaksan güvenli kullanımını doğumdan önce öğren.",
+        "Sıkışmalar acı verirse ya da düzenli aralıklarla gelirse ebene veya doktoruna haber ver."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
       "week": 32,
       "status": "draft",
       "title": "Doğuma hazırlık",
@@ -387,6 +503,54 @@
         "Bebeğinin hareketlerini hissetmeye devam et; hareket düzeninde bir değişiklik fark edersen vakit kaybetmeden ebene veya doktoruna başvur.",
         "Ağır kaldırmaktan kaçın ve sık sık oturup dinlen.",
         "Yenidoğan taramalarını ebenle konuşabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 33,
+      "status": "draft",
+      "title": "Bebeğinin beyni ve sinir sistemi tamamlandı",
+      "baby": "Bebeğinin beyni ve sinir sistemi artık tamamen gelişmiş durumda. Kemiklerin çoğu sertleşiyor; kafatası kemikleri ise doğumda geçişi kolaylaştırmak için yumuşak ve ayrık kalıyor.",
+      "mother": "Çok yorgun olabilirsin ve birkaç kilo fazla taşıyorsun. Karnında 20–30 saniyelik, acı vermeyen sıkışmalar (Braxton Hicks) olabilir. Leğen kemiği bölgesinde ağırlık hissi bebeğin başının aşağıda olduğunu gösterebilir.",
+      "tips": [
+        "Hastane çantanı hazırlamaya başlayabilirsin: doğum planın ve hastane dosyan, bebek kıyafetleri, rahat giysiler ve kişisel eşyaların.",
+        "Ebenin veya hastanenin telefonunu, doğum yapacağın adresi ve yanında olacak kişinin numarasını telefonuna kaydet.",
+        "Araba koltuğunu doğumdan önce takıp çıkarmayı dene."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 34,
+      "status": "draft",
+      "title": "Bebeğin aşağı doğru yerleşiyor",
+      "baby": "Bebeğin rahimde bacakları göğsüne doğru kıvrık duruyor. Yeri dar, ama yine de hareket etmesini ve karnının şeklinin değişmesini hissedebilirsin.",
+      "mother": "Bebeğin başı leğen kemiğine yerleşebilir; bu nefesini rahatlatabilir ve mide yanmasını azaltabilir, ama doğumun hemen başlayacağı anlamına gelmez. Daha sık idrara çıkabilirsin. Memelerinden kolostrum sızabilir.",
+      "tips": [
+        "Yan yatmak kan akışına yardımcı olabilir ve bel ağrısını azaltabilir.",
+        "Doğum izni tarihlerini ve haklarını işvereninle ve resmî kaynaklardan kontrol edebilirsin.",
+        "Gündüzleri destekleyici, geceleri hafif bir sütyen rahat ettirebilir."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 35,
+      "status": "draft",
+      "title": "Bebeğin yağ biriktiriyor",
+      "baby": "Bebeğin doğumdan sonra ısısını korumasına yardımcı olacak yağ biriktiriyor. Yeri dar olsa da hareketleri önceki haftalardaki gibi güçlü ve düzenli olmaya devam etmeli.",
+      "mother": "Sütyenindeki sarı lekeler kolostrum olabilir. Kaburga ağrısı, bel ağrısı, mide yanması ve uyku sorunları görülebilir. Acı vermeyen hazırlık kasılmaları (Braxton Hicks) olabilir.",
+      "tips": [
+        "Doğumda ağrı yönetimi seçeneklerini ebene veya doktoruna sorup tercihlerini doğum planına yazabilirsin.",
+        "Bebeğinin hareketlerinde değişiklik fark edersen ebene veya doktoruna hemen haber ver.",
+        "Kaburgalarının altında şiddetli ağrı olursa ebene veya doktoruna söyle."
       ],
       "source_ids": [
         "nhs-week-by-week"
@@ -407,6 +571,56 @@
       "source_ids": [
         "nhs-week-by-week",
         "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 37,
+      "status": "draft",
+      "title": "Bebeğin doğuma hazır",
+      "baby": "Bebeğin artık doğuma hazır sayılıyor, ama birkaç hafta daha beklemen gerekebilir. Çoğu bebek başı aşağıda ve yüzü annenin sırtına dönük yerleşir. Başı leğen kemiğine indiğinde karnın aşağı kaymış görünebilir.",
+      "mother": "Bebek aşağı indikçe mide yanması ve sık idrara çıkma azalabilir. Hazırlık kasılmaları, bel ağrısı ve akıntıda artış olabilir. Temizlik yapma isteği (yuva yapma dürtüsü) çıkabilir. Doğum belirtileri arasında düzenli kasılmalar, kanlı ya da yapışkan akıntı, bel ağrısı ve suyun gelmesi sayılır.",
+      "tips": [
+        "Elinden geldiğince dinlen ve kendini yormamaya çalış.",
+        "Doğum sonrası ruh hâli konusunda ebenle veya doktorunla konuşabilirsin; kendini uzun süre çok kötü hissedersen vakit kaybetmeden başvur.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 38,
+      "status": "draft",
+      "title": "Bebeğin hazır ve bekleme zamanı",
+      "baby": "Bebeğin tüylerinin çoğu dökülmüş durumda. Bağırsaklarında, karnında yuttuğu şeylerden oluşan koyu yeşil, yapışkan bir madde (mekonyum) birikiyor; doğumdan sonra ilk dışkı olarak çıkar.",
+      "mother": "Acı vermeyen hazırlık kasılmaları, uyku sorunları, bel ağrısı ve baş ağrısı olabilir. Sıkılma ya da sabırsızlık hissedebilirsin.",
+      "tips": [
+        "Evde doğum düşünüyorsan ebenle planı konuş; yine de hastane çantanı hazır tut.",
+        "Kontrolde ebe veya doktor karnını ölçer, tansiyonunu ve idrarındaki proteini kontrol eder; sorularını önceden not alabilirsin.",
+        "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin."
+      ],
+      "source_ids": [
+        "nhs-week-by-week",
+        "saglik-bakanligi-dobr-2018"
+      ],
+      "written_by": "Büşra Yaşar"
+    },
+    {
+      "week": 39,
+      "status": "draft",
+      "title": "Doğuma çok az kaldı",
+      "baby": "Bebeğinin derisi daha kalınlaşmış ve beyaz, mumsu bir tabaka (verniks) onu koruyor. Doğumdan sonra bebeğin bir iki saniye içinde ağlayabilir veya nefes almak için öksürebilir; elleri ve ayakları önce morumsu görünebilir.",
+      "mother": "Akıntın artabilir; yapışkan, sarı ya da kanlı bir akıntı doğumun yaklaştığını gösterebilir ama günler sürebilir. Bel ağrısı, leğen kemiği bölgesinde basınç ve acı vermeyen hazırlık kasılmaları olabilir. Birden enerjinin artabilir.",
+      "tips": [
+        "Kasılmaların en az 60 saniye sürüp 5 dakikada bir geldiğinde hastaneyi veya ebeni ara.",
+        "Suyun geldiğini düşünüyorsan, azıcık olsa bile ebene veya doktoruna hemen haber ver.",
+        "Bu hafta doğada kısa yürüyüşler yapabilirsin; bahçeyle uğraşırken eldiven tak."
+      ],
+      "source_ids": [
+        "nhs-week-by-week"
       ],
       "written_by": "Büşra Yaşar"
     },

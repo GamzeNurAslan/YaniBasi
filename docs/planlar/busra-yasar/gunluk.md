@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-31 · BY3.3 · content/by3-haftalar-23-40
+- **Yapılan:** Demo haftaları dışındaki 23–40. haftalar için 13 hafta (23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39) özgün Türkçe metin `weekly_tr.json`'a eklendi, hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (her sayfa ayrı çekildi); izlem cümlesi Sağlık Bakanlığı rehberindeki aralıklara (24–28, 36–38, 18–24) denk gelen 23, 25, 26, 27, 37, 38. haftalarda. `content_version` ve NHS `accessed_on` 2026-10-31 yapıldı. BY2.F1 (#69) birleştiği için planda `[x]` yapıldı.
+- **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: Beden ölçüsü, meyve karşılaştırması, aşı ve destek hattı bilgileri BY2.1'deki gibi bilerek yazılmadı. Karar notu: Hiçbir hafta `published` yapılmadı (yazandan farklı gözden geçiren şartı). Sorun: Sayfalar bir getirme aracıyla özetlendi, tam metin okunmadı; Gülbahar'ın cümle cümle karşılaştırması şart. Yasaklı kelime denetimi 25. ("yüksek" ses) ve 29. ("tanı" fiili) haftalarda kırmızı oldu, metinler düzeltildi.
+- **Sıradaki:** BY3.K (BY3.3 birleşince); BY3.2 (S) paket kararı bekliyor; BY2.F2 yayımlı hafta olmadığı için bekliyor
+
 ## 2026-10-30 · BY2.F1 · content/by2-f1-yayimla
 - **Yapılan:** Demo haftalarının (8, 12, 16, 20, 24, 28, 32, 36, 40) metni NHS hafta sayfalarıyla karşılaştırıldı; kaynakta karşılığı olmayan 11 cümle düzeltildi (8, 12, 16, 20, 24, 28, 32, 40. haftalar; 36. hafta olduğu gibi). BY3.1 (#68) birleştiği için planda `[x]` yapıldı.
 - **Testler:** `flutter test test/unit/content` → 12/12 geçti; `flutter analyze` → değişen Dart dosyası yok; `supabase test db` → N/A
