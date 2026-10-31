@@ -223,16 +223,16 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] uyarı her zaman görünür · [ ] renkli risk göstergesi yok
   - **Testler:** widget testleri: gönderim, boş durum.
 
-- [~] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
+- [x] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
   - **Dal:** `content/by3-haftalar-23-40` · **Bağımlı:** BY2.4 · **Süre:** 2 gün
   - **Adımlar:** BY2.1 kurallarıyla, demo haftaları dışındaki 23–40. haftalar; Gülbahar incelemesi.
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY3.K — Hafta 3 kontrolü**
+- [~] **BY3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/by3k-kontrol` · **Bağımlı:** BY3.1 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 3 için (paket S yapıldıysa BY3.2 de).
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BY3.1, BY3.3 `[x]`; BY3.2 (S) paket kararı bekliyor, karar çıkana kadar `[ ]`; yeni F görevi gerekmedi)
 
 ## Hafta 4 (9–15 Kasım)
 
