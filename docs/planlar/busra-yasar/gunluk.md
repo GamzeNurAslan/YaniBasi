@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · GC4.1 · feature/gc4-randevu-gorunumleri
+- **Yapılan:** Gülbahar'dan devralınan GC4.1. `appointment_validators.dart` (`titleError`, `doctorNameError`, `locationError`, `notesError`, `scheduledAtWarning`), `AppointmentListView` (Yaklaşan/Geçmiş, durum rozeti, boş durum), `AppointmentFormView` (tarih/saat seçici, hatırlatma, `notificationsDenied` bilgi kutusu), `AppointmentDetailView` (onaylı durum değiştirme ve silme), ortak `AppointmentStatusBadge` ve biçim yardımcıları. Riverpod/Supabase importu yok. ATDD: `atdd/GC4.1.md`. BY4.1 planda `[x]` yapıldı (#103).
+- **Testler:** `flutter test` → 535/535 geçti (yeni 22); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: `AppointmentFormView` imzasına `required String pregnancyId` eklendi (`onSubmit(AppointmentInput)` için gerekli; view bilemez). Screen yazan kişi (BT4.2/G4.x) bunu geçirmeli. Karar notu: Tamamlandı ve İptal et ikisi de onay ister. Karar notu: hatırlatma seçeneklerinde olmayan değer düzenlemede "Yok" açılır. `questionsSection` sınırlı yükseklikte verilmeli ve iptal edilmişte `readOnly` screen'de geçirilmeli. Ekran görüntüsü/cihaz denemesi yapılmadı.
+- **Sıradaki:** GC4.3 ve BT4.3 (hazırlık listesi), BY4.K
+
 ## 2026-11-01 · BY4.1 · feature/by4-soru-gorunumu
 - **Yapılan:** `AppointmentQuestionsView` (ekleme alanı 1–500 karakter, `ReorderableListView` ile sürükle-bırak, "Soruldu" onay kutusu, düzenleme diyaloğu, onaylı silme, boş durum, `readOnly`). Riverpod/Supabase importu yok. ATDD: `atdd/BY4.1.md`. BT4.M planda `[x]` yapıldı (#102).
 - **Testler:** `flutter test` → 513/513 geçti (yeni 10 widget testi); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
