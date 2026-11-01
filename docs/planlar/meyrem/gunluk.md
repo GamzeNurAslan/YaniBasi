@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M2.3 · test/m2-oturum-degisimi
+- **Yapılan:** `test/widget/security/session_switch_test.dart` (W8, 3 senaryo): A → çıkış → B, çıkışsız A → B, B'nin gebeliği yok. Kullanıcıya göre veri dönen depo sarmalayıcıları ve `_TestUser` Notifier kullanıldı. ATDD: `atdd/M2.3.md`. M1.K `origin/main`'de birleşmiş olduğundan `[x]` yapıldı.
+- **Testler:** `flutter test` → 407/407 geçti; `flutter analyze` temiz. Bilerek denendi: `ActivePregnancyController` içinde `ref.watch(currentUserIdProvider)` → `ref.read` yapılınca 3 test de kırmızı oldu (geri alındı). `supabase/` değişmedi.
+- **Sorun / karar:** Yok. M1.K planda hâlâ `[~]` idi, birleşmiş olduğu için `[x]` yapıldı.
+- **Sıradaki:** M2.K (M2.3 birleşince)
+
 ## 2026-10-26 · M2.1 · feature/m2-pregnancies-rls
 - **Yapılan:** `rls_pregnancies` migration'ı (kod-kaliplari §9 aynen, DELETE yok) ve `030-pregnancies.test.sql` (18 test: R1, R2, R3, R5, R6, R9, R12, R13, kısıtlar, olumlu senaryolar). ATDD: `atdd/M2.1.md`.
 - **Testler:** `supabase db reset && supabase test db` → 42/42 geçti (iki kez üst üste); `anon` için GRANT yok, `authenticated` yalnızca select/insert/update. Flutter koduna dokunulmadı.
