@@ -332,6 +332,24 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 
 İçerik `assets/content/weekly_tr.json` dosyasında tutulur. Şema [content-strategy.md §3](content-strategy.md#3-saklama-biçimi) içindedir. Gerekçe [ADR-006](adr/ADR-006-content-strategy.md) içindedir.
 
+### 5.8 `symptom_logs` (paket S)
+
+**Amaç:** Belirti günlüğü (Q8). Ayrı tablo; `health_measurements`'ın tür-şekil kısıtına karışmaz. Her satır **tek belirti**; şiddet o belirtiye aittir.
+
+| Alan | Tür | Zorunlu | Kısıt / Not |
+|---|---|---|---|
+| `user_id` | `uuid` | Evet | `default auth.uid()` |
+| `pregnancy_id` | `uuid` | Evet | Bileşik FK → `pregnancies(id, user_id) on delete cascade` |
+| `logged_at` | `timestamptz` | Evet | Belirtinin yaşandığı an |
+| `symptom` | `text` | Evet | `check (symptom in ('nausea','vomiting','headache','back_pain','abdominal_pain','fatigue','swelling','heartburn','contractions','other'))`; BY3.2 `SymptomType` ile aynı |
+| `severity` | `smallint` | Evet | `between 1 and 5` ("Çok hafif" … "Çok şiddetli"); tıbbi derece değildir |
+| `note` | `text` | Hayır | `char_length(note) <= 500` |
+
+- **İndeksler:** `(user_id, logged_at desc)` liste için; `(pregnancy_id, user_id)` bileşik FK ve cascade için.
+- **Neden tek satır tek belirti:** filtre ve sayım basit, her belirtinin kendi şiddeti olur; dizi kolonu (`text[]`) `CHECK` ile doğrulanması ve RLS testi zor olduğu için seçilmedi.
+- **Bilinçli olarak yok:** `other` için zorunlu not (form ve BY3.2 sözleşmesini değiştirir), gelecek tarih kısıtı (`health_measurements` ile aynı: saat farkı sorununa karşı arayüzde doğrulanır), tanı/uyarı alanı (content-strategy §5).
+- **Testler (M3.3):** severity 0 ve 6 → `23514`; listede olmayan `symptom` → `23514`; başkasının gebeliğine bağlama → `23503`; A, B'nin kayıtlarını göremez.
+
 ---
 
 ## 6. İlişki şeması
@@ -355,7 +373,6 @@ Silme zinciri: `auth.users` silinir → `profiles` → `pregnancies` → (ölç�
 
 | Özellik | Taslak yapı | Dikkat edilecekler |
 |---|---|---|
-| Belirti/ağrı günlüğü | `symptom_logs(user_id, pregnancy_id, logged_at timestamptz, symptom text check in (…), severity smallint 1–5, note ≤500)` | Hassas sağlık verisi; bileşik FK; serbest metin uzunluğu; tanı yorumu yok |
 | Su / uyku / adım | Tek `habit_logs(type, value, logged_on date)` | Sağlık platformu entegrasyonu ayrı karar |
 | Acil durum kişileri | `emergency_contacts(user_id, name, phone)` | **Üçüncü kişilerin** kişisel verisi; aydınlatma gerekir |
 | Partner paylaşımı | `pregnancy_members(pregnancy_id, member_user_id, role)` + bütün politikaların üyeliğe göre yeniden yazılması | RLS karmaşıklığı ve özyinelemeli politika riski; `security definer` yardımcı fonksiyon gerekir |
