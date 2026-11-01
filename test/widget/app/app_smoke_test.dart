@@ -15,7 +15,8 @@ void main() {
     expect(find.text('Randevular'), findsOneWidget);
     expect(find.text('Profil'), findsOneWidget);
 
-    await tester.tap(find.text('Takip'));
+    // Takip sekmesi BT3.3'te gerçek ekrana bağlandı; yer tutucu Randevular'da.
+    await tester.tap(find.text('Randevular'));
     await tester.pumpAndSettle();
 
     expect(find.text('Yakında'), findsOneWidget);
