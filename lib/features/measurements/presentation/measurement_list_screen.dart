@@ -10,6 +10,7 @@ import 'measurement_filter.dart';
 import 'measurement_form_controller.dart';
 import 'measurement_list_view.dart';
 import 'measurements_controller.dart';
+import 'weight_chart.dart';
 
 /// `/takip`: ölçüm listesi. Yönlendirmeyi router callback'lerle yapar.
 class MeasurementListScreen extends ConsumerStatefulWidget {
@@ -23,24 +24,35 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
       _MeasurementListScreenState();
 }
 
-class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
+class _MeasurementListScreenState
+    extends ConsumerState<MeasurementListScreen> {
   MeasurementFilter _filter = const MeasurementFilter();
 
-  void _setType(MeasurementType? type) => setState(
-    () => _filter = MeasurementFilter(type: type, range: _filter.range),
-  );
+  void _setType(MeasurementType? type) {
+    setState(() {
+      _filter = MeasurementFilter(type: type, range: _filter.range);
+    });
+  }
 
-  void _setRange(MeasurementRange range) => setState(
-    () => _filter = MeasurementFilter(type: _filter.type, range: range),
-  );
+  void _setRange(MeasurementRange range) {
+    setState(() {
+      _filter = MeasurementFilter(type: _filter.type, range: range);
+    });
+  }
 
   Future<void> _delete(Measurement item) async {
-    await ref.read(measurementFormControllerProvider.notifier).delete(item.id);
+    await ref
+        .read(measurementFormControllerProvider.notifier)
+        .delete(item.id);
+
     if (!mounted) return;
+
     final state = ref.read(measurementFormControllerProvider);
+
     if (state.hasError) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(userMessageOf(state.error!))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(userMessageOf(state.error!))),
+      );
     }
   }
 
@@ -49,20 +61,31 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
     final items = ref.watch(measurementsProvider(_filter));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Takip')),
+      appBar: AppBar(
+        title: const Text('Takip'),
+      ),
       body: AsyncValueView<List<Measurement>>(
         value: items,
         onRetry: () => ref.invalidate(measurementsProvider(_filter)),
-        data: (list) => MeasurementListView(
-          items: list,
-          selectedType: _filter.type,
-          selectedRange: _filter.range,
-          onTypeChanged: _setType,
-          onRangeChanged: _setRange,
-          onAdd: () => widget.onAdd?.call(),
-          onEdit: (m) => widget.onEdit?.call(m),
-          onDelete: _delete,
-        ),
+        data: (list) {
+          final chart =
+          _filter.type == null ||
+              _filter.type == MeasurementType.weight
+              ? WeightChart(points: weightSeries(list))
+              : null;
+
+          return MeasurementListView(
+            items: list,
+            selectedType: _filter.type,
+            selectedRange: _filter.range,
+            onTypeChanged: _setType,
+            onRangeChanged: _setRange,
+            onAdd: () => widget.onAdd?.call(),
+            onEdit: (measurement) => widget.onEdit?.call(measurement),
+            onDelete: _delete,
+            chart: chart,
+          );
+        },
       ),
     );
   }
