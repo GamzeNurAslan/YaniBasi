@@ -176,7 +176,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BY2.4 — Haftalar 4–22 içeriği**
   - **Dal:** `content/by2-haftalar-4-22` · **Bağımlı:** BY2.1 · **Süre:** 2 gün
   - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gamze). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
-  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, inceleme bekliyor)
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [x] yayımlanan her hafta incelendi (G3.R ile 9 hafta yayımlandı ve hepsinde `reviewed_by` dolu; kalan 28 hafta taslak, BY6.2 listeler)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [x] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
@@ -186,7 +186,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. Gülbahar her haftayı NHS sayfasıyla ([PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesi) cümle cümle karşılaştırır; metinler sayfa özetlerinden hazırlandığı için tam sayfa okunur.
     2. Onaylanan her hafta için `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır; düzeltme istenen metinler güncellenir.
     3. `flutter test test/unit/content/` çalıştırılır; PR'da Gülbahar'ın onayı yazılır.
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` (yazandan farklı gözden geçiren onayı bekleniyor) · [x] içerik doğrulama testi geçiyor · [x] düzeltme istenen cümle kalmadı (kaynak özetleriyle çapraz kontrolde 11 cümle düzeltildi)
+  - **Kabul ölçütleri:** [x] 9 hafta `published` (8, 12, 16, 20, 24, 28, 32, 36, 40; `reviewed_by` Gamze Nur Aslan, `written_by` Büşra Yaşar; G3.R #96 ve #97 ile 2026-11-01'de yayımlandı) · [x] içerik doğrulama testi geçiyor · [x] düzeltme istenen cümle kalmadı (kaynak özetleriyle çapraz kontrolde 11 cümle düzeltildi)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
