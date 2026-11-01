@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-02 · BY3.2 test düzeltmesi · fix/by3-belirti-form-testi
+- **Yapılan:** Büşra Yaşar'ın `test/widget/symptoms/symptom_form_view_test.dart` "isSubmitting iken Kaydet çağrılmaz" testi düzeltildi (Meyrem onayıyla devralma, ANA-PLAN §2.1; not BY3.2 satırında). Test, 360×800 görünümde y=1436'daki düğmeye kaydırmadan dokunuyordu: hit-test uyarısı veriyordu ve dokunuş düğmeye ulaşmadığı için düğme etkin olsa da geçecekti. `ensureVisible` eklendi, düğmenin devre dışı olduğu (`onPressed == null`) doğrulanıyor.
+- **Testler:** dosya 9/9, uyarı yok; `flutter test` → 620/620; `flutter analyze` temiz.
+- **Sorun / karar:** Uygulama kodu değişmedi.
+- **Sıradaki:** BT4.K
+
 ## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri-2
 - **Yapılan:** BT3.K (#113) birleşti, `[x]`. Hafta 3 kapandı.
 - **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.

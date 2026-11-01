@@ -145,7 +145,12 @@ void main() {
 
   testWidgets('isSubmitting iken Kaydet çağrılmaz', (tester) async {
     final calls = await pump(tester, isSubmitting: true);
-    await tester.tap(find.byType(FilledButton));
+    final button = find.byType(FilledButton);
+    // Düğme ilk ekranın altında: kaydırmadan dokunmak düğmeye ulaşmaz.
+    await tester.ensureVisible(button);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+    await tester.tap(button);
     await tester.pump();
     expect(calls, isEmpty);
   });
