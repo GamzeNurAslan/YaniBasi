@@ -216,7 +216,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_validators_test.dart` (U3): her tür için alt−1, alt, üst, üst+1; virgül; boş; `systolic == diastolic`. `test/widget/measurements/measurement_form_view_test.dart` (W5): tür değişince doğru alanlar; aralık dışı değer hatası; geçerli giriş `onSubmit`'i doğru `MeasurementInput` ile çağırıyor.
   - **Referans:** [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 
-- [ ] **BY3.2 (S) — Belirti günlüğü görünümü**
+- [x] **BY3.2 (S) — Belirti günlüğü görünümü**
   - **Dal:** `feature/by3-belirti-gorunumu` · **Bağımlı:** GC1.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/symptoms/domain/symptom_type.dart`: `enum SymptomType` — `nausea` "Bulantı", `vomiting` "Kusma", `headache` "Baş ağrısı", `backPain` ("back_pain") "Bel/sırt ağrısı", `abdominalPain` ("abdominal_pain") "Karın ağrısı", `fatigue` "Yorgunluk", `swelling` "Şişlik (ödem)", `heartburn` "Mide yanması", `contractions` "Kasılma", `other` "Diğer"; `dbValue` + `fromDb` (BT3.4 SQL listesiyle **aynı**).
