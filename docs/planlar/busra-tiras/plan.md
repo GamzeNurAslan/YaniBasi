@@ -409,17 +409,17 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset`; Meyrem M3.3'te RLS testlerini yazar.
   - **Referans:** [data-model §7](../../data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse)
 
-- [~] **BT3.5 (S) — Belirti verisi ve ekranı**
+- [x] **BT3.5 (S) — Belirti verisi ve ekranı**
   - **Dal:** `feature/bt3-belirti-verisi` · **Bağımlı:** M3.3, BY3.2 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/symptoms/domain/symptom_log.dart` (model + `fromJson`); `data/symptom_repository.dart` (`list(limit 100)`, `create`, `delete`); `presentation/symptoms_screen.dart` (`/takip/belirti`, liste + sil) ve `symptom_form_screen.dart` (`/takip/belirti/yeni`, BY3.2 görünümü); `MeasurementListScreen` üstüne "Belirti günlüğü" girişi.
   - **Kabul ölçütleri:** [x] belirti eklenip siliniyor (yerel Supabase gerçek istek, 2026-11-01) · [x] uyarı metni görünüyor (liste boş/dolu ve form)
   - **Testler:** model gidiş-dönüş; ekran yükleniyor/boş/veri.
   - **Referans:** [karar kaydı Q8](../../open-questions.md#q8-belirti-günlüğü)
 
-- [ ] **BT3.K — Hafta 3 kontrolü**
+- [~] **BT3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/bt3k-kontrol` · **Bağımlı:** BT3.1, BT3.2, BT3.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 3 için; paket S yapıldıysa BT3.4/BT3.5 de; migration'ları buluta uygula.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BT3.4/BT3.5 paket S kararı 4 Kasım) · [x] bulut güncel (2026-11-01, 14/14)
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BT3.1–BT3.5 `[x]`, BT3.M `[-]`; paket S Meyrem kararıyla yapıldı; F görevi gerekmedi) · [x] bulut güncel (2026-11-01, 16/16)
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 

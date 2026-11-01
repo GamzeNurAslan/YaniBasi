@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.K · chore/bt3k-kontrol
+- **Yapılan:** Hafta 3 kapanışı. Durum: BT3.1 (#65), BT3.2 (#76), BT3.3 (#89), BT3.4 (#93), BT3.5 (#112) `[x]`; BT3.M `[-]` (#76 içinde). BT3.2'nin gerçek istek ölçütü BT3.3'te kapandı (9/9). Paket S (BT3.4/BT3.5) Meyrem kararıyla yapıldı, `main`'de. Plan: BT3.5 `[x]`, BT3.K `[~]`.
+- **Testler (`main`, `dcea2b0`):** `supabase db reset` hatasız, `supabase test db` → 208/208; `flutter analyze` temiz; `flutter test` → 620/620. `supabase migration list --linked`: Local ve Remote 16/16 aynı (`create_symptom_logs`, `rls_symptom_logs` dahil; Büşra Tıraş `db push` yaptı).
+- **Sorun / karar:** Eksik yok, F görevi gerekmedi. Not: BY3.2 `symptom_form_view_test.dart` bir testte hit-test uyarısı yazıyor (test geçiyor); Büşra Yaşar'a iletilecek. `ANA-PLAN.md` hafta 3 kilometre taşını Gamze işaretler.
+- **Sıradaki:** BT4.K (BT4.3 Büşra Yaşar'da); BT5.1 (G5.1 bekleniyor)
+
 ## 2026-11-01 · BT3.5 (S) · feature/bt3-belirti-verisi
 - **Yapılan:** BY3.2 (#108) ve M3.3 `main`'de; belirti günlüğü bağlandı. `SymptomLog.fromJson` (bilinmeyen anahtar `ArgumentError`, `logged_at` yerel). `data/symptom_repository.dart`: `list(limit 100)` en yeni önce, `create({pregnancyId, input})`, `delete` (RLS'nin gizlediği satırda `UnauthorizedFailure`), `toWriteJson` (UTC, boş not `null`). `symptoms_controller.dart`: `symptomsProvider` (`currentUserIdProvider`'ı izler), `SymptomActionsController` (aktif gebeliğe ekle, sil, listeyi yenile). Ekranlar: `symptoms_screen.dart` (`/takip/belirti`, silme hatasında SnackBar), `symptom_form_screen.dart` (`/takip/belirti/yeni`). `MeasurementListScreen` üst çubuğuna "Belirti günlüğü" girişi; router'da `belirti` rotası `:id`'den önce. Fake `test/fake/fake_symptom_repository.dart`. ATDD `atdd/BT3.5.md`. Plan: BT4.4 (#109) `[x]`.
 - **Testler:** `flutter test` → 620/620 (yeni: model/yazma gövdesi 4, liste ekranı 7, form ekranı 3, rota 1, ölçüm ekranı girişi 1); `flutter analyze` temiz. `supabase/` değişmedi. Gerçek istek denemesi (yerel Supabase, iki kullanıcı) 4/4: ekleme, en yeni önce, `limit`, 08:30 yerel geri 08:30; 10 belirti anahtarının hepsi DB kısıtıyla uyumlu; B, A'nın kaydını görmez, silemez (`UnauthorizedFailure`), A'nın gebeliğine ekleyemez; A siler; şiddet 6 ve 501 karakter not `ValidationFailure`. Deneme dosyası silindi.
