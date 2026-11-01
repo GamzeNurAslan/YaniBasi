@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.K · chore/m3k-kontrol
+- **Haftalık özet (Hafta 3):** M3.1 `[x]` (040: 55 test, RLS + şekil + R7). M3.2 `[x]` (denetim belgesi var, `debug: false`, regresyon testi; açık kritik bulgu yok). M3.3 (S) `[ ]` kaldı: BT3.4 henüz yok, paket S kararı 4 Kasım. F görevi açılmadı.
+- **Testler:** `supabase db reset && supabase test db` → 9 dosya, 176 test, PASS; `flutter analyze` → sorun yok; `flutter test` → 482/482 geçti (`main` c99141d).
+- **Sorun / karar:** Bulut tarafında `health_measurements` politikalarının yerelle aynı olduğu Dashboard'da elle kontrol edilmedi (CLI projeye bağlı değil); kullanıcıdan bekleniyor.
+- **Sıradaki:** M3.3 (S, paket kararı ve BT3.4 sonrası), GC4.2, M4.2
+
 ## 2026-11-01 · M3.2 · chore/m3-log-denetimi
 - **Yapılan:** `lib/` log ve hata mesajı denetimi; `docs/guvenlik/log-denetimi.md` (2 bulgu). B1: `Supabase.initialize` varsayılanı `debug = kDebugMode` idi, `debug: false` yapıldı. `test/unit/security/log_rules_test.dart` (4 test) regresyon için eklendi. ATDD: `atdd/M3.2.md`. M4.1 birleşmiş olduğundan planda `[~]` → `[x]` yapıldı.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 479/479 geçti. `supabase/` değişmedi.
