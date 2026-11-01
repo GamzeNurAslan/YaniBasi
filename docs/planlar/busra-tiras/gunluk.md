@@ -3,6 +3,12 @@
 En yeni girdi en üstte. Biçim:
 
 ```markdown
+## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri
+- **Yapılan:** BT3.4 (#93) ve BT7.2 (#88, Meyrem birleştirdi) `[x]`; BT7.2'nin "seed'de gerçek veri yok" ölçütü Meyrem'in onayıyla `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** BT3.K'nin "hafta 3 maddeleri" ölçütü BT3.5'i bekliyor (M3.3 + BY3.2).
+- **Sıradaki:** BT7.1 kurulum rehberi; M3.3 sonrası BT3.5
+
 ## YYYY-AA-GG · <ID> · <dal>
 - **Yapılan:** …
 - **Testler:** `flutter test` → N/N geçti; `supabase test db` → …
