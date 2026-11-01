@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-02 · BT4.K · chore/bt4k-kontrol
+- **Yapılan:** Hafta 4 kapanışı. Durum: BT4.1 (#67), BT4.2 (#107), BT4.4 (#109) `[x]`; BT4.3 `[-]` (Büşra Yaşar'a devredildi, #83 ile bitti; ekranı GC4.3 #106). Kabul ölçütleri `main` üzerinde yeniden denendi: randevu ve sorular BT4.4 gerçek istek denemesiyle (yeniden açılınca yerinde). GC4.3'te "gerçek Supabase denemesi yapılmadı" notu vardı; hazırlık listesi için ayrıca denendi. Plan: BT4.K `[~]`.
+- **Testler (`main`, `6e3acbf`):** `supabase db reset` hatasız, `supabase test db` → 208/208; `flutter analyze` temiz; `flutter test` → 620/620, hit-test uyarısı yok. `supabase migration list --linked`: 16/16 aynı. Hazırlık listesi gerçek istek denemesi (yerel Supabase, iki kullanıcı, `ChecklistRepository`) 1/1: başta satır yok (şablon kopyalanmıyor); aynı madde iki kez işaretlenince hata yok; yeni istemciyle okununca işaretler yerinde; kaldırma tekrarlanabilir; B, A'nın işaretlerini görmez, kaldıramaz, A'nın gebeliğine işaret koyamaz; geçersiz anahtar `ValidationFailure`. Deneme dosyası silindi.
+- **Sorun / karar:** Benim hafta 4 görevlerimde eksik yok, F görevi gerekmedi. Başkalarının açık hafta 4 işleri: G4.2, G4.K (Gamze), GC4.2, M4.2, M4.K (Meyrem), BY4.K (Büşra Yaşar). `ANA-PLAN.md` kilometre taşı Gamze'de.
+- **Sıradaki:** BT5.1 (G5.1 bekleniyor)
+
 ## 2026-11-02 · BY3.2 test düzeltmesi · fix/by3-belirti-form-testi
 - **Yapılan:** Büşra Yaşar'ın `test/widget/symptoms/symptom_form_view_test.dart` "isSubmitting iken Kaydet çağrılmaz" testi düzeltildi (Meyrem onayıyla devralma, ANA-PLAN §2.1; not BY3.2 satırında). Test, 360×800 görünümde y=1436'daki düğmeye kaydırmadan dokunuyordu: hit-test uyarısı veriyordu ve dokunuş düğmeye ulaşmadığı için düğme etkin olsa da geçecekti. `ensureVisible` eklendi, düğmenin devre dışı olduğu (`onPressed == null`) doğrulanıyor.
 - **Testler:** dosya 9/9, uyarı yok; `flutter test` → 620/620; `flutter analyze` temiz.
