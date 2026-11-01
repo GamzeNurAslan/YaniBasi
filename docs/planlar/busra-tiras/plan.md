@@ -372,11 +372,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki; `supabase db reset`.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
-- [ ] **BT3.M — Ölçüm modeli**
+- [~] **BT3.M — Ölçüm modeli**
   - **Dal:** `feature/bt3-olcum-modeli` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
   - **Amaç:** Modeli RLS beklemeden birleştirmek; G3.2 ve GC3.1 hemen başlayabilsin. `feature/bt3-olcum-verisi` dalındaki BT3.2 ATDD taslağı bu ayrıma göre bölünür.
   - **Adımlar:** `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
-  - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] kolon adları [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı
+  - **Kabul ölçütleri:** [x] Supabase importu yok · [x] kolon adları [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı
   - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata).
 
 - [ ] **BT3.2 — Ölçüm modeli ve repository**

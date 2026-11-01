@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.M · feature/bt3-olcum-modeli
+- **Yapılan:** Plan değişikliği (#75) gereği model BT3.2'den ayrıldı: `lib/features/measurements/domain/measurement.dart` ve `test/unit/measurements/measurement_test.dart` `feature/bt3-olcum-verisi` dalından (`0b48941`) aynen alındı. ATDD: `atdd/BT3.M.md` (BT3.2 taslağındaki model ölçütleri buraya ayrıldı).
+- **Testler:** `measurement_test.dart` (8) model dosyası yokken kırmızı (dosya bulunamadı), varken 8/8; `flutter analyze` temiz; `flutter test` → 415/415; domain klasöründe Supabase/Riverpod importu yok.
+- **Sorun / karar:** Karar notu: `feature/bt4-hazirlik-verisi` (BT4.3) dalı #75 öncesinde, görev hâlâ bende görünürken yazıldı (`50ca69a`); görev artık Büşra Yaşar'ın. Dal o cevap verene kadar olduğu gibi bekliyor, planlarda işaret değiştirilmedi.
+- **Sıradaki:** BT3.2 dalını BT3.M'ye göre sadeleştir; M3.1 sonrası gerçek istek denemesi
+
 ## 2026-11-01 · Plan: Gülbahar devri · docs/bt-gulbahar-devri
 - **Yapılan:** Gülbahar gruptan ayrıldı; 15 açık görevi için dağıtım önerisi hazırlandı ve Meyrem onayladı (Gamze: GC3.2, GC4.2, GC7.2 · Büşra Tıraş: GC6.1 · Büşra Yaşar: GC3.1, GC4.1, GC5.1, GC6.2, GC7.1 · Meyrem: GC4.3, GC5.2, GC7.3; GC3.K, GC4.K, GC5.K, GC6.K, GC7.K `[-]`). Planıma GC6.1 (Arayüz cilası) aynı kimlik ve dal adıyla hafta 6'ya eklendi; BT6.K'nin bağımlılığına GC6.1 eklendi.
 - **Testler:** Yok (yalnızca plan).
