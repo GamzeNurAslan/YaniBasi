@@ -284,7 +284,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
 
 
-- [~] **GC4.3 — Hazırlık listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC4.3 — Hazırlık listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc4-hazirlik-listesi` · **Bağımlı:** BT4.3 · **Süre:** 1,5 gün
   - **Adımlar:** `lib/features/checklist/presentation/checklist_view.dart`: `ChecklistView({required List<ChecklistEntry> entries, required Map<String, String> groupTitles, required Future<void> Function(String key, bool done) onToggle})` (`StatefulWidget`). Grup başlıkları, üstte ilerleme ("12/30 hazır" + çubuk). **İyimser işaretleme:** dokununca yerel durumda hemen işaretle, `onToggle`'ı bekle; hata fırlatırsa işareti geri al ve SnackBar "Kaydedilemedi, tekrar dene." Ardından `checklist_screen.dart` (`/ana-sayfa/hazirlik`; BT4.4'ten buraya alındı): `onToggle` → mark/unmark, hata olursa fırlatır ki görünüm geri alsın; router'a rota; kaydetme sonrası ilgili sağlayıcıları `invalidate` et.
   - **Kabul ölçütleri:** [x] hata olunca işaret geri alınıyor · [x] ilerleme doğru · [x] liste işaretleri kalıcı (screen testinde mark/unmark + yeniden okuma; gerçek Supabase denemesi yapılmadı)
