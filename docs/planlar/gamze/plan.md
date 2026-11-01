@@ -443,7 +443,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** widget testi: boş, tek nokta, üç nokta (`LineChart` bulunur).
 
 
-- [ ] **G3.R — Demo haftalarının ve tehlike işaretlerinin içerik incelemesi** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **G3.R — Demo haftalarının ve tehlike işaretlerinin içerik incelemesi** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `content/g3-icerik-incelemesi` · **Bağımlı:** BY2.F1, BY4.2 · **Süre:** 4 saat
   - **Amaç:** 37 haftanın hepsi hâlâ `draft`; uygulama her haftada "hazırlanıyor" gösteriyor. Sunumda kullanılacak metinlerin yazandan farklı bir kişi tarafından kaynakla karşılaştırılıp yayımlanması (Q14).
   - **Adımlar:**
@@ -451,7 +451,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. Onaylanan her hafta için `assets/content/weekly_tr.json` içinde `reviewed_by: "Gamze Nur Aslan"`, `reviewed_on: "<tarih>"`, `status: "published"` yap; yanlış cümleleri düzelt.
     3. Tehlike işaretlerini (BY4.2, rehber madde 6.2) kaynakla karşılaştır; sonucu PR açıklamasına yaz.
     4. Kalan 28 hafta `draft` kalabilir; zaman kalırsa aynı yöntemle yayımlanır. Hâlâ taslak olanları BY6.2 listeler.
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] `reviewed_by`, `written_by`'dan farklı · [ ] tehlike işaretleri incelendi · [ ] içerik doğrulama testi geçiyor
+  - **Kabul ölçütleri:** [x] 9 hafta `published` · [x] `reviewed_by`, `written_by`'dan farklı · [x] tehlike işaretleri incelendi · [x] içerik doğrulama testi geçiyor
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–6](../../content-strategy.md#4-gözden-geçirme-süreci), [karar kaydı Q14](../../open-questions.md#q14-sağlık-içeriğini-gözden-geçiren)
 
