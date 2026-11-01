@@ -10,11 +10,35 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.M kapanışı · feature/bt3-olcum-modeli
+- **Yapılan:** Model ve testi (`measurement.dart`, `measurement_test.dart`) BT3.2 ile (#76) `main`'e girdi; Meyrem #78'de BT3.M'yi `[-]` yaptı ve `atdd/BT3.M.md`'yi `main`'e aldı. #80 dalına `main` birleştirildi; plan ve ATDD `main`'deki hâliyle bırakıldı, kod farkı yok. Bu PR yalnızca bu günlük girdisini getirir.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 423/423.
+- **Sorun / karar:** Karar notu: `feature/bt4-hazirlik-verisi` (BT4.3) dalı #75 öncesinde, görev hâlâ bende görünürken yazıldı (`50ca69a`); görev artık Büşra Yaşar'ın. Dal o cevap verene kadar olduğu gibi bekliyor. #76 M3.1'den önce birleşti; repository'nin gerçek istek denemesi BT3.3 ölçütü oldu.
+- **Sıradaki:** M3.1 (#79) birleşince gerçek istek denemesi; BT3.3
+
+## 2026-11-01 · BT3.2 sadeleştirme · feature/bt3-olcum-verisi
+- **Yapılan:** `main` (#75) dala birleştirildi; plan çakışmasında `main`'in yeni yapısı (BT3.M ayrı, BT3.2 bağımlılığı BT3.M + M3.1 + BY3.1) korundu, BT3.2 `[~]` ve iki ölçüt `[x]` kaldı. ATDD BT3.2 yalnızca repository, yazma gövdesi ve fake'e daraltıldı; model ölçütleri `atdd/BT3.M.md`'ye yönlendirildi. Model dosyası ve testi bu dalda BT3.M dalıyla birebir aynı; BT3.M birleşince PR farkından kendiliğinden düşer.
+- **Testler:** Kod değişmedi; `flutter analyze` temiz, `flutter test` → 423/423. Dalın BT3.M dalına göre kod farkı yalnızca `measurement_repository.dart`, `fake_measurement_repository.dart`, `measurement_write_json_test.dart`.
+- **Sorun / karar:** PR sırası: önce BT3.M, sonra (M3.1 ve gerçek istek denemesinden sonra) BT3.2.
+- **Sıradaki:** BT3.M birleşince bu dala `main` birleştir; M3.1 sonrası gerçek istek denemesi
+
+## 2026-11-01 · BT3.2 · feature/bt3-olcum-verisi
+- **Yapılan:** `lib/features/measurements/domain/measurement.dart` (`fromJson`: `measured_at` → `toLocal`, `weight_kg` `num` → `double`, tür ve kan şekeri bağlamı `fromDb` ile; bilinmeyen değer `ArgumentError`). `data/measurement_repository.dart`: kolonlar açık; `list` (tür, `from`/`to` UTC ISO, `measured_at` azalan, varsayılan 100), `create` (`user_id` yok, `pregnancy_id` gövdede), `update`/`delete` (`.select('id')`; 0 satır → `UnauthorizedFailure`), hepsi `guardSupabase` içinde; `@visibleForTesting static toWriteJson` (türe ait olmayan kolonlar açıkça `null`, tansiyonda isteğe bağlı nabız). `measurementRepositoryProvider`; `test/fake/fake_measurement_repository.dart` (`implements`, `errorToThrow`, `gate`, aynı yazma gövdesiyle). `main` dala birleştirildi (günlük çakışması iki girdi korunarak çözüldü). ATDD güncellendi.
+- **Testler:** Yeni `measurement_test.dart` (8) ve `measurement_write_json_test.dart` (8), kod yazılmadan önce kırmızıydı (dosya yok), sonra yeşil; `flutter analyze` temiz; `flutter test` → 423/423; log, `select('*')`, `DateTime.now()`, Supabase import kapıları temiz.
+- **Sorun / karar:** M3.1 (GRANT ve politikalar) birleşmedi; `authenticated` için tablo hâlâ kilitli olduğundan gerçek istek denemesi (list/sıra/limit/filtre, update 0 satır, B'nin gebeliği → `23503`) yapılamadı. PR açılır ama M3.1 birleşip gerçek istek denemesi geçene kadar birleştirilmez.
+- **Sıradaki:** M3.1 sonrası gerçek istek denemesi ve birleştirme; ardından BT4.2/BT4.3 model hazırlığı
+
 ## 2026-11-01 · Plan: Gülbahar devri · docs/bt-gulbahar-devri
 - **Yapılan:** Gülbahar gruptan ayrıldı; 15 açık görevi için dağıtım önerisi hazırlandı ve Meyrem onayladı (Gamze: GC3.2, GC4.2, GC7.2 · Büşra Tıraş: GC6.1 · Büşra Yaşar: GC3.1, GC4.1, GC5.1, GC6.2, GC7.1 · Meyrem: GC4.3, GC5.2, GC7.3; GC3.K, GC4.K, GC5.K, GC6.K, GC7.K `[-]`). Planıma GC6.1 (Arayüz cilası) aynı kimlik ve dal adıyla hafta 6'ya eklendi; BT6.K'nin bağımlılığına GC6.1 eklendi.
 - **Testler:** Yok (yalnızca plan).
 - **Sorun / karar:** Karar notu: görev kimlikleri değiştirilmedi, çünkü diğer planlar GC kimliklerine bağımlılık olarak bakıyor. Diğer planlar, Gülbahar'ın planı ve ANA-PLAN §7–§8 (tema/ortak bileşen sahibi Büşra Yaşar, içerik ve BY gözden geçiricisi Meyrem) kural 11 gereği Meyrem tarafından güncellenecek.
 - **Sıradaki:** BT3.2 (M3.1 birleşince)
+
+## 2026-10-29 · BT3.2 hazırlık · feature/bt3-olcum-verisi
+- **Yapılan:** Planda BT4.1 `[x]` (#67 birleşti). M3.1 ve BY3.1 beklenirken `atdd/BT3.2.md` taslağı yazıldı: model `fromJson` (`toLocal`, `num` → `double`, bilinmeyen tür/bağlam → `ArgumentError`), yazma gövdesi (türe ait olmayan kolonlar açıkça `null`, UTC ISO, `user_id` yok), `list` (≤ 100, `measured_at` azalan, filtreler), `update`/`delete` 0 satır → `UnauthorizedFailure`, hata eşlemesi ve test eşlemesi. Kod yazılmadı.
+- **Testler:** Yok (yalnızca belge).
+- **Sorun / karar:** Karar notu: yazma gövdesi testten erişilebilsin diye `@visibleForTesting static toWriteJson` olacak (plan `_toWriteJson` diyor). `MeasurementInput` (BY3.1) ve M3.1 GRANT'ları birleşince ATDD kontrol edilip gerekirse güncellenecek.
+- **Sıradaki:** BT3.2 (M3.1, BY3.1 birleşince)
 
 ## 2026-10-29 · BT4.1 · feature/bt4-randevu-tablolari
 - **Yapılan:** Üç migration (data-model §5.4–5.6 ile birebir): `20261029201244_create_appointments.sql` (bileşik FK → `pregnancies`, `appointments_id_user_unique`, indeks `(user_id, scheduled_at)`, `updated_at` trigger'ı), `20261029201246_create_appointment_questions.sql` (bileşik FK `(appointment_id, user_id) → appointments`, indeks `(appointment_id, position)`, trigger), `20261029201248_create_checklist_progress.sql` (yalnızca `id`, `created_at`; `unique (pregnancy_id, list_key, item_key)`; trigger yok). Üçünde RLS açık ve kilitli (GRANT yok). Planda BT2.K `[x]` yapıldı (#66 birleşti). ATDD: `atdd/BT4.1.md`.

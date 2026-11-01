@@ -5,6 +5,7 @@
 - **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)). Rıza yönlendirmesi (`router.dart`/`redirect.dart`) değişikliklerinde Gamze de onaylar.
 - **Ek görev:** Büşra Tıraş'ın migration içeren her PR'ını sen de onaylarsın (tablo kilitli mi, kısıtlar data-model ile aynı mı).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum meyrem`
+- **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: GC4.2, GC5.2. **M3.1 ve M4.1'i öne al:** BT3.3, BT4.2 ve BT4.3 bunları bekliyor. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
 
 ---
 
@@ -195,7 +196,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** CI çalışması.
   - **Referans:** [testing-strategy §8](../../testing-strategy.md#8-statik-analiz-ve-ci)
 
-- [~] **M2.3 — Oturum değişimi testi (W8)**
+- [x] **M2.3 — Oturum değişimi testi (W8)**
   - **Dal:** `test/m2-oturum-degisimi` · **Bağımlı:** G2.2, BT2.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `test/widget/security/session_switch_test.dart`: kullanıcı kimliğini test sırasında değiştirebilmek için küçük bir `Notifier` (`_TestUser extends Notifier<String?>`) ve `currentUserIdProvider.overrideWith((ref) => ref.watch(_testUserProvider))`.
@@ -206,19 +207,19 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `session_switch_test.dart` (W8)
   - **Referans:** [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
 
-- [ ] **M2.K — Hafta 2 kontrolü**
+- [x] **M2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/m2k-kontrol` · **Bağımlı:** M2.1, M2.2, M2.3 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 2 için; buluttaki `pregnancies` politikaları yerelle aynı mı.
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
 
 ## Hafta 3 (2–8 Kasım)
 
-- [ ] **M3.1 — `health_measurements` yetki, politika ve testleri**
+- [~] **M3.1 — `health_measurements` yetki, politika ve testleri**
   - **Dal:** `feature/m3-olcum-rls` · **Bağımlı:** BT3.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_health_measurements`: `grant select, insert, update, delete … to authenticated`; dört politika (`select`, `insert` with check, `update` using + with check, `delete` using), hepsi `(select auth.uid()) = user_id`.
     2. `040-health-measurements.test.sql`: R1, R2, R3, R4 (B silemiyor, `is_empty … returning`), R5, R6, **R7** (A ve B'nin gebelikleri var; A, `pregnancy_id = B'nin gebeliği` ile ölçüm ekler → `23503`; A kendi ölçümünün `pregnancy_id`'sini B'ninkine günceller → `23503`), R9; şekil kısıtı: her tür için geçerli bir satır (olumlu) ve türüne ait olmayan kolonu dolu bir satır (→ `23514`); tansiyon `systolic = diastolic` → `23514`; her aralığın alt−1 ve üst+1 değeri → `23514`; `note` 501 karakter → `23514`.
-  - **Kabul ölçütleri:** [ ] R7 dahil bütün senaryolar yeşil
+  - **Kabul ölçütleri:** [x] R7 dahil bütün senaryolar yeşil
   - **Testler:** `040-health-measurements.test.sql`
   - **Referans:** [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 

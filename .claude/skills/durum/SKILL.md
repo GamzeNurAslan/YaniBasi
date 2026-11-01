@@ -48,7 +48,7 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
 
 ## 3. Hazırlık (isimli mod)
 
-1. `git fetch origin`.
+1. `git fetch origin`. Kişinin planının başındaki `**Duyuru (YYYY-AA-GG):**` satırlarından 14 günden eski olmayanları kullanıcıya **aynen** göster ve durmadan devam et; ekip haberleri bu satırlarla iletilir.
 2. `git status --porcelain` çıktısını kontrol et. Çalışma ağacında başka bir işe ait commit'lenmemiş değişiklik varsa **dur**: değişen dosyaları listele ve kullanıcıdan commit'lemesini, `git stash` yapmasını ya da vazgeçmesini iste.
 3. Kişinin planındaki her `[~]` görev için: `git log origin/main --oneline -F --grep "<ID>:"`. Sonuç varsa bu görev birleşmiştir; `[x]` yapılacaklar listesine al (dosyayı §8'de, yeni dalda güncelleyeceksin).
 4. `[ ]` olup elle yapılan (dalı "yok" yazan) görevler için kullanıcıya sor: "<ID> tamamlandı mı?" Evet derse `[x]` listesine al.
@@ -74,7 +74,7 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
 2. Görevin bağımlılıklarını §4 madde 2'deki gibi denetle. Birleşmemiş bağımlılık varsa hangisi olduğunu söyle ve dur; kullanıcı onu devralabilir.
 3. Plandaki **Dal** için `git ls-remote origin <dal>` ve `gh pr list --head <dal>` çalıştır. Açık PR varsa dur. Uzak dalda yarım iş varsa §5 madde 3'e göre üstüne devam et.
 4. Yetki sınırı: içerik inceleme görevinde (`reviewed_by`) kullanıcı metnin yazarıysa dur. Görevin dışında buluta `supabase db push` yapma.
-5. Kullanıcıya "Ekip kanalına `<ID>`'yi aldığını yaz" de ve onay beklemeden §5'ten devam et.
+5. Onay beklemeden §5'ten devam et. Dalı açar açmaz §8'deki plan işaretiyle ilk commit'i yapıp push et; başkası aynı işi `git ls-remote` ile dolu görür.
 6. §8'de görevin satırını **sahibinin planında** `[~]` yap ve yanına `(devralındı → <ad>, YYYY-AA-GG)` yaz. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
 
 ## 5. Dal

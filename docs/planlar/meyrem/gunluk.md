@@ -10,6 +10,24 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.1 · feature/m3-olcum-rls
+- **Yapılan:** `rls_health_measurements` migration'ı (dört işlem için GRANT, işlem başına dört politika, `anon` yetkisi yok) ve `040-health-measurements.test.sql` (55 test: yetki/politika, R1–R7, R9, her tür için olumlu satır, şekil, aralık sınırları, not). Şekil, aralık ve not testleri ihlal edilen kısıtın adını da doğrular. Sonuçlar `docs/guvenlik/test-sonuclari.md`'de. ATDD: `atdd/M3.1.md`. M2.K birleşmiş olduğundan `[x]` yapıldı.
+- **Testler:** Migration'sız `040` kırmızı (yetki hatası); migration ile `supabase db reset && supabase test db` → 6 dosya, 97/97 geçti (iki kez üst üste). Yerel REST sondası beklenen sonuçları verdi. `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 423/423 geçti.
+- **Sorun / karar:** Karar notu: UPDATE yetkisi plandaki gibi tablo geneli (M2.1 ile aynı); sahipliği `with check` ve bileşik FK korur. Bilerek denendi: INSERT `with check (true)` yapılınca R5 kırmızı oldu (geri alındı). UPDATE `with check (true)` yapılınca R6 yine `42501` aldı, çünkü `where` içeren güncellemede yeni satırı SELECT politikası da denetliyor; R6 iki katmanla korunuyor, bu bozmayla kırmızıya dönmez.
+- **Sıradaki:** M3.2 (BT3.3 bekliyor)
+
+## 2026-11-01 · Plan duyuruları · docs/plan-duyurulari
+- **Yapılan:** Plan başlarına duyuru satırı eklendi, `/durum` bunları gösterir. BT3.M kapatıldı; G3.2 ve GC3.1 BT3.2'ye bağlandı.
+- **Testler:** Belge değişikliği.
+- **Sorun / karar:** Karar notu: BT3.2 (#76) M3.1'den önce birleşti, gerçek istek denemesi yapılmadı. Bu ölçüt BT3.3'e taşındı ve BT3.3'e M3.1 bağımlılığı eklendi. Devralmada ekibe haber verme şartı kaldırıldı; dal hemen push edilir.
+- **Sıradaki:** M3.1
+
+## 2026-11-01 · M2.K · chore/m2k-kontrol
+- **Yapılan:** Hafta 2 kontrolü. M2.1 (`030-pregnancies`, 18 test), M2.2 (`database` işi `ci.yml` içinde) ve M2.3 (`session_switch_test.dart`) `main` üzerinde denendi. Buluttaki `pregnancies` politikaları Dashboard'dan yerelle karşılaştırıldı: select/insert/update, hepsi `authenticated`, delete yok; isimler ve komutlar aynı (koşul ifadeleri görüntüde görünmedi, gözle doğrulanmadı). M2.3 birleştiği için `[x]` yapıldı.
+- **Testler:** `supabase db reset && supabase test db` → 5 dosya, 42/42 geçti; `flutter analyze` temiz; `flutter test` → 407/407 geçti.
+- **Sorun / karar:** Yok; F görevi açılmadı. Not: `database` CI işi `supabase/` değişmeyen PR'larda adımları atlıyor (tasarım gereği); #74'te bu yüzden 8 sn sürdü.
+- **Sıradaki:** M3.1 (BT3.1 `main`'de birleşmiş, bağımlılık sağlandı)
+
 ## 2026-11-01 · M2.3 · test/m2-oturum-degisimi
 - **Yapılan:** `test/widget/security/session_switch_test.dart` (W8, 3 senaryo): A → çıkış → B, çıkışsız A → B, B'nin gebeliği yok. Kullanıcıya göre veri dönen depo sarmalayıcıları ve `_TestUser` Notifier kullanıldı. ATDD: `atdd/M2.3.md`. M1.K `origin/main`'de birleşmiş olduğundan `[x]` yapıldı.
 - **Testler:** `flutter test` → 407/407 geçti; `flutter analyze` temiz. Bilerek denendi: `ActivePregnancyController` içinde `ref.watch(currentUserIdProvider)` → `ref.read` yapılınca 3 test de kırmızı oldu (geri alındı). `supabase/` değişmedi.

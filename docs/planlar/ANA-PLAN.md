@@ -55,7 +55,7 @@
 
 Bir iş, sahibi şu an yapamadığı için bekliyorsa **sormadan ve onay beklemeden** başkası yapabilir. Amaç: kimsenin boş yere beklememesi.
 
-1. Ekip kanalına "`<ID>`'yi alıyorum" yaz. `/durum <adın> <ID>` çalıştır; komut görevin başlanmış olup olmadığına (açık PR, uzak dal) bakar.
+1. `/durum <adın> <ID>` çalıştır; komut görevin başlanmış olup olmadığına (açık PR, uzak dal) bakar ve dalı hemen push eder, böylece aynı işi ikinci kişi almaz. Kimseye haber vermek gerekmez.
 2. Kimlik, dal adı ve adımlar **değişmez**; başkalarının bağımlılık satırları böylece çalışmaya devam eder. Uzak dalda yarım iş varsa üstüne devam edilir, silinmez.
 3. Görevin satırına sahibinin planında `(devralındı → <ad>, <tarih>)` yazılır ve işaret orada güncellenir. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
 4. Migration ve RLS görevleri de devralınabilir. Tablo veya RLS görevinde `/supabase-check` ve `/authz-test` zorunludur.
@@ -65,9 +65,11 @@ Bir iş, sahibi şu an yapamadığı için bekliyorsa **sormadan ve onay bekleme
    - Paket kararlarını ve kilometre taşlarını Gamze verir; Gamze yoksa Meyrem verir.
 6. İşi yarım bırakan `/handoff` ile devir notu yazar.
 
+Ekibi ilgilendiren haberler planların başındaki `**Duyuru**` satırına yazılır; `/durum <isim>` bunları gösterir.
+
 ### 2.2 Gülbahar'ın görevlerinin dağılımı
 
-2026-11-01 tarihinde Gülbahar'ın açık görevleri aşağıdaki gibi dağıtıldı. **Kimlikler değişmedi**, görevler yeni sahibin planındadır. Dağılımda iki ilke izlendi: ardışık işler tek kişide toplanır, kalan yük dengelenir. Bunun için BT4.3 de Büşra Tıraş'tan Büşra Yaşar'a geçti; modeller ayrı PR oldu (BT3.M, BT4.M); içerik incelemesi G3.R olarak açıldı.
+2026-11-01 tarihinde Gülbahar'ın açık görevleri aşağıdaki gibi dağıtıldı. **Kimlikler değişmedi**, görevler yeni sahibin planındadır. Dağılımda iki ilke izlendi: ardışık işler tek kişide toplanır, kalan yük dengelenir. Bunun için BT4.3 de Büşra Tıraş'tan Büşra Yaşar'a geçti; randevu modelleri ayrı PR oldu (BT4.M; ölçüm modeli BT3.2 ile birleşti); içerik incelemesi G3.R olarak açıldı.
 
 | Yeni sahip | Görevler | Neden |
 |---|---|---|
@@ -162,7 +164,7 @@ GC1.0 ekran akışları (bağımsız, ilk gün)
 
 **Hafta 2:** `G2.1 hesap` ‖ `BT2.1 tablo → M2.1 RLS → BT2.2 veri → G2.2 özet + yönlendirme → GC2.1 kart` · `BY1.1 + G2.2 → BT2.3 form bağlama` · `BY1.2 → BY2.1 demo haftaları` · `BY1.2 → BY2.2 hafta detay → GC2.3 ana sayfa kartı` · `G2.2 + BY2.2 → GC2.2 takvim` · `BY2.3 eşik teyidi` · `M2.2 CI veritabanı işi` · `M2.3 oturum değişimi testi` (G2.2 sonrası)
 
-**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `BT3.1 tablo → BT3.M model → G3.2 seriler → GC3.1 liste` ‖ `BT3.1 → M3.1 RLS → BT3.2 veri` · `BT3.2 + GC3.1 + G3.2 → BT3.3 bağlama → GC3.2 grafik` · `BY2.F1 + BY4.2 → G3.R içerik incelemesi → BY2.F2` · (S) `BT3.1 → BT3.4 tablo → M3.3 RLS → BT3.5 veri + bağlama ← BY3.2 görünüm`
+**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `BT3.2 model ve veri → G3.2 seriler → GC3.1 liste` ‖ `BT3.1 → M3.1 RLS` · `M3.1 + BT3.2 + GC3.1 + G3.2 → BT3.3 bağlama → GC3.2 grafik` · `BY2.F1 + BY4.2 → G3.R içerik incelemesi → BY2.F2` · (S) `BT3.1 → BT3.4 tablo → M3.3 RLS → BT3.5 veri + bağlama ← BY3.2 görünüm`
 
 **Hafta 4:** `BT4.1 tablolar → BT4.M modeller → BY4.1 sorular görünümü, GC4.1 randevu görünümleri (+ G4.1)` ‖ `BT4.1 → M4.1 RLS → BT4.2 veri` · `M4.1 + BY4.2 şablon → BT4.3 veri → GC4.3 liste görünümü ve ekranı` · `BT4.2 + BY4.1 + GC4.1 → BT4.4 bağlama` · `G4.1 + BT4.2 → GC4.2 bildirimler → M4.2 gizlilik` · `BT4.2 + BT4.3 → G4.2 ana sayfa özeti`
 
