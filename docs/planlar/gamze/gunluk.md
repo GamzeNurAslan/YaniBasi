@@ -124,3 +124,13 @@
 - **Sıradaki:** G3.2, BT3.2 tamamlandığında başlanacak. G3.S kararı 2026-11-04’te kontrol edilecek.
 
 ---
+
+## 2026-11-01 · G3.2 · feature/g3-olcum-serileri
+
+- **Yapılan:** Ölçüm tarih aralıkları (`Son 7 gün`, `Son 30 gün`, `Gebelik başından beri`), aralığa göre filtreleme ve yalnızca kilo ölçümlerini eskiden yeniye sıralayan kilo serisi eklendi.
+- **Testler:** `measurement_series_test.dart` → 8/8 geçti; `flutter analyze` → sorun yok; `flutter test` → 431/431 geçti.
+- **Sorun / karar:** `GestationalAge.pregnancyStart` değerinin gerçek ekran/veri çağrısında kullanılması BT3.3'te yapılacak; G3.2'de aynı controller'ı erken ekleyip görev çakışması oluşturmadım.
+- **Sıradaki:** G3.2 için commit, push ve PR; ardından G3.R içerik incelemesi.
+
+---
+
