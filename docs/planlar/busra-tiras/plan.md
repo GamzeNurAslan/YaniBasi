@@ -5,6 +5,7 @@
 - **PR'larının gözden geçiricisi:** Gamze. Migration içeren PR'larda **Meyrem de onaylar** ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Ek görev:** Buluta `supabase db push` yalnızca senin tarafından (yedek: Gamze) ve yalnızca `main` dalından yapılır. Her K maddesinde o haftanın migration'larını buluta uygularsın.
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum büşra t`
+- **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: GC6.1, GC7.1. BT3.2 (#76) birleşti ve modeli de içeriyor, bu yüzden BT3.M kapatıldı; `feature/bt3-olcum-modeli` dalı artık gerekmez. **Açık kalan:** #76 M3.1'den önce birleştiği için gerçek istek denemesi yapılmadı; bu ölçüt BT3.3'e taşındı. BT3.3 ve BT4.2 şu an M3.1, M4.1, GC3.1 ve BT4.M'yi bekliyor; beklemek yerine bunlardan birini devralabilirsin. BT4.3 ve `checklist_screen.dart` Büşra Yaşar'a geçti; BT4.4 artık onları beklemiyor. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
 
 ---
 
@@ -372,17 +373,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki; `supabase db reset`.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
-- [ ] **BT3.M — Ölçüm modeli**
-  - **Dal:** `feature/bt3-olcum-modeli` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
-  - **Amaç:** Modeli RLS beklemeden birleştirmek; G3.2 ve GC3.1 hemen başlayabilsin. `feature/bt3-olcum-verisi` dalındaki BT3.2 ATDD taslağı bu ayrıma göre bölünür.
-  - **Adımlar:** `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
-  - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] kolon adları [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı
-  - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata).
+- [-] **BT3.M — Ölçüm modeli** → BT3.2 (#76) içinde birleşti; ATDD: [atdd/BT3.M.md](atdd/BT3.M.md)
 
-- [~] **BT3.2 — Ölçüm modeli ve repository**
-  - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** BT3.M, M3.1, BY3.1 · **Süre:** 1 gün
+- [x] **BT3.2 — Ölçüm modeli ve repository**
+  - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** BY3.1 · **Süre:** 1 gün
   - **Adımlar:**
-    1. Model BT3.M'da yazıldı; burada kullanılır.
+    1. `lib/features/measurements/domain/measurement.dart` (model bu görevde birleşti; BT3.M kapatıldı).
     2. `lib/features/measurements/data/measurement_repository.dart`: kolonlar açıkça (`id, pregnancy_id, type, measured_at, weight_kg, systolic_mmhg, diastolic_mmhg, pulse_bpm, glucose_mg_dl, glucose_context, note`).
        - `Future<List<Measurement>> list({MeasurementType? type, DateTime? from, DateTime? to, int limit = 100})` → `.order('measured_at', ascending: false).limit(limit)`; filtreler `eq('type', …)`, `gte/lte('measured_at', x.toUtc().toIso8601String())`.
        - `Future<void> create({required String pregnancyId, required MeasurementInput input})`, `update({required String id, required MeasurementInput input})`, `delete(String id)`.
@@ -393,7 +389,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 
 - [ ] **BT3.3 — Ölçüm ekranlarını bağlama**
-  - **Dal:** `feature/bt3-olcum-ekranlari` · **Bağımlı:** BT3.2, GC3.1, G3.2 · **Süre:** 1 gün
+  - **Dal:** `feature/bt3-olcum-ekranlari` · **Bağımlı:** BT3.2, M3.1, GC3.1, G3.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/presentation/measurement_filter.dart`: `class MeasurementFilter { final MeasurementType? type; final MeasurementRange range; }` + **`==` ve `hashCode`** (family anahtarı).
     2. `measurements_controller.dart`: `final measurementsProvider = FutureProvider.autoDispose.family<List<Measurement>, MeasurementFilter>((ref, filter) { ref.watch(currentUserIdProvider); … rangeBounds(filter.range, now: clock.now(), pregnancyStart: summary.pregnancyStart) … repo.list(type:, from:, to:) })`. Gebelik yoksa boş liste.
@@ -401,7 +397,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `measurement_list_screen.dart` (`/takip`): `MeasurementListView` (GC3.1); seçili tür ve aralık ekran durumunda (`setState` veya küçük bir `Notifier`); `onAdd` → `/takip/yeni`, `onEdit` → `/takip/:id`; `onDelete` → controller.
     5. `measurement_form_screen.dart` (`/takip/yeni`, `/takip/:id`): `MeasurementFormView` (BY3.1); düzenlemede mevcut kayıt listeden bulunur (yoksa `repo` ile tek kayıt getir: `fetch(String id)` metodu ekle); `now` = `clock.now()`; kaydedince `context.pop()`.
     6. Router'a rotalar.
-  - **Kabul ölçütleri:** [ ] dört tür eklenip düzenlenip silinebiliyor · [ ] tür ve aralık filtresi çalışıyor · [ ] DB reddettiğinde (ör. aralık dışı) kullanıcı dostu mesaj
+  - **Kabul ölçütleri:** [ ] dört tür eklenip düzenlenip silinebiliyor · [ ] tür ve aralık filtresi çalışıyor · [ ] DB reddettiğinde (ör. aralık dışı) kullanıcı dostu mesaj · [ ] yerel Supabase'de gerçek istekle denendi: list, sıra, limit, filtre, başkasının kaydında update 0 satır, B'nin gebeliği → `23503` (BT3.2 M3.1'den önce birleştiği için buraya taşındı; `/supabase-check`)
   - **Testler:** `test/widget/measurements/measurement_list_screen_test.dart` (W5): boş durum, veri, hata; `measurement_form_screen_test.dart`: kaydet → fake'e doğru girdi, listeye dönüş.
   - **Referans:** [testing-strategy W5](../../testing-strategy.md#5-widget-testleri-testwidget)
 
