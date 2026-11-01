@@ -186,6 +186,7 @@ class _MeasurementTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final note = item.note?.trim();
+
     final subtitle = note == null || note.isEmpty
         ? formatMeasuredAt(item.measuredAt)
         : '${formatMeasuredAt(item.measuredAt)}\n$note';

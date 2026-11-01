@@ -143,3 +143,15 @@
 
 ---
 
+## 2026-11-01 — GC3.2 kilo grafiği
+
+- `feature/gc3-kilo-grafigi` dalında çalışıldı.
+- `fl_chart: ^1.2.0` eklendi.
+- `WeightChart` oluşturuldu.
+- Boş, tek nokta ve üç nokta durumları test edildi.
+- Liste ve grafik aynı filtrelenmiş veriyi kullanıyor.
+- `flutter analyze` başarılı.
+- `flutter test` başarılı: 485 test geçti.
+
+---
+
