@@ -418,7 +418,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [ ] **BT3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/bt3k-kontrol` · **Bağımlı:** BT3.1, BT3.2, BT3.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 3 için; paket S yapıldıysa BT3.4/BT3.5 de; migration'ları buluta uygula.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi · [ ] bulut güncel
+  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BT3.4/BT3.5 paket S kararı 4 Kasım) · [x] bulut güncel (2026-11-01, 14/14)
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 
