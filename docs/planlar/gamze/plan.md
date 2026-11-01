@@ -412,7 +412,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_type_test.dart`: her `dbValue` gidiş-dönüş, bilinmeyen değer hatası.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar)
 
-- [ ] **G3.2 — Ölçüm serileri ve tarih aralıkları**
+- [~] **G3.2 — Ölçüm serileri ve tarih aralıkları**
   - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.2 · **Süre:** 4 saat
   - **Amaç:** Liste ile grafiğin aynı aralığı ve aynı veriyi göstermesi.
   - **Adımlar:** `lib/features/measurements/domain/measurement_series.dart`:
@@ -420,7 +420,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `({DateTime from, DateTime to}) rangeBounds(MeasurementRange range, {required DateTime now, required DateTime pregnancyStart})`: `to = now`; `last7Days` → yerel takvimde bugünün 6 gün öncesinin gece yarısı (`CalendarDate.addDays(CalendarDate.dateOnly(now), -6)`); `last30Days` → 29 gün öncesi; `sincePregnancyStart` → `pregnancyStart` (yerel gece yarısı).
     3. `List<Measurement> filterByRange(List<Measurement> items, ({DateTime from, DateTime to}) bounds)`: `measuredAt` sınırlar dahil.
     4. `class WeightPoint { const WeightPoint(this.at, this.kg); final DateTime at; final double kg; }` ve `List<WeightPoint> weightSeries(List<Measurement> items)`: yalnızca `weight` türü, `measuredAt` **artan** sırada.
-  - **Kabul ölçütleri:** [ ] fonksiyonlar saf · [ ] `pregnancyStart` olarak `GestationalAge.pregnancyStart` kullanılıyor (çağıran tarafta)
+  - **Kabul ölçütleri:** [x] fonksiyonlar saf · [ ] `pregnancyStart` olarak `GestationalAge.pregnancyStart` kullanılıyor (çağıran tarafta)
   - **Testler:** `test/unit/measurements/measurement_series_test.dart`: her aralığın sınırları (sınırdaki ölçüm dahil, bir dakika önceki hariç); boş liste; karışık türlerden yalnızca kilo; sıralama.
   - **Referans:** [mvp-scope](../../mvp-scope.md) (tek aralık seçimi)
 

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.M kapanışı · feature/bt3-olcum-modeli
+- **Yapılan:** Model ve testi (`measurement.dart`, `measurement_test.dart`) BT3.2 ile (#76) `main`'e girdi; Meyrem #78'de BT3.M'yi `[-]` yaptı ve `atdd/BT3.M.md`'yi `main`'e aldı. #80 dalına `main` birleştirildi; plan ve ATDD `main`'deki hâliyle bırakıldı, kod farkı yok. Bu PR yalnızca bu günlük girdisini getirir.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 423/423.
+- **Sorun / karar:** Karar notu: `feature/bt4-hazirlik-verisi` (BT4.3) dalı #75 öncesinde, görev hâlâ bende görünürken yazıldı (`50ca69a`); görev artık Büşra Yaşar'ın. Dal o cevap verene kadar olduğu gibi bekliyor. #76 M3.1'den önce birleşti; repository'nin gerçek istek denemesi BT3.3 ölçütü oldu.
+- **Sıradaki:** M3.1 (#79) birleşince gerçek istek denemesi; BT3.3
+
 ## 2026-11-01 · BT3.2 sadeleştirme · feature/bt3-olcum-verisi
 - **Yapılan:** `main` (#75) dala birleştirildi; plan çakışmasında `main`'in yeni yapısı (BT3.M ayrı, BT3.2 bağımlılığı BT3.M + M3.1 + BY3.1) korundu, BT3.2 `[~]` ve iki ölçüt `[x]` kaldı. ATDD BT3.2 yalnızca repository, yazma gövdesi ve fake'e daraltıldı; model ölçütleri `atdd/BT3.M.md`'ye yönlendirildi. Model dosyası ve testi bu dalda BT3.M dalıyla birebir aynı; BT3.M birleşince PR farkından kendiliğinden düşer.
 - **Testler:** Kod değişmedi; `flutter analyze` temiz, `flutter test` → 423/423. Dalın BT3.M dalına göre kod farkı yalnızca `measurement_repository.dart`, `fake_measurement_repository.dart`, `measurement_write_json_test.dart`.

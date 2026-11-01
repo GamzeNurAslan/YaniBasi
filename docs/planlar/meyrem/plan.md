@@ -214,12 +214,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [ ] **M3.1 — `health_measurements` yetki, politika ve testleri**
+- [x] **M3.1 — `health_measurements` yetki, politika ve testleri**
   - **Dal:** `feature/m3-olcum-rls` · **Bağımlı:** BT3.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_health_measurements`: `grant select, insert, update, delete … to authenticated`; dört politika (`select`, `insert` with check, `update` using + with check, `delete` using), hepsi `(select auth.uid()) = user_id`.
     2. `040-health-measurements.test.sql`: R1, R2, R3, R4 (B silemiyor, `is_empty … returning`), R5, R6, **R7** (A ve B'nin gebelikleri var; A, `pregnancy_id = B'nin gebeliği` ile ölçüm ekler → `23503`; A kendi ölçümünün `pregnancy_id`'sini B'ninkine günceller → `23503`), R9; şekil kısıtı: her tür için geçerli bir satır (olumlu) ve türüne ait olmayan kolonu dolu bir satır (→ `23514`); tansiyon `systolic = diastolic` → `23514`; her aralığın alt−1 ve üst+1 değeri → `23514`; `note` 501 karakter → `23514`.
-  - **Kabul ölçütleri:** [ ] R7 dahil bütün senaryolar yeşil
+  - **Kabul ölçütleri:** [x] R7 dahil bütün senaryolar yeşil
   - **Testler:** `040-health-measurements.test.sql`
   - **Referans:** [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
