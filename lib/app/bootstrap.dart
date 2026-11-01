@@ -23,6 +23,8 @@ Future<void> bootstrap() async {
   await Supabase.initialize(
     url: config.supabaseUrl,
     publishableKey: config.supabasePublishableKey,
+    // Varsayılan kDebugMode'dur; istek/oturum ayrıntısı konsola yazılmasın.
+    debug: false,
   );
 
   runApp(const ProviderScope(child: YanibasiApp()));
