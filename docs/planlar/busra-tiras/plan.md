@@ -409,10 +409,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset`; Meyrem M3.3'te RLS testlerini yazar.
   - **Referans:** [data-model §7](../../data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse)
 
-- [ ] **BT3.5 (S) — Belirti verisi ve ekranı**
+- [~] **BT3.5 (S) — Belirti verisi ve ekranı**
   - **Dal:** `feature/bt3-belirti-verisi` · **Bağımlı:** M3.3, BY3.2 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/symptoms/domain/symptom_log.dart` (model + `fromJson`); `data/symptom_repository.dart` (`list(limit 100)`, `create`, `delete`); `presentation/symptoms_screen.dart` (`/takip/belirti`, liste + sil) ve `symptom_form_screen.dart` (`/takip/belirti/yeni`, BY3.2 görünümü); `MeasurementListScreen` üstüne "Belirti günlüğü" girişi.
-  - **Kabul ölçütleri:** [ ] belirti eklenip siliniyor · [ ] uyarı metni görünüyor
+  - **Kabul ölçütleri:** [x] belirti eklenip siliniyor (yerel Supabase gerçek istek, 2026-11-01) · [x] uyarı metni görünüyor (liste boş/dolu ve form)
   - **Testler:** model gidiş-dönüş; ekran yükleniyor/boş/veri.
   - **Referans:** [karar kaydı Q8](../../open-questions.md#q8-belirti-günlüğü)
 
@@ -445,7 +445,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** repository ve sağlayıcılar için fake'lerle birim testleri; model testleri BT4.M'da.
 
 - [-] **BT4.3 — Hazırlık listesi verisi** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md) (GC4.3 ile aynı kişide, BT4.4 bunu beklemez)
-- [~] **BT4.4 — Randevu ve liste ekranlarını bağlama**
+- [x] **BT4.4 — Randevu ve liste ekranlarını bağlama**
   - **Dal:** `feature/bt4-randevu-ekranlari` · **Bağımlı:** BT4.2, BY4.1, GC4.1 · **Süre:** 1 gün
   - **Adımlar:** `appointments_screen.dart` (`/randevular`: yaklaşan + geçmiş), `appointment_form_screen.dart` (`/randevular/yeni`, `/randevular/:id/duzenle`), `appointment_detail_screen.dart` (`/randevular/:id`: GC4.1 detay görünümü + BY4.1 sorular görünümü, durum değiştirme, silme onayı). `checklist_screen.dart` GC4.3'e taşındı. Router'a rotalar. Kaydetme/silme sonrası ilgili sağlayıcıları `invalidate` et.
   - **Kabul ölçütleri:** [x] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [x] uygulama yeniden açılınca hepsi yerinde (yerel Supabase gerçek istek, 2026-11-01)

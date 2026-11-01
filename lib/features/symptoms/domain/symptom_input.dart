@@ -1,6 +1,6 @@
 import 'symptom_type.dart';
 
-/// Belirti formunun gönderdiği girdi. BT3.5 repository'si bunu JSON'a çevirir.
+/// Belirti formunun gönderdiği girdi; repository JSON'a çevirir.
 class SymptomInput {
   const SymptomInput({
     required this.symptom,

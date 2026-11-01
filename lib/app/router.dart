@@ -24,6 +24,8 @@ import '../features/pregnancy/presentation/pregnancy_calendar_screen.dart';
 import '../features/pregnancy/presentation/pregnancy_edit_screen.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/symptoms/presentation/symptom_form_screen.dart';
+import '../features/symptoms/presentation/symptoms_screen.dart';
 import 'app_shell.dart';
 import 'redirect.dart';
 
@@ -181,9 +183,25 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => MeasurementListScreen(
                   onAdd: () => context.go('/takip/yeni'),
                   onEdit: (m) => context.go('/takip/${m.id}'),
+                  onOpenSymptoms: () => context.go('/takip/belirti'),
                 ),
                 routes: [
-                  // `yeni`, `:id`'den önce: aksi hâlde id olarak eşleşir.
+                  // `yeni` ve `belirti`, `:id`'den önce: aksi hâlde id olarak
+                  // eşleşir.
+                  GoRoute(
+                    path: 'belirti',
+                    builder: (context, state) => SymptomsScreen(
+                      onAdd: () => context.go('/takip/belirti/yeni'),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'yeni',
+                        builder: (context, state) => SymptomFormScreen(
+                          onSaved: () => context.go('/takip/belirti'),
+                        ),
+                      ),
+                    ],
+                  ),
                   GoRoute(
                     path: 'yeni',
                     builder: (context, state) => MeasurementFormScreen(

@@ -14,10 +14,18 @@ import 'weight_chart.dart';
 
 /// `/takip`: ölçüm listesi. Yönlendirmeyi router callback'lerle yapar.
 class MeasurementListScreen extends ConsumerStatefulWidget {
-  const MeasurementListScreen({super.key, this.onAdd, this.onEdit});
+  const MeasurementListScreen({
+    super.key,
+    this.onAdd,
+    this.onEdit,
+    this.onOpenSymptoms,
+  });
 
   final VoidCallback? onAdd;
   final void Function(Measurement)? onEdit;
+
+  /// "Belirti günlüğü" girişi (`/takip/belirti`).
+  final VoidCallback? onOpenSymptoms;
 
   @override
   ConsumerState<MeasurementListScreen> createState() =>
@@ -57,7 +65,16 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
     final items = ref.watch(measurementsProvider(_filter));
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Takip')),
+      appBar: AppBar(
+        title: const Text('Takip'),
+        actions: [
+          TextButton.icon(
+            onPressed: widget.onOpenSymptoms,
+            icon: const Icon(Icons.note_alt_outlined),
+            label: const Text('Belirti günlüğü'),
+          ),
+        ],
+      ),
       body: AsyncValueView<List<Measurement>>(
         value: items,
         onRetry: () => ref.invalidate(measurementsProvider(_filter)),
