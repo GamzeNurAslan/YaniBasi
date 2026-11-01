@@ -15,20 +15,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+        with:
+          fetch-depth: 0
+      # Yalnızca docs/planlar/** değiştiyse (plan, günlük, atdd) kod denetimi atlanır; iş yine yeşil görünür.
+      - name: Değişiklik kapsamı
+        id: scope
+        run: |
+          code=true
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^docs/planlar/' || true)
+            [ -z "$other" ] && code=false
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - if: steps.scope.outputs.code == 'true'
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.7'
           channel: stable
           cache: true
-      - run: flutter --version
-      - run: flutter pub get
-      - run: dart format --output=none --set-exit-if-changed lib test
-      - run: flutter analyze
-      - name: Tasarım yasakları
+      - if: steps.scope.outputs.code == 'true'
+        run: flutter --version
+      - if: steps.scope.outputs.code == 'true'
+        run: flutter pub get
+      - if: steps.scope.outputs.code == 'true'
+        run: dart format --output=none --set-exit-if-changed lib test
+      - if: steps.scope.outputs.code == 'true'
+        run: flutter analyze
+      - if: steps.scope.outputs.code == 'true'
+        name: Tasarım yasakları
         run: |
           if git grep -nE "Colors\.(purple|deepPurple|indigo|pink)|fromSeed|Gradient\(|BackdropFilter|ImageFilter\.blur|Icons\.(auto_awesome|smart_toy|psychology)" -- lib; then exit 1; fi
           if git grep -n "Color(0x" -- lib ':!lib/app/theme.dart'; then exit 1; fi
-      - run: flutter test
+      - if: steps.scope.outputs.code == 'true'
+        run: flutter test
   database:
     runs-on: ubuntu-latest
     permissions:
