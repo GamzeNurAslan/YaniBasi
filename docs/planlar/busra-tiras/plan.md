@@ -416,7 +416,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** model gidiş-dönüş; ekran yükleniyor/boş/veri.
   - **Referans:** [karar kaydı Q8](../../open-questions.md#q8-belirti-günlüğü)
 
-- [~] **BT3.K — Hafta 3 kontrolü**
+- [x] **BT3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/bt3k-kontrol` · **Bağımlı:** BT3.1, BT3.2, BT3.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 3 için; paket S yapıldıysa BT3.4/BT3.5 de; migration'ları buluta uygula.
   - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BT3.1–BT3.5 `[x]`, BT3.M `[-]`; paket S Meyrem kararıyla yapıldı; F görevi gerekmedi) · [x] bulut güncel (2026-11-01, 16/16)
