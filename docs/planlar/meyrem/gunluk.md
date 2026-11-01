@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M4.1 · feature/m4-randevu-rls
+- **Yapılan:** `appointments`, `appointment_questions` (dört işlem) ve `checklist_progress` (select/insert/delete, UPDATE yok) için GRANT + politika migration'ları ve üç pgTAP dosyası. M2.K ve BY4.2 `[x]` yapıldı; ANA-PLAN Hafta 2 maddeleri işaretlendi (Meyrem yetkisi).
+- **Testler:** `supabase db reset && supabase test db` → 8 dosya, 121 test, PASS (060: 31, 070: 26, 080: 22). Flutter kodu değişmedi, `flutter test` çalıştırılmadı.
+- **Sorun / karar:** Karar notu: `appointment_questions`'ta `user_id = B` ile kendi randevuna ekleme beklediğim `23503` yerine `42501` döndü (`with check` bileşik FK'den önce); test gözlenen güvenli davranışa göre yazıldı. Gerçek PostgREST isteği (`/supabase-check`) ve mutasyon denemesi yapılmadı.
+- **Sıradaki:** M3.K (M3.1 birleşince), M3.2 (BT3.3'ü bekliyor)
+
 ## 2026-11-01 · M3.1 · feature/m3-olcum-rls
 - **Yapılan:** `rls_health_measurements` migration'ı (dört işlem için GRANT, işlem başına dört politika, `anon` yetkisi yok) ve `040-health-measurements.test.sql` (55 test: yetki/politika, R1–R7, R9, her tür için olumlu satır, şekil, aralık sınırları, not). Şekil, aralık ve not testleri ihlal edilen kısıtın adını da doğrular. Sonuçlar `docs/guvenlik/test-sonuclari.md`'de. ATDD: `atdd/M3.1.md`. M2.K birleşmiş olduğundan `[x]` yapıldı.
 - **Testler:** Migration'sız `040` kırmızı (yetki hatası); migration ile `supabase db reset && supabase test db` → 6 dosya, 97/97 geçti (iki kez üst üste). Yerel REST sondası beklenen sonuçları verdi. `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 423/423 geçti.
