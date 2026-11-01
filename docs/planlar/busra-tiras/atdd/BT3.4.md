@@ -12,7 +12,7 @@ etkilenen_dosyalar:
 
 # ATDD — BT3.4 (S): `symptom_logs` tablosu
 
-> Paket S kararı: **yapılacak** (Büşra Tıraş, takım kaptanı, 2026-11-01; günlükte karar notu). Q8'in koşulu sağlanmıştı: BY3.1, BT3.2, M3.1 `main`'de.
+> Paket S kararı: **yapılacak** (Meyrem, proje yöneticisi, 2026-11-01; ANA-PLAN hafta 3 ve karar kaydı Q8). Q8'in koşulu sağlanmıştı: BY3.1, BT3.2, M3.1 `main`'de.
 
 ## Persona ve hedef
 Gebe kullanıcı bulantı, baş ağrısı gibi belirtilerini şiddetiyle kaydeder (BT3.5, BY3.2). Bu görev yalnızca tabloyu kilitli olarak kurar; yetki ve politikalar M3.3'tedir.

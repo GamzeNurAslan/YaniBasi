@@ -119,6 +119,7 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 - [ ] Demo: geçmiş listesi ile kilo grafiği aynı veriyi gösteriyor
 - [ ] Kanıt: `health_measurements` pgTAP (bileşik FK dahil) yeşil
 - [ ] Paket S (belirti günlüğü): yapıldı / yapılmadı (karar günlükte)
+  - **Karar (2026-11-01, Meyrem):** **yapılacak.** Koşul sağlandı (BY3.1, BT3.2, M3.1 birleşti); 4 Kasım beklenmedi. Görevler: BT3.4 → M3.3 → BT3.5 ← BY3.2. Kutu, özellik `main`'de çalışınca `[x]` olur.
 
 ### Hafta 4: Randevular
 - [ ] Demo: randevu + sorular + not; hatırlatma gerçek Android cihazda geliyor; izin reddinde uygulama çalışıyor

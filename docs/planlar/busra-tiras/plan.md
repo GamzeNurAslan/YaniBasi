@@ -402,7 +402,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Referans:** [testing-strategy W5](../../testing-strategy.md#5-widget-testleri-testwidget)
 
 - [ ] **BT3.4 (S) — `symptom_logs` tablosu**
-  - **Paket S kararı (2026-11-01):** **yapılacak.** Karar: Büşra Tıraş (takım kaptanı); Q8 koşulu (BY3.1, BT3.2, M3.1 birleşti) sağlandı. Tasarım: [data-model §5.8](../../data-model.md), ATDD: [atdd/BT3.4.md](atdd/BT3.4.md).
+  - **Paket S kararı (2026-11-01):** **yapılacak.** Karar: Meyrem (proje yöneticisi); Q8 koşulu (BY3.1, BT3.2, M3.1 birleşti) sağlandı. Tasarım: [data-model §5.8](../../data-model.md), ATDD: [atdd/BT3.4.md](atdd/BT3.4.md).
   - **Dal:** `feature/bt3-belirti-tablosu` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
   - **Adımlar:** `supabase migration new create_symptom_logs`: `id`, `user_id uuid not null default auth.uid()`, `pregnancy_id uuid not null` + bileşik FK `(pregnancy_id, user_id) → pregnancies(id, user_id) on delete cascade`, `logged_at timestamptz not null`, `symptom text not null check (symptom in ('nausea','vomiting','headache','back_pain','abdominal_pain','fatigue','swelling','heartburn','contractions','other'))`, `severity smallint not null check (severity between 1 and 5)`, `note text check (char_length(note) <= 500)`, `created_at`, `updated_at` + trigger, indeks `(user_id, logged_at desc)`, RLS açık + kilitli. Anahtar listesi BY3.2'nin `SymptomType` enum'uyla **aynı**.
   - **Kabul ölçütleri:** [x] `supabase db reset` · [x] tablo kilitli
