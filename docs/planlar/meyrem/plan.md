@@ -223,7 +223,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `040-health-measurements.test.sql`
   - **Referans:** [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
-- [ ] **M3.2 — Log ve hata mesajı denetimi**
+- [x] **M3.2 — Log ve hata mesajı denetimi**
   - **Dal:** `chore/m3-log-denetimi` · **Bağımlı:** BT3.3 · **Süre:** 4 saat
   - **Adımlar:**
     1. `git grep -nE "print\(|debugPrint\(|log\(" -- lib` → her çağrıyı incele: sağlık verisi, not, e-posta, token, kullanıcı kimliği yazıyor mu?
