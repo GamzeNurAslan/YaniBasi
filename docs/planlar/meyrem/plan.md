@@ -142,7 +142,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] bütün denemeler beklenen sonucu verdi (arayüz adımı hariç, dosyada belirtildi) · [x] dosyada anahtar/token yok
   - **Testler:** elle.
 
-- [~] **M1.K — Hafta 1 kontrolü**
+- [x] **M1.K — Hafta 1 kontrolü**
   - **Dal:** `chore/m1k-kontrol` · **Bağımlı:** M1.1, M1.2, M1.3, M1.4 · **Süre:** 2 saat
   - **Adımlar:**
     1. `git switch main && git pull && git switch -c chore/m1k-kontrol`.
@@ -194,14 +194,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** CI çalışması.
   - **Referans:** [testing-strategy §8](../../testing-strategy.md#8-statik-analiz-ve-ci)
 
-- [ ] **M2.3 — Oturum değişimi testi (W8)**
+- [~] **M2.3 — Oturum değişimi testi (W8)**
   - **Dal:** `test/m2-oturum-degisimi` · **Bağımlı:** G2.2, BT2.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `test/widget/security/session_switch_test.dart`: kullanıcı kimliğini test sırasında değiştirebilmek için küçük bir `Notifier` (`_TestUser extends Notifier<String?>`) ve `currentUserIdProvider.overrideWith((ref) => ref.watch(_testUserProvider))`.
     2. `FakePregnancyRepository`'yi kullanıcıya göre veri dönen bir sarmalayıcıyla kullan (`Map<String, Pregnancy?>`; `fetchActive` o anki kullanıcıya göre döner).
     3. Senaryo: A olarak `HomeScreen` → A'nın haftası görünüyor; kullanıcıyı `null` yap (çıkış) → sonra B → B'nin ekranında A'nın haftası **yok**, B'nin verisi (veya boş durum) var.
     4. Hafta 3–4'te ölçüm ve randevu ekranları eklendikçe bu teste aynı senaryoyu M6.1'de genişlet.
-  - **Kabul ölçütleri:** [ ] test geçiyor · [ ] `currentUserIdProvider`'ı izlemeyen bir sağlayıcı eklenirse test kırmızı olur (bilerek dene, PR'da belirt)
+  - **Kabul ölçütleri:** [x] test geçiyor · [x] `currentUserIdProvider`'ı izlemeyen bir sağlayıcı eklenirse test kırmızı olur (bilerek dene, PR'da belirt)
   - **Testler:** `session_switch_test.dart` (W8)
   - **Referans:** [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
 

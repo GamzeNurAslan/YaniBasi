@@ -492,9 +492,16 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] fark yok · [ ] ağ kesintisinde çökme yok · [ ] kayıt dosyası var
   - **Testler:** yukarıdaki elle testler.
 
+- [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01; Meyrem onayladı)
+  - **Dal:** `feature/gc6-arayuz-cilasi` · **Bağımlı:** G5.0 · **Süre:** 2 gün
+  - **Not:** Büşra Yaşar'ın GC6.2'si (cihaz testleri) bu göreve bağlı; hafta 6'nın başında bitir.
+  - **Adımlar:** Her ekranı GC1.0 belgesiyle karşılaştır: metinler, boş ve hata durumları, onay diyalogları, geri tuşu davranışı (kaydedilmemiş form → "Değişiklikler kaydedilmesin mi?"), klavye alanları kapatmıyor, 360 dp genişlik, yazı ölçeği 1.3, dokunma alanları ≥ 48 dp, ikon butonlarında `tooltip`. Bulduğun her sorunu düzelt (başkasının dosyasıysa sahibini PR'a ekle; `lib/app/theme.dart` ve `lib/core/widgets/` artık Büşra Yaşar'ın).
+  - **Kabul ölçütleri:** [ ] GC1.0'daki her ekran kontrol edildi (belgede ✓)
+  - **Testler:** mevcut widget testleri yeşil; gerekiyorsa yeni test.
+
 - [ ] **BT6.K — Hafta 6 kontrolü**
-  - **Dal:** `chore/bt6k-kontrol` · **Bağımlı:** BT6.1 · **Süre:** 1 saat
-  - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi.
+  - **Dal:** `chore/bt6k-kontrol` · **Bağımlı:** BT6.1, GC6.1 · **Süre:** 1 saat
+  - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi; GC6.1'in kontrol listesi GC1.0 belgesinde tamam mı.
   - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · Plan: Gülbahar devri · docs/bt-gulbahar-devri
+- **Yapılan:** Gülbahar gruptan ayrıldı; 15 açık görevi için dağıtım önerisi hazırlandı ve Meyrem onayladı (Gamze: GC3.2, GC4.2, GC7.2 · Büşra Tıraş: GC6.1 · Büşra Yaşar: GC3.1, GC4.1, GC5.1, GC6.2, GC7.1 · Meyrem: GC4.3, GC5.2, GC7.3; GC3.K, GC4.K, GC5.K, GC6.K, GC7.K `[-]`). Planıma GC6.1 (Arayüz cilası) aynı kimlik ve dal adıyla hafta 6'ya eklendi; BT6.K'nin bağımlılığına GC6.1 eklendi.
+- **Testler:** Yok (yalnızca plan).
+- **Sorun / karar:** Karar notu: görev kimlikleri değiştirilmedi, çünkü diğer planlar GC kimliklerine bağımlılık olarak bakıyor. Diğer planlar, Gülbahar'ın planı ve ANA-PLAN §7–§8 (tema/ortak bileşen sahibi Büşra Yaşar, içerik ve BY gözden geçiricisi Meyrem) kural 11 gereği Meyrem tarafından güncellenecek.
+- **Sıradaki:** BT3.2 (M3.1 birleşince)
+
 ## 2026-10-29 · BT3.2 hazırlık · feature/bt3-olcum-verisi
 - **Yapılan:** Planda BT4.1 `[x]` (#67 birleşti). M3.1 ve BY3.1 beklenirken `atdd/BT3.2.md` taslağı yazıldı: model `fromJson` (`toLocal`, `num` → `double`, bilinmeyen tür/bağlam → `ArgumentError`), yazma gövdesi (türe ait olmayan kolonlar açıkça `null`, UTC ISO, `user_id` yok), `list` (≤ 100, `measured_at` azalan, filtreler), `update`/`delete` 0 satır → `UnauthorizedFailure`, hata eşlemesi ve test eşlemesi. Kod yazılmadı.
 - **Testler:** Yok (yalnızca belge).

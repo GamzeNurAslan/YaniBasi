@@ -12,6 +12,36 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-10-31 · BY4.2 · content/by4-hazirlik-ve-tehlike
+- **Yapılan:** `assets/checklists/hospital_bag_tr.json` (3 grup, 30 madde, anahtarlar `[a-z0-9_]`), `pubspec.yaml` assets, `Disclaimers.dangerSignsTitle/dangerSigns/emergencyCall`, `DangerSignsScreen` ve `/ana-sayfa/tehlike-isaretleri` rotası. Tehlike işaretleri Sağlık Bakanlığı rehberinin (WHO kopyası, PDF 2026-10-31'de okundu) madde 6.2 listesinin 13 maddesidir. BY3.K planda `[x]` yapıldı (#71).
+- **Testler:** `flutter test` → 404/404 geçti; `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: `content/` dalı olduğu için ATDD dosyası yazılmadı, testler önce yazıldı. Karar notu: "ateş" rehberdeki gibi sayısal eşik verilmeden yazıldı. Gülbahar incelemesi bekliyor; hazırlık listesi maddeleri genel içeriktir, kaynak gerektiren tıbbi iddia yok.
+- **Sıradaki:** BY4.1 (BT4.2 bekliyor); BY2.F2 elle deneme
+
+## 2026-10-31 · BY3.K · chore/by3k-kontrol
+- **Yapılan:** Hafta 3 `main` üzerinde kontrol edildi. BY3.1: `MeasurementInput`, doğrulayıcılar ve form görünümü var; `65,5` kabul ediliyor, sınırlar `MeasurementLimits`'ten geliyor, değer yorumu yok, `Disclaimers.measurements` formda görünüyor, `measurements/domain` ve `presentation` içinde Supabase/Riverpod, `DateTime.now`, log yok. BY3.3: 13 hafta `weekly_tr.json`'da (hepsi `draft`), içerik testleri geçiyor. BY3.2 (S): Gamze'nin paket kararı yok, yapılmadı. BY3.3 planda `[x]` yapıldı (#70 birleşti).
+- **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A. Elle deneme gerektiren madde yok.
+- **Sorun / karar:** Sorun: Haftalık içeriklerin hiçbiri `published` değil (37 hafta `draft`); Gülbahar'ın cümle cümle incelemesi bekliyor, BY2.F1'in kalan şartı ve BY2.F2 buna bağlı. F görevi açılmadı. Not: ilk `dart format` kontrolü sistem tarafından sonlandırıldı (çıkış 137), yeniden çalıştırılınca temiz çıktı.
+- **Sıradaki:** BY4.2 (BY1.2 birleşti, uygun); BY4.1 BT4.2'yi (Büşra Tıraş) bekliyor
+
+## 2026-10-31 · BY3.3 · content/by3-haftalar-23-40
+- **Yapılan:** Demo haftaları dışındaki 23–40. haftalar için 13 hafta (23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39) özgün Türkçe metin `weekly_tr.json`'a eklendi, hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (her sayfa ayrı çekildi); izlem cümlesi Sağlık Bakanlığı rehberindeki aralıklara (24–28, 36–38, 18–24) denk gelen 23, 25, 26, 27, 37, 38. haftalarda. `content_version` ve NHS `accessed_on` 2026-10-31 yapıldı. BY2.F1 (#69) birleştiği için planda `[x]` yapıldı.
+- **Testler:** `flutter test` → 395/395 geçti; `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: Beden ölçüsü, meyve karşılaştırması, aşı ve destek hattı bilgileri BY2.1'deki gibi bilerek yazılmadı. Karar notu: Hiçbir hafta `published` yapılmadı (yazandan farklı gözden geçiren şartı). Sorun: Sayfalar bir getirme aracıyla özetlendi, tam metin okunmadı; Gülbahar'ın cümle cümle karşılaştırması şart. Yasaklı kelime denetimi 25. ("yüksek" ses) ve 29. ("tanı" fiili) haftalarda kırmızı oldu, metinler düzeltildi.
+- **Sıradaki:** BY3.K (BY3.3 birleşince); BY3.2 (S) paket kararı bekliyor; BY2.F2 yayımlı hafta olmadığı için bekliyor
+
+## 2026-10-30 · BY2.F1 · content/by2-f1-yayimla
+- **Yapılan:** Demo haftalarının (8, 12, 16, 20, 24, 28, 32, 36, 40) metni NHS hafta sayfalarıyla karşılaştırıldı; kaynakta karşılığı olmayan 11 cümle düzeltildi (8, 12, 16, 20, 24, 28, 32, 40. haftalar; 36. hafta olduğu gibi). BY3.1 (#68) birleştiği için planda `[x]` yapıldı.
+- **Testler:** `flutter test test/unit/content` → 12/12 geçti; `flutter analyze` → değişen Dart dosyası yok; `supabase test db` → N/A
+- **Sorun / karar:** Sorun: Sayfalar bir getirme aracıyla özetlendi, tam metin okunmadı; karşılaştırma özetlerle çapraz kontroldür, tam sayfa okuması değildir. Karar notu: Haftalar `draft` bırakıldı; `weekly_content_file_test.dart` yayımlanan haftada gözden geçirenin yazandan farklı olmasını şart koşuyor (`written_by` Büşra Yaşar). Yazandan farklı bir gözden geçiren onaylayana kadar `published` yapılmadı, BY2.F1 `[~]`. Onay gelince `reviewed_by`, `reviewed_on`, `status: published` küçük bir PR'la eklenecek; ardından BY2.F2.
+- **Sıradaki:** BY3.3; BY2.F1'in kalanı (onay) ve BY2.F2 onaya bağlı
+
+## 2026-10-30 · BY3.1 · feature/by3-olcum-formu
+- **Yapılan:** `MeasurementInput`, `measurement_validators.dart` (`parseDecimal`, `parseInteger`, tür başına hata fonksiyonları, `optionalPulseError`, `bloodPressurePairError`, `noteError`, `measuredAtError`) ve `measurement_form_view.dart` (tür seçimi, türe göre alanlar, tarih/saat seçici, not, sorumluluk notu) yazıldı. ATDD: `atdd/BY3.1.md`. BY2.4 (#56) birleşmişti; planda `[x]` yapıldı.
+- **Testler:** `flutter test` → 395/395 geçti (yeni: U3 doğrulayıcılar + W5 form görünümü); `flutter analyze` → No issues found!; `dart format` → değişiklik yok; `supabase test db` → N/A (`supabase/` değişmedi).
+- **Sorun / karar:** Karar notu: Tansiyondaki nabız isteğe bağlı (`optionalPulseError`). Karar notu: Kan şekerinde bağlam seçimi zorunlu ve varsayılan yok ("Bir seçenek seç."), çünkü DB `health_measurements_shape` bağlamı zorunlu kılıyor. Karar notu: tarih seçici en fazla 2 yıl geriye gidiyor; gelecek zaman hem seçicide hem `measuredAtError` ile engelli. Öz-inceleme (/red-team) sonrası: kilo en fazla 2 ondalık basamak (DB numeric(5,2)), gelecek zaman hatası yalnızca Saat alanında, gelecek zaman için widget testi eklendi. Kırmızı test aşamasının çıktısı kaydedilmedi (doğrulayıcı dosyası yokken testler derlenmiyordu).
+- **Sıradaki:** BY2.F1 (Gülbahar incelemesi bekleniyor); BY3.2 (S) paket kararı bekliyor; BY3.3 (BY2.4 birleşti, uygun)
+
 ## 2026-10-27 · BY2.4 · content/by2-haftalar-4-22
 - **Yapılan:** Demo haftaları dışındaki 4–22. haftalar için 15 hafta (4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22) özgün Türkçe metin `weekly_tr.json`'a eklendi, hepsi `status: "draft"`. Kaynak: NHS hafta sayfaları (bu kez her sayfa ayrı ayrı çekildi); izlem cümlesi Sağlık Bakanlığı rehberindeki aralıklara (ilk 14 hafta, 18–24) denk gelen 4–7, 9–11, 13, 14, 18, 19, 21, 22. haftalarda, 15 ve 17'de yok. `content_version` ve NHS `accessed_on` 2026-10-27 yapıldı.
 - **Testler:** `flutter test test/unit/content` → 12/12 geçti; `flutter test` → 324/324 geçti; `flutter analyze` → No issues found!; `supabase test db` → N/A. Yasaklı kelime denetimi 17. haftada "yüksek" yüzünden kırmızı oldu, metin düzeltildi.

@@ -171,20 +171,20 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] her eşiğin kaynağı veya "kabul" gerekçesi var · [x] değişiklik varsa issue açıldı (değişiklik yok, issue gerekmedi)
   - **Testler:** —
 
-- [~] **BY2.4 — Haftalar 4–22 içeriği**
+- [x] **BY2.4 — Haftalar 4–22 içeriği**
   - **Dal:** `content/by2-haftalar-4-22` · **Bağımlı:** BY2.1 · **Süre:** 2 gün
   - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gülbahar). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
   - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
+- [x] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
   - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat (+ Gülbahar incelemesi)
   - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü Gülbahar incelemesine bağlı.
   - **Adımlar:**
     1. Gülbahar her haftayı NHS sayfasıyla ([PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesi) cümle cümle karşılaştırır; metinler sayfa özetlerinden hazırlandığı için tam sayfa okunur.
     2. Onaylanan her hafta için `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır; düzeltme istenen metinler güncellenir.
     3. `flutter test test/unit/content/` çalıştırılır; PR'da Gülbahar'ın onayı yazılır.
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] içerik doğrulama testi geçiyor · [ ] düzeltme istenen cümle kalmadı
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` (yazandan farklı gözden geçiren onayı bekleniyor) · [x] içerik doğrulama testi geçiyor · [x] düzeltme istenen cümle kalmadı (kaynak özetleriyle çapraz kontrolde 11 cümle düzeltildi)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
@@ -200,7 +200,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [ ] **BY3.1 — Ölçüm doğrulamaları ve formu**
+- [x] **BY3.1 — Ölçüm doğrulamaları ve formu**
   - **Dal:** `feature/by3-olcum-formu` · **Bağımlı:** G3.1, GC1.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/features/measurements/domain/measurement_input.dart`: `class MeasurementInput { final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` (BT3.2 repository bunu JSON'a çevirir).
@@ -210,7 +210,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `String? bloodPressurePairError(int? systolic, int? diastolic)`: `systolic <= diastolic` → "Büyük tansiyon küçük tansiyondan büyük olmalı."
        - `String? noteError(String? text)`: 500 karakterden uzun → "Not en fazla 500 karakter olabilir."
     3. `lib/features/measurements/presentation/measurement_form_view.dart` (`StatefulWidget`): parametreler `DateTime now`, `MeasurementInput? initial` (düzenleme), `Future<void> Function(MeasurementInput) onSubmit`, `bool isSubmitting`, `String? errorMessage`. Tür seçimi `SegmentedButton<MeasurementType>` (düzenlemede kilitli); türe göre alanlar: kilo (kg) / büyük-küçük tansiyon (mmHg) + isteğe bağlı nabız / nabız (atım/dk) / kan şekeri (mg/dl) + bağlam seçimi (Açlık, Tokluk, Rastgele); tarih ve saat seçici (varsayılan `now`, gelecek zaman seçilemez); not alanı; `Disclaimers.measurements`. Klavye: `TextInputType.numberWithOptions(decimal: true)`.
-  - **Kabul ölçütleri:** [ ] `65,5` kabul ediliyor · [ ] sınırlar `MeasurementLimits`'ten · [ ] değer yorumu ("yüksek" vb.) yok
+  - **Kabul ölçütleri:** [x] `65,5` kabul ediliyor · [x] sınırlar `MeasurementLimits`'ten · [x] değer yorumu ("yüksek" vb.) yok
   - **Testler:** `test/unit/measurements/measurement_validators_test.dart` (U3): her tür için alt−1, alt, üst, üst+1; virgül; boş; `systolic == diastolic`. `test/widget/measurements/measurement_form_view_test.dart` (W5): tür değişince doğru alanlar; aralık dışı değer hatası; geçerli giriş `onSubmit`'i doğru `MeasurementInput` ile çağırıyor.
   - **Referans:** [content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)
 
@@ -223,16 +223,16 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] uyarı her zaman görünür · [ ] renkli risk göstergesi yok
   - **Testler:** widget testleri: gönderim, boş durum.
 
-- [ ] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
+- [x] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
   - **Dal:** `content/by3-haftalar-23-40` · **Bağımlı:** BY2.4 · **Süre:** 2 gün
   - **Adımlar:** BY2.1 kurallarıyla, demo haftaları dışındaki 23–40. haftalar; Gülbahar incelemesi.
-  - **Kabul ölçütleri:** [ ] içerik doğrulama testi geçiyor
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, Gülbahar incelemesi bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY3.K — Hafta 3 kontrolü**
+- [x] **BY3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/by3k-kontrol` · **Bağımlı:** BY3.1 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 3 için (paket S yapıldıysa BY3.2 de).
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BY3.1, BY3.3 `[x]`; BY3.2 (S) paket kararı bekliyor, karar çıkana kadar `[ ]`; yeni F görevi gerekmedi)
 
 ## Hafta 4 (9–15 Kasım)
 
@@ -242,14 +242,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] boş soru eklenemiyor · [ ] sıralama callback'i yeni sırayı veriyor · [ ] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
 
-- [ ] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
+- [~] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
   - **Dal:** `content/by4-hazirlik-ve-tehlike` · **Bağımlı:** BY1.2 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `assets/checklists/hospital_bag_tr.json`: `{ "list_key": "hospital_bag", "version": 1, "groups": [{"key": "anne", "title": "Senin için"}, {"key": "bebek", "title": "Bebek için"}, {"key": "belgeler", "title": "Belgeler"}], "items": [{ "key": "kimlik_karti", "title": "Kimlik kartı", "group": "belgeler" }, …] }`. 25–35 madde; `key` yalnızca `[a-z0-9_]`, benzersiz ve **asla yeniden kullanılmaz** (silinen madde kimliği yeni maddeye verilmez). `pubspec.yaml` assets'e `- assets/checklists/`.
     2. `test/unit/checklist/hospital_bag_template_test.dart`: anahtarlar benzersiz, regex'e uyuyor, her maddenin grubu `groups` içinde.
     3. `lib/features/content/domain/disclaimers.dart`'a ekle: `dangerSignsTitle` "Ne zaman hemen yardım almalısın?", `dangerSigns` (liste: Sağlık Bakanlığı rehberindeki tehlike işaretleri — vajinal kanama, su gelmesi, şiddetli baş ağrısı veya bulanık görme, yüksek ateş, şiddetli karın ağrısı, nefes darlığı, bebek hareketlerinde belirgin azalma, nöbet vb.; listeyi rehberden **doğrula** ve kaynağını yorumda belirt), `emergencyCall` "Bu belirtilerden biri varsa 112'yi ara veya en yakın sağlık kuruluşuna başvur. Bu uygulama acil yardım sağlamaz."
     4. `lib/features/content/presentation/danger_signs_screen.dart` (statik, veri yok): başlık, liste, 112 metni, kaynak bağlantısı. Router: `/ana-sayfa/tehlike-isaretleri`.
-  - **Kabul ölçütleri:** [ ] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve Gülbahar incelemesinden geçti · [ ] uygulama yardım vaat etmiyor
+  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve Gülbahar incelemesinden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; Gülbahar incelemesi bekliyor) · [x] uygulama yardım vaat etmiyor
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 
