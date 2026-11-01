@@ -433,13 +433,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_format_test.dart`; `test/widget/measurements/measurement_list_view_test.dart` (W5): boş durum, dört tür satırı, çip seçimi callback'i, silme onayı (Vazgeç → `onDelete` çağrılmaz).
 
 
-- [ ] **GC3.2 — Kilo grafiği** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC3.2 — Kilo grafiği** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc3-kilo-grafigi` · **Bağımlı:** G3.2, BT3.3 · **Süre:** 1 gün
   - **Adımlar:**
     1. `flutter pub add fl_chart` (`^1.2.0`).
     2. `lib/features/measurements/presentation/weight_chart.dart`: `WeightChart({required List<WeightPoint> points})`; `LineChart`: x ekseni tarih (kısa Türkçe gün/ay), y ekseni kg (virgüllü), dokununca değer + tarih. `points` boşsa `EmptyState("Grafik için kilo ölçümü ekle.")`; tek noktaysa nokta + "Grafik için en az iki ölçüm gerekli."
     3. `MeasurementListScreen`'de (BT3.3'ün dosyası; Büşra Tıraş'ı PR'a ekle) seçili tür "Tümü" veya "Kilo" iken `chart: WeightChart(points: weightSeries(items))` ver. Liste ve grafik **aynı** filtrelenmiş listeden beslenir.
-  - **Kabul ölçütleri:** [ ] liste ve grafik aynı aralığı gösteriyor · [ ] boş ve tek nokta durumları
+  - **Kabul ölçütleri:** [x] liste ve grafik aynı aralığı gösteriyor · [x] boş ve tek nokta durumları
   - **Testler:** widget testi: boş, tek nokta, üç nokta (`LineChart` bulunur).
 
 
