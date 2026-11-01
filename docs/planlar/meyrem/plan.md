@@ -236,16 +236,16 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `flutter analyze && flutter test`.
   - **Referans:** [security-and-privacy §12](../../security-and-privacy.md#12-hata-mesajları-ve-loglar)
 
-- [ ] **M3.3 (S) — `symptom_logs` yetki, politika ve testleri**
+- [x] **M3.3 (S) — `symptom_logs` yetki, politika ve testleri**
   - **Dal:** `feature/m3-belirti-rls` · **Bağımlı:** BT3.4 · **Süre:** 4 saat
   - **Adımlar:** `rls_symptom_logs`: `select, insert, update, delete` GRANT + dört politika; `050-symptom-logs.test.sql`: R1, R2, R4, R5, R7 (başkasının gebeliğine bağlama → `23503`), R9; `severity` 0 ve 6 → `23514`; listede olmayan `symptom` → `23514`.
   - **Kabul ölçütleri:** [ ] testler yeşil
   - **Testler:** `050-symptom-logs.test.sql`
 
-- [ ] **M3.K — Hafta 3 kontrolü**
+- [x] **M3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/m3k-kontrol` · **Bağımlı:** M3.1, M3.2 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 3 için (paket S yapıldıysa M3.3 de).
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (M3.3 sonradan #101 ile bitti; BT3.5 ve BY3.2 paket S, başkasının görevi, F gerekmedi)
 
 ## Hafta 4 (9–15 Kasım)
 
