@@ -238,13 +238,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
-- [ ] **BT4.M — Randevu ve soru modelleri**
+- [~] **BT4.M — Randevu ve soru modelleri**
   - **Dal:** `feature/bt4-randevu-modeli` · **Bağımlı:** BT4.1 · **Süre:** 2 saat
   - **Amaç:** Modelleri RLS beklemeden birleştirmek; BY4.1 ve GC4.1 hemen başlayabilsin. Büşra Tıraş BT4.2'de bu modelleri kullanır.
   - **Adımlar:**
     1. `lib/features/appointments/domain/appointment.dart`: `enum AppointmentStatus { planned, completed, cancelled }`; `Appointment { id, pregnancyId, title, scheduledAt (yerel), doctorName?, location?, notes?, status, reminderOffsetMinutes? }` + `fromJson`; `AppointmentInput` (yazma için).
     2. `appointment_question.dart`: `AppointmentQuestion { id, appointmentId, question, answerNote?, isAsked, position }` + `fromJson`.
-  - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] 14:00 yerel kaydedilen randevu modelde 14:00
+  - **Kabul ölçütleri:** [x] Supabase importu yok · [x] 14:00 yerel kaydedilen randevu modelde 14:00
   - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
 
 - [ ] **BY4.1 — Randevu soruları görünümü**
