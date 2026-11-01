@@ -10,6 +10,13 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.4 (S) · feature/bt3-belirti-tablosu
+- **Karar notu (paket S):** Büşra Tıraş takım kaptanı olarak 4 Kasım'ı beklemeden **yapılacak** kararını verdi. Q8'in koşulu (BY3.1, BT3.2, M3.1 `main`'de) zaten sağlanmıştı. `ANA-PLAN.md` kilometre taşı ve `open-questions.md` Q8 bu PR'da değiştirilmedi (kural 11: kilometre taşını Gamze, PM olarak Meyrem işaretler); Gamze/Meyrem'e haber verilecek.
+- **Yapılan:** `20261101125713_create_symptom_logs.sql`: plandaki kolonlar; `symptom` 10 anahtar (BY3.2 `SymptomType` ile aynı), `severity` 1–5 zorunlu, `note` ≤ 500, bileşik FK + cascade, `set_updated_at` trigger, indeksler `(user_id, logged_at desc)` ve (plana ek, `health_measurements` ile aynı) `(pregnancy_id, user_id)`; RLS açık, politika yok, `revoke all`. `data-model.md`: §7'deki taslak §5.8'e taşındı. ATDD `atdd/BT3.4.md`.
+- **Testler:** `supabase db reset` hatasız; `supabase test db` → 176/176; geçici kısıt denemesi (işlem geri alındı) → 21/21: 10 anahtar geçerli, severity 0/6 `23514`, null `23502`, bilinmeyen/büyük harf anahtar `23514`, not 501 `23514` (500 Türkçe karakter geçer), A → B gebeliği ve olmayan gebelik `23503`, `user_id` B'ye çevrilemez `23503`, trigger, cascade, RLS açık, politika yok, `anon`/`authenticated` yetkisiz, 3 indeks.
+- **Sorun / karar:** Tasarım: satır başına tek belirti (dizi kolonu yok); `other` için zorunlu not ve gelecek tarih kısıtı bilinçli olarak yok (gerekçe ATDD'de). PR'da Meyrem etiketlenir (M3.3).
+- **Sıradaki:** M3.3 (Meyrem) → BT3.5
+
 ## 2026-11-01 · BT3.K (hazırlık) · chore/bt3k-kontrol
 - **Yapılan:** BT3.3 (#89) birleşti, `[x]`. Hafta 3 özeti: BT3.1, BT3.2, BT3.3 `[x]`; BT3.M `[-]` (#76 içinde). `main` üzerinde `supabase db reset` + `supabase test db` → 176/176; `flutter analyze` temiz, `flutter test` → 475/475. `supabase migration list --linked`: bulutta 6 migration var, 8'i eksik (`create_health_measurements`, `create_appointments`, `create_appointment_questions`, `create_checklist_progress`, `rls_health_measurements`, `rls_appointments`, `rls_appointment_questions`, `rls_checklist_progress`); hafta 4 tabloları da `main`'de olduğu için birlikte uygulanacak.
 - **Testler:** yukarıda.
