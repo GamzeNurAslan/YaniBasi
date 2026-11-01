@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-02 · Plan işaretleri · chore/bt-plan-isaretleri-3
+- **Yapılan:** BT4.K (#116) birleşti, `[x]`. Hafta 4'teki görevlerim kapandı.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** BT5.1 (G5.1 bekleniyor)
+
 ## 2026-11-02 · BT4.K · chore/bt4k-kontrol
 - **Yapılan:** Hafta 4 kapanışı. Durum: BT4.1 (#67), BT4.2 (#107), BT4.4 (#109) `[x]`; BT4.3 `[-]` (Büşra Yaşar'a devredildi, #83 ile bitti; ekranı GC4.3 #106). Kabul ölçütleri `main` üzerinde yeniden denendi: randevu ve sorular BT4.4 gerçek istek denemesiyle (yeniden açılınca yerinde). GC4.3'te "gerçek Supabase denemesi yapılmadı" notu vardı; hazırlık listesi için ayrıca denendi. Plan: BT4.K `[~]`.
 - **Testler (`main`, `6e3acbf`):** `supabase db reset` hatasız, `supabase test db` → 208/208; `flutter analyze` temiz; `flutter test` → 620/620, hit-test uyarısı yok. `supabase migration list --linked`: 16/16 aynı. Hazırlık listesi gerçek istek denemesi (yerel Supabase, iki kullanıcı, `ChecklistRepository`) 1/1: başta satır yok (şablon kopyalanmıyor); aynı madde iki kez işaretlenince hata yok; yeni istemciyle okununca işaretler yerinde; kaldırma tekrarlanabilir; B, A'nın işaretlerini görmez, kaldıramaz, A'nın gebeliğine işaret koyamaz; geçersiz anahtar `ValidationFailure`. Deneme dosyası silindi.
