@@ -451,7 +451,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [x] uygulama yeniden açılınca hepsi yerinde (yerel Supabase gerçek istek, 2026-11-01)
   - **Testler:** `test/widget/appointments/appointment_detail_screen_test.dart` (W6): soru ekleme, işaretleme, iptal edilmiş randevu görünümü.
 
-- [~] **BT4.K — Hafta 4 kontrolü**
+- [x] **BT4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/bt4k-kontrol` · **Bağımlı:** BT4.1, BT4.2, BT4.3, BT4.4 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 4 için; migration'ları buluta uygula.
   - **Kabul ölçütleri:** [x] Hafta 4 maddeleri `[x]` veya F görevi (BT4.1, BT4.2, BT4.4 `[x]`; BT4.3 `[-]` devredildi, Büşra Yaşar #83 ile bitirdi; F görevi gerekmedi) · [x] bulut güncel (2026-11-02, 16/16; hafta 4 yeni migration eklemedi)
