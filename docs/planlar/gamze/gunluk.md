@@ -143,13 +143,6 @@
 
 ---
 
-## 2026-11-01 — G3.R içerik incelemesi
-
-- 8, 12, 16, 20, 24, 28, 32, 36 ve 40. haftalar kaynaklarla karşılaştırıldı.
-- Dokuz hafta `published` yapıldı.
-- `reviewed_by` olarak Gamze Nur Aslan, `reviewed_on` olarak 2026-11-01 eklendi.
-- Sağlık Bakanlığı rehberi madde 6.2’deki 13 tehlike işareti kontrol edildi.
-- `flutter test test/unit/content/` başarılı: 12 test geçti.
 ## 2026-11-01 — GC3.2 kilo grafiği
 
 - `feature/gc3-kilo-grafigi` dalında çalışıldı.
@@ -171,5 +164,22 @@
 - `flutter test test/unit/content/` başarılı: 12 test geçti.
 
 ---
+
+## 2026-11-01 · G3.K · chore/g3k-kontrol
+
+- **Yapılan:** G3.S kararı doğrulandı; BY3.1, BT3.2 ve M3.1 mevcut olduğu için Paket S yapılacak.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 485/485 geçti; `supabase test db` → 176/176 geçti.
+- **Sorun / karar:** 360 dp genişlik ve 1,3 yazı ölçeğinde Takip ekranında `BOTTOM OVERFLOWED BY 857 PIXELS` görüldü. G3.F1 düzeltme görevi açıldı.
+- **Sıradaki:** G3.F1 — Takip ekranı küçük ekran taşması
+
+---
+
+## 2026-11-01 · G3.S · elle
+
+- **Karar:** BY3.1, BT3.2 ve M3.1 tamamlandığı için Paket S yapılacak kararı verildi ve ekip kanalında duyuruldu.
+
+---
+
+
 
 
