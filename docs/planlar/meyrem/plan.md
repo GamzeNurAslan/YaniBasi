@@ -1,7 +1,7 @@
 # Meyrem Şenge — Plan
 
-- **Alan:** Güvenlik ve kişisel veri: GRANT ve RLS migration'ları, pgTAP testleri, CI veritabanı işi, açık rıza ve öğrenci projesi uyarısı, log ve hata mesajı denetimi, bildirim ve rapor gizliliği, güvenlik raporu.
-- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `supabase/migrations/*_rls_*.sql`, `supabase/tests/`, `.github/workflows/ci.yml` içindeki `database` işi, `lib/features/consent/`, `docs/guvenlik/`.
+- **Alan:** Güvenlik ve kişisel veri: GRANT ve RLS migration'ları, pgTAP testleri, CI veritabanı işi, açık rıza ve öğrenci projesi uyarısı, log ve hata mesajı denetimi, bildirim ve rapor gizliliği, güvenlik raporu; yerel bildirimler (GC4.2) ve PDF üretimi (GC5.2).
+- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `supabase/migrations/*_rls_*.sql`, `supabase/tests/`, `.github/workflows/ci.yml` içindeki `database` işi, `lib/features/consent/`, `docs/guvenlik/`, `lib/features/appointments/data/reminder_scheduler.dart`, `lib/features/report/data/report_pdf_builder.dart`.
 - **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)). Rıza yönlendirmesi (`router.dart`/`redirect.dart`) değişikliklerinde Gamze de onaylar.
 - **Ek görev:** Büşra Tıraş'ın migration içeren her PR'ını sen de onaylarsın (tablo kilitli mi, kısıtlar data-model ile aynı mı).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum meyrem`
@@ -25,10 +25,11 @@
    # supabase/ değiştiyse ek olarak:
    supabase db reset && supabase test db
    ```
-4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
-5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. CI yeşil olunca PR'ı sahibi **squash** ile birleştirir ([.claude/CLAUDE.md](../../../.claude/CLAUDE.md) kural 1).
+5. **Onay beklenmez.** Gözden geçirici ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)) sonradan bulgu açarsa düzeltme yeni PR ile yapılır. Tek istisna içerik: yazandan farklı biri incelemeden `published` yapılmaz.
 6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
-7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler; devraldığın görevin satırını sahibinin planında da işaretlersin.)
+   - **Kimse kimseyi beklemez:** bir iş, sahibi şu an yapamadığı için bekliyorsa `/durum <adın> <ID>` ile devralabilirsin ([ANA-PLAN §2.1](../ANA-PLAN.md#21-devralma-kuralı)).
 8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
 9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
 10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
@@ -258,11 +259,39 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
+- [ ] **GC4.2 — Yerel bildirimler** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc4-bildirimler` · **Bağımlı:** G4.1, BT4.2 · **Süre:** 2 gün
+  - **Adımlar:**
+    1. `flutter pub add flutter_local_notifications timezone flutter_timezone` (sürümler: `^22.3.2`, `^0.11.2`, `^5.1.1`; 23.x ön sürümüne geçme).
+    2. `android/app/build.gradle.kts`: `compileOptions { isCoreLibraryDesugaringEnabled = true … }`, `dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") }`; `compileSdk` en az 35 (`flutter.compileSdkVersion` daha düşükse `compileSdk = 35`).
+    3. `AndroidManifest.xml`: paket README'sindeki "Scheduled notifications" bölümüne göre `RECEIVE_BOOT_COMPLETED` izni ve `ScheduledNotificationReceiver` + `ScheduledNotificationBootReceiver` (BOOT_COMPLETED, MY_PACKAGE_REPLACED, QUICKBOOT_POWERON intent filtreleri). **`SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` ekleme.** Android 13+ izni (`POST_NOTIFICATIONS`) README'ye göre.
+    4. `lib/features/appointments/data/reminder_scheduler.dart`:
+       ```dart
+       class ReminderScheduler {
+         Future<void> init();                          // tz.initializeTimeZones(); yerel saat dilimi flutter_timezone ile; kanal 'appointments' ("Randevu hatırlatmaları")
+         Future<bool> requestPermission();             // Android 13+ izin; reddedilirse false, hata fırlatmaz
+         Future<bool> areNotificationsEnabled();
+         Future<void> schedule({required String appointmentId, required DateTime at, required DateTime scheduledAtLocal});
+         Future<void> cancel(String appointmentId);
+         Future<void> cancelAll();
+         Future<void> rescheduleAll(List<Appointment> appointments, {required DateTime now}); // önce cancelAll, sonra reminderTimeFor != null olanları kurar
+       }
+       int notificationIdFor(String uuid) => int.parse(uuid.replaceAll('-', '').substring(0, 8), radix: 16) & 0x7fffffff;
+       ```
+       - Zamanlama `zonedSchedule` + `androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle` (paket 22.x API'sine göre; README örneğine bak).
+       - Metin **nötr**: başlık "Yanıbaşı", gövde "Yaklaşan randevun var: 14:00". Doktor adı, konum, not, başlık **yok** (M4.2 bunu ayrı fonksiyona taşıyacak).
+       - `reminderSchedulerProvider` ve testler için `FakeReminderScheduler` (`test/fakes/`).
+    5. Senkronizasyon `reminder_sync.dart`: `reminderSyncProvider`: `upcomingAppointmentsProvider`'ı dinler, her değişimde `rescheduleAll`; `currentUserIdProvider` `null` olunca `cancelAll`. `AppShell`'de (Gamze'nin dosyası) `ref.watch(reminderSyncProvider)`. Uygulama açılışında `init()`; izin ilk randevu kaydında istenir.
+    6. Gerçek cihazda dene: 2 dakika sonrasına randevu + "1 saat önce" yerine geçici test için kısa ofset (yalnızca yerel denemede, commit'leme); telefonu yeniden başlat → bildirim yine geliyor; izni reddet → uygulama çalışıyor; çıkış yap → bildirim gelmiyor. Sonuçları `docs/test-kayitlari/cihaz-hafta4.md`'ye yaz (cihaz, Android sürümü, üretici pil ayarı).
+  - **Kabul ölçütleri:** [ ] bildirim gerçek cihazda geliyor · [ ] yeniden başlatma sonrası geliyor · [ ] izin reddinde çökme yok · [ ] çıkışta iptal · [ ] exact alarm izni yok
+  - **Testler:** `test/unit/appointments/notification_id_test.dart` (aynı UUID → aynı kimlik, 31 bit sınırı); `test/unit/appointments/reminder_sync_test.dart` (fake scheduler: liste değişince `rescheduleAll`, kullanıcı `null` olunca `cancelAll`).
+  - **Referans:** [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp), [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği)
+
 - [ ] **M4.2 — Bildirim gizliliği**
   - **Dal:** `feature/m4-bildirim-gizliligi` · **Bağımlı:** GC4.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `lib/features/appointments/domain/reminder_text.dart`: `String reminderTitle()` → "Yanıbaşı"; `String reminderBody(DateTime scheduledAtLocal)` → "Yaklaşan randevun var: 14:00" (`DateFormat.Hm('tr_TR')`). İmza yalnızca zaman alır: başlık, doktor adı, konum, not **parametre olarak bile yok**.
-    2. GC4.2'nin `reminder_scheduler.dart` dosyası metni bu fonksiyonlardan alacak şekilde güncellenir (Gülbahar'ı PR'a ekle).
+    2. GC4.2'nin `reminder_scheduler.dart` dosyası metni bu fonksiyonlardan alacak şekilde güncellenir.
     3. Çıkışta `cancelAll` çağrılıyor mu? `AuthController.signOut` veya scheduler'ın oturum dinleyicisinde. Yoksa ekle.
     4. Gerçek cihazda: bildirim izni **reddedilince** randevu ekleme, düzenleme ve liste çalışıyor; uygulama çökmüyor; arayüzde "Bildirim izni kapalı, hatırlatma gönderilemez" bilgisi var. Kilit ekranında bildirimde yalnızca saat görünüyor.
     5. Sonuçları `docs/guvenlik/test-sonuclari.md`'ye ekle (cihaz modeli, Android sürümü).
@@ -272,10 +301,21 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [ ] **M4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/m4k-kontrol` · **Bağımlı:** M4.1, M4.2 · **Süre:** 1 saat
-  - **Adımlar:** M1.K adımları, hafta 4 için; `010-rls-enabled` hâlâ yeşil (yeni tabloların hepsinde RLS açık).
+  - **Adımlar:** M1.K adımları, hafta 4 için; `010-rls-enabled` hâlâ yeşil (yeni tabloların hepsinde RLS açık); **gerçek Android cihazda** [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) bildirim maddeleri ve cihaz kaydı (GC4.K'den).
   - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
 
 ## Hafta 5 (16–22 Kasım): Rapor gizliliği (paket P)
+
+- [ ] **GC5.2 (P) — PDF üretimi ve paylaşım** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc5-pdf` · **Bağımlı:** GC5.1, BT5.2 · **Süre:** 1,5 gün
+  - **Adımlar:**
+    1. `flutter pub add pdf share_plus path_provider` (`pdf` 3.13.1, `share_plus` 13.3.1).
+    2. Noto Sans Regular ve Bold TTF dosyalarını (Google Fonts, SIL Open Font License) `assets/fonts/NotoSans-Regular.ttf`, `assets/fonts/NotoSans-Bold.ttf` olarak ekle; lisans metnini `assets/fonts/OFL.txt` olarak koy; `pubspec.yaml` assets'e `- assets/fonts/`.
+    3. `lib/features/report/data/report_pdf_builder.dart`: `Future<Uint8List> buildReportPdf(ReportData data, {required pw.Font regular, required pw.Font bold})` — `pw.Document` + `pw.MultiPage`, içerik GC5.1 ile aynı sıra; tablo için `pw.TableHelper.fromTextArray`. Fontlar çağıran tarafta `rootBundle.load` ile yüklenir (`pw.Font.ttf(byteData)`).
+    4. `report_share.dart`: `Future<void> shareReportPdf(Uint8List bytes, {required DateTime now})`: dosyayı geçici klasöre yaz ve `SharePlus.instance.share(ShareParams(files: [XFile(path, mimeType: 'application/pdf')]))` (share_plus 13 API'si; README'ye bak). Dosya adı, diyalog ve silme M5.1'de eklenir.
+    5. `ReportPreviewScreen`'de (BT5.2'nin dosyası) `onShare` → PDF üret → paylaş; üretim sırasında `isGenerating`.
+  - **Kabul ölçütleri:** [ ] Türkçe karakterler (ğ, ş, ı, İ, ö, ü, ç) PDF'te doğru · [ ] paylaşımı kullanıcı başlatıyor · [ ] dosya sunucuya gönderilmiyor
+  - **Testler:** `test/unit/report/report_pdf_builder_test.dart`: fontları `File('assets/fonts/…').readAsBytesSync()` ile yükle; çıktı `%PDF` ile başlıyor; boş rapor da PDF üretiyor.
 
 - [ ] **M5.1 (P) — Paylaşım güvenliği**
   - **Dal:** `feature/m5-rapor-paylasimi` · **Bağımlı:** GC5.2 · **Süre:** 4 saat
@@ -293,7 +333,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [ ] **M5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/m5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
-  - **Adımlar:** M1.K adımları, hafta 5 için. P ertelendiyse M5.1/M5.2 `[-]`.
+  - **Adımlar:** M1.K adımları, hafta 5 için. P ertelendiyse GC5.2/M5.1/M5.2 `[-]`.
   - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
 
 ## Hafta 6 (23–29 Kasım)

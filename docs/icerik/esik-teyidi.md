@@ -55,4 +55,4 @@ Bu aralıklar **yazım hatası ve birim karışıklığını yakalamak** içindi
 ## 3. Sınırlamalar
 
 - Rehber 2018 tarihli; güncel revizyonu doğrulanamadı ([content-strategy §7](../content-strategy.md)).
-- Aralık gerekçeleri uygulamanın giriş kontrolüne aittir; tıbbi bir görüş değildir ve Gülbahar'ın PR incelemesine açıktır.
+- Aralık gerekçeleri uygulamanın giriş kontrolüne aittir; tıbbi bir görüş değildir ve PR incelemesine açıktır.

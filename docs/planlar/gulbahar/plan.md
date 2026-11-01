@@ -4,7 +4,8 @@
 - **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `lib/app/theme.dart`, `lib/core/widgets/`, `*_view.dart` dosyalarının çoğu, `lib/features/appointments/data/reminder_scheduler.dart`, `lib/features/report/data/report_pdf_builder.dart`, `docs/ui/`, `docs/sunum/`.
 - **PR'larının gözden geçiricisi:** Büşra Yaşar ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Ek görev:** Büşra Yaşar'ın içerik PR'larını gözden geçirirsin: her metni kaynağıyla cümle cümle karşılaştırır, onaylarsan `reviewed_by: "Gülbahar Çavlı"` ve `reviewed_on` doldurulup `status: "published"` yapılır ([karar kaydı Q14](../../open-questions.md#q14-sağlık-içeriğini-gözden-geçiren)).
-- **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum gülbahar`
+- **Günlük:** [gunluk.md](gunluk.md)
+- **Durum (2026-11-01):** Açık görevlerin hepsi devredildi; dağılım [ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı). Kimlikler değişmedi. Bu dosya kayıt olarak kalır, `/durum` buradan iş seçmez.
 
 ---
 
@@ -25,10 +26,11 @@
    # supabase/ değiştiyse ek olarak:
    supabase db reset && supabase test db
    ```
-4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
-5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. CI yeşil olunca PR'ı sahibi **squash** ile birleştirir ([.claude/CLAUDE.md](../../../.claude/CLAUDE.md) kural 1).
+5. **Onay beklenmez.** Gözden geçirici ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)) sonradan bulgu açarsa düzeltme yeni PR ile yapılır. Tek istisna içerik: yazandan farklı biri incelemeden `published` yapılmaz.
 6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
-7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler; devraldığın görevin satırını sahibinin planında da işaretlersin.)
+   - **Kimse kimseyi beklemez:** bir iş, sahibi şu an yapamadığı için bekliyorsa `/durum <adın> <ID>` ile devralabilirsin ([ANA-PLAN §2.1](../ANA-PLAN.md#21-devralma-kuralı)).
 8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
 9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
 10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
@@ -179,139 +181,28 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [ ] **GC3.1 — Ölçüm listesi görünümü**
-  - **Dal:** `feature/gc3-olcum-listesi` · **Bağımlı:** BT3.2, G3.2 · **Süre:** 1 gün
-  - **Adımlar:**
-    1. `lib/features/measurements/presentation/measurement_format.dart`: `String formatMeasurementValue(Measurement m)` → "72,5 kg", "120/80 mmHg · nabız 72", "72 atım/dk", "95 mg/dl · açlık"; `String formatMeasuredAt(DateTime local)` → "12 Kas 09:30" (`DateFormat('d MMM HH:mm', 'tr_TR')`). Sayılar `NumberFormat.decimalPattern('tr_TR')`.
-    2. `measurement_list_view.dart`: `MeasurementListView({required List<Measurement> items, required MeasurementType? selectedType, required MeasurementRange selectedRange, required void Function(MeasurementType?) onTypeChanged, required void Function(MeasurementRange) onRangeChanged, required VoidCallback onAdd, required void Function(Measurement) onEdit, required Future<void> Function(Measurement) onDelete, Widget? chart})`. Üstte tür çipleri ("Tümü" + 4 tür) ve aralık çipleri; `chart` doluysa listenin üstünde; satır: tür ikonu, değer, tarih, not varsa tek satır özet; kaydırarak veya menüden sil → onay diyaloğu ("Bu ölçümü silmek istiyor musun?"). Boş durum (GC1.0 metni) + "Ölçüm ekle". FAB "+". Altta `Disclaimers.measurements`.
-  - **Kabul ölçütleri:** [ ] değerler yorumsuz ve renksiz · [ ] silme onaylı
-  - **Testler:** `test/unit/measurements/measurement_format_test.dart`; `test/widget/measurements/measurement_list_view_test.dart` (W5): boş durum, dört tür satırı, çip seçimi callback'i, silme onayı (Vazgeç → `onDelete` çağrılmaz).
-
-- [ ] **GC3.2 — Kilo grafiği**
-  - **Dal:** `feature/gc3-kilo-grafigi` · **Bağımlı:** G3.2, BT3.3 · **Süre:** 1 gün
-  - **Adımlar:**
-    1. `flutter pub add fl_chart` (`^1.2.0`).
-    2. `lib/features/measurements/presentation/weight_chart.dart`: `WeightChart({required List<WeightPoint> points})`; `LineChart`: x ekseni tarih (kısa Türkçe gün/ay), y ekseni kg (virgüllü), dokununca değer + tarih. `points` boşsa `EmptyState("Grafik için kilo ölçümü ekle.")`; tek noktaysa nokta + "Grafik için en az iki ölçüm gerekli."
-    3. `MeasurementListScreen`'de (BT3.3'ün dosyası; Büşra Tıraş'ı PR'a ekle) seçili tür "Tümü" veya "Kilo" iken `chart: WeightChart(points: weightSeries(items))` ver. Liste ve grafik **aynı** filtrelenmiş listeden beslenir.
-  - **Kabul ölçütleri:** [ ] liste ve grafik aynı aralığı gösteriyor · [ ] boş ve tek nokta durumları
-  - **Testler:** widget testi: boş, tek nokta, üç nokta (`LineChart` bulunur).
-
-- [ ] **GC3.K — Hafta 3 kontrolü**
-  - **Dal:** `chore/gc3k-kontrol` · **Bağımlı:** GC3.1, GC3.2 · **Süre:** 1 saat
-  - **Adımlar:** GC1.K adımları, hafta 3 için.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]` veya F görevi
-
+- [-] **GC3.1 — Ölçüm listesi görünümü** → devredildi: [Gamze](../gamze/plan.md)
+- [-] **GC3.2 — Kilo grafiği** → devredildi: [Gamze](../gamze/plan.md)
+- [-] **GC3.K — Hafta 3 kontrolü** → kontrolü G3.K'ye katıldı
 ## Hafta 4 (9–15 Kasım)
 
-- [ ] **GC4.1 — Randevu görünümleri**
-  - **Dal:** `feature/gc4-randevu-gorunumleri` · **Bağımlı:** BT4.2, G4.1 · **Süre:** 1,5 gün
-  - **Adımlar:**
-    1. `lib/features/appointments/domain/appointment_validators.dart`: `titleError` (1–120), `doctorNameError` (≤ 120), `locationError` (≤ 200), `notesError` (≤ 2000), `scheduledAtWarning(DateTime at, DateTime now)` (geçmişse "Bu tarih geçmişte. Geçmiş bir randevuyu kaydediyorsan sorun yok.").
-    2. `appointment_list_view.dart`: `AppointmentListView({required List<Appointment> upcoming, required List<Appointment> past, required void Function(Appointment) onOpen, required VoidCallback onAdd})`; "Yaklaşan" ve "Geçmiş" bölümleri; durum rozeti (Planlandı / Tamamlandı / İptal edildi; renk + metin); boş durum.
-    3. `appointment_form_view.dart`: `AppointmentFormView({required DateTime now, AppointmentInput? initial, required Future<void> Function(AppointmentInput) onSubmit, bool isSubmitting = false, String? errorMessage, bool notificationsDenied = false})`; başlık, tarih + saat seçicileri (Türkçe), doktor adı, yer, notlar, hatırlatma seçimi (`reminderOffsetOptions` + etiketleri, G4.1); altında "Hatırlatma yaklaşık zamanda gelir." ve `notificationsDenied` ise `InfoBanner` "Bildirim izni kapalı; hatırlatma gönderilemez. Ayarlardan açabilirsin."
-    4. `appointment_detail_view.dart`: `AppointmentDetailView({required Appointment appointment, required Widget questionsSection, required VoidCallback onEdit, required Future<void> Function(AppointmentStatus) onChangeStatus, required Future<void> Function() onDelete})`; bilgi kartı, "Tamamlandı olarak işaretle" / "İptal et" (onaylı), silme onayı ("Randevu ve soruları silinecek."), iptal edilmişse sorular salt okunur.
-  - **Kabul ölçütleri:** [ ] 14:00 seçilen randevu 14:00 görünüyor · [ ] Riverpod/Supabase importu yok
-  - **Testler:** `test/unit/appointments/appointment_validators_test.dart` (U4); görünümler için widget testleri (liste bölümleri, form doğrulama, durum değiştirme onayı).
-
-- [ ] **GC4.2 — Yerel bildirimler**
-  - **Dal:** `feature/gc4-bildirimler` · **Bağımlı:** G4.1, BT4.2 · **Süre:** 2 gün
-  - **Adımlar:**
-    1. `flutter pub add flutter_local_notifications timezone flutter_timezone` (sürümler: `^22.3.2`, `^0.11.2`, `^5.1.1`; 23.x ön sürümüne geçme).
-    2. `android/app/build.gradle.kts`: `compileOptions { isCoreLibraryDesugaringEnabled = true … }`, `dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4") }`; `compileSdk` en az 35 (`flutter.compileSdkVersion` daha düşükse `compileSdk = 35`).
-    3. `AndroidManifest.xml`: paket README'sindeki "Scheduled notifications" bölümüne göre `RECEIVE_BOOT_COMPLETED` izni ve `ScheduledNotificationReceiver` + `ScheduledNotificationBootReceiver` (BOOT_COMPLETED, MY_PACKAGE_REPLACED, QUICKBOOT_POWERON intent filtreleri). **`SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` ekleme.** Android 13+ izni (`POST_NOTIFICATIONS`) README'ye göre.
-    4. `lib/features/appointments/data/reminder_scheduler.dart`:
-       ```dart
-       class ReminderScheduler {
-         Future<void> init();                          // tz.initializeTimeZones(); yerel saat dilimi flutter_timezone ile; kanal 'appointments' ("Randevu hatırlatmaları")
-         Future<bool> requestPermission();             // Android 13+ izin; reddedilirse false, hata fırlatmaz
-         Future<bool> areNotificationsEnabled();
-         Future<void> schedule({required String appointmentId, required DateTime at, required DateTime scheduledAtLocal});
-         Future<void> cancel(String appointmentId);
-         Future<void> cancelAll();
-         Future<void> rescheduleAll(List<Appointment> appointments, {required DateTime now}); // önce cancelAll, sonra reminderTimeFor != null olanları kurar
-       }
-       int notificationIdFor(String uuid) => int.parse(uuid.replaceAll('-', '').substring(0, 8), radix: 16) & 0x7fffffff;
-       ```
-       - Zamanlama `zonedSchedule` + `androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle` (paket 22.x API'sine göre; README örneğine bak).
-       - Metin **nötr**: başlık "Yanıbaşı", gövde "Yaklaşan randevun var: 14:00". Doktor adı, konum, not, başlık **yok** (M4.2 bunu ayrı fonksiyona taşıyacak).
-       - `reminderSchedulerProvider` ve testler için `FakeReminderScheduler` (`test/fakes/`).
-    5. Senkronizasyon `reminder_sync.dart`: `reminderSyncProvider`: `upcomingAppointmentsProvider`'ı dinler, her değişimde `rescheduleAll`; `currentUserIdProvider` `null` olunca `cancelAll`. `AppShell`'de (Gamze'nin dosyası) `ref.watch(reminderSyncProvider)`. Uygulama açılışında `init()`; izin ilk randevu kaydında istenir.
-    6. Gerçek cihazda dene: 2 dakika sonrasına randevu + "1 saat önce" yerine geçici test için kısa ofset (yalnızca yerel denemede, commit'leme); telefonu yeniden başlat → bildirim yine geliyor; izni reddet → uygulama çalışıyor; çıkış yap → bildirim gelmiyor. Sonuçları `docs/test-kayitlari/cihaz-hafta4.md`'ye yaz (cihaz, Android sürümü, üretici pil ayarı).
-  - **Kabul ölçütleri:** [ ] bildirim gerçek cihazda geliyor · [ ] yeniden başlatma sonrası geliyor · [ ] izin reddinde çökme yok · [ ] çıkışta iptal · [ ] exact alarm izni yok
-  - **Testler:** `test/unit/appointments/notification_id_test.dart` (aynı UUID → aynı kimlik, 31 bit sınırı); `test/unit/appointments/reminder_sync_test.dart` (fake scheduler: liste değişince `rescheduleAll`, kullanıcı `null` olunca `cancelAll`).
-  - **Referans:** [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp), [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği)
-
-- [ ] **GC4.3 — Hazırlık listesi görünümü**
-  - **Dal:** `feature/gc4-hazirlik-listesi` · **Bağımlı:** BT4.3 · **Süre:** 1 gün
-  - **Adımlar:** `lib/features/checklist/presentation/checklist_view.dart`: `ChecklistView({required List<ChecklistEntry> entries, required Map<String, String> groupTitles, required Future<void> Function(String key, bool done) onToggle})` (`StatefulWidget`). Grup başlıkları, üstte ilerleme ("12/30 hazır" + çubuk). **İyimser işaretleme:** dokununca yerel durumda hemen işaretle, `onToggle`'ı bekle; hata fırlatırsa işareti geri al ve SnackBar "Kaydedilemedi, tekrar dene."
-  - **Kabul ölçütleri:** [ ] hata olunca işaret geri alınıyor · [ ] ilerleme doğru
-  - **Testler:** `test/widget/checklist/checklist_view_test.dart` (W7): işaretle → ilerleme artar; `onToggle` hata fırlatınca işaret geri alınır ve mesaj görünür.
-
-- [ ] **GC4.K — Hafta 4 kontrolü (gerçek cihaz)**
-  - **Dal:** `chore/gc4k-kontrol` · **Bağımlı:** GC4.1, GC4.2, GC4.3 · **Süre:** 2 saat
-  - **Adımlar:** GC1.K adımları, hafta 4 için; ek olarak **gerçek Android cihazda** [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) bildirim maddeleri.
-  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi · [ ] cihaz kaydı yazıldı
-
+- [-] **GC4.1 — Randevu görünümleri** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md)
+- [-] **GC4.2 — Yerel bildirimler** → devredildi: [Meyrem](../meyrem/plan.md)
+- [-] **GC4.3 — Hazırlık listesi görünümü** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md)
+- [-] **GC4.K — Hafta 4 kontrolü (gerçek cihaz)** → kontrolü BY4.K'ye, cihaz denemesi M4.K'ye katıldı
 ## Hafta 5 (16–22 Kasım): Rapor (paket P)
 
-- [ ] **GC5.1 (P) — Rapor önizleme görünümü**
-  - **Dal:** `feature/gc5-rapor-onizleme` · **Bağımlı:** G5.1 · **Süre:** 1 gün
-  - **Adımlar:** `lib/features/report/presentation/report_preview_view.dart`: `ReportPreviewView({required ReportData data, required VoidCallback onShare, bool isGenerating = false})`. Flutter widget'larıyla PDF'in aynısı: başlık "Yanıbaşı kişisel kayıt özeti", oluşturma tarihi, ad (varsa), gebelik haftası ve TDT, seçilen aralık, ölçüm tablosu (tarih, tür, değer), randevular ve sorular/notlar, alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." `data.isEmpty` → `EmptyState("Bu aralıkta kayıt yok.")`, paylaş düğmesi devre dışı.
-  - **Kabul ölçütleri:** [ ] e-posta ve kullanıcı kimliği görünmüyor · [ ] yorum/renk yok
-  - **Testler:** widget testi: boş ve dolu rapor.
-
-- [ ] **GC5.2 (P) — PDF üretimi ve paylaşım**
-  - **Dal:** `feature/gc5-pdf` · **Bağımlı:** GC5.1, BT5.2 · **Süre:** 1,5 gün
-  - **Adımlar:**
-    1. `flutter pub add pdf share_plus path_provider` (`pdf` 3.13.1, `share_plus` 13.3.1).
-    2. Noto Sans Regular ve Bold TTF dosyalarını (Google Fonts, SIL Open Font License) `assets/fonts/NotoSans-Regular.ttf`, `assets/fonts/NotoSans-Bold.ttf` olarak ekle; lisans metnini `assets/fonts/OFL.txt` olarak koy; `pubspec.yaml` assets'e `- assets/fonts/`.
-    3. `lib/features/report/data/report_pdf_builder.dart`: `Future<Uint8List> buildReportPdf(ReportData data, {required pw.Font regular, required pw.Font bold})` — `pw.Document` + `pw.MultiPage`, içerik GC5.1 ile aynı sıra; tablo için `pw.TableHelper.fromTextArray`. Fontlar çağıran tarafta `rootBundle.load` ile yüklenir (`pw.Font.ttf(byteData)`).
-    4. `report_share.dart`: `Future<void> shareReportPdf(Uint8List bytes, {required DateTime now})`: dosyayı geçici klasöre yaz ve `SharePlus.instance.share(ShareParams(files: [XFile(path, mimeType: 'application/pdf')]))` (share_plus 13 API'si; README'ye bak). Dosya adı, diyalog ve silme M5.1'de eklenir.
-    5. `ReportPreviewScreen`'de (BT5.2'nin dosyası) `onShare` → PDF üret → paylaş; üretim sırasında `isGenerating`.
-  - **Kabul ölçütleri:** [ ] Türkçe karakterler (ğ, ş, ı, İ, ö, ü, ç) PDF'te doğru · [ ] paylaşımı kullanıcı başlatıyor · [ ] dosya sunucuya gönderilmiyor
-  - **Testler:** `test/unit/report/report_pdf_builder_test.dart`: fontları `File('assets/fonts/…').readAsBytesSync()` ile yükle; çıktı `%PDF` ile başlıyor; boş rapor da PDF üretiyor.
-
-- [ ] **GC5.K — Hafta 5 kontrolü**
-  - **Dal:** `chore/gc5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
-  - **Adımlar:** GC1.K adımları, hafta 5 için. P ertelendiyse GC5.1/GC5.2 `[-]`.
-  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
-
+- [-] **GC5.1 (P) — Rapor önizleme görünümü** → devredildi: [Gamze](../gamze/plan.md)
+- [-] **GC5.2 (P) — PDF üretimi ve paylaşım** → devredildi: [Meyrem](../meyrem/plan.md)
+- [-] **GC5.K — Hafta 5 kontrolü** → kontrolü G5.K ve M5.K'ye katıldı
 ## Hafta 6 (23–29 Kasım)
 
-- [ ] **GC6.1 — Arayüz cilası**
-  - **Dal:** `feature/gc6-arayuz-cilasi` · **Bağımlı:** G5.0 · **Süre:** 2 gün
-  - **Adımlar:** Her ekranı GC1.0 belgesiyle karşılaştır: metinler, boş ve hata durumları, onay diyalogları, geri tuşu davranışı (kaydedilmemiş form → "Değişiklikler kaydedilmesin mi?"), klavye alanları kapatmıyor, 360 dp genişlik, yazı ölçeği 1.3, dokunma alanları ≥ 48 dp, ikon butonlarında `tooltip`. Bulduğun her sorunu düzelt (başkasının dosyasıysa sahibini PR'a ekle).
-  - **Kabul ölçütleri:** [ ] GC1.0'daki her ekran kontrol edildi (belgede ✓)
-  - **Testler:** mevcut widget testleri yeşil; gerekiyorsa yeni test.
-
-- [ ] **GC6.2 — Cihaz testleri**
-  - **Dal:** `test/gc6-cihaz-testleri` · **Bağımlı:** GC6.1 · **Süre:** 1 gün
-  - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
-  - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
-
-- [ ] **GC6.K — Hafta 6 kontrolü**
-  - **Dal:** `chore/gc6k-kontrol` · **Bağımlı:** GC6.1, GC6.2 · **Süre:** 1 saat
-  - **Adımlar:** Açtığın issue'ların durumu; günlüğe özet.
-  - **Kabul ölçütleri:** [ ] kritik/yüksek arayüz issue'su yok
-
+- [-] **GC6.1 — Arayüz cilası** → devredildi: [Büşra Tıraş](../busra-tiras/plan.md)
+- [-] **GC6.2 — Cihaz testleri** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md)
+- [-] **GC6.K — Hafta 6 kontrolü** → kontrolü BT6.K ve BY6.K'ye katıldı
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
-- [ ] **GC7.1 — Son düzenlemeler ve uygulama ikonu**
-  - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** GC6.K · **Süre:** 1 gün
-  - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
-  - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
-
-- [ ] **GC7.2 — Release APK**
-  - **Dal:** `chore/gc7-release-apk` · **Bağımlı:** GC7.1 · **Süre:** 3 saat
-  - **Adımlar:** `git switch main && git pull` → `flutter clean` → `flutter build apk --release --dart-define-from-file=.env.demo.json` → `build/app/outputs/flutter-apk/app-release.apk`. Gerçek cihaza kur ([ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)), demo hesabıyla E1–E8 adımlarını elle dene, sonuçları `docs/test-kayitlari/final-apk.md` dosyasına yaz (cihaz, Android sürümü, APK'nın SHA-256 özeti: `certutil -hashfile app-release.apk SHA256` veya `shasum -a 256`). Bu kayıt dosyası ve günlük girdisiyle PR aç (`GC7.2: Release APK denemesi`). APK'yı Gamze'ye ver (G7.3 Release'e ekler). **APK'yı repoya commit'leme.**
-  - **Kabul ölçütleri:** [ ] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [ ] E1–E8 elle geçti
-
-- [ ] **GC7.3 — Sunum görselleri**
-  - **Dal:** `docs/gc7-sunum` · **Bağımlı:** GC7.1 · **Süre:** 4 saat
-  - **Adımlar:** Demo hesabıyla (yalnızca sentetik veri) her ana ekranın ekran görüntüsü → `docs/sunum/ekranlar/<sıra>-<ekran>.png` (≤ 500 KB, gerekirse küçült); mimari diyagram ve akış görselleri `docs/sunum/`. BY7.1 kullanıcı rehberi bu görüntüleri kullanır.
-  - **Kabul ölçütleri:** [ ] görüntülerde gerçek kişi verisi yok · [ ] her MVP ekranı var
-
-- [ ] **GC7.K — Final kontrolü**
-  - **Dal:** `chore/gc7k-kontrol` · **Bağımlı:** GC7.2, GC7.3 · **Süre:** 1 saat
-  - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [ ] plan kapandı
+- [-] **GC7.1 — Son düzenlemeler ve uygulama ikonu** → devredildi: [Büşra Tıraş](../busra-tiras/plan.md)
+- [-] **GC7.2 — Release APK** → devredildi: [Gamze](../gamze/plan.md)
+- [-] **GC7.3 — Sunum görselleri** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md)
+- [-] **GC7.K — Final kontrolü** → kontrolü G7.K'ye katıldı

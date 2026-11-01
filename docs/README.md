@@ -15,7 +15,7 @@ Bu klasör projenin mimari kararlarını, kurallarını ve ekip planlarını iç
 | Belge | Ne anlatır |
 |---|---|
 | [planlar/ANA-PLAN.md](planlar/ANA-PLAN.md) | Ekip kuralları, takvim, haftalık kilometre taşları, iş sırası, ortak dosya sahipleri, gözden geçirme eşleşmeleri, uygulamanın telefonda gösterimi |
-| `planlar/<kişi>/plan.md`, `gunluk.md` | Herkesin adım adım görev listesi ve çalışma günlüğü ([Gamze](planlar/gamze/plan.md), [Büşra Tıraş](planlar/busra-tiras/plan.md), [Büşra Yaşar](planlar/busra-yasar/plan.md), [Meyrem](planlar/meyrem/plan.md), [Gülbahar](planlar/gulbahar/plan.md)) |
+| `planlar/<kişi>/plan.md`, `gunluk.md` | Herkesin adım adım görev listesi ve çalışma günlüğü ([Gamze](planlar/gamze/plan.md), [Büşra Tıraş](planlar/busra-tiras/plan.md), [Büşra Yaşar](planlar/busra-yasar/plan.md), [Meyrem](planlar/meyrem/plan.md), [Gülbahar: görevleri devredildi](planlar/gulbahar/plan.md)) |
 | [kod-kaliplari.md](kod-kaliplari.md) | Model, repository, controller, view/screen, test, migration ve RLS için uyulacak kalıplar; git akışı |
 | [architecture.md](architecture.md) | Mevcut kodun incelemesi, mimari, dizin ağacı, rotalar ve yönlendirme kuralları |
 | [data-model.md](data-model.md) | Tablolar, kısıtlar, tarih/gebelik hesaplama kuralları, mevcut şemanın incelenmesi |

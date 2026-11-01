@@ -1,8 +1,8 @@
 # Yanıbaşı — Ana Plan
 
-- **Son güncelleme:** 2026-10-18
+- **Son güncelleme:** 2026-11-01
 - **Koordinatör:** Gamze Nur Aslan. Hafta kilometre taşlarını o işaretler.
-- **Kişisel planlar:** [Gamze](gamze/plan.md) · [Büşra Tıraş](busra-tiras/plan.md) · [Büşra Yaşar](busra-yasar/plan.md) · [Meyrem](meyrem/plan.md) · [Gülbahar](gulbahar/plan.md)
+- **Kişisel planlar:** [Gamze](gamze/plan.md) · [Büşra Tıraş](busra-tiras/plan.md) · [Büşra Yaşar](busra-yasar/plan.md) · [Meyrem](meyrem/plan.md) · [Gülbahar (görevleri devredildi)](gulbahar/plan.md)
 - **Günlükler:** her kişinin klasöründeki `gunluk.md`
 - **Kararlar:** [docs/adr/](../adr/) · **Kod kalıpları:** [docs/kod-kaliplari.md](../kod-kaliplari.md) · **Kapsam:** [docs/mvp-scope.md](../mvp-scope.md)
 
@@ -23,6 +23,7 @@
    | Komut | Ne yapar |
    |---|---|
    | `/durum <isim>` | Kişinin sıradaki uygun işini baştan sona yapar (ATDD → test → kod → doğrulama → öz-inceleme → plan/günlük → push → PR bağlantısı) |
+   | `/durum <isim> <ID>` | O görevi, kimin planında olursa olsun devralıp yapar ([§2.1](#21-devralma-kuralı)) |
    | `/durum` | Ekibin ilerleme özeti; hiçbir şeyi değiştirmez |
    | `/atdd <ID>` | Görevi koda başlamadan kabul ölçütlerine ve "hangi durumda ne döner" sözleşmesine çevirir → `docs/planlar/<kişi>/atdd/<ID>.md` |
    | `/threat-model <ID>` | Kötüye kullanım senaryolarını test edilebilir güvenlik kabul ölçütlerine (AC-S) çevirir |
@@ -37,18 +38,45 @@
    - `[ ]` yapılacak
    - `[~]` dalda yapıldı, PR açık veya incelemede
    - `[x]` `main` dalına birleşti
-   - `[-]` iptal edildi (nedeni günlükte yazar)
+   - `[-]` iptal edildi (nedeni günlükte yazar) veya başka plana devredildi (satırda yazar)
 5. Her **"K"** maddesi bir kontrol maddesidir. Birkaç iş bittikten sonra, yapılanların gerçekten çalıştığı `main` üzerinde doğrulanır.
 
 ## 2. Herkes için zorunlu kurallar
 
 - **`main` dalına doğrudan push YOK.** Her görev planda yazan dalda yapılır ve PR ile birleştirilir.
-- PR birleşmesi için **en az 1 onay + yeşil CI** gerekir. Kendi PR'ını onaylamak yok. Birleştirme yöntemi: **Squash and merge**.
+- **CI yeşil olunca PR'ı sahibi squash ile birleştirir, onay beklenmez** ([.claude/CLAUDE.md](../../.claude/CLAUDE.md) kural 1). Gözden geçirici sonradan bulgu açarsa düzeltme yeni PR ile yapılır.
 - PR başlığı görev kimliğiyle başlar: `BT1.3: Giriş ve kayıt controller'ları`.
 - Push'tan önce: `dart format lib test`, `flutter analyze`, `flutter test`. Migration değiştiyse `supabase db reset && supabase test db`.
 - Repoya **gerçek kişisel veya sağlık verisi, şifre, secret/service_role anahtarı girmez.** `.env.*.json` dosyaları commit'lenmez.
 - Uygulanmış migration dosyası değiştirilmez; düzeltme yeni migration ile yapılır.
 - Takıldığında günlüğüne yaz ve ekip kanalına sor. Kararı sessizce değiştirme; değişiklik gerekiyorsa ilgili ADR'yi güncelleyen bir PR aç.
+
+### 2.1 Devralma kuralı
+
+Bir iş, sahibi şu an yapamadığı için bekliyorsa **sormadan ve onay beklemeden** başkası yapabilir. Amaç: kimsenin boş yere beklememesi.
+
+1. Ekip kanalına "`<ID>`'yi alıyorum" yaz. `/durum <adın> <ID>` çalıştır; komut görevin başlanmış olup olmadığına (açık PR, uzak dal) bakar.
+2. Kimlik, dal adı ve adımlar **değişmez**; başkalarının bağımlılık satırları böylece çalışmaya devam eder. Uzak dalda yarım iş varsa üstüne devam edilir, silinmez.
+3. Görevin satırına sahibinin planında `(devralındı → <ad>, <tarih>)` yazılır ve işaret orada güncellenir. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
+4. Migration ve RLS görevleri de devralınabilir. Tablo veya RLS görevinde `/supabase-check` ve `/authz-test` zorunludur.
+5. Devredilemeyenler:
+   - Buluta `supabase db push` yalnızca Büşra Tıraş veya Gamze'dedir.
+   - İçerik incelemesini metnin yazarı yapamaz.
+   - Paket kararlarını ve kilometre taşlarını Gamze verir; Gamze yoksa Meyrem verir.
+6. İşi yarım bırakan `/handoff` ile devir notu yazar.
+
+### 2.2 Gülbahar'ın görevlerinin dağılımı
+
+2026-11-01 tarihinde Gülbahar'ın açık görevleri aşağıdaki gibi dağıtıldı. **Kimlikler değişmedi**, görevler yeni sahibin planındadır. Dağılımda iki ilke izlendi: ardışık işler tek kişide toplanır, kalan yük dengelenir. Bunun için BT4.3 de Büşra Tıraş'tan Büşra Yaşar'a geçti; modeller ayrı PR oldu (BT3.M, BT4.M); içerik incelemesi G3.R olarak açıldı.
+
+| Yeni sahip | Görevler | Neden |
+|---|---|---|
+| Gamze | GC3.1, GC3.2, GC5.1, GC7.2, G3.R | Seriler (G3.2) → liste → grafik; rapor verisi (G5.1) → önizleme; APK → Release (G7.3) |
+| Büşra Tıraş | GC6.1, GC7.1 | Bütün ekranları bağlayan kişi; cila → son düzenlemeler |
+| Büşra Yaşar | BT4.M, GC4.1, GC4.3, BT4.3, GC6.2, GC7.3 | Modeller → sorular görünümü → randevu görünümleri; hazırlık listesi şablondan ekrana; fonksiyonel test → cihaz testi; görseller → kullanıcı rehberi |
+| Meyrem | GC4.2, GC5.2 | Aynı dosyalara dokunan M4.2 ve M5.1 ile devirsiz |
+
+Kalan yük yaklaşık olarak (S ve P dahil; süresi "hafta boyunca" olan G6.2 ve M6.2 hariç): Gamze 75, Büşra Tıraş 79, Büşra Yaşar 81, Meyrem 79 saat. GC K maddelerinin denetimleri yeni sahiplerin K maddelerine katıldı.
 
 ## 3. Takvim (öneri — Gamze ilk gün teyit eder)
 
@@ -134,9 +162,9 @@ GC1.0 ekran akışları (bağımsız, ilk gün)
 
 **Hafta 2:** `G2.1 hesap` ‖ `BT2.1 tablo → M2.1 RLS → BT2.2 veri → G2.2 özet + yönlendirme → GC2.1 kart` · `BY1.1 + G2.2 → BT2.3 form bağlama` · `BY1.2 → BY2.1 demo haftaları` · `BY1.2 → BY2.2 hafta detay → GC2.3 ana sayfa kartı` · `G2.2 + BY2.2 → GC2.2 takvim` · `BY2.3 eşik teyidi` · `M2.2 CI veritabanı işi` · `M2.3 oturum değişimi testi` (G2.2 sonrası)
 
-**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `G3.1 → BT3.1 tablo → M3.1 RLS → BT3.2 veri → G3.2 seriler` · `BT3.2 + G3.2 → GC3.1 liste` · `BY3.1 + GC3.1 + G3.2 → BT3.3 bağlama → GC3.2 grafik` · (S) `BT3.1 → BT3.4 tablo → M3.3 RLS → BT3.5 veri + bağlama ← BY3.2 görünüm`
+**Hafta 3:** `G3.1 sınırlar → BY3.1 formlar` ‖ `BT3.1 tablo → BT3.M model → G3.2 seriler → GC3.1 liste` ‖ `BT3.1 → M3.1 RLS → BT3.2 veri` · `BT3.2 + GC3.1 + G3.2 → BT3.3 bağlama → GC3.2 grafik` · `BY2.F1 + BY4.2 → G3.R içerik incelemesi → BY2.F2` · (S) `BT3.1 → BT3.4 tablo → M3.3 RLS → BT3.5 veri + bağlama ← BY3.2 görünüm`
 
-**Hafta 4:** `BT4.1 tablolar → M4.1 RLS → BT4.2/BT4.3 veri` · `BT4.2 → BY4.1 sorular görünümü, GC4.1 randevu görünümleri` · `BY4.2 şablon + BT4.3 → GC4.3 liste görünümü` · `BY4.1 + GC4.1 + GC4.3 → BT4.4 bağlama` · `G4.1 + BT4.2 → GC4.2 bildirimler → M4.2 gizlilik` · `BT4.2 + BT4.3 → G4.2 ana sayfa özeti`
+**Hafta 4:** `BT4.1 tablolar → BT4.M modeller → BY4.1 sorular görünümü, GC4.1 randevu görünümleri (+ G4.1)` ‖ `BT4.1 → M4.1 RLS → BT4.2 veri` · `M4.1 + BY4.2 şablon → BT4.3 veri → GC4.3 liste görünümü ve ekranı` · `BT4.2 + BY4.1 + GC4.1 → BT4.4 bağlama` · `G4.1 + BT4.2 → GC4.2 bildirimler → M4.2 gizlilik` · `BT4.2 + BT4.3 → G4.2 ana sayfa özeti`
 
 **Hafta 5:** `BY5.1 cevap notu` (her durumda) · `G5.0 kapı` → (geçerse) `G5.1 rapor verisi → BT5.1 sağlayıcı` · `G5.1 → BY5.3 seçim görünümü, GC5.1 önizleme` · `BT5.1 + BY5.3 + GC5.1 → BT5.2 bağlama → GC5.2 PDF → M5.1 paylaşım güvenliği → M5.2 test` · `GC5.2 → BY5.2 metin incelemesi`
 
@@ -156,12 +184,13 @@ Paket iptal edilirse ilgili maddeler `[-]` yapılır ve nedeni günlüğe yazıl
 | Dosya / klasör | Sahip | Kural |
 |---|---|---|
 | `lib/main.dart`, `lib/app/bootstrap.dart`, `lib/app/router.dart` | Gamze | Başkaları rota ekleyebilir; Gamze gözden geçirir. Küçük PR, birleştirmeden önce rebase. |
-| `lib/app/theme.dart`, `lib/core/widgets/` | Gülbahar | |
+| `lib/app/theme.dart`, `lib/core/widgets/`, `docs/ui/`, `docs/sunum/` | Büşra Yaşar | |
+| `reminder_scheduler.dart`, `report_pdf_builder.dart` | Meyrem | |
 | `lib/core/errors`, `lib/core/dates`, `lib/core/time`, `lib/core/config` | Gamze | |
 | `lib/core/supabase/` | Büşra Tıraş (iskeleti Gamze kurar) | |
 | `supabase/config.toml`, `supabase/migrations/*_create_*` | Büşra Tıraş | |
 | `supabase/migrations/*_rls_*`, `supabase/tests/` | Meyrem | |
-| `assets/content/`, `assets/checklists/` | Büşra Yaşar | İçerik gözden geçirici: Gülbahar |
+| `assets/content/`, `assets/checklists/` | Büşra Yaşar | İçerik gözden geçirici: Gamze |
 | `pubspec.yaml` | Paketi ekleyen görev | Paket eklemek yalnızca planda yazan görevde yapılır |
 | `.github/` | Gamze (CI veritabanı işi: Meyrem) | |
 
@@ -171,11 +200,10 @@ Paket iptal edilirse ilgili maddeler `[-]` yapılır ve nedeni günlüğe yazıl
 |---|---|---|
 | Gamze | Büşra Tıraş | |
 | Büşra Tıraş | Gamze | Migration varsa Meyrem de onaylar |
-| Büşra Yaşar | Gülbahar | İçerik PR'ında Gülbahar kaynakla karşılaştırır |
+| Büşra Yaşar | Gamze | İçerik PR'ında Gamze kaynakla karşılaştırır |
 | Meyrem | Büşra Tıraş | |
-| Gülbahar | Büşra Yaşar | |
 
-Birincil gözden geçirici 24 saat içinde dönmezse herhangi bir ekip üyesi onaylayabilir.
+Gözden geçirme birleştirmeyi bekletmez; bulgu sonradan yeni PR ile düzeltilir. Tek istisna içeriktir: yazandan farklı biri incelemeden `published` yapılmaz.
 
 ## 9. Uygulama nasıl çalıştırılır ve gösterilir?
 
