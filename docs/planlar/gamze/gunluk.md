@@ -1,3 +1,20 @@
+## 2026-11-01 · G3.F1 · fix/g3-kucuk-ekran-tasmasi
+
+- **Yapılan:** 360 dp / 1,3 yazı ölçeğindeki taşma düzeltildi.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 485 test geçti.
+- **Sıradaki:** PR incelemesi ve merge.
+- G3.F1 PR’ı (#98) başarıyla merge edildi; 360 dp / 1,3 yazı ölçeği kontrolü geçti.
+
+---
+
+## 2026-11-01 · G3.F1 · fix/g3-kucuk-ekran-tasmasi
+
+- **Yapılan:** 360 dp / 1,3 yazı ölçeğinde taşma düzeltildi.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 485 test geçti.
+- **Sıradaki:** PR incelemesi ve merge.
+
+---
+
 ## 2026-10-27 · G2.2 · feature/g2-gebelik-ozeti
 
 - **Yapılan:** `pregnancySummaryProvider`, `PregnancyGate` ve `redirectFor` kural 5, `pregnancyGateProvider` (router'a bağlı), `HomeScreen` (`/ana-sayfa`), ATDD G2.2; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı.
@@ -22,8 +39,6 @@
 - **Testler:** `flutter test` → 1/1 geçti; `flutter analyze` → No issues found.
 - **Sorun / karar:** 8 paketin daha yeni sürümü olduğu görüldü ancak mevcut sürüm kısıtları korunacak. PowerShell’e günlük metni komut gibi yazıldığı için hata oluştu; proje hatası değil.
 - **Sıradaki:** G0.2
-
----
 
 ---
 
@@ -150,6 +165,9 @@
 - `reviewed_by` olarak Gamze Nur Aslan, `reviewed_on` olarak 2026-11-01 eklendi.
 - Sağlık Bakanlığı rehberi madde 6.2’deki 13 tehlike işareti kontrol edildi.
 - `flutter test test/unit/content/` başarılı: 12 test geçti.
+
+---
+
 ## 2026-11-01 — GC3.2 kilo grafiği
 
 - `feature/gc3-kilo-grafigi` dalında çalışıldı.

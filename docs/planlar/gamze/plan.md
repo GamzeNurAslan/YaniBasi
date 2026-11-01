@@ -455,15 +455,20 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–6](../../content-strategy.md#4-gözden-geçirme-süreci), [karar kaydı Q14](../../open-questions.md#q14-sağlık-içeriğini-gözden-geçiren)
 
-- [ ] **G3.S — Paket S kararı (hafta 3 çarşamba)**
+- [x] **G3.S — Paket S kararı (hafta 3 çarşamba)**
   - **Dal:** yok (elle) · **Bağımlı:** G3.1 · **En erken:** 2026-11-04 · **Süre:** 15 dk
   - **Adımlar:** `git log origin/main --oneline` içinde `BY3.1:`, `BT3.2:`, `M3.1:` var mı bak. Hepsi varsa paket S **yapılacak**, yoksa **ertelendi**. Kararı günlüğüne yaz ve ekip kanalına duyur; G3.K'de ANA-PLAN §4 Hafta 3'e işle.
-  - **Kabul ölçütleri:** [ ] Karar günlükte ve kanalda
+  - **Kabul ölçütleri:** [x] Karar günlükte ve kanalda
 
-- [ ] **G3.K — Hafta 3 kontrolü**
+- [x] **G3.F1 — Takip ekranı küçük ekran taşması**
+  - **Dal:** `fix/g3-kucuk-ekran-tasmasi` · **Bağımlı:** G3.K · **Süre:** 2 saat
+  - **Bulgu:** 360 dp genişlik ve 1,3 yazı ölçeğinde Takip ekranında taşma oluştu.
+  - **Kabul ölçütü:** GC3.1 ve GC3.2 ekranları 360 dp / 1,3 yazı ölçeğinde taşmadan görüntüleniyor.
+
+- [x] **G3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/g3k-kontrol` · **Bağımlı:** G3.1, G3.2, BT3.3, GC3.2, M3.1 · **Süre:** 2 saat
   - **Adımlar:** G1.K adımları, hafta 3 için. Ek: dört ölçüm türü eklenip düzenlenip silinebiliyor mu; aynı aralıkta liste ve grafik aynı kilo değerlerini gösteriyor mu; `measurement_limits` ile SQL eşleşme testi (BT3.1) geçiyor mu; GC3.1 ve GC3.2 ekranları 360 dp ve 1,3 yazı ölçeğinde taşmıyor mu (GC3.K'den). ANA-PLAN hafta 3 kilometre taşlarını ve paket S kararını işaretle.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]` veya F görevi · [ ] ANA-PLAN hafta 3 işaretlendi
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]` veya F görevi · [x] ANA-PLAN hafta 3 işaretlendi
 
 ## Hafta 4 (9–15 Kasım): Randevular
 
