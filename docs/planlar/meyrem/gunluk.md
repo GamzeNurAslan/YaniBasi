@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M2.K · chore/m2k-kontrol
+- **Yapılan:** Hafta 2 kontrolü. M2.1 (`030-pregnancies`, 18 test), M2.2 (`database` işi `ci.yml` içinde) ve M2.3 (`session_switch_test.dart`) `main` üzerinde denendi. Buluttaki `pregnancies` politikaları Dashboard'dan yerelle karşılaştırıldı: select/insert/update, hepsi `authenticated`, delete yok; isimler ve komutlar aynı (koşul ifadeleri görüntüde görünmedi, gözle doğrulanmadı). M2.3 birleştiği için `[x]` yapıldı.
+- **Testler:** `supabase db reset && supabase test db` → 5 dosya, 42/42 geçti; `flutter analyze` temiz; `flutter test` → 407/407 geçti.
+- **Sorun / karar:** Yok; F görevi açılmadı. Not: `database` CI işi `supabase/` değişmeyen PR'larda adımları atlıyor (tasarım gereği); #74'te bu yüzden 8 sn sürdü.
+- **Sıradaki:** M3.1 (BT3.1 `main`'de birleşmiş, bağımlılık sağlandı)
+
 ## 2026-11-01 · M2.3 · test/m2-oturum-degisimi
 - **Yapılan:** `test/widget/security/session_switch_test.dart` (W8, 3 senaryo): A → çıkış → B, çıkışsız A → B, B'nin gebeliği yok. Kullanıcıya göre veri dönen depo sarmalayıcıları ve `_TestUser` Notifier kullanıldı. ATDD: `atdd/M2.3.md`. M1.K `origin/main`'de birleşmiş olduğundan `[x]` yapıldı.
 - **Testler:** `flutter test` → 407/407 geçti; `flutter analyze` temiz. Bilerek denendi: `ActivePregnancyController` içinde `ref.watch(currentUserIdProvider)` → `ref.read` yapılınca 3 test de kırmızı oldu (geri alındı). `supabase/` değişmedi.
