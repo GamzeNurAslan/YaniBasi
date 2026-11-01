@@ -512,7 +512,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. `supabase/seed.sql`: iki sentetik kullanıcı (`ayse.demo@example.com`, `elif.demo@example.com`, şifre `Demo1234!`): Supabase'in yerel seed kalıbıyla `auth.users` (`crypt(…, gen_salt('bf'))`, `email_confirmed_at = now()`, `raw_user_meta_data = '{"display_name":"Ayşe"}'`) **ve** `auth.identities` satırı; sabit UUID'ler; ardından rıza, gebelik (Ayşe 24. hafta: SAT, `current_date - 168` gibi göreli tarih), 10 kilo ölçümü, 3 tansiyon, 2 randevu + sorular, birkaç liste işareti. Gerçek kişi adı, telefon, adres yok.
     2. `supabase db reset` → Ayşe ile giriş yapılıyor ve veriler görünüyor.
     3. Bulut demo hesapları için `supabase/README.md` → "Demo hesapları" bölümü: hesaplar uygulamadan kayıt olunarak oluşturulur, veriler elle girilir (bulutta seed çalıştırılmaz); hesap listesi ve şifreler özel kanalda.
-  - **Kabul ölçütleri:** [ ] `db reset` sonrası demo hesaplarıyla giriş · [ ] seed'de gerçek veri yok (Meyrem onaylar)
+  - **Kabul ölçütleri:** [x] `db reset` sonrası demo hesaplarıyla giriş · [ ] seed'de gerçek veri yok (Meyrem onaylar)
 
 - [ ] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
