@@ -6,10 +6,8 @@ oncelik: yuksek
 threat_model: done
 test_katmanlari: [U, R]
 etkilenen_dosyalar:
-  - lib/features/measurements/domain/measurement.dart
   - lib/features/measurements/data/measurement_repository.dart
   - test/fake/fake_measurement_repository.dart
-  - test/unit/measurements/measurement_test.dart
   - test/unit/measurements/measurement_write_json_test.dart
 ---
 
@@ -17,6 +15,7 @@ etkilenen_dosyalar:
 
 > Taslak 2026-10-29'da M3.1 ve BY3.1'den önce yazıldı.
 > **Güncellendi: 2026-11-01** — BY3.1 birleşti; `MeasurementInput` alan adları bu dosyayla birebir aynı, değişiklik gerekmedi. M3.1 hâlâ açık: R satırları (gerçek istek) M3.1 birleşince denenir, PR ondan sonra birleşir.
+> **Güncellendi: 2026-11-01 (#75)** — Model BT3.M'ya ayrıldı (`atdd/BT3.M.md`, `feature/bt3-olcum-modeli`); eski AC-1 ve AC-2 oraya taşındı. Bu dosya yalnızca repository, yazma gövdesi ve fake'i kapsar; numaralar korunmak için AC-1/AC-2 satırları BT3.M'ya yönlendirir.
 > Not: tansiyonda `pulse_bpm` isteğe bağlı olduğu için yazma gövdesinde `blood_pressure` için de gönderilir (data-model §5.3).
 
 ## Persona ve hedef
@@ -26,8 +25,8 @@ Ayşe (gebe kullanıcı) kilo, tansiyon, nabız ve kan şekeri değerlerini kayd
 Gebe kullanıcı olarak ölçümlerimin güvenle kaydedilip doğru sırayla geri gelmesini istiyorum; böylece listede ve grafikte değişimi görebileyim.
 
 ## Kabul ölçütleri (öncelikli, Given/When/Then)
-1. [Kritik] AC-1: Given dört türden birine ait `health_measurements` satırı (`id, pregnancy_id, type, measured_at, weight_kg, systolic_mmhg, diastolic_mmhg, pulse_bpm, glucose_mg_dl, glucose_context, note`), When `Measurement.fromJson`, Then bütün alanlar doğru türde gelir: `measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `int` veya `double` gelse de `double?`; `type` → `MeasurementType.fromDb`; `glucose_context` → `GlucoseContext.fromDb` (null ise null); boş alanlar `null`. (plan BT3.2.1, kod-kaliplari §3)
-2. [Kritik] AC-2: Given bilinmeyen `type` veya `glucose_context`, When `fromJson`, Then `ArgumentError` fırlar; sessizce varsayılana düşmez. (testing-strategy U5)
+1. AC-1 → BT3.M (`Measurement.fromJson`, dört tür, `toLocal`, `num` → `double`).
+2. AC-2 → BT3.M (bilinmeyen tür/bağlam → `ArgumentError`). Satır 9 da oradan gelir.
 3. [Kritik] AC-3: Given `MeasurementInput`, When yazma gövdesi üretilir, Then yalnızca türe ait kolonlar dolu, diğer dört değer kolonu ve `glucose_context` **açıkça `null`** (anahtar var, değer `null`); `type` = `dbValue`; `measured_at` = `measuredAt.toUtc().toIso8601String()`; `note` girdideki gibi; `id`, `user_id`, `created_at`, `updated_at` **yok**. Tür değiştirilerek güncellenirse eski türün değeri `null`'a çekilir. (plan BT3.2.2)
 4. [Yüksek] AC-4: Given kayıtlar, When `list()`, Then en fazla `limit` (varsayılan 100) satır, `measured_at` azalan sırada gelir; `type` verilirse `eq('type', type.dbValue)`; `from`/`to` verilirse `gte`/`lte('measured_at', x.toUtc().toIso8601String())`; sorguda `select('*')` yok, kolonlar açıkça yazılı. (plan BT3.2.2, kabul ölçütleri)
 5. [Yüksek] AC-5: Given `create(pregnancyId:, input:)`, When çağrılır, Then gövde AC-3'teki yazma gövdesi + `pregnancy_id`'dir; `user_id` gönderilmez (DB varsayılanı `auth.uid()`).
@@ -59,7 +58,7 @@ Boş sonuç ↔ yetkisizlik: `authenticated` için başkasının satırı 0 sat�
 ## Test eşlemesi
 | AC | Test kimliği | Dosya | Tür |
 |---|---|---|---|
-| AC-1, AC-2 | U5 | test/unit/measurements/measurement_test.dart (dört türün `fromJson`'u, `num` → `double`, `toLocal`, bilinmeyen tür/bağlam → `ArgumentError`) | birim |
+| AC-1, AC-2, satır 9 | U5 | BT3.M: test/unit/measurements/measurement_test.dart | birim |
 | AC-3, AC-5 | U5 | test/unit/measurements/measurement_write_json_test.dart (dört tür; tür değişince diğer kolonlar `null`; UTC ISO; yasaklı anahtarlar yok) | birim |
 | AC-7 | U6 | test/unit/core/app_failure_test.dart (mevcut; kod eşlemesi değişmez) | birim |
 | AC-4, AC-6, AC-S2, AC-S3 | R | `/supabase-check` gerçek istek: yerel Supabase'de M3.1 politikalarıyla list/sıra/limit/filtre, create, update 0 satır, B'nin gebeliği → `23503` | veritabanı |
@@ -77,7 +76,7 @@ Boş sonuç ↔ yetkisizlik: `authenticated` için başkasının satırı 0 sat�
 - Plan `test/fakes/` diyor; projedeki klasör `test/fake/`, oraya yazılır.
 
 ## Bilinmeyenler
-- BY3.1'in `MeasurementInput` alan adları planla aynı mı (birleşince kontrol edilir).
+- ~~BY3.1'in `MeasurementInput` alan adları planla aynı mı~~ → aynı (2026-11-01).
 - M3.1'in GRANT'ı `update` için kolon kısıtlaması getiriyor mu (getirirse yazma gövdesi buna uyar).
 
 ## Sorular ve cevaplar (kaynaklı)

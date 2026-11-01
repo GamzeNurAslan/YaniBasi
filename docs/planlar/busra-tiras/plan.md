@@ -1,6 +1,6 @@
 # Büşra Tıraş — Plan
 
-- **Alan:** Kimlik doğrulama ve veri işlemleri: yerel Supabase, tablo migration'ları, repository'ler, controller'lar, ekranların veriye bağlanması, buluta migration uygulama.
+- **Alan:** Kimlik doğrulama ve veri işlemleri: yerel Supabase, tablo migration'ları, repository'ler, controller'lar, ekranların veriye bağlanması, buluta migration uygulama; arayüz cilası ve son düzenlemeler (GC6.1, GC7.1). Hazırlık listesi verisi (BT4.3) Büşra Yaşar'a devredildi.
 - **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `supabase/config.toml`, `supabase/templates/`, `supabase/seed.sql`, `supabase/README.md`, `supabase/migrations/*_create_*.sql`, `lib/core/supabase/`, `lib/features/*/data/`, `*_screen.dart` dosyalarının çoğu.
 - **PR'larının gözden geçiricisi:** Gamze. Migration içeren PR'larda **Meyrem de onaylar** ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Ek görev:** Buluta `supabase db push` yalnızca senin tarafından (yedek: Gamze) ve yalnızca `main` dalından yapılır. Her K maddesinde o haftanın migration'larını buluta uygularsın.
@@ -25,10 +25,11 @@
    # supabase/ değiştiyse ek olarak:
    supabase db reset && supabase test db
    ```
-4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
-5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. CI yeşil olunca PR'ı sahibi **squash** ile birleştirir ([.claude/CLAUDE.md](../../../.claude/CLAUDE.md) kural 1).
+5. **Onay beklenmez.** Gözden geçirici ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)) sonradan bulgu açarsa düzeltme yeni PR ile yapılır. Tek istisna içerik: yazandan farklı biri incelemeden `published` yapılmaz.
 6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
-7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler; devraldığın görevin satırını sahibinin planında da işaretlersin.)
+   - **Kimse kimseyi beklemez:** bir iş, sahibi şu an yapamadığı için bekliyorsa `/durum <adın> <ID>` ile devralabilirsin ([ANA-PLAN §2.1](../ANA-PLAN.md#21-devralma-kuralı)).
 8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
 9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
 10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
@@ -371,17 +372,24 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki; `supabase db reset`.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
+- [ ] **BT3.M — Ölçüm modeli**
+  - **Dal:** `feature/bt3-olcum-modeli` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
+  - **Amaç:** Modeli RLS beklemeden birleştirmek; G3.2 ve GC3.1 hemen başlayabilsin. `feature/bt3-olcum-verisi` dalındaki BT3.2 ATDD taslağı bu ayrıma göre bölünür.
+  - **Adımlar:** `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
+  - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] kolon adları [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı
+  - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata).
+
 - [~] **BT3.2 — Ölçüm modeli ve repository**
-  - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** M3.1, BY3.1 · **Süre:** 1 gün
+  - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** BT3.M, M3.1, BY3.1 · **Süre:** 1 gün
   - **Adımlar:**
-    1. `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
+    1. Model BT3.M'da yazıldı; burada kullanılır.
     2. `lib/features/measurements/data/measurement_repository.dart`: kolonlar açıkça (`id, pregnancy_id, type, measured_at, weight_kg, systolic_mmhg, diastolic_mmhg, pulse_bpm, glucose_mg_dl, glucose_context, note`).
        - `Future<List<Measurement>> list({MeasurementType? type, DateTime? from, DateTime? to, int limit = 100})` → `.order('measured_at', ascending: false).limit(limit)`; filtreler `eq('type', …)`, `gte/lte('measured_at', x.toUtc().toIso8601String())`.
        - `Future<void> create({required String pregnancyId, required MeasurementInput input})`, `update({required String id, required MeasurementInput input})`, `delete(String id)`.
        - `Map<String, dynamic> _toWriteJson(MeasurementInput input)`: türe göre yalnızca ilgili kolonlar dolu, diğerleri açıkça `null` (güncellemede tür değişirse eski değer kalmasın); `measured_at` UTC ISO.
     3. `measurementRepositoryProvider`; `test/fakes/fake_measurement_repository.dart`.
   - **Kabul ölçütleri:** [x] `select('*')` yok · [x] liste sınırlı (100)
-  - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata); `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
+  - **Testler:** `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 
 - [ ] **BT3.3 — Ölçüm ekranlarını bağlama**
@@ -429,31 +437,22 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `supabase db reset`, `supabase test db`.
 
 - [ ] **BT4.2 — Randevu ve soru verisi**
-  - **Dal:** `feature/bt4-randevu-verisi` · **Bağımlı:** M4.1 · **Süre:** 1,5 gün
+  - **Dal:** `feature/bt4-randevu-verisi` · **Bağımlı:** BT4.M, M4.1 · **Süre:** 1,5 gün
   - **Adımlar:**
-    1. `lib/features/appointments/domain/appointment.dart`: `enum AppointmentStatus { planned, completed, cancelled }`; `Appointment { id, pregnancyId, title, scheduledAt (yerel), doctorName?, location?, notes?, status, reminderOffsetMinutes? }` + `fromJson`; `AppointmentInput` (yazma için).
-    2. `appointment_question.dart`: `AppointmentQuestion { id, appointmentId, question, answerNote?, isAsked, position }` + `fromJson`.
+    1. Modeller BT4.M'da yazıldı; burada kullanılır.
     3. `data/appointment_repository.dart`: `listUpcoming({required DateTime now})` (`scheduled_at >= now`, artan), `listPast({required DateTime now, int limit = 50})` (azalan), `fetch(String id)`, `create({required String pregnancyId, required AppointmentInput input})` (yeni `id`'yi döndür: `.insert(...).select('id').single()`), `update`, `setStatus`, `delete`.
     4. `data/appointment_question_repository.dart`: `list(String appointmentId)` (`position` artan), `add({appointmentId, question})` (`position` = mevcut en büyük + 1), `updateText({id, question})`, `updateAnswerNote({id, answerNote})`, `setAsked({id, isAsked})`, `reorder(List<String> orderedIds)` (her satır için `position` = indeks; tek tek `update`), `delete(id)`.
     5. Sağlayıcılar: `upcomingAppointmentsProvider`, `pastAppointmentsProvider`, `appointmentProvider.family(id)`, `appointmentQuestionsProvider.family(appointmentId)`, `nextAppointmentProvider` (ilk yaklaşan `planned`; G4.2 kullanır). Hepsi `currentUserIdProvider`'ı izler.
     6. Fake'ler: `test/fakes/fake_appointment_repository.dart`, `fake_appointment_question_repository.dart`.
   - **Kabul ölçütleri:** [ ] `scheduled_at` UTC yazılıp yerel okunuyor · [ ] 14:00 yerel kaydedilen randevu 14:00 görünüyor
-  - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
+  - **Testler:** repository ve sağlayıcılar için fake'lerle birim testleri; model testleri BT4.M'da.
 
-- [ ] **BT4.3 — Hazırlık listesi verisi**
-  - **Dal:** `feature/bt4-hazirlik-verisi` · **Bağımlı:** M4.1, BY4.2 · **Süre:** 4 saat
-  - **Adımlar:**
-    1. `lib/features/checklist/domain/checklist.dart`: `ChecklistTemplateItem { key, title, group }`, `ChecklistEntry { key, title, group, isDone }`, `List<ChecklistEntry> mergeChecklist(List<ChecklistTemplateItem> template, Set<String> completedKeys)` (şablonda olmayan anahtar yok sayılır, sıra şablondaki gibi), `({int done, int total}) progressOf(List<ChecklistEntry>)`.
-    2. `data/checklist_repository.dart`: `loadTemplate()` (`rootBundle.loadString('assets/checklists/hospital_bag_tr.json')`; şablon biçimi BY4.2), `fetchCompletedKeys(String pregnancyId)`, `mark({pregnancyId, itemKey})` (insert), `unmark({pregnancyId, itemKey})` (delete). `list_key` = `'hospital_bag'`.
-    3. `checklistProvider` (birleşik liste) ve `checklistProgressProvider` (G4.2 kullanır).
-  - **Kabul ölçütleri:** [ ] şablon her kullanıcıya kopyalanmıyor · [ ] aynı madde iki kez işaretlenince hata kullanıcıya gösterilmiyor (zaten işaretli sayılır)
-  - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
-
+- [-] **BT4.3 — Hazırlık listesi verisi** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md) (GC4.3 ile aynı kişide, BT4.4 bunu beklemez)
 - [ ] **BT4.4 — Randevu ve liste ekranlarını bağlama**
-  - **Dal:** `feature/bt4-randevu-ekranlari` · **Bağımlı:** BT4.2, BT4.3, BY4.1, GC4.1, GC4.3 · **Süre:** 1,5 gün
-  - **Adımlar:** `appointments_screen.dart` (`/randevular`: yaklaşan + geçmiş), `appointment_form_screen.dart` (`/randevular/yeni`, `/randevular/:id/duzenle`), `appointment_detail_screen.dart` (`/randevular/:id`: GC4.1 detay görünümü + BY4.1 sorular görünümü, durum değiştirme, silme onayı), `checklist_screen.dart` (`/ana-sayfa/hazirlik`: GC4.3 görünümü; `onToggle` → mark/unmark, hata olursa fırlatır ki görünüm geri alsın). Router'a rotalar. Kaydetme/silme sonrası ilgili sağlayıcıları `invalidate` et.
-  - **Kabul ölçütleri:** [ ] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [ ] uygulama yeniden açılınca hepsi yerinde · [ ] liste işaretleri kalıcı
-  - **Testler:** `test/widget/appointments/appointment_detail_screen_test.dart` (W6): soru ekleme, işaretleme, iptal edilmiş randevu görünümü; `test/widget/checklist/checklist_screen_test.dart` (W7): işaretle/kaldır, hata durumunda geri alma.
+  - **Dal:** `feature/bt4-randevu-ekranlari` · **Bağımlı:** BT4.2, BY4.1, GC4.1 · **Süre:** 1 gün
+  - **Adımlar:** `appointments_screen.dart` (`/randevular`: yaklaşan + geçmiş), `appointment_form_screen.dart` (`/randevular/yeni`, `/randevular/:id/duzenle`), `appointment_detail_screen.dart` (`/randevular/:id`: GC4.1 detay görünümü + BY4.1 sorular görünümü, durum değiştirme, silme onayı). `checklist_screen.dart` GC4.3'e taşındı. Router'a rotalar. Kaydetme/silme sonrası ilgili sağlayıcıları `invalidate` et.
+  - **Kabul ölçütleri:** [ ] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [ ] uygulama yeniden açılınca hepsi yerinde
+  - **Testler:** `test/widget/appointments/appointment_detail_screen_test.dart` (W6): soru ekleme, işaretleme, iptal edilmiş randevu görünümü.
 
 - [ ] **BT4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/bt4k-kontrol` · **Bağımlı:** BT4.1, BT4.2, BT4.3, BT4.4 · **Süre:** 2 saat
@@ -492,7 +491,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] fark yok · [ ] ağ kesintisinde çökme yok · [ ] kayıt dosyası var
   - **Testler:** yukarıdaki elle testler.
 
-- [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01; Meyrem onayladı)
+- [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc6-arayuz-cilasi` · **Bağımlı:** G5.0 · **Süre:** 2 gün
   - **Not:** Büşra Yaşar'ın GC6.2'si (cihaz testleri) bu göreve bağlı; hafta 6'nın başında bitir.
   - **Adımlar:** Her ekranı GC1.0 belgesiyle karşılaştır: metinler, boş ve hata durumları, onay diyalogları, geri tuşu davranışı (kaydedilmemiş form → "Değişiklikler kaydedilmesin mi?"), klavye alanları kapatmıyor, 360 dp genişlik, yazı ölçeği 1.3, dokunma alanları ≥ 48 dp, ikon butonlarında `tooltip`. Bulduğun her sorunu düzelt (başkasının dosyasıysa sahibini PR'a ekle; `lib/app/theme.dart` ve `lib/core/widgets/` artık Büşra Yaşar'ın).
@@ -501,14 +500,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [ ] **BT6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/bt6k-kontrol` · **Bağımlı:** BT6.1, GC6.1 · **Süre:** 1 saat
-  - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi; GC6.1'in kontrol listesi GC1.0 belgesinde tamam mı.
+  - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi; GC6.1'in kontrol listesi GC1.0 belgesinde tamam mı; açık kritik/yüksek arayüz issue'su kalmadı mı (GC6.K'den).
   - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
 - [ ] **BT7.1 — Kurulum rehberi**
   - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
-  - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına (Gülbahar) uygulat ve takıldığı yerleri düzelt.
+  - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
   - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı
 
 - [ ] **BT7.2 — Sentetik demo verisi**
@@ -518,6 +517,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `supabase db reset` → Ayşe ile giriş yapılıyor ve veriler görünüyor.
     3. Bulut demo hesapları için `supabase/README.md` → "Demo hesapları" bölümü: hesaplar uygulamadan kayıt olunarak oluşturulur, veriler elle girilir (bulutta seed çalıştırılmaz); hesap listesi ve şifreler özel kanalda.
   - **Kabul ölçütleri:** [ ] `db reset` sonrası demo hesaplarıyla giriş · [ ] seed'de gerçek veri yok (Meyrem onaylar)
+
+- [ ] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
+  - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
+  - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
 
 - [ ] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat

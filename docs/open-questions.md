@@ -3,7 +3,7 @@
 - **İlk sürüm:** 2026-10-17 (açık sorular olarak yazıldı)
 - **Karara bağlandı:** 2026-10-18. Ekip ilk toplantıda itiraz ederse ilgili madde güncellenir ve değişiklik PR ile yapılır.
 - 🔒 = sonradan değiştirmesi pahalı karar (veri sahipliği, ilişkiler, RLS, tarih hesabı, içerik saklama)
-- **Uygulayan görev** sütunundaki kimlikler kişisel planlardadır: `G` Gamze, `BT` Büşra Tıraş, `BY` Büşra Yaşar, `M` Meyrem, `GC` Gülbahar ([ANA-PLAN](planlar/ANA-PLAN.md)).
+- **Uygulayan görev** sütunundaki kimlikler kişisel planlardadır: `G` Gamze, `BT` Büşra Tıraş, `BY` Büşra Yaşar, `M` Meyrem; `GC` görevleri Gülbahar'dan devredildi ([ANA-PLAN §2.2](planlar/ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)).
 
 ## 1. Kararlar
 
@@ -70,8 +70,8 @@
 - **Uygulayan:** G1.3
 
 ### Q14: Sağlık içeriğini gözden geçiren
-- **Karar:** Ekipte sağlık uzmanı yok. Gözden geçirici **Gülbahar**: her metni kaynağıyla karşılaştırır. Uygulamada *"Metinler kaynaklardan özetlenmiştir, bir sağlık profesyoneli tarafından incelenmemiştir."* notu gösterilir. AI taslak yazabilir, ama metin kaynakla cümle cümle karşılaştırılmadan `published` yapılmaz.
-- **Uygulayan:** BY2.1, BY2.4, BY3.3, BY2.2
+- **Karar:** Ekipte sağlık uzmanı yok. Gözden geçirici **Gamze** (2026-11-01 tarihine kadar Gülbahar): her metni kaynağıyla karşılaştırır. Uygulamada *"Metinler kaynaklardan özetlenmiştir, bir sağlık profesyoneli tarafından incelenmemiştir."* notu gösterilir. AI taslak yazabilir, ama metin kaynakla cümle cümle karşılaştırılmadan `published` yapılmaz.
+- **Uygulayan:** BY2.1, BY2.4, BY3.3, BY2.2, G3.R
 
 ### Q15 🔒: Tarih ve ölçüm doğrulama eşikleri
 - **Karar:** [data-model.md §4.4 ve §5.3](data-model.md#44-girdi-doğrulama-uygulama-tarafı) değerleri kabul edildi. Büşra Yaşar trimester sınırlarını kaynakla teyit eder. Dart sabitleri `lib/features/measurements/domain/measurement_limits.dart` içinde tek kaynaktır; SQL `CHECK` değerleri aynıdır ve bir birim testi ikisinin eşleştiğini kontrol eder.
@@ -109,7 +109,7 @@
 | Kapsam şişmesi (PDF + grafik + bildirim + belirti) | Yüksek | Yüksek | Kapı koşulu G5.0 (Q7) ve paket S kararı (Q8) |
 | Riverpod öğrenme maliyeti | Orta | Orta | Q13: G1.3 kalıp doğrulaması; `kod-kaliplari.md` |
 | Bildirimlerin cihaz üreticisine göre gecikmesi | Orta | Düşük | Kesin zamanlı alarm vaat edilmez; izin reddinde uygulama çalışır (GC4.2, M4.2) |
-| Sağlık içeriğinde yanlış bilgi | Orta | Yüksek | Kaynak zorunluluğu, Gülbahar incelemesi, uygulama içi not (Q14) |
+| Sağlık içeriğinde yanlış bilgi | Orta | Yüksek | Kaynak zorunluluğu, yazandan farklı kişinin incelemesi, uygulama içi not (Q14) |
 | Ortak dosyalarda (router, migration) çakışma | Orta | Orta | Sahiplik tablosu (ANA-PLAN §7), küçük PR'lar, birleştirmeden önce rebase |
 
 ## 4. Brif ile görev dağılımı arasındaki notlar

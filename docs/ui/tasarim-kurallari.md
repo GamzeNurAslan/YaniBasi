@@ -1,7 +1,7 @@
 # Tasarım Kuralları
 
 - **Durum:** Accepted (2026-10-18). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
-- **Sahibi:** Gülbahar (tema ve bileşenler). Her ekran PR'ında gözden geçirici bu belgeye göre kontrol eder; `/verify` komutu yasaklı kalıpları otomatik arar.
+- **Sahibi:** Büşra Yaşar (tema ve bileşenler). Her ekran PR'ında gözden geçirici bu belgeye göre kontrol eder; `/verify` komutu yasaklı kalıpları otomatik arar.
 - **Amaç:** Uygulama, gebelik sürecindeki birine **sakin, sıcak ve güven veren** bir his vermeli. Göz yormayan, yumuşak, düz (flat) renkler; bol boşluk; net ve kısa metin.
 
 ---

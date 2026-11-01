@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.2 sadeleştirme · feature/bt3-olcum-verisi
+- **Yapılan:** `main` (#75) dala birleştirildi; plan çakışmasında `main`'in yeni yapısı (BT3.M ayrı, BT3.2 bağımlılığı BT3.M + M3.1 + BY3.1) korundu, BT3.2 `[~]` ve iki ölçüt `[x]` kaldı. ATDD BT3.2 yalnızca repository, yazma gövdesi ve fake'e daraltıldı; model ölçütleri `atdd/BT3.M.md`'ye yönlendirildi. Model dosyası ve testi bu dalda BT3.M dalıyla birebir aynı; BT3.M birleşince PR farkından kendiliğinden düşer.
+- **Testler:** Kod değişmedi; `flutter analyze` temiz, `flutter test` → 423/423. Dalın BT3.M dalına göre kod farkı yalnızca `measurement_repository.dart`, `fake_measurement_repository.dart`, `measurement_write_json_test.dart`.
+- **Sorun / karar:** PR sırası: önce BT3.M, sonra (M3.1 ve gerçek istek denemesinden sonra) BT3.2.
+- **Sıradaki:** BT3.M birleşince bu dala `main` birleştir; M3.1 sonrası gerçek istek denemesi
+
 ## 2026-11-01 · BT3.2 · feature/bt3-olcum-verisi
 - **Yapılan:** `lib/features/measurements/domain/measurement.dart` (`fromJson`: `measured_at` → `toLocal`, `weight_kg` `num` → `double`, tür ve kan şekeri bağlamı `fromDb` ile; bilinmeyen değer `ArgumentError`). `data/measurement_repository.dart`: kolonlar açık; `list` (tür, `from`/`to` UTC ISO, `measured_at` azalan, varsayılan 100), `create` (`user_id` yok, `pregnancy_id` gövdede), `update`/`delete` (`.select('id')`; 0 satır → `UnauthorizedFailure`), hepsi `guardSupabase` içinde; `@visibleForTesting static toWriteJson` (türe ait olmayan kolonlar açıkça `null`, tansiyonda isteğe bağlı nabız). `measurementRepositoryProvider`; `test/fake/fake_measurement_repository.dart` (`implements`, `errorToThrow`, `gate`, aynı yazma gövdesiyle). `main` dala birleştirildi (günlük çakışması iki girdi korunarak çözüldü). ATDD güncellendi.
 - **Testler:** Yeni `measurement_test.dart` (8) ve `measurement_write_json_test.dart` (8), kod yazılmadan önce kırmızıydı (dosya yok), sonra yeşil; `flutter analyze` temiz; `flutter test` → 423/423; log, `select('*')`, `DateTime.now()`, Supabase import kapıları temiz.

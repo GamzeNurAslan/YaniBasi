@@ -1,8 +1,8 @@
 # Büşra Yaşar — Plan
 
-- **Alan:** Gebelik ve sağlık özellikleri, içerik: başlangıç formu ve doğrulamaları, ölçüm formları ve doğrulamaları, kaynaklı haftalık içerik, hazırlık listesi ve tehlike işaretleri içerikleri, randevu soruları görünümü, kullanıcı rehberi.
-- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `assets/content/`, `assets/checklists/`, `lib/features/content/`, `lib/features/*/domain/*_validators.dart` (auth hariç), `docs/icerik/`.
-- **PR'larının gözden geçiricisi:** Gülbahar. İçerik PR'larında Gülbahar her metni kaynağıyla karşılaştırır ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
+- **Alan:** Gebelik ve sağlık özellikleri, içerik: başlangıç formu ve doğrulamaları, ölçüm formları ve doğrulamaları, kaynaklı haftalık içerik, hazırlık listesi ve tehlike işaretleri içerikleri, randevu soruları görünümü, kullanıcı rehberi; tema ve ortak bileşenler, randevu modelleri ve görünümleri (BT4.M, GC4.1), hazırlık listesi veriden ekrana (BT4.3, GC4.3), cihaz testleri (GC6.2), sunum görselleri (GC7.3).
+- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `assets/content/`, `assets/checklists/`, `lib/features/content/`, `lib/features/*/domain/*_validators.dart` (auth hariç), `docs/icerik/`, `lib/app/theme.dart`, `lib/core/widgets/`, `lib/features/checklist/`, `docs/ui/`, `docs/sunum/`.
+- **PR'larının gözden geçiricisi:** Gamze. İçerik PR'larında Gamze her metni kaynağıyla karşılaştırır ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum büşra y`
 
 ---
@@ -24,10 +24,11 @@
    # supabase/ değiştiyse ek olarak:
    supabase db reset && supabase test db
    ```
-4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
-5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. CI yeşil olunca PR'ı sahibi **squash** ile birleştirir ([.claude/CLAUDE.md](../../../.claude/CLAUDE.md) kural 1).
+5. **Onay beklenmez.** Gözden geçirici ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)) sonradan bulgu açarsa düzeltme yeni PR ile yapılır. Tek istisna içerik: yazandan farklı biri incelemeden `published` yapılmaz.
 6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
-7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler; devraldığın görevin satırını sahibinin planında da işaretlersin.)
+   - **Kimse kimseyi beklemez:** bir iş, sahibi şu an yapamadığı için bekliyorsa `/durum <adın> <ID>` ile devralabilirsin ([ANA-PLAN §2.1](../ANA-PLAN.md#21-devralma-kuralı)).
 8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
 9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
 10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
@@ -41,7 +42,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 ## İçerik kuralları (yalnızca senin için)
 
 - Kaynak sırası ve telif kuralları: [content-strategy §1–2](../../content-strategy.md#1-kaynak-önceliği). Kaynak metin **kopyalanmaz**; özgün özet yazılır ve kaynak gösterilir.
-- AI taslak yazabilir, ama her cümle kaynakla karşılaştırılmadan `status: "published"` yapılmaz. Karşılaştırmayı Gülbahar yapar ve `reviewed_by`/`reviewed_on` alanlarını PR'da doldurur (veya doldurmanı ister).
+- AI taslak yazabilir, ama her cümle kaynakla karşılaştırılmadan `status: "published"` yapılmaz. Karşılaştırmayı Gamze yapar ve `reviewed_by`/`reviewed_on` alanlarını PR'da doldurur (veya doldurmanı ister).
 - Tanı, risk yorumu, tedavi veya ilaç önerisi yazılmaz ([content-strategy §5](../../content-strategy.md#5-tıbbi-sınırlar)). "Normal", "yüksek", "riskli" gibi değer yorumları yok.
 - "Sen" dili, kısa paragraflar (hafta başına en fazla 3–4 paragraf), Türkçe karakterler doğru.
 
@@ -139,7 +140,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. Haftalar: **8, 12, 16, 20, 24, 28, 32, 36, 40**. Her hafta için `title` (kısa), `baby` (bebeğin gelişimi, 2–3 cümle), `mother` (annede olası değişiklikler, 2–3 cümle), `tips` (2–3 genel öneri; tanı/tedavi yok; "doktoruna danış" dili), `source_ids`, `written_by: "Büşra Yaşar"`, `status: "draft"`.
     2. Türkiye izlem takvimine uyan haftalarda (ilk 14 hafta, 18–24, 24–28, 36–38) "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin." gibi uygulama içi yönlendirme cümlesi (kaynak: Sağlık Bakanlığı rehberi).
     3. PR'ı Gülbahar'a ata. Gülbahar her haftayı kaynağıyla karşılaştırır; onaylanan haftalarda `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır (aynı PR'da, onaydan sonra).
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` (Gülbahar incelemesinden sonra) · [x] içerik doğrulama testi geçiyor · [x] tanı/tedavi ifadesi yok
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` (G3.R'de incelenir) · [x] içerik doğrulama testi geçiyor · [x] tanı/tedavi ifadesi yok
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–5](../../content-strategy.md#4-gözden-geçirme-süreci)
 
@@ -173,13 +174,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [x] **BY2.4 — Haftalar 4–22 içeriği**
   - **Dal:** `content/by2-haftalar-4-22` · **Bağımlı:** BY2.1 · **Süre:** 2 gün
-  - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gülbahar). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
-  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, Gülbahar incelemesi bekliyor)
+  - **Adımlar:** BY2.1'deki kurallarla, demo haftaları dışındaki 4–22. haftalar. Aynı PR inceleme süreci (Gamze). Bitmeyen haftalar `draft` kalabilir; uygulama "hazırlanıyor" gösterir.
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor · [ ] yayımlanan her hafta incelendi (hiçbir hafta yayımlanmadı; 15 hafta taslak, inceleme bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [x] **BY2.F1 — Demo haftalarının incelenip yayımlanması**
-  - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat (+ Gülbahar incelemesi)
-  - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü Gülbahar incelemesine bağlı.
+  - **Dal:** `content/by2-f1-yayimla` · **Bağımlı:** BY2.1 · **Süre:** 2 saat
+  - **Amaç:** BY2.1 taslak olarak birleşti; "9 hafta `published`" ölçütü G3.R'ye taşındı.
   - **Adımlar:**
     1. Gülbahar her haftayı NHS sayfasıyla ([PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesi) cümle cümle karşılaştırır; metinler sayfa özetlerinden hazırlandığı için tam sayfa okunur.
     2. Onaylanan her hafta için `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır; düzeltme istenen metinler güncellenir.
@@ -188,7 +189,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `flutter test test/unit/content/`.
 
 - [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
-  - **Dal:** yok (elle) · **Bağımlı:** BY2.F1 · **Süre:** 15 dakika
+  - **Dal:** yok (elle) · **Bağımlı:** G3.R · **Süre:** 15 dakika
   - **Amaç:** BY2.2 ölçütü "kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)" henüz denenemedi, çünkü hiçbir hafta yayımlı değil.
   - **Adımlar:** Emülatörde veya telefonda bir yayımlı haftanın detay ekranını aç (`/ana-sayfa/hafta/12`), kaynağa dokun, tarayıcının açıldığını gör; ağ kapalıyken "Bağlantı açılamadı." mesajını gör. Sonucu günlüğe yaz.
   - **Kabul ölçütleri:** [ ] bağlantı tarayıcıda açılıyor · [ ] açılamayınca SnackBar görünüyor
@@ -225,8 +226,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [x] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
   - **Dal:** `content/by3-haftalar-23-40` · **Bağımlı:** BY2.4 · **Süre:** 2 gün
-  - **Adımlar:** BY2.1 kurallarıyla, demo haftaları dışındaki 23–40. haftalar; Gülbahar incelemesi.
-  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, Gülbahar incelemesi bekliyor)
+  - **Adımlar:** BY2.1 kurallarıyla, demo haftaları dışındaki 23–40. haftalar; inceleme Gamze'de.
+  - **Kabul ölçütleri:** [x] içerik doğrulama testi geçiyor (13 hafta eklendi: 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39; hepsi `draft`, inceleme bekliyor)
   - **Testler:** `flutter test test/unit/content/`.
 
 - [x] **BY3.K — Hafta 3 kontrolü**
@@ -236,11 +237,30 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
+- [ ] **BT4.M — Randevu ve soru modelleri**
+  - **Dal:** `feature/bt4-randevu-modeli` · **Bağımlı:** BT4.1 · **Süre:** 2 saat
+  - **Amaç:** Modelleri RLS beklemeden birleştirmek; BY4.1 ve GC4.1 hemen başlayabilsin. Büşra Tıraş BT4.2'de bu modelleri kullanır.
+  - **Adımlar:**
+    1. `lib/features/appointments/domain/appointment.dart`: `enum AppointmentStatus { planned, completed, cancelled }`; `Appointment { id, pregnancyId, title, scheduledAt (yerel), doctorName?, location?, notes?, status, reminderOffsetMinutes? }` + `fromJson`; `AppointmentInput` (yazma için).
+    2. `appointment_question.dart`: `AppointmentQuestion { id, appointmentId, question, answerNote?, isAsked, position }` + `fromJson`.
+  - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] 14:00 yerel kaydedilen randevu modelde 14:00
+  - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
+
 - [ ] **BY4.1 — Randevu soruları görünümü**
-  - **Dal:** `feature/by4-soru-gorunumu` · **Bağımlı:** BT4.2, GC1.1 · **Süre:** 1 gün
+  - **Dal:** `feature/by4-soru-gorunumu` · **Bağımlı:** BT4.M, GC1.1 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/appointments/presentation/appointment_questions_view.dart`: parametreler `List<AppointmentQuestion> questions`, `bool readOnly` (iptal edilmiş randevuda), callback'ler `onAdd(String)`, `onEditText(String id, String text)`, `onToggleAsked(String id, bool)`, `onReorder(List<String> orderedIds)`, `onDelete(String id)`. Yeni soru alanı (1–500 karakter; boş soru eklenemez), `ReorderableListView` (sürükle-bırak), her satırda onay kutusu ("Soruldu"), düzenle, sil (onaylı). Boş durum: "Doktoruna sormak istediklerini buraya not al."
   - **Kabul ölçütleri:** [ ] boş soru eklenemiyor · [ ] sıralama callback'i yeni sırayı veriyor · [ ] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
+
+- [ ] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc4-randevu-gorunumleri` · **Bağımlı:** BT4.M, G4.1 · **Süre:** 1,5 gün
+  - **Adımlar:**
+    1. `lib/features/appointments/domain/appointment_validators.dart`: `titleError` (1–120), `doctorNameError` (≤ 120), `locationError` (≤ 200), `notesError` (≤ 2000), `scheduledAtWarning(DateTime at, DateTime now)` (geçmişse "Bu tarih geçmişte. Geçmiş bir randevuyu kaydediyorsan sorun yok.").
+    2. `appointment_list_view.dart`: `AppointmentListView({required List<Appointment> upcoming, required List<Appointment> past, required void Function(Appointment) onOpen, required VoidCallback onAdd})`; "Yaklaşan" ve "Geçmiş" bölümleri; durum rozeti (Planlandı / Tamamlandı / İptal edildi; renk + metin); boş durum.
+    3. `appointment_form_view.dart`: `AppointmentFormView({required DateTime now, AppointmentInput? initial, required Future<void> Function(AppointmentInput) onSubmit, bool isSubmitting = false, String? errorMessage, bool notificationsDenied = false})`; başlık, tarih + saat seçicileri (Türkçe), doktor adı, yer, notlar, hatırlatma seçimi (`reminderOffsetOptions` + etiketleri, G4.1); altında "Hatırlatma yaklaşık zamanda gelir." ve `notificationsDenied` ise `InfoBanner` "Bildirim izni kapalı; hatırlatma gönderilemez. Ayarlardan açabilirsin."
+    4. `appointment_detail_view.dart`: `AppointmentDetailView({required Appointment appointment, required Widget questionsSection, required VoidCallback onEdit, required Future<void> Function(AppointmentStatus) onChangeStatus, required Future<void> Function() onDelete})`; bilgi kartı, "Tamamlandı olarak işaretle" / "İptal et" (onaylı), silme onayı ("Randevu ve soruları silinecek."), iptal edilmişse sorular salt okunur.
+  - **Kabul ölçütleri:** [ ] 14:00 seçilen randevu 14:00 görünüyor · [ ] Riverpod/Supabase importu yok
+  - **Testler:** `test/unit/appointments/appointment_validators_test.dart` (U4); görünümler için widget testleri (liste bölümleri, form doğrulama, durum değiştirme onayı).
 
 - [~] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
   - **Dal:** `content/by4-hazirlik-ve-tehlike` · **Bağımlı:** BY1.2 · **Süre:** 1,5 gün
@@ -249,13 +269,29 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `test/unit/checklist/hospital_bag_template_test.dart`: anahtarlar benzersiz, regex'e uyuyor, her maddenin grubu `groups` içinde.
     3. `lib/features/content/domain/disclaimers.dart`'a ekle: `dangerSignsTitle` "Ne zaman hemen yardım almalısın?", `dangerSigns` (liste: Sağlık Bakanlığı rehberindeki tehlike işaretleri — vajinal kanama, su gelmesi, şiddetli baş ağrısı veya bulanık görme, yüksek ateş, şiddetli karın ağrısı, nefes darlığı, bebek hareketlerinde belirgin azalma, nöbet vb.; listeyi rehberden **doğrula** ve kaynağını yorumda belirt), `emergencyCall` "Bu belirtilerden biri varsa 112'yi ara veya en yakın sağlık kuruluşuna başvur. Bu uygulama acil yardım sağlamaz."
     4. `lib/features/content/presentation/danger_signs_screen.dart` (statik, veri yok): başlık, liste, 112 metni, kaynak bağlantısı. Router: `/ana-sayfa/tehlike-isaretleri`.
-  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve Gülbahar incelemesinden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; Gülbahar incelemesi bekliyor) · [x] uygulama yardım vaat etmiyor
+  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve incelemeden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; inceleme G3.R'de) · [x] uygulama yardım vaat etmiyor
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 
+- [ ] **BT4.3 — Hazırlık listesi verisi** (Büşra Tıraş'tan devralındı, 2026-11-01)
+  - **Dal:** `feature/bt4-hazirlik-verisi` · **Bağımlı:** M4.1, BY4.2 · **Süre:** 4 saat
+  - **Adımlar:**
+    1. `lib/features/checklist/domain/checklist.dart`: `ChecklistTemplateItem { key, title, group }`, `ChecklistEntry { key, title, group, isDone }`, `List<ChecklistEntry> mergeChecklist(List<ChecklistTemplateItem> template, Set<String> completedKeys)` (şablonda olmayan anahtar yok sayılır, sıra şablondaki gibi), `({int done, int total}) progressOf(List<ChecklistEntry>)`.
+    2. `data/checklist_repository.dart`: `loadTemplate()` (`rootBundle.loadString('assets/checklists/hospital_bag_tr.json')`; şablon biçimi BY4.2), `fetchCompletedKeys(String pregnancyId)`, `mark({pregnancyId, itemKey})` (insert), `unmark({pregnancyId, itemKey})` (delete). `list_key` = `'hospital_bag'`.
+    3. `checklistProvider` (birleşik liste) ve `checklistProgressProvider` (G4.2 kullanır).
+  - **Kabul ölçütleri:** [ ] şablon her kullanıcıya kopyalanmıyor · [ ] aynı madde iki kez işaretlenince hata kullanıcıya gösterilmiyor (zaten işaretli sayılır)
+  - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
+
+
+- [ ] **GC4.3 — Hazırlık listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc4-hazirlik-listesi` · **Bağımlı:** BT4.3 · **Süre:** 1,5 gün
+  - **Adımlar:** `lib/features/checklist/presentation/checklist_view.dart`: `ChecklistView({required List<ChecklistEntry> entries, required Map<String, String> groupTitles, required Future<void> Function(String key, bool done) onToggle})` (`StatefulWidget`). Grup başlıkları, üstte ilerleme ("12/30 hazır" + çubuk). **İyimser işaretleme:** dokununca yerel durumda hemen işaretle, `onToggle`'ı bekle; hata fırlatırsa işareti geri al ve SnackBar "Kaydedilemedi, tekrar dene." Ardından `checklist_screen.dart` (`/ana-sayfa/hazirlik`; BT4.4'ten buraya alındı): `onToggle` → mark/unmark, hata olursa fırlatır ki görünüm geri alsın; router'a rota; kaydetme sonrası ilgili sağlayıcıları `invalidate` et.
+  - **Kabul ölçütleri:** [ ] hata olunca işaret geri alınıyor · [ ] ilerleme doğru · [ ] liste işaretleri kalıcı
+  - **Testler:** `test/widget/checklist/checklist_view_test.dart` (W7): işaretle → ilerleme artar; `onToggle` hata fırlatınca işaret geri alınır ve mesaj görünür; `test/widget/checklist/checklist_screen_test.dart` (W7): işaretle/kaldır, hata durumunda geri alma.
+
 - [ ] **BY4.K — Hafta 4 kontrolü**
-  - **Dal:** `chore/by4k-kontrol` · **Bağımlı:** BY4.1, BY4.2 · **Süre:** 1 saat
-  - **Adımlar:** BY1.K adımları, hafta 4 için.
+  - **Dal:** `chore/by4k-kontrol` · **Bağımlı:** BY4.1, BY4.2, GC4.1, GC4.3 · **Süre:** 2 saat
+  - **Adımlar:** BY1.K adımları, hafta 4 için; randevu ve liste ekranları 360 dp ve 1,3 yazı ölçeğinde (GC4.K'den).
   - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
 
 ## Hafta 5 (16–22 Kasım)
@@ -274,7 +310,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [ ] **BY5.2 (P) — Rapor metin incelemesi**
   - **Dal:** `docs/by5-rapor-incelemesi` · **Bağımlı:** GC5.2 · **Süre:** 2 saat
-  - **Adımlar:** Örnek bir PDF üret (sentetik verilerle) ve her metni oku: yorum, tanı, "normal/yüksek" ifadesi, renkli uyarı yok mu; başlıklar doğru mu; alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." var mı. Bulguları `docs/icerik/rapor-incelemesi.md` dosyasına yaz; düzeltme gerekiyorsa Gülbahar'a issue aç.
+  - **Adımlar:** Örnek bir PDF üret (sentetik verilerle) ve her metni oku: yorum, tanı, "normal/yüksek" ifadesi, renkli uyarı yok mu; başlıklar doğru mu; alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." var mı. Bulguları `docs/icerik/rapor-incelemesi.md` dosyasına yaz; düzeltme gerekiyorsa GC5.2'nin sahibi Meyrem'e issue aç.
   - **Kabul ölçütleri:** [ ] inceleme dosyası var, bulgular kapatıldı
 
 - [ ] **BY5.K — Hafta 5 kontrolü**
@@ -293,19 +329,29 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] kayıt dosyası dolu · [ ] W3/W5/W6 tamam
 
 - [ ] **BY6.2 — İçeriğin son gözden geçirmesi**
-  - **Dal:** `content/by6-son-gozden-gecirme` · **Bağımlı:** BY3.3 · **Süre:** 4 saat
+  - **Dal:** `content/by6-son-gozden-gecirme` · **Bağımlı:** BY3.3 · **En erken:** 2026-11-23 · **Süre:** 4 saat
   - **Adımlar:** Bütün kaynak bağlantılarını aç (kırık bağlantı var mı), `accessed_on` tarihlerini güncelle, `content_version`'ı artır, hâlâ `draft` olan haftaları listele ve günlüğe yaz.
   - **Kabul ölçütleri:** [ ] kırık bağlantı yok · [ ] içerik doğrulama testi geçiyor
 
+- [ ] **GC6.2 — Cihaz testleri** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `test/gc6-cihaz-testleri` · **Bağımlı:** GC6.1 · **Süre:** 1 gün
+  - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
+  - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
+
 - [ ] **BY6.K — Hafta 6 kontrolü**
-  - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2 · **Süre:** 1 saat
+  - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2, GC6.2 · **Süre:** 1 saat
   - **Adımlar:** Açtığın issue'ların durumu; kritik/yüksek kaldı mı.
   - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
 
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
+- [ ] **GC7.3 — Sunum görselleri** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `docs/gc7-sunum` · **Bağımlı:** GC7.1 · **Süre:** 4 saat
+  - **Adımlar:** Demo hesabıyla (yalnızca sentetik veri) her ana ekranın ekran görüntüsü → `docs/sunum/ekranlar/<sıra>-<ekran>.png` (≤ 500 KB, gerekirse küçült); mimari diyagram ve akış görselleri `docs/sunum/`. BY7.1 kullanıcı rehberi bu görüntüleri kullanır.
+  - **Kabul ölçütleri:** [ ] görüntülerde gerçek kişi verisi yok · [ ] her MVP ekranı var
+
 - [ ] **BY7.1 — Kullanıcı rehberi**
-  - **Dal:** `docs/by7-kullanici-rehberi` · **Bağımlı:** BY6.1 · **Süre:** 4 saat
+  - **Dal:** `docs/by7-kullanici-rehberi` · **Bağımlı:** BY6.1, GC7.3 · **Süre:** 4 saat
   - **Adımlar:** `docs/kullanici-rehberi.md`: uygulamayı kurma (APK), kayıt, rıza, başlangıç formu, ana sayfa, ölçümler, randevular ve sorular, hazırlık listesi, (P) rapor, çıkış; her bölümde 1 ekran görüntüsü (GC7.3'ten) ve kısa açıklama; "Bu bir öğrenci projesidir" uyarısı.
   - **Kabul ölçütleri:** [ ] her MVP özelliği anlatılmış
 

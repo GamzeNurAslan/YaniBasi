@@ -23,18 +23,19 @@ Argümanı küçük harfe çevir, baştaki ve sondaki boşlukları at, Türkçe 
 | `büşra t`, `busra t`, `tıraş`, `tiras`, `büşra tıraş`, `busra tiras` | `busra-tiras` |
 | `büşra y`, `busra y`, `yaşar`, `yasar`, `büşra yaşar`, `busra yasar` | `busra-yasar` |
 | `meyrem`, `meryem`, `şenge`, `senge` | `meyrem` |
-| `gülbahar`, `gulbahar`, `çavlı`, `cavli` | `gulbahar` |
 
 - Yalnızca `büşra` / `busra` yazıldıysa: "Büşra Tıraş mı (`/durum büşra t`), Büşra Yaşar mı (`/durum büşra y`)?" diye sor ve dur.
 - Argüman boşsa: **özet modu** (§2).
 - Eşleşme yoksa: geçerli isimleri listele ve dur.
+- `gülbahar`, `gulbahar`, `çavlı`, `cavli` yazıldıysa: "Gülbahar'ın görevleri devredildi (`docs/planlar/ANA-PLAN.md §2.2`)." de ve dur.
+- İsimden sonra bir görev kimliği geldiyse (`/durum gamze BT3.2`): **devralma modu** (§4.1).
 
 Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasör>/gunluk.md`.
 
 ## 2. Özet modu (argüman yok)
 
 1. `git fetch origin` çalıştır.
-2. Beş plan dosyasının her birinde `- [x]`, `- [~]`, `- [ ]`, `- [-]` ile başlayan **görev satırlarını** say (kabul ölçütü alt maddelerini sayma; görev satırı `- [ ] **<ID> — …**` biçimindedir).
+2. Dört aktif planın (gamze, busra-tiras, busra-yasar, meyrem) her birinde `- [x]`, `- [~]`, `- [ ]`, `- [-]` ile başlayan **görev satırlarını** say (kabul ölçütü alt maddelerini sayma; görev satırı `- [ ] **<ID> — …**` biçimindedir).
 3. Her kişi için sıradaki işi bul (§4'teki seçim kuralıyla, ama hiçbir şeyi değiştirmeden).
 4. Şu tabloyu göster:
 
@@ -62,8 +63,19 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
    - Karar "yapılacak" ise görevi normal ele al.
    - Karar "ertelendi/iptal" ise görevi atla (Gamze'nin planı bunları `[-]` yapar; sen başkasının planını işaretleme, yalnızca kendi kişinin planında `[-]` yap ve günlüğe nedenini yaz).
    - Karar henüz yoksa görevi atla.
-6. Hiçbir görev uygun değilse **dur** ve şunu bildir: hangi görevlerin hangi kimlikleri beklediği, bu kimliklerin sahibi (kimlik harfi: G=Gamze, BT=Büşra Tıraş, BY=Büşra Yaşar, M=Meyrem, GC=Gülbahar) ve "Bu sırada açık PR'ları gözden geçirebilirsin: https://github.com/GamzeNurAslan/YaniBasi/pulls".
+6. Hiçbir görev uygun değilse **dur** ve şunu bildir: hangi görevlerin hangi kimlikleri beklediği, bu kimliklerin sahibi (kimlik harfine değil, görevin `[ ]` satırının bulunduğu plana bak; GC görevleri artık dağıtıldı) ve "Bunlardan birini `/durum <adın> <ID>` ile devralabilirsin. Bu sırada açık PR'ları gözden geçirebilirsin: https://github.com/GamzeNurAslan/YaniBasi/pulls".
 7. Seçtiğin görevi kullanıcıya tek satırda söyle ("Sıradaki iş: BT1.3 — Auth repository ve controller") ve **onay beklemeden** devam et.
+
+### 4.1 Devralma modu (`/durum <isim> <ID>`)
+
+`docs/planlar/ANA-PLAN.md §2.1` kuralı geçerlidir.
+
+1. `docs/planlar/*/plan.md` içinde `- [ ] **<ID> ` satırını bul. Yoksa veya görev `[x]`, `[~]`, `[-]` ise bildir ve dur.
+2. Görevin bağımlılıklarını §4 madde 2'deki gibi denetle. Birleşmemiş bağımlılık varsa hangisi olduğunu söyle ve dur; kullanıcı onu devralabilir.
+3. Plandaki **Dal** için `git ls-remote origin <dal>` ve `gh pr list --head <dal>` çalıştır. Açık PR varsa dur. Uzak dalda yarım iş varsa §5 madde 3'e göre üstüne devam et.
+4. Yetki sınırı: içerik inceleme görevinde (`reviewed_by`) kullanıcı metnin yazarıysa dur. Görevin dışında buluta `supabase db push` yapma.
+5. Kullanıcıya "Ekip kanalına `<ID>`'yi aldığını yaz" de ve onay beklemeden §5'ten devam et.
+6. §8'de görevin satırını **sahibinin planında** `[~]` yap ve yanına `(devralındı → <ad>, YYYY-AA-GG)` yaz. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
 
 ## 5. Dal
 
@@ -106,7 +118,7 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
    - **Sıradaki:** <bir sonraki uygun ID>
    ```
 
-4. Başkasının `plan.md` veya `gunluk.md` dosyasını düzenleme. `ANA-PLAN.md` dosyasını yalnızca Gamze'nin K maddelerinde düzenle.
+4. Başkasının `plan.md` veya `gunluk.md` dosyasını düzenleme (devralma modunda yalnızca devralınan görevin satırı hariç). `ANA-PLAN.md` dosyasını yalnızca Gamze'nin K maddelerinde düzenle.
 
 ## 9. Commit ve push
 

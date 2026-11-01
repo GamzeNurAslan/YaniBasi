@@ -1,12 +1,12 @@
 # Yanıbaşı — Proje kuralları (Claude Code ve ekip için)
 
-Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 5 kişilik öğrenci ekibi, 7 hafta. **Okul projesidir, gerçek kullanıcıya açılmaz, yalnızca sentetik (uydurma) veri kullanılır.** Hedef platform Android.
+Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 4 kişilik öğrenci ekibi, 7 hafta. **Okul projesidir, gerçek kullanıcıya açılmaz, yalnızca sentetik (uydurma) veri kullanılır.** Hedef platform Android.
 
 ## Belge haritası
 
 | Ne arıyorsun? | Nereye bak |
 |---|---|
-| Kimin hangi işi yaptığı, sıradaki iş | `docs/planlar/<kisi>/plan.md` (gamze, busra-tiras, busra-yasar, meyrem, gulbahar) |
+| Kimin hangi işi yaptığı, sıradaki iş | `docs/planlar/<kisi>/plan.md` (gamze, busra-tiras, busra-yasar, meyrem; gulbahar'ın görevleri devredildi) |
 | Ekip takvimi, kilometre taşları, ortak dosya sahipleri | `docs/planlar/ANA-PLAN.md` |
 | Kod nasıl yazılır (model, repository, controller, test, migration) | `docs/kod-kaliplari.md` — **yeni dosya yazmadan önce oku** |
 | Mimari, dizin ağacı, rotalar | `docs/architecture.md` |
@@ -30,9 +30,10 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 6. **Sağlık verisi loglanmaz:** ölçüm değeri, not, soru, tarih, e-posta, token `print`/`debugPrint`/`log` ile yazılmaz. Kullanıcıya `e.toString()` gösterilmez; `userMessageOf(error)` kullanılır.
 7. `docs/kod-kaliplari.md` içindeki kalıplara uyulur: view/screen ayrımı, elle yazılmış modeller, `guardSupabase`, `clockProvider` (doğrudan `DateTime.now()` yok), `CalendarDate` (date kolonlarında `toIso8601String()` yok).
 8. `SupabaseClient` **yalnızca** `lib/features/*/data/` altında kullanılır. Ekranlar ve controller'lar Supabase'i doğrudan çağırmaz.
-9. Uygulanmış (main'e birleşmiş) migration dosyası değiştirilmez; düzeltme yeni migration ile yapılır. Tablo migration'ı (`*_create_*`) Büşra Tıraş'ın, RLS migration'ı (`*_rls_*`) Meyrem'indir.
+9. Uygulanmış (main'e birleşmiş) migration dosyası değiştirilmez; düzeltme yeni migration ile yapılır. Tablo migration'ı (`*_create_*`) Büşra Tıraş'ın, RLS migration'ı (`*_rls_*`) Meyrem'indir; sahibi yapamıyorsa başkası devralabilir (`docs/planlar/ANA-PLAN.md §2.1`).
 10. Paket yalnızca planda o paketi ekleyen görevde eklenir (`flutter pub add …`).
 11. Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle. `ANA-PLAN.md` kilometre taşlarını yalnızca Gamze işaretler.
+    - **Devralma:** bir iş, sahibi yapamadığı için bekliyorsa herkes `/durum <isim> <ID>` ile devralabilir; o görevin satırı sahibinin planında da işaretlenir (`docs/planlar/ANA-PLAN.md §2.1`).
     - **İstisna — Meyrem (proje yöneticisi):** Meyrem'in bütün dosyalara, planlara, günlüklere ve `ANA-PLAN.md` kilometre taşlarına erişimi ve düzenleme yetkisi vardır; onun adına çalışan Claude Code da bu dosyaları düzenleyebilir. Bu, kural 1 (main'e doğrudan push yok, PR ile birleşir) ve kural 5'i (secret yok) kaldırmaz.
 12. **Tasarım:** renkler yalnızca `AppColors` / `colorScheme` rollerinden ([docs/ui/tasarim-kurallari.md](../docs/ui/tasarim-kurallari.md)). Mor/eflatun/lavanta/indigo tonlar (`AppColors.rose` dışında), `ColorScheme.fromSeed`, degrade, cam/bulanıklık/parlama efekti, yapay zekâ çağrıştıran ikonlar (`Icons.auto_awesome`, `smart_toy`, `psychology`) ve "AI / yapay zekâ / akıllı öneri" ifadeleri **yasak**. Sağlık değerleri renklendirilmez.
 13. Belgede olmayan bir karar gerekiyorsa ADR'lerle tutarlı seçeneği seç ve günlüğe "Karar notu" olarak yaz. Kararı sessizce değiştirme.
@@ -42,6 +43,7 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 | Komut | Ne yapar |
 |---|---|
 | `/durum <isim>` | Kişinin sıradaki uygun işini baştan sona yapar (ATDD → test → kod → doğrulama → öz-inceleme → plan/günlük → push → PR bağlantısı) |
+| `/durum <isim> <ID>` | O görevi, kimin planında olursa olsun devralıp aynı akışla yapar |
 | `/durum` | Ekibin ilerleme özeti; hiçbir şeyi değiştirmez |
 | `/atdd <ID>` | Görevi koda başlamadan kabul ölçütlerine ve "hangi durumda ne döner" sözleşmesine çevirir → `docs/planlar/<kişi>/atdd/<ID>.md` |
 | `/threat-model <ID>` | Kötüye kullanım senaryolarını test edilebilir güvenlik kabul ölçütlerine (AC-S) çevirir |

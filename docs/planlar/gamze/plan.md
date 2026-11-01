@@ -1,9 +1,9 @@
 # Gamze Nur Aslan — Plan
 
 - **Alan:** Teknik koordinasyon ve uygulama mantığı: uygulama iskeleti, yönlendirme, gebelik hesabı, ölçüm sınırları ve serileri, hatırlatma zamanı, ana sayfa özeti, rapor verisi, uçtan uca test, sürüm.
-- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `lib/main.dart`, `lib/app/bootstrap.dart`, `lib/app/router.dart`, `lib/app/redirect.dart`, `lib/core/config/`, `lib/core/errors/`, `lib/core/dates/`, `lib/core/time/`, `.github/` (CI `database` işi hariç).
+- **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `lib/main.dart`, `lib/app/bootstrap.dart`, `lib/app/router.dart`, `lib/app/redirect.dart`, `lib/core/config/`, `lib/core/errors/`, `lib/core/dates/`, `lib/core/time/`, `.github/` (CI `database` işi hariç), `measurement_list_view.dart`, `weight_chart.dart`, `report_preview_view.dart`.
 - **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
-- **Ek görev:** Hafta kilometre taşlarını ([ANA-PLAN §4](../ANA-PLAN.md#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler)) K maddelerinde işaretler; koşullu paket kararlarını (S: hafta 3 çarşamba, P: hafta 5 ilk gün) verir.
+- **Ek görev:** Hafta kilometre taşlarını ([ANA-PLAN §4](../ANA-PLAN.md#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler)) K maddelerinde işaretler; koşullu paket kararlarını (S: hafta 3 çarşamba, P: hafta 5 ilk gün) verir. Büşra Yaşar'ın içerik metinlerini kaynakla karşılaştırır (Q14, G3.R).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum gamze`
 
 ---
@@ -25,10 +25,11 @@
    # supabase/ değiştiyse ek olarak:
    supabase db reset && supabase test db
    ```
-4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. Birleştirme **Squash and merge** ile yapılır; en az **1 onay** ve **yeşil CI** gerekir.
-5. **Kendi PR'ını onaylamak yok.** Gözden geçirici [ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)'deki kişidir; 24 saatte dönmezse herhangi bir ekip üyesi onaylayabilir.
+4. Commit ve PR başlığı `<ID>: <kısa özet>` biçimindedir (örn. `G1.1: Uygulama iskeleti`). PR şablonunu doldur. CI yeşil olunca PR'ı sahibi **squash** ile birleştirir ([.claude/CLAUDE.md](../../../.claude/CLAUDE.md) kural 1).
+5. **Onay beklenmez.** Gözden geçirici ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)) sonradan bulgu açarsa düzeltme yeni PR ile yapılır. Tek istisna içerik: yazandan farklı biri incelemeden `published` yapılmaz.
 6. Repoya **secret, şifre, `.env.*.json` dosyası, gerçek kişisel veya sağlık verisi girmez.** Loglara sağlık verisi, not, e-posta, token yazılmaz.
-7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler.)
+7. **Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle.** (Gamze ayrıca K maddelerinde `ANA-PLAN.md` kilometre taşlarını işaretler; devraldığın görevin satırını sahibinin planında da işaretlersin.)
+   - **Kimse kimseyi beklemez:** bir iş, sahibi şu an yapamadığı için bekliyorsa `/durum <adın> <ID>` ile devralabilirsin ([ANA-PLAN §2.1](../ANA-PLAN.md#21-devralma-kuralı)).
 8. İşaretler: `[ ]` yapılacak · `[~]` dalda yapıldı, PR açık · `[x]` `main`'e birleşti · `[-]` iptal (nedeni günlükte).
 9. Takıldığında günlüğüne "Sorun:" diye yaz ve ekip kanalına sor. Bir kararı sessizce değiştirme; gerekiyorsa ilgili belgeyi güncelleyen bir PR aç.
 10. Claude Code'da **`/durum <adın>`** yazarsan (komutun bu planın başında yazar) sıradaki uygun işin seçilir, dalı açılır, iş yapılır, test edilir, plan ve günlük güncellenir, dal push edilir ve PR bağlantısı verilir. `/durum` (isimsiz) herkesin özetini gösterir.
@@ -411,7 +412,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar)
 
 - [ ] **G3.2 — Ölçüm serileri ve tarih aralıkları**
-  - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.2 · **Süre:** 4 saat
+  - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.M · **Süre:** 4 saat
   - **Amaç:** Liste ile grafiğin aynı aralığı ve aynı veriyi göstermesi.
   - **Adımlar:** `lib/features/measurements/domain/measurement_series.dart`:
     1. `enum MeasurementRange { last7Days, last30Days, sincePregnancyStart }` + Türkçe etiket ("Son 7 gün", "Son 30 gün", "Gebelik başından beri").
@@ -422,6 +423,37 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_series_test.dart`: her aralığın sınırları (sınırdaki ölçüm dahil, bir dakika önceki hariç); boş liste; karışık türlerden yalnızca kilo; sıralama.
   - **Referans:** [mvp-scope](../../mvp-scope.md) (tek aralık seçimi)
 
+- [ ] **GC3.1 — Ölçüm listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc3-olcum-listesi` · **Bağımlı:** BT3.M, G3.2 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `lib/features/measurements/presentation/measurement_format.dart`: `String formatMeasurementValue(Measurement m)` → "72,5 kg", "120/80 mmHg · nabız 72", "72 atım/dk", "95 mg/dl · açlık"; `String formatMeasuredAt(DateTime local)` → "12 Kas 09:30" (`DateFormat('d MMM HH:mm', 'tr_TR')`). Sayılar `NumberFormat.decimalPattern('tr_TR')`.
+    2. `measurement_list_view.dart`: `MeasurementListView({required List<Measurement> items, required MeasurementType? selectedType, required MeasurementRange selectedRange, required void Function(MeasurementType?) onTypeChanged, required void Function(MeasurementRange) onRangeChanged, required VoidCallback onAdd, required void Function(Measurement) onEdit, required Future<void> Function(Measurement) onDelete, Widget? chart})`. Üstte tür çipleri ("Tümü" + 4 tür) ve aralık çipleri; `chart` doluysa listenin üstünde; satır: tür ikonu, değer, tarih, not varsa tek satır özet; kaydırarak veya menüden sil → onay diyaloğu ("Bu ölçümü silmek istiyor musun?"). Boş durum (GC1.0 metni) + "Ölçüm ekle". FAB "+". Altta `Disclaimers.measurements`.
+  - **Kabul ölçütleri:** [ ] değerler yorumsuz ve renksiz · [ ] silme onaylı
+  - **Testler:** `test/unit/measurements/measurement_format_test.dart`; `test/widget/measurements/measurement_list_view_test.dart` (W5): boş durum, dört tür satırı, çip seçimi callback'i, silme onayı (Vazgeç → `onDelete` çağrılmaz).
+
+
+- [ ] **GC3.2 — Kilo grafiği** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc3-kilo-grafigi` · **Bağımlı:** G3.2, BT3.3 · **Süre:** 1 gün
+  - **Adımlar:**
+    1. `flutter pub add fl_chart` (`^1.2.0`).
+    2. `lib/features/measurements/presentation/weight_chart.dart`: `WeightChart({required List<WeightPoint> points})`; `LineChart`: x ekseni tarih (kısa Türkçe gün/ay), y ekseni kg (virgüllü), dokununca değer + tarih. `points` boşsa `EmptyState("Grafik için kilo ölçümü ekle.")`; tek noktaysa nokta + "Grafik için en az iki ölçüm gerekli."
+    3. `MeasurementListScreen`'de (BT3.3'ün dosyası; Büşra Tıraş'ı PR'a ekle) seçili tür "Tümü" veya "Kilo" iken `chart: WeightChart(points: weightSeries(items))` ver. Liste ve grafik **aynı** filtrelenmiş listeden beslenir.
+  - **Kabul ölçütleri:** [ ] liste ve grafik aynı aralığı gösteriyor · [ ] boş ve tek nokta durumları
+  - **Testler:** widget testi: boş, tek nokta, üç nokta (`LineChart` bulunur).
+
+
+- [ ] **G3.R — Demo haftalarının ve tehlike işaretlerinin içerik incelemesi** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `content/g3-icerik-incelemesi` · **Bağımlı:** BY2.F1, BY4.2 · **Süre:** 4 saat
+  - **Amaç:** 37 haftanın hepsi hâlâ `draft`; uygulama her haftada "hazırlanıyor" gösteriyor. Sunumda kullanılacak metinlerin yazandan farklı bir kişi tarafından kaynakla karşılaştırılıp yayımlanması (Q14).
+  - **Adımlar:**
+    1. 8, 12, 16, 20, 24, 28, 32, 36 ve 40. haftaları [PR #46](https://github.com/GamzeNurAslan/YaniBasi/pull/46) kontrol listesiyle, kaynağın tam sayfasını okuyarak cümle cümle karşılaştır. Bu karşılaştırmayı bir kişi yapar; Claude Code yerine geçmez.
+    2. Onaylanan her hafta için `assets/content/weekly_tr.json` içinde `reviewed_by: "Gamze Nur Aslan"`, `reviewed_on: "<tarih>"`, `status: "published"` yap; yanlış cümleleri düzelt.
+    3. Tehlike işaretlerini (BY4.2, rehber madde 6.2) kaynakla karşılaştır; sonucu PR açıklamasına yaz.
+    4. Kalan 28 hafta `draft` kalabilir; zaman kalırsa aynı yöntemle yayımlanır. Hâlâ taslak olanları BY6.2 listeler.
+  - **Kabul ölçütleri:** [ ] 9 hafta `published` · [ ] `reviewed_by`, `written_by`'dan farklı · [ ] tehlike işaretleri incelendi · [ ] içerik doğrulama testi geçiyor
+  - **Testler:** `flutter test test/unit/content/`.
+  - **Referans:** [content-strategy §4–6](../../content-strategy.md#4-gözden-geçirme-süreci), [karar kaydı Q14](../../open-questions.md#q14-sağlık-içeriğini-gözden-geçiren)
+
 - [ ] **G3.S — Paket S kararı (hafta 3 çarşamba)**
   - **Dal:** yok (elle) · **Bağımlı:** G3.1 · **En erken:** 2026-11-04 · **Süre:** 15 dk
   - **Adımlar:** `git log origin/main --oneline` içinde `BY3.1:`, `BT3.2:`, `M3.1:` var mı bak. Hepsi varsa paket S **yapılacak**, yoksa **ertelendi**. Kararı günlüğüne yaz ve ekip kanalına duyur; G3.K'de ANA-PLAN §4 Hafta 3'e işle.
@@ -429,7 +461,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 - [ ] **G3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/g3k-kontrol` · **Bağımlı:** G3.1, G3.2, BT3.3, GC3.2, M3.1 · **Süre:** 2 saat
-  - **Adımlar:** G1.K adımları, hafta 3 için. Ek: dört ölçüm türü eklenip düzenlenip silinebiliyor mu; aynı aralıkta liste ve grafik aynı kilo değerlerini gösteriyor mu; `measurement_limits` ile SQL eşleşme testi (BT3.1) geçiyor mu. ANA-PLAN hafta 3 kilometre taşlarını ve paket S kararını işaretle.
+  - **Adımlar:** G1.K adımları, hafta 3 için. Ek: dört ölçüm türü eklenip düzenlenip silinebiliyor mu; aynı aralıkta liste ve grafik aynı kilo değerlerini gösteriyor mu; `measurement_limits` ile SQL eşleşme testi (BT3.1) geçiyor mu; GC3.1 ve GC3.2 ekranları 360 dp ve 1,3 yazı ölçeğinde taşmıyor mu (GC3.K'den). ANA-PLAN hafta 3 kilometre taşlarını ve paket S kararını işaretle.
   - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]` veya F görevi · [ ] ANA-PLAN hafta 3 işaretlendi
 
 ## Hafta 4 (9–15 Kasım): Randevular
@@ -458,7 +490,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Amaç:** Ana sayfada gebelik, yaklaşan randevu ve hazırlık listesi ilerlemesini birlikte göstermek.
   - **Adımlar:**
     1. `lib/features/home/presentation/home_summary_provider.dart`: `class HomeSummary { final GestationalAge? pregnancy; final Appointment? nextAppointment; final ({int done, int total})? checklist; }` ve `final homeSummaryProvider = FutureProvider<HomeSummary>((ref) async { … })`: `ref.watch(currentUserIdProvider)`; `pregnancySummaryProvider`, BT4.2'nin yaklaşan randevu sağlayıcısı (ilk `planned` ve `scheduledAt > now`) ve BT4.3'ün checklist ilerlemesi.
-    2. `HomeView`'a (Gülbahar'ın dosyası; PR'da Gülbahar'ı da gözden geçirici ekle) `nextAppointment` ve `checklistProgress` bölümleri: yaklaşan randevu kartı (başlık + "12 Kasım 14:00", dokununca `/randevular/:id`), hazırlık listesi kartı ("Hastane çantası: 12/30", dokununca `/ana-sayfa/hazirlik`), randevu yoksa "Yaklaşan randevun yok" + "Randevu ekle".
+    2. `HomeView`'a `nextAppointment` ve `checklistProgress` bölümleri: yaklaşan randevu kartı (başlık + "12 Kasım 14:00", dokununca `/randevular/:id`), hazırlık listesi kartı ("Hastane çantası: 12/30", dokununca `/ana-sayfa/hazirlik`), randevu yoksa "Yaklaşan randevun yok" + "Randevu ekle".
     3. `HomeScreen` `homeSummaryProvider`'ı kullanır.
   - **Kabul ölçütleri:** [ ] randevu ekleyip ana sayfaya dönünce kart güncel · [ ] hiçbir kart sahte veri göstermiyor
   - **Testler:** `test/widget/home/home_screen_test.dart` genişletilir: randevu var/yok, liste ilerlemesi, bir kaynak hata verince diğer bölümlerin görünmesi (hata yalnızca o kartta).
@@ -493,9 +525,15 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/report/report_data_test.dart`: boş veri (`isEmpty`); tür filtresi; aralık sınırları; sıralama; `includeQuestions` kapalı; iptal randevusu dışarıda.
   - **Referans:** [ADR-007 PDF](../../adr/ADR-007-external-integrations.md)
 
+- [ ] **GC5.1 (P) — Rapor önizleme görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `feature/gc5-rapor-onizleme` · **Bağımlı:** G5.1 · **Süre:** 1 gün
+  - **Adımlar:** `lib/features/report/presentation/report_preview_view.dart`: `ReportPreviewView({required ReportData data, required VoidCallback onShare, bool isGenerating = false})`. Flutter widget'larıyla PDF'in aynısı: başlık "Yanıbaşı kişisel kayıt özeti", oluşturma tarihi, ad (varsa), gebelik haftası ve TDT, seçilen aralık, ölçüm tablosu (tarih, tür, değer), randevular ve sorular/notlar, alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." `data.isEmpty` → `EmptyState("Bu aralıkta kayıt yok.")`, paylaş düğmesi devre dışı.
+  - **Kabul ölçütleri:** [ ] e-posta ve kullanıcı kimliği görünmüyor · [ ] yorum/renk yok
+  - **Testler:** widget testi: boş ve dolu rapor.
+
 - [ ] **G5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/g5k-kontrol` · **Bağımlı:** G5.0, BY5.1 · **Süre:** 2 saat
-  - **Adımlar:** G1.K adımları, hafta 5 için. P yapıldıysa: rapor oluşturuluyor, Türkçe karakterler doğru, paylaşımı kullanıcı başlatıyor, dosya adında isim yok, M5.2 testi geçiyor. ANA-PLAN hafta 5'i işaretle.
+  - **Adımlar:** G1.K adımları, hafta 5 için. P yapıldıysa: rapor oluşturuluyor, Türkçe karakterler doğru, paylaşımı kullanıcı başlatıyor, dosya adında isim yok, M5.2 testi geçiyor. P ertelendiyse GC5.1 `[-]` (GC5.K'den). ANA-PLAN hafta 5'i işaretle.
   - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]` veya F görevi · [ ] ANA-PLAN hafta 5 işaretlendi
 
 ## Hafta 6 (23–29 Kasım): Entegrasyon
@@ -537,6 +575,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Dal:** `docs/g7-demo-senaryosu` · **Bağımlı:** BY7.3 · **Süre:** 2 saat
   - **Adımlar:** `docs/demo-senaryosu.md`: Büşra Yaşar'ın persona metniyle (BY7.3) adım adım sunum akışı, her adımda kim konuşuyor, hangi ekran, hangi demo hesabı; yedek plan ([ANA-PLAN §9.7](../ANA-PLAN.md#97-demo-öncesi-kontrol-listesi-her-haftalık-demodan-önceki-gün)).
   - **Kabul ölçütleri:** [ ] senaryo bir prova ile denendi
+
+- [ ] **GC7.2 — Release APK** (Gülbahar'dan devralındı, 2026-11-01)
+  - **Dal:** `chore/gc7-release-apk` · **Bağımlı:** GC7.1 · **Süre:** 3 saat
+  - **Adımlar:** `git switch main && git pull` → `flutter clean` → `flutter build apk --release --dart-define-from-file=.env.demo.json` → `build/app/outputs/flutter-apk/app-release.apk`. Gerçek cihaza kur ([ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)), demo hesabıyla E1–E8 adımlarını elle dene, sonuçları `docs/test-kayitlari/final-apk.md` dosyasına yaz (cihaz, Android sürümü, APK'nın SHA-256 özeti: `certutil -hashfile app-release.apk SHA256` veya `shasum -a 256`). Bu kayıt dosyası ve günlük girdisiyle PR aç (`GC7.2: Release APK denemesi`). APK'yı G7.3'te Release'e eklemek için sakla. **APK'yı repoya commit'leme.**
+  - **Kabul ölçütleri:** [ ] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [ ] E1–E8 elle geçti
 
 - [ ] **G7.3 — Sürüm `v1.0.0`**
   - **Dal:** yok (etiket ve Release, `main` üzerinden) · **Bağımlı:** GC7.2, G7.1, G7.2 · **Süre:** 1 saat

@@ -75,7 +75,7 @@
 
 1. İçerik sorumlusu metni yazar ve `status: "draft"` ile PR açar.
 2. **İkinci bir ekip üyesi**, kaynak bağlantısını açarak metnin kaynakla çeliştiği bir nokta olup olmadığını kontrol eder ve `reviewed_by`/`reviewed_on` alanlarını doldurur.
-3. **Karar (Q14):** Ekipte sağlık uzmanı yok; gözden geçirici **Gülbahar**dır ve her metni kaynağıyla cümle cümle karşılaştırır. AI taslak yazabilir, ama bu karşılaştırma yapılmadan `published` yapılmaz. Uzman incelemesi olmadığı için uygulamadaki not bunu dürüstçe belirtir: "Metinler kaynaklardan özetlenmiştir; bir sağlık profesyoneli tarafından incelenmemiştir."
+3. **Karar (Q14):** Ekipte sağlık uzmanı yok; gözden geçirici **Gamze**'dir ve her metni kaynağıyla cümle cümle karşılaştırır. AI taslak yazabilir, ama bu karşılaştırma yapılmadan `published` yapılmaz. Uzman incelemesi olmadığı için uygulamadaki not bunu dürüstçe belirtir: "Metinler kaynaklardan özetlenmiştir; bir sağlık profesyoneli tarafından incelenmemiştir."
 4. `status: "published"` olarak birleştirilir.
 
 ## 5. Tıbbi sınırlar
