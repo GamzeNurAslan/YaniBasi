@@ -4,6 +4,7 @@
 - **Sahip olduğu dosyalar** ([ANA-PLAN §7](../ANA-PLAN.md#7-ortak-dosya-sahipleri)): `assets/content/`, `assets/checklists/`, `lib/features/content/`, `lib/features/*/domain/*_validators.dart` (auth hariç), `docs/icerik/`, `lib/app/theme.dart`, `lib/core/widgets/`, `lib/features/checklist/`, `docs/ui/`, `docs/sunum/`.
 - **PR'larının gözden geçiricisi:** Gamze. İçerik PR'larında Gamze her metni kaynağıyla karşılaştırır ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum büşra y`
+- **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: BT4.M, GC4.1, BT4.3, GC4.3, GC6.2, GC7.3; ayrıca `lib/app/theme.dart`, `lib/core/widgets/`, `docs/ui/`, `docs/sunum/`. **Sıradaki işin BT4.M:** randevu modellerini RLS beklemeden birleştir; BY4.1 ve GC4.1 buna bağlı, BT4.2 de bunu kullanır. PR'larının gözden geçiricisi artık Gamze; içerik incelemesi G3.R'de. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
 
 ---
 

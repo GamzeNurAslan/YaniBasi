@@ -5,6 +5,7 @@
 - **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)). Rıza yönlendirmesi (`router.dart`/`redirect.dart`) değişikliklerinde Gamze de onaylar.
 - **Ek görev:** Büşra Tıraş'ın migration içeren her PR'ını sen de onaylarsın (tablo kilitli mi, kısıtlar data-model ile aynı mı).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum meyrem`
+- **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: GC4.2, GC5.2. **M3.1 ve M4.1'i öne al:** BT3.3, BT4.2 ve BT4.3 bunları bekliyor. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
 
 ---
 
