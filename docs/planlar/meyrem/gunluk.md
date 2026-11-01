@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.3 · feature/m3-belirti-rls
+- **Yapılan:** `20261101140000_rls_symptom_logs.sql` (4 GRANT + 4 politika, `to authenticated`, `for all` yok); `050-symptom-logs.test.sql` (R1–R7, R9, olumlu, severity 0/6, geçersiz symptom, not 500/501). ATDD: `atdd/M3.3.md`. M3.2 birleşmiş olduğundan planda `[ ]` → `[x]` yapıldı.
+- **Testler:** `supabase db reset && supabase test db` → 10 dosya, 208 test, PASS (migration öncesi 050 kırmızıydı); `flutter analyze` → sorun yok; `flutter test` → 494/494 geçti.
+- **Sorun / karar:** Yok. Buluta `db push` yapılmadı (Büşra Tıraş'ın işi).
+- **Sıradaki:** GC4.2, M4.2 (M3.K, M3.3 birleşince kapatılacak)
+
 ## 2026-11-01 · M3.K · chore/m3k-kontrol
 - **Haftalık özet (Hafta 3):** M3.1 `[x]` (040: 55 test, RLS + şekil + R7). M3.2 `[x]` (denetim belgesi var, `debug: false`, regresyon testi; açık kritik bulgu yok). M3.3 (S) `[ ]` kaldı: BT3.4 henüz yok, paket S kararı 4 Kasım. F görevi açılmadı.
 - **Testler:** `supabase db reset && supabase test db` → 9 dosya, 176 test, PASS; `flutter analyze` → sorun yok; `flutter test` → 482/482 geçti (`main` c99141d).
