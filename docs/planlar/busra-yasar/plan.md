@@ -247,20 +247,20 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] Supabase importu yok · [x] 14:00 yerel kaydedilen randevu modelde 14:00
   - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
 
-- [~] **BY4.1 — Randevu soruları görünümü**
+- [x] **BY4.1 — Randevu soruları görünümü**
   - **Dal:** `feature/by4-soru-gorunumu` · **Bağımlı:** BT4.M, GC1.1 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/appointments/presentation/appointment_questions_view.dart`: parametreler `List<AppointmentQuestion> questions`, `bool readOnly` (iptal edilmiş randevuda), callback'ler `onAdd(String)`, `onEditText(String id, String text)`, `onToggleAsked(String id, bool)`, `onReorder(List<String> orderedIds)`, `onDelete(String id)`. Yeni soru alanı (1–500 karakter; boş soru eklenemez), `ReorderableListView` (sürükle-bırak), her satırda onay kutusu ("Soruldu"), düzenle, sil (onaylı). Boş durum: "Doktoruna sormak istediklerini buraya not al."
   - **Kabul ölçütleri:** [x] boş soru eklenemiyor · [x] sıralama callback'i yeni sırayı veriyor · [x] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
 
-- [ ] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)
+- [~] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc4-randevu-gorunumleri` · **Bağımlı:** BT4.M, G4.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/features/appointments/domain/appointment_validators.dart`: `titleError` (1–120), `doctorNameError` (≤ 120), `locationError` (≤ 200), `notesError` (≤ 2000), `scheduledAtWarning(DateTime at, DateTime now)` (geçmişse "Bu tarih geçmişte. Geçmiş bir randevuyu kaydediyorsan sorun yok.").
     2. `appointment_list_view.dart`: `AppointmentListView({required List<Appointment> upcoming, required List<Appointment> past, required void Function(Appointment) onOpen, required VoidCallback onAdd})`; "Yaklaşan" ve "Geçmiş" bölümleri; durum rozeti (Planlandı / Tamamlandı / İptal edildi; renk + metin); boş durum.
     3. `appointment_form_view.dart`: `AppointmentFormView({required DateTime now, AppointmentInput? initial, required Future<void> Function(AppointmentInput) onSubmit, bool isSubmitting = false, String? errorMessage, bool notificationsDenied = false})`; başlık, tarih + saat seçicileri (Türkçe), doktor adı, yer, notlar, hatırlatma seçimi (`reminderOffsetOptions` + etiketleri, G4.1); altında "Hatırlatma yaklaşık zamanda gelir." ve `notificationsDenied` ise `InfoBanner` "Bildirim izni kapalı; hatırlatma gönderilemez. Ayarlardan açabilirsin."
     4. `appointment_detail_view.dart`: `AppointmentDetailView({required Appointment appointment, required Widget questionsSection, required VoidCallback onEdit, required Future<void> Function(AppointmentStatus) onChangeStatus, required Future<void> Function() onDelete})`; bilgi kartı, "Tamamlandı olarak işaretle" / "İptal et" (onaylı), silme onayı ("Randevu ve soruları silinecek."), iptal edilmişse sorular salt okunur.
-  - **Kabul ölçütleri:** [ ] 14:00 seçilen randevu 14:00 görünüyor · [ ] Riverpod/Supabase importu yok
+  - **Kabul ölçütleri:** [x] 14:00 seçilen randevu 14:00 görünüyor · [x] Riverpod/Supabase importu yok
   - **Testler:** `test/unit/appointments/appointment_validators_test.dart` (U4); görünümler için widget testleri (liste bölümleri, form doğrulama, durum değiştirme onayı).
 
 - [x] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
