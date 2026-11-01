@@ -238,7 +238,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
-- [~] **BT4.M — Randevu ve soru modelleri**
+- [x] **BT4.M — Randevu ve soru modelleri**
   - **Dal:** `feature/bt4-randevu-modeli` · **Bağımlı:** BT4.1 · **Süre:** 2 saat
   - **Amaç:** Modelleri RLS beklemeden birleştirmek; BY4.1 ve GC4.1 hemen başlayabilsin. Büşra Tıraş BT4.2'de bu modelleri kullanır.
   - **Adımlar:**
@@ -247,10 +247,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] Supabase importu yok · [x] 14:00 yerel kaydedilen randevu modelde 14:00
   - **Testler:** model gidiş-dönüşleri (U5); `scheduledAt` saat dilimi testi (`DateTime(2026,11,12,14)` → JSON → model aynı yerel saat).
 
-- [ ] **BY4.1 — Randevu soruları görünümü**
+- [~] **BY4.1 — Randevu soruları görünümü**
   - **Dal:** `feature/by4-soru-gorunumu` · **Bağımlı:** BT4.M, GC1.1 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/appointments/presentation/appointment_questions_view.dart`: parametreler `List<AppointmentQuestion> questions`, `bool readOnly` (iptal edilmiş randevuda), callback'ler `onAdd(String)`, `onEditText(String id, String text)`, `onToggleAsked(String id, bool)`, `onReorder(List<String> orderedIds)`, `onDelete(String id)`. Yeni soru alanı (1–500 karakter; boş soru eklenemez), `ReorderableListView` (sürükle-bırak), her satırda onay kutusu ("Soruldu"), düzenle, sil (onaylı). Boş durum: "Doktoruna sormak istediklerini buraya not al."
-  - **Kabul ölçütleri:** [ ] boş soru eklenemiyor · [ ] sıralama callback'i yeni sırayı veriyor · [ ] Riverpod/Supabase importu yok
+  - **Kabul ölçütleri:** [x] boş soru eklenemiyor · [x] sıralama callback'i yeni sırayı veriyor · [x] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
 
 - [ ] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)

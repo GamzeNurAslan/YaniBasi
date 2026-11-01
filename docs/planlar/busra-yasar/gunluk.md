@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · BY4.1 · feature/by4-soru-gorunumu
+- **Yapılan:** `AppointmentQuestionsView` (ekleme alanı 1–500 karakter, `ReorderableListView` ile sürükle-bırak, "Soruldu" onay kutusu, düzenleme diyaloğu, onaylı silme, boş durum, `readOnly`). Riverpod/Supabase importu yok. ATDD: `atdd/BY4.1.md`. BT4.M planda `[x]` yapıldı (#102).
+- **Testler:** `flutter test` → 513/513 geçti (yeni 10 widget testi); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
+- **Sorun / karar:** Karar notu: düzenleme küçük bir diyalogla yapılır, metin `trim` edilip 1–500 denetlenir (DB `btrim` ile aynı). Karar notu: sürükleme için `onReorderItem` kullanıldı (`onReorder` kullanımdan kalktı). `answerNote` bu görünümde gösterilmiyor (planda yok). Ekran görüntüsü cihazda alınmadı.
+- **Sıradaki:** GC4.1 (G4.1 birleşti; BT4.M birleşti), ardından GC4.3 ve BT4.3
+
 ## 2026-11-01 · BT4.M · feature/bt4-randevu-modeli
 - **Yapılan:** Gülbahar'dan devralınan BT4.M. `Appointment`, `AppointmentStatus`, `AppointmentInput` (`toWriteJson`, `scheduled_at` UTC yazılır, okunurken yerel) ve `AppointmentQuestion` modelleri; Supabase/Riverpod importu yok. ATDD: `atdd/BT4.M.md`.
 - **Testler:** `flutter test` → 494/494 geçti; `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)
