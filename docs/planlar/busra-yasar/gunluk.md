@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · GC4.3 · feature/gc4-hazirlik-listesi
+- **Yapılan:** Gülbahar'dan devralınan GC4.3. `ChecklistView` (grup başlıkları, "N/M hazır" + çubuk, iyimser işaretleme, hata olunca geri alma + "Kaydedilemedi, tekrar dene." SnackBar), `ChecklistScreen` (`mark`/`unmark`, ardından `checklistProvider` ve `checklistProgressProvider` invalidate) ve `/ana-sayfa/hazirlik` rotası. ATDD: `atdd/GC4.3.md`. BT4.3 (#83) ve GC4.1 (#104) planda `[x]` yapıldı.
+- **Testler:** `flutter test` → 548/548 geçti (yeni 13: 7 view + 6 screen); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)
+- **Sorun / karar:** Karar notu: grubu şablonda olmayan madde "Diğer" altında gösterilir. Karar notu: aynı madde için bekleyen istek varken ikinci dokunma yok sayılır. Karar notu: aktif gebelik yoksa kayıt yapılmaz, görünüm geri alır. Ana sayfadan listeye giriş bağlantısı G4.2'nindir. Gerçek Supabase'e karşı ve cihazda denenmedi.
+- **Sıradaki:** BY4.K (Hafta 4 kontrolü)
+
 ## 2026-11-01 · GC4.1 · feature/gc4-randevu-gorunumleri
 - **Yapılan:** Gülbahar'dan devralınan GC4.1. `appointment_validators.dart` (`titleError`, `doctorNameError`, `locationError`, `notesError`, `scheduledAtWarning`), `AppointmentListView` (Yaklaşan/Geçmiş, durum rozeti, boş durum), `AppointmentFormView` (tarih/saat seçici, hatırlatma, `notificationsDenied` bilgi kutusu), `AppointmentDetailView` (onaylı durum değiştirme ve silme), ortak `AppointmentStatusBadge` ve biçim yardımcıları. Riverpod/Supabase importu yok. ATDD: `atdd/GC4.1.md`. BY4.1 planda `[x]` yapıldı (#103).
 - **Testler:** `flutter test` → 535/535 geçti (yeni 22); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
