@@ -10,6 +10,18 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.K · chore/m3k-kontrol
+- **Haftalık özet (Hafta 3):** M3.1 `[x]` (040: 55 test, RLS + şekil + R7). M3.2 `[x]` (denetim belgesi var, `debug: false`, regresyon testi; açık kritik bulgu yok). M3.3 (S) `[ ]` kaldı: BT3.4 henüz yok, paket S kararı 4 Kasım. F görevi açılmadı.
+- **Testler:** `supabase db reset && supabase test db` → 9 dosya, 176 test, PASS; `flutter analyze` → sorun yok; `flutter test` → 482/482 geçti (`main` c99141d).
+- **Sorun / karar:** Bulut tarafında `health_measurements` politikalarının yerelle aynı olduğu Dashboard'da elle kontrol edilmedi (CLI projeye bağlı değil); kullanıcıdan bekleniyor.
+- **Sıradaki:** M3.3 (S, paket kararı ve BT3.4 sonrası), GC4.2, M4.2
+
+## 2026-11-01 · M3.2 · chore/m3-log-denetimi
+- **Yapılan:** `lib/` log ve hata mesajı denetimi; `docs/guvenlik/log-denetimi.md` (2 bulgu). B1: `Supabase.initialize` varsayılanı `debug = kDebugMode` idi, `debug: false` yapıldı. `test/unit/security/log_rules_test.dart` (4 test) regresyon için eklendi. ATDD: `atdd/M3.2.md`. M4.1 birleşmiş olduğundan planda `[~]` → `[x]` yapıldı.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 479/479 geçti. `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: denetim statik tarama; paket çalışma zamanı logları elle denenmedi.
+- **Sıradaki:** M3.K (M3.2 birleşince); M3.3 (S) paketi kararı ve BT3.4'e bağlı
+
 ## 2026-11-01 · M4.1 · feature/m4-randevu-rls
 - **Yapılan:** `appointments`, `appointment_questions` (dört işlem) ve `checklist_progress` (select/insert/delete, UPDATE yok) için GRANT + politika migration'ları ve üç pgTAP dosyası. M2.K ve BY4.2 `[x]` yapıldı; ANA-PLAN Hafta 2 maddeleri işaretlendi (Meyrem yetkisi).
 - **Testler:** `supabase db reset && supabase test db` → 8 dosya, 121 test, PASS (060: 31, 070: 26, 080: 22). Flutter kodu değişmedi, `flutter test` çalıştırılmadı.
