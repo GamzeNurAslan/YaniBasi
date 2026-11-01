@@ -143,6 +143,13 @@
 
 ---
 
+## 2026-11-01 — G3.R içerik incelemesi
+
+- 8, 12, 16, 20, 24, 28, 32, 36 ve 40. haftalar kaynaklarla karşılaştırıldı.
+- Dokuz hafta `published` yapıldı.
+- `reviewed_by` olarak Gamze Nur Aslan, `reviewed_on` olarak 2026-11-01 eklendi.
+- Sağlık Bakanlığı rehberi madde 6.2’deki 13 tehlike işareti kontrol edildi.
+- `flutter test test/unit/content/` başarılı: 12 test geçti.
 ## 2026-11-01 — GC3.2 kilo grafiği
 
 - `feature/gc3-kilo-grafigi` dalında çalışıldı.
