@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.1 · feature/m3-olcum-rls
+- **Yapılan:** `rls_health_measurements` migration'ı (dört işlem için GRANT, işlem başına dört politika, `anon` yetkisi yok) ve `040-health-measurements.test.sql` (55 test: yetki/politika, R1–R7, R9, her tür için olumlu satır, şekil, aralık sınırları, not). Şekil, aralık ve not testleri ihlal edilen kısıtın adını da doğrular. Sonuçlar `docs/guvenlik/test-sonuclari.md`'de. ATDD: `atdd/M3.1.md`. M2.K birleşmiş olduğundan `[x]` yapıldı.
+- **Testler:** Migration'sız `040` kırmızı (yetki hatası); migration ile `supabase db reset && supabase test db` → 6 dosya, 97/97 geçti (iki kez üst üste). Yerel REST sondası beklenen sonuçları verdi. `dart format` temiz; `flutter analyze` → No issues found; `flutter test` → 423/423 geçti.
+- **Sorun / karar:** Karar notu: UPDATE yetkisi plandaki gibi tablo geneli (M2.1 ile aynı); sahipliği `with check` ve bileşik FK korur. Bilerek denendi: INSERT `with check (true)` yapılınca R5 kırmızı oldu (geri alındı). UPDATE `with check (true)` yapılınca R6 yine `42501` aldı, çünkü `where` içeren güncellemede yeni satırı SELECT politikası da denetliyor; R6 iki katmanla korunuyor, bu bozmayla kırmızıya dönmez.
+- **Sıradaki:** M3.2 (BT3.3 bekliyor)
+
 ## 2026-11-01 · Plan duyuruları · docs/plan-duyurulari
 - **Yapılan:** Plan başlarına duyuru satırı eklendi, `/durum` bunları gösterir. BT3.M kapatıldı; G3.2 ve GC3.1 BT3.2'ye bağlandı.
 - **Testler:** Belge değişikliği.

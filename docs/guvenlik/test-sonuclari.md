@@ -24,3 +24,27 @@ Ek kanıt: `supabase test db` → 4 dosya, 24 test, `Result: PASS` (`020-profile
 ### Yapılmayanlar
 - Plandaki 2. adım (uygulama arayüzünde B'nin profil ekranında A'nın adının görünmemesi) emülatörde elle denenmedi; arayüz yalnızca `fetchMine` ile kendi `id`'sini ister ve satır düzeyi güvenlik 3–4. denemelerde doğrulandı.
 - Sorgu `profiles` ile sınırlıdır; diğer tablolar kendi görevlerinde (M2.1, M3.1, M4.1) denenir.
+
+## M3.1 — `health_measurements` iki hesapla çapraz test
+
+- **Tarih:** 2026-11-01
+- **Ortam:** yerel Supabase (`http://127.0.0.1:54321`), dal `feature/m3-olcum-rls`, migration'lar `supabase db reset` sonrası uygulanmış. Deneme hesapları sonda sonunda yine `supabase db reset` ile silindi.
+- **Hesaplar:** `probe-a@test.com`, `probe-b@test.com`; yalnızca sentetik veri.
+- **Yöntem:** doğrudan PostgREST, `Prefer: return=representation`. `<A-token>` / `<B-token>` hesapların erişim belirteci, `<olcum-id>` A'nın ölçümü, `<B-gebelik>` B'nin gebeliği. Hiçbir anahtar veya belirteç bu dosyaya yazılmamıştır.
+
+| # | Deneme | Komut (özet) | Beklenen | Gerçek | Sonuç |
+|---|---|---|---|---|---|
+| 1 | A, repository kolonlarıyla ölçüm ekler | `POST /rest/v1/health_measurements?select=<kolonlar>` `Bearer <A-token>` | eklenir | HTTP 201 | geçti |
+| 2 | A kendi ölçümünü okur (sahip var) | `GET …?id=eq.<olcum-id>` `Bearer <A-token>` | 1 satır | HTTP 200, `weight_kg` 70.00 | geçti |
+| 3 | B, A'nın ölçümünü okur (R2) | `GET …?id=eq.<olcum-id>` `Bearer <B-token>` | `[]` | HTTP 200, `[]` | geçti |
+| 4 | B, A'nın ölçümünü günceller (R3) | `PATCH …?id=eq.<olcum-id>` `Bearer <B-token>` | 0 satır | HTTP 200, `[]` | geçti |
+| 5 | B, A'nın ölçümünü siler (R4) | `DELETE …?id=eq.<olcum-id>` `Bearer <B-token>` | 0 satır | HTTP 200, `[]` | geçti |
+| 6 | A, B'nin gebeliğine ekler (R7) | `POST …` `pregnancy_id=<B-gebelik>` `Bearer <A-token>` | FK hatası | HTTP 409 | geçti |
+| 7 | Anon okur (R9) | `GET …?select=id` `apikey: <publishable>` | yetki hatası | HTTP 401 | geçti |
+| 8 | Denemeler sonrası A'nın ölçümü | `GET` `Bearer <A-token>` | değişmemiş | `weight_kg` 70.00 | geçti |
+
+Ek kanıt: `supabase test db` → 6 dosya, 97 test, `Result: PASS` (`040-health-measurements.test.sql` 55 test).
+
+### Testin yakalama gücü
+- INSERT politikası `with check (true)` yapılınca R5'in iki testi kırmızı oldu (geri alındı).
+- UPDATE politikası `with check (true)` yapılınca R6 yine `42501` aldı: `where` içeren güncellemede yeni satırı SELECT politikası da denetliyor. R6 iki katmanla korunuyor, bu tek bozmayla kırmızıya dönmez.
