@@ -207,7 +207,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `session_switch_test.dart` (W8)
   - **Referans:** [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
 
-- [~] **M2.K — Hafta 2 kontrolü**
+- [x] **M2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/m2k-kontrol` · **Bağımlı:** M2.1, M2.2, M2.3 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 2 için; buluttaki `pregnancies` politikaları yerelle aynı mı.
   - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
@@ -249,14 +249,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
-- [ ] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
+- [~] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
   - **Dal:** `feature/m4-randevu-rls` · **Bağımlı:** BT4.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `rls_appointments`: `select, insert, update, delete` + dört politika.
     2. `rls_appointment_questions`: `select, insert, update, delete` + dört politika.
     3. `rls_checklist_progress`: yalnızca `select, insert, delete` (**UPDATE yok**, işaret = insert/delete) + üç politika.
     4. `060-appointments.test.sql`, `070-appointment-questions.test.sql`, `080-checklist-progress.test.sql`: her tabloda R1, R2, R3 (checklist hariç), R4, R5, R6 (checklist hariç), R7 (randevu ve checklist: B'nin gebeliğine bağlama → `23503`), **R8** (A, B'nin randevusuna soru ekler → `23503`), R9; checklist'te `update` → `42501`; aynı madde iki kez → `23505`; geçersiz `item_key` (`'Kimlik Kartı'`) → `23514`; randevu silinince soruları da siliniyor (cascade).
-  - **Kabul ölçütleri:** [ ] üç dosya yeşil
+  - **Kabul ölçütleri:** [x] üç dosya yeşil
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
