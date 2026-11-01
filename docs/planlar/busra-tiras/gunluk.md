@@ -3,12 +3,25 @@
 En yeni girdi en üstte. Biçim:
 
 ```markdown
+## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri
+- **Yapılan:** BT3.4 (#93) ve BT7.2 (#88, Meyrem birleştirdi) `[x]`; BT7.2'nin "seed'de gerçek veri yok" ölçütü Meyrem'in onayıyla `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** BT3.K'nin "hafta 3 maddeleri" ölçütü BT3.5'i bekliyor (M3.3 + BY3.2).
+- **Sıradaki:** BT7.1 kurulum rehberi; M3.3 sonrası BT3.5
+
 ## YYYY-AA-GG · <ID> · <dal>
 - **Yapılan:** …
 - **Testler:** `flutter test` → N/N geçti; `supabase test db` → …
 - **Sorun / karar:** … (yoksa "Yok")
 - **Sıradaki:** <ID>
 ```
+
+## 2026-11-01 · BT3.4 (S) · feature/bt3-belirti-tablosu
+- **Karar notu (paket S):** Meyrem (proje yöneticisi) 4 Kasım'ı beklemeden **yapılacak** kararını verdi; Q8'in koşulu (BY3.1, BT3.2, M3.1 `main`'de) zaten sağlanmıştı. Karar Meyrem adına `ANA-PLAN.md` hafta 3 satırına, `open-questions.md` Q8'e ve `mvp-scope.md`'ye yazıldı (kural 11 istisnası). İlk yazımda karar yanlışlıkla Büşra Tıraş'a atfedilmişti, düzeltildi.
+- **Yapılan:** `20261101125713_create_symptom_logs.sql`: plandaki kolonlar; `symptom` 10 anahtar (BY3.2 `SymptomType` ile aynı), `severity` 1–5 zorunlu, `note` ≤ 500, bileşik FK + cascade, `set_updated_at` trigger, indeksler `(user_id, logged_at desc)` ve (plana ek, `health_measurements` ile aynı) `(pregnancy_id, user_id)`; RLS açık, politika yok, `revoke all`. `data-model.md`: §7'deki taslak §5.8'e taşındı. ATDD `atdd/BT3.4.md`.
+- **Testler:** `supabase db reset` hatasız; `supabase test db` → 176/176; geçici kısıt denemesi (işlem geri alındı) → 21/21: 10 anahtar geçerli, severity 0/6 `23514`, null `23502`, bilinmeyen/büyük harf anahtar `23514`, not 501 `23514` (500 Türkçe karakter geçer), A → B gebeliği ve olmayan gebelik `23503`, `user_id` B'ye çevrilemez `23503`, trigger, cascade, RLS açık, politika yok, `anon`/`authenticated` yetkisiz, 3 indeks.
+- **Sorun / karar:** Tasarım: satır başına tek belirti (dizi kolonu yok); `other` için zorunlu not ve gelecek tarih kısıtı bilinçli olarak yok (gerekçe ATDD'de). PR'da Meyrem etiketlenir (M3.3).
+- **Sıradaki:** M3.3 (Meyrem) → BT3.5
 
 ## 2026-11-01 · BT7.2 · feature/bt7-demo-verisi
 - **Yapılan:** `supabase/seed.sql`: iki sentetik hesap (`ayse.demo@example.com`, `elif.demo@example.com`, yerel şifre `Demo1234!`), `auth.users` (`extensions.crypt`, `email_confirmed_at`, boş token alanları) + `auth.identities`, sabit UUID'ler. Ayşe: rıza (`2026-10-v1`), gebelik `current_date - 168` (24+0), son 10 haftada haftalık kilo 62,0 → 66,5, 3 tansiyon (biri nabızsız), geçmiş `completed` ve bir hafta sonraki `planned` randevu (14:00 TR, hatırlatma 1 gün önce), 3 soru, 5 çanta işareti. Elif: rıza, 10+0 hafta, 2 kilo. `supabase/README.md` "Demo hesapları" (yerel seed, bulutta seed yok, bulut şifreleri özel kanalda). `test/unit/seed/demo_seed_sync_test.dart`: rıza sürümü `currentConsentVersion` ile, çanta anahtarları şablonla aynı; seed'de yalnızca iki `@example.com` adresi. ATDD: `atdd/BT7.2.md`.

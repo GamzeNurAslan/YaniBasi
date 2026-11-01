@@ -43,6 +43,7 @@
 
 ### Q8: Belirti günlüğü
 - **Karar:** **Koşullu paket S.** Hafta 3 çarşamba günü Gamze karar verir: çekirdek ölçüm işleri (BY3.1, BT3.2, M3.1) birleştiyse yapılır. Ayrı `symptom_logs` tablosu kullanılır; `health_measurements` tablosuna eklenmez.
+- **Sonuç (2026-11-01):** **Yapılacak.** Karar Meyrem'in (proje yöneticisi); koşul sağlandığı için çarşamba beklenmedi. Tablo tasarımı: [data-model §5.8](data-model.md).
 - **Uygulayan:** BY3.2, BT3.4, BT3.5, M3.3
 
 ### Q9: Alt sekmeler

@@ -39,7 +39,7 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 | Özellik | Koşul | Karar veren |
 |---|---|---|
 | **PDF kişisel rapor** (paket P) | **Kapı (G5.0, hafta 5 ilk gün):** E1–E8 akışı `main` dalında çalışıyor, bütün pgTAP testleri yeşil, CI yeşil. Cihazda üretilir, kullanıcı paylaşır, sunucuya yüklenmez (Q7). | Gamze |
-| **Belirti/ağrı günlüğü** (paket S) | Hafta 3 çarşamba: çekirdek ölçüm işleri (BY3.1, BT3.2, M3.1) birleşmiş. Ayrı `symptom_logs` tablosu (Q8). | Gamze |
+| **Belirti/ağrı günlüğü** (paket S) | Hafta 3 çarşamba: çekirdek ölçüm işleri (BY3.1, BT3.2, M3.1) birleşmiş. Ayrı `symptom_logs` tablosu (Q8). **2026-11-01: yapılacak** (karar: Meyrem). | Gamze |
 
 Kapı geçilmezse ilgili maddeler planlarda `[-]` yapılır ve özellik "Sonraki sürüm"e taşınır.
 

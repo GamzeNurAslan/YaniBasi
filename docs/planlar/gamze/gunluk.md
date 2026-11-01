@@ -150,6 +150,15 @@
 - `reviewed_by` olarak Gamze Nur Aslan, `reviewed_on` olarak 2026-11-01 eklendi.
 - Sağlık Bakanlığı rehberi madde 6.2’deki 13 tehlike işareti kontrol edildi.
 - `flutter test test/unit/content/` başarılı: 12 test geçti.
+## 2026-11-01 — GC3.2 kilo grafiği
+
+- `feature/gc3-kilo-grafigi` dalında çalışıldı.
+- `fl_chart: ^1.2.0` eklendi.
+- `WeightChart` oluşturuldu.
+- Boş, tek nokta ve üç nokta durumları test edildi.
+- Liste ve grafik aynı filtrelenmiş veriyi kullanıyor.
+- `flutter analyze` başarılı.
+- `flutter test` başarılı: 485 test geçti.
 
 ---
 

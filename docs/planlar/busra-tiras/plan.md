@@ -401,10 +401,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/measurements/measurement_list_screen_test.dart` (W5): boş durum, veri, hata; `measurement_form_screen_test.dart`: kaydet → fake'e doğru girdi, listeye dönüş.
   - **Referans:** [testing-strategy W5](../../testing-strategy.md#5-widget-testleri-testwidget)
 
-- [ ] **BT3.4 (S) — `symptom_logs` tablosu**
+- [x] **BT3.4 (S) — `symptom_logs` tablosu**
+  - **Paket S kararı (2026-11-01):** **yapılacak.** Karar: Meyrem (proje yöneticisi); Q8 koşulu (BY3.1, BT3.2, M3.1 birleşti) sağlandı. Tasarım: [data-model §5.8](../../data-model.md), ATDD: [atdd/BT3.4.md](atdd/BT3.4.md).
   - **Dal:** `feature/bt3-belirti-tablosu` · **Bağımlı:** BT3.1 · **Süre:** 2 saat
   - **Adımlar:** `supabase migration new create_symptom_logs`: `id`, `user_id uuid not null default auth.uid()`, `pregnancy_id uuid not null` + bileşik FK `(pregnancy_id, user_id) → pregnancies(id, user_id) on delete cascade`, `logged_at timestamptz not null`, `symptom text not null check (symptom in ('nausea','vomiting','headache','back_pain','abdominal_pain','fatigue','swelling','heartburn','contractions','other'))`, `severity smallint not null check (severity between 1 and 5)`, `note text check (char_length(note) <= 500)`, `created_at`, `updated_at` + trigger, indeks `(user_id, logged_at desc)`, RLS açık + kilitli. Anahtar listesi BY3.2'nin `SymptomType` enum'uyla **aynı**.
-  - **Kabul ölçütleri:** [ ] `supabase db reset` · [ ] tablo kilitli
+  - **Kabul ölçütleri:** [x] `supabase db reset` · [x] tablo kilitli
   - **Testler:** `supabase db reset`; Meyrem M3.3'te RLS testlerini yazar.
   - **Referans:** [data-model §7](../../data-model.md#7-mvp-dışı-tablolar-ileride-gerekirse)
 
@@ -506,13 +507,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
   - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı
 
-- [ ] **BT7.2 — Sentetik demo verisi**
+- [x] **BT7.2 — Sentetik demo verisi**
   - **Dal:** `feature/bt7-demo-verisi` · **Bağımlı:** BT6.1 · **Süre:** 4 saat
   - **Adımlar:**
     1. `supabase/seed.sql`: iki sentetik kullanıcı (`ayse.demo@example.com`, `elif.demo@example.com`, şifre `Demo1234!`): Supabase'in yerel seed kalıbıyla `auth.users` (`crypt(…, gen_salt('bf'))`, `email_confirmed_at = now()`, `raw_user_meta_data = '{"display_name":"Ayşe"}'`) **ve** `auth.identities` satırı; sabit UUID'ler; ardından rıza, gebelik (Ayşe 24. hafta: SAT, `current_date - 168` gibi göreli tarih), 10 kilo ölçümü, 3 tansiyon, 2 randevu + sorular, birkaç liste işareti. Gerçek kişi adı, telefon, adres yok.
     2. `supabase db reset` → Ayşe ile giriş yapılıyor ve veriler görünüyor.
     3. Bulut demo hesapları için `supabase/README.md` → "Demo hesapları" bölümü: hesaplar uygulamadan kayıt olunarak oluşturulur, veriler elle girilir (bulutta seed çalıştırılmaz); hesap listesi ve şifreler özel kanalda.
-  - **Kabul ölçütleri:** [x] `db reset` sonrası demo hesaplarıyla giriş · [ ] seed'de gerçek veri yok (Meyrem onaylar)
+  - **Kabul ölçütleri:** [x] `db reset` sonrası demo hesaplarıyla giriş · [x] seed'de gerçek veri yok (Meyrem onaylayıp birleştirdi, #88)
 
 - [ ] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
