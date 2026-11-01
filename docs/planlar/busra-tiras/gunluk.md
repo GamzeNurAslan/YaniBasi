@@ -3,18 +3,24 @@
 En yeni girdi en üstte. Biçim:
 
 ```markdown
-## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri
-- **Yapılan:** BT3.4 (#93) ve BT7.2 (#88, Meyrem birleştirdi) `[x]`; BT7.2'nin "seed'de gerçek veri yok" ölçütü Meyrem'in onayıyla `[x]`.
-- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
-- **Sorun / karar:** BT3.K'nin "hafta 3 maddeleri" ölçütü BT3.5'i bekliyor (M3.3 + BY3.2).
-- **Sıradaki:** BT7.1 kurulum rehberi; M3.3 sonrası BT3.5
-
 ## YYYY-AA-GG · <ID> · <dal>
 - **Yapılan:** …
 - **Testler:** `flutter test` → N/N geçti; `supabase test db` → …
 - **Sorun / karar:** … (yoksa "Yok")
 - **Sıradaki:** <ID>
 ```
+
+## 2026-11-01 · BT4.2 · feature/bt4-randevu-verisi
+- **Yapılan:** `data/appointment_repository.dart` (`listUpcoming` `>= now` artan, `listPast` `< now` azalan limit 50, `fetch`, `create` → yeni `id`, `update`, `setStatus`, `delete`; RLS'nin gizlediği satırda `UnauthorizedFailure`), `data/appointment_question_repository.dart` (`list` position artan, `add` position = en büyük + 1, `updateText`, `updateAnswerNote`, `setAsked`, `reorder`, `delete`), `presentation/appointments_providers.dart` (`upcoming`, `past`, `appointmentProvider(id)`, `appointmentQuestionsProvider(id)`, `nextAppointmentProvider`; hepsi `currentUserIdProvider`, `now` `clockProvider`'dan). Fake'ler `test/fake/`. ATDD `atdd/BT4.2.md`.
+- **Testler:** `flutter test` → 565/565 (yeni: sağlayıcılar 10, fake davranışı 7); `flutter analyze` temiz; `supabase db reset` + `supabase test db` → 208/208. Gerçek istek denemesi (yerel Supabase, iki kullanıcı) 7/7: 14:00 yerel kaydedilen randevu DB'de aynı an (UTC), geri 14:00 yerel; yaklaşan/geçmiş sıra ve limit; B, A'nın randevusunu görmez, `update`/`setStatus`/`delete` `UnauthorizedFailure`, A'nın gebeliğine ekleyemez; boş başlık ve 501 karakter soru `ValidationFailure`; soru position 0,1,2, `reorder` → C,A,B, sonraki ekleme 3; `answer_note` `null` ile temizlenir; randevu silinince sorular cascade. Deneme dosyası silindi.
+- **Sorun / karar:** Karar notu: plan `create({pregnancyId, input})` diyordu; BT4.M'deki `AppointmentInput` `pregnancyId`'yi zaten taşıdığı için imza `create(AppointmentInput input)` oldu (tek kaynak). Fake'ler plandaki `test/fakes/` yerine repodaki `test/fake/` klasöründe. Bu dosyanın başındaki "Plan işaretleri" girdisi yanlışlıkla biçim örneğinin içine düşmüştü, dışarı alındı.
+- **Sıradaki:** BT4.3 (BY4.1, GC4.1 `main`'de); BY3.2 birleşince BT3.5
+
+## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri
+- **Yapılan:** BT3.4 (#93) ve BT7.2 (#88, Meyrem birleştirdi) `[x]`; BT7.2'nin "seed'de gerçek veri yok" ölçütü Meyrem'in onayıyla `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** BT3.K'nin "hafta 3 maddeleri" ölçütü BT3.5'i bekliyor (M3.3 + BY3.2).
+- **Sıradaki:** BT7.1 kurulum rehberi; M3.3 sonrası BT3.5
 
 ## 2026-11-01 · BT3.4 (S) · feature/bt3-belirti-tablosu
 - **Karar notu (paket S):** Meyrem (proje yöneticisi) 4 Kasım'ı beklemeden **yapılacak** kararını verdi; Q8'in koşulu (BY3.1, BT3.2, M3.1 `main`'de) zaten sağlanmıştı. Karar Meyrem adına `ANA-PLAN.md` hafta 3 satırına, `open-questions.md` Q8'e ve `mvp-scope.md`'ye yazıldı (kural 11 istisnası). İlk yazımda karar yanlışlıkla Büşra Tıraş'a atfedilmişti, düzeltildi.

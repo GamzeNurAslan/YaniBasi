@@ -441,7 +441,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `data/appointment_question_repository.dart`: `list(String appointmentId)` (`position` artan), `add({appointmentId, question})` (`position` = mevcut en büyük + 1), `updateText({id, question})`, `updateAnswerNote({id, answerNote})`, `setAsked({id, isAsked})`, `reorder(List<String> orderedIds)` (her satır için `position` = indeks; tek tek `update`), `delete(id)`.
     5. Sağlayıcılar: `upcomingAppointmentsProvider`, `pastAppointmentsProvider`, `appointmentProvider.family(id)`, `appointmentQuestionsProvider.family(appointmentId)`, `nextAppointmentProvider` (ilk yaklaşan `planned`; G4.2 kullanır). Hepsi `currentUserIdProvider`'ı izler.
     6. Fake'ler: `test/fakes/fake_appointment_repository.dart`, `fake_appointment_question_repository.dart`.
-  - **Kabul ölçütleri:** [ ] `scheduled_at` UTC yazılıp yerel okunuyor · [ ] 14:00 yerel kaydedilen randevu 14:00 görünüyor
+  - **Kabul ölçütleri:** [x] `scheduled_at` UTC yazılıp yerel okunuyor · [x] 14:00 yerel kaydedilen randevu 14:00 görünüyor (yerel Supabase gerçek istek, 2026-11-01)
   - **Testler:** repository ve sağlayıcılar için fake'lerle birim testleri; model testleri BT4.M'da.
 
 - [-] **BT4.3 — Hazırlık listesi verisi** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md) (GC4.3 ile aynı kişide, BT4.4 bunu beklemez)
