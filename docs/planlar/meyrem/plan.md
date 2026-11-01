@@ -195,7 +195,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** CI çalışması.
   - **Referans:** [testing-strategy §8](../../testing-strategy.md#8-statik-analiz-ve-ci)
 
-- [~] **M2.3 — Oturum değişimi testi (W8)**
+- [x] **M2.3 — Oturum değişimi testi (W8)**
   - **Dal:** `test/m2-oturum-degisimi` · **Bağımlı:** G2.2, BT2.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `test/widget/security/session_switch_test.dart`: kullanıcı kimliğini test sırasında değiştirebilmek için küçük bir `Notifier` (`_TestUser extends Notifier<String?>`) ve `currentUserIdProvider.overrideWith((ref) => ref.watch(_testUserProvider))`.
@@ -206,10 +206,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `session_switch_test.dart` (W8)
   - **Referans:** [security-and-privacy §6.4](../../security-and-privacy.md#64-çıkış-ve-kullanıcı-değişimi)
 
-- [ ] **M2.K — Hafta 2 kontrolü**
+- [~] **M2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/m2k-kontrol` · **Bağımlı:** M2.1, M2.2, M2.3 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 2 için; buluttaki `pregnancies` politikaları yerelle aynı mı.
-  - **Kabul ölçütleri:** [ ] Hafta 2 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 2 maddeleri `[x]` veya F görevi
 
 ## Hafta 3 (2–8 Kasım)
 
