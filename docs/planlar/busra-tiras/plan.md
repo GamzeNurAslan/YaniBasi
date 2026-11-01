@@ -371,7 +371,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki; `supabase db reset`.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar), [security-and-privacy §5](../../security-and-privacy.md#5-dolaylı-erişim-ve-bileşik-yabancı-anahtarlar)
 
-- [ ] **BT3.2 — Ölçüm modeli ve repository**
+- [~] **BT3.2 — Ölçüm modeli ve repository**
   - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** M3.1, BY3.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/domain/measurement.dart`: `class Measurement { final String id; final String pregnancyId; final MeasurementType type; final DateTime measuredAt; final double? weightKg; final int? systolicMmhg; final int? diastolicMmhg; final int? pulseBpm; final int? glucoseMgDl; final GlucoseContext? glucoseContext; final String? note; }` + `fromJson` (`measured_at` → `DateTime.parse(s).toLocal()`; `weight_kg` `num` gelebilir → `(json['weight_kg'] as num?)?.toDouble()`).
@@ -380,7 +380,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `Future<void> create({required String pregnancyId, required MeasurementInput input})`, `update({required String id, required MeasurementInput input})`, `delete(String id)`.
        - `Map<String, dynamic> _toWriteJson(MeasurementInput input)`: türe göre yalnızca ilgili kolonlar dolu, diğerleri açıkça `null` (güncellemede tür değişirse eski değer kalmasın); `measured_at` UTC ISO.
     3. `measurementRepositoryProvider`; `test/fakes/fake_measurement_repository.dart`.
-  - **Kabul ölçütleri:** [ ] `select('*')` yok · [ ] liste sınırlı (100)
+  - **Kabul ölçütleri:** [x] `select('*')` yok · [x] liste sınırlı (100)
   - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata); `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 

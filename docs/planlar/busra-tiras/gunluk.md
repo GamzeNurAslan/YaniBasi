@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.2 · feature/bt3-olcum-verisi
+- **Yapılan:** `lib/features/measurements/domain/measurement.dart` (`fromJson`: `measured_at` → `toLocal`, `weight_kg` `num` → `double`, tür ve kan şekeri bağlamı `fromDb` ile; bilinmeyen değer `ArgumentError`). `data/measurement_repository.dart`: kolonlar açık; `list` (tür, `from`/`to` UTC ISO, `measured_at` azalan, varsayılan 100), `create` (`user_id` yok, `pregnancy_id` gövdede), `update`/`delete` (`.select('id')`; 0 satır → `UnauthorizedFailure`), hepsi `guardSupabase` içinde; `@visibleForTesting static toWriteJson` (türe ait olmayan kolonlar açıkça `null`, tansiyonda isteğe bağlı nabız). `measurementRepositoryProvider`; `test/fake/fake_measurement_repository.dart` (`implements`, `errorToThrow`, `gate`, aynı yazma gövdesiyle). `main` dala birleştirildi (günlük çakışması iki girdi korunarak çözüldü). ATDD güncellendi.
+- **Testler:** Yeni `measurement_test.dart` (8) ve `measurement_write_json_test.dart` (8), kod yazılmadan önce kırmızıydı (dosya yok), sonra yeşil; `flutter analyze` temiz; `flutter test` → 423/423; log, `select('*')`, `DateTime.now()`, Supabase import kapıları temiz.
+- **Sorun / karar:** M3.1 (GRANT ve politikalar) birleşmedi; `authenticated` için tablo hâlâ kilitli olduğundan gerçek istek denemesi (list/sıra/limit/filtre, update 0 satır, B'nin gebeliği → `23503`) yapılamadı. PR açılır ama M3.1 birleşip gerçek istek denemesi geçene kadar birleştirilmez.
+- **Sıradaki:** M3.1 sonrası gerçek istek denemesi ve birleştirme; ardından BT4.2/BT4.3 model hazırlığı
+
 ## 2026-11-01 · Plan: Gülbahar devri · docs/bt-gulbahar-devri
 - **Yapılan:** Gülbahar gruptan ayrıldı; 15 açık görevi için dağıtım önerisi hazırlandı ve Meyrem onayladı (Gamze: GC3.2, GC4.2, GC7.2 · Büşra Tıraş: GC6.1 · Büşra Yaşar: GC3.1, GC4.1, GC5.1, GC6.2, GC7.1 · Meyrem: GC4.3, GC5.2, GC7.3; GC3.K, GC4.K, GC5.K, GC6.K, GC7.K `[-]`). Planıma GC6.1 (Arayüz cilası) aynı kimlik ve dal adıyla hafta 6'ya eklendi; BT6.K'nin bağımlılığına GC6.1 eklendi.
 - **Testler:** Yok (yalnızca plan).

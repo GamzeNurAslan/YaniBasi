@@ -15,7 +15,9 @@ etkilenen_dosyalar:
 
 # ATDD — BT3.2: Ölçüm modeli ve repository
 
-> **Taslak (2026-10-29):** M3.1 (politikalar) ve BY3.1 (`MeasurementInput`) birleşmeden önce yazıldı. Kod başlamadan önce `MeasurementInput`'un gerçek alan adları ve M3.1'in GRANT/politikaları buna göre kontrol edilir; fark varsa bu dosya güncellenir ("Güncellendi: tarih").
+> Taslak 2026-10-29'da M3.1 ve BY3.1'den önce yazıldı.
+> **Güncellendi: 2026-11-01** — BY3.1 birleşti; `MeasurementInput` alan adları bu dosyayla birebir aynı, değişiklik gerekmedi. M3.1 hâlâ açık: R satırları (gerçek istek) M3.1 birleşince denenir, PR ondan sonra birleşir.
+> Not: tansiyonda `pulse_bpm` isteğe bağlı olduğu için yazma gövdesinde `blood_pressure` için de gönderilir (data-model §5.3).
 
 ## Persona ve hedef
 Ayşe (gebe kullanıcı) kilo, tansiyon, nabız ve kan şekeri değerlerini kaydeder, düzeltir ve siler. Bu görev ekranların (BT3.3) ve grafiğin (G3.2, GC3.2) kullanacağı veri katmanını kurar; başkasının verisine erişim yoktur, sağlık değeri hiçbir yere loglanmaz.
