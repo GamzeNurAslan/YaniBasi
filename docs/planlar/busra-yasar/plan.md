@@ -224,6 +224,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `presentation/symptom_list_view.dart`: liste (belirti, şiddet, tarih), silme onayı, boş durum.
   - **Kabul ölçütleri:** [ ] uyarı her zaman görünür · [ ] renkli risk göstergesi yok
   - **Testler:** widget testleri: gönderim, boş durum.
+  - **Düzeltme (2026-11-02, Büşra Tıraş; Meyrem onayıyla, ANA-PLAN §2.1):** `symptom_form_view_test.dart` "isSubmitting iken Kaydet çağrılmaz" testi ekran dışındaki düğmeye kaydırmadan dokunuyordu (hit-test uyarısı; dokunuş düğmeye ulaşmadığı için test davranışı sınamıyordu). `ensureVisible` + `onPressed == null` kontrolü eklendi.
 
 - [x] **BY3.3 — Haftalar 23–40 içeriği (demo dışı)**
   - **Dal:** `content/by3-haftalar-23-40` · **Bağımlı:** BY2.4 · **Süre:** 2 gün
