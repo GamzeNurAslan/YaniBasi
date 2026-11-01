@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/supabase/supabase_providers.dart';
+import '../features/appointments/presentation/appointment_detail_screen.dart';
+import '../features/appointments/presentation/appointment_form_screen.dart';
+import '../features/appointments/presentation/appointments_screen.dart';
 import '../features/auth/presentation/reset_password_screen.dart';
 import '../features/auth/presentation/sign_in_screen.dart';
 import '../features/auth/presentation/sign_up_screen.dart';
@@ -22,7 +25,6 @@ import '../features/pregnancy/presentation/pregnancy_edit_screen.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import 'app_shell.dart';
-import 'placeholder_screen.dart';
 import 'redirect.dart';
 
 final initialLocationProvider = Provider<String>((ref) {
@@ -203,8 +205,39 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/randevular',
-                builder: (context, state) =>
-                    const PlaceholderScreen(title: 'Randevular'),
+                builder: (context, state) => AppointmentsScreen(
+                  onAdd: () => context.go('/randevular/yeni'),
+                  onOpen: (id) => context.go('/randevular/$id'),
+                ),
+                routes: [
+                  // `yeni`, `:id`'den önce: aksi hâlde id olarak eşleşir.
+                  GoRoute(
+                    path: 'yeni',
+                    builder: (context, state) => AppointmentFormScreen(
+                      onSaved: (id) => context.go('/randevular/$id'),
+                    ),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) {
+                      final id = state.pathParameters['id']!;
+                      return AppointmentDetailScreen(
+                        id: id,
+                        onEdit: () => context.go('/randevular/$id/duzenle'),
+                        onDeleted: () => context.go('/randevular'),
+                      );
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'duzenle',
+                        builder: (context, state) => AppointmentFormScreen(
+                          id: state.pathParameters['id'],
+                          onSaved: (id) => context.go('/randevular/$id'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),

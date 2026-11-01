@@ -433,7 +433,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] üç tablo data-model ile birebir · [x] kilitli
   - **Testler:** `supabase db reset`, `supabase test db`.
 
-- [ ] **BT4.2 — Randevu ve soru verisi**
+- [x] **BT4.2 — Randevu ve soru verisi**
   - **Dal:** `feature/bt4-randevu-verisi` · **Bağımlı:** BT4.M, M4.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. Modeller BT4.M'da yazıldı; burada kullanılır.
@@ -445,10 +445,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** repository ve sağlayıcılar için fake'lerle birim testleri; model testleri BT4.M'da.
 
 - [-] **BT4.3 — Hazırlık listesi verisi** → devredildi: [Büşra Yaşar](../busra-yasar/plan.md) (GC4.3 ile aynı kişide, BT4.4 bunu beklemez)
-- [ ] **BT4.4 — Randevu ve liste ekranlarını bağlama**
+- [~] **BT4.4 — Randevu ve liste ekranlarını bağlama**
   - **Dal:** `feature/bt4-randevu-ekranlari` · **Bağımlı:** BT4.2, BY4.1, GC4.1 · **Süre:** 1 gün
   - **Adımlar:** `appointments_screen.dart` (`/randevular`: yaklaşan + geçmiş), `appointment_form_screen.dart` (`/randevular/yeni`, `/randevular/:id/duzenle`), `appointment_detail_screen.dart` (`/randevular/:id`: GC4.1 detay görünümü + BY4.1 sorular görünümü, durum değiştirme, silme onayı). `checklist_screen.dart` GC4.3'e taşındı. Router'a rotalar. Kaydetme/silme sonrası ilgili sağlayıcıları `invalidate` et.
-  - **Kabul ölçütleri:** [ ] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [ ] uygulama yeniden açılınca hepsi yerinde
+  - **Kabul ölçütleri:** [x] randevu + iki soru eklenip işaretlenip sıralanabiliyor · [x] uygulama yeniden açılınca hepsi yerinde (yerel Supabase gerçek istek, 2026-11-01)
   - **Testler:** `test/widget/appointments/appointment_detail_screen_test.dart` (W6): soru ekleme, işaretleme, iptal edilmiş randevu görünümü.
 
 - [ ] **BT4.K — Hafta 4 kontrolü**
