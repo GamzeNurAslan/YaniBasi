@@ -388,7 +388,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 
-- [ ] **BT3.3 — Ölçüm ekranlarını bağlama**
+- [x] **BT3.3 — Ölçüm ekranlarını bağlama**
   - **Dal:** `feature/bt3-olcum-ekranlari` · **Bağımlı:** BT3.2, M3.1, GC3.1, G3.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/presentation/measurement_filter.dart`: `class MeasurementFilter { final MeasurementType? type; final MeasurementRange range; }` + **`==` ve `hashCode`** (family anahtarı).

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT3.K (hazırlık) · chore/bt3k-kontrol
+- **Yapılan:** BT3.3 (#89) birleşti, `[x]`. Hafta 3 özeti: BT3.1, BT3.2, BT3.3 `[x]`; BT3.M `[-]` (#76 içinde). `main` üzerinde `supabase db reset` + `supabase test db` → 176/176; `flutter analyze` temiz, `flutter test` → 475/475. `supabase migration list --linked`: bulutta 6 migration var, 8'i eksik (`create_health_measurements`, `create_appointments`, `create_appointment_questions`, `create_checklist_progress`, `rls_health_measurements`, `rls_appointments`, `rls_appointment_questions`, `rls_checklist_progress`); hafta 4 tabloları da `main`'de olduğu için birlikte uygulanacak.
+- **Testler:** yukarıda.
+- **Sorun / karar:** Bulut `db push` kural gereği Büşra Tıraş'ın elle, `main`'den, önce `--dry-run` ile yaptığı adım; yapılınca "bulut güncel" ölçütü işaretlenir. BT3.4/BT3.5 (paket S) kararı 4 Kasım'da (Gamze); karar gelene kadar "hafta 3 maddeleri" ölçütü açık.
+- **Sıradaki:** bulut `db push`; S kararı; BT4.2 (BT4.M bekleniyor)
+
 ## 2026-11-01 · BT3.3 · feature/bt3-olcum-ekranlari
 - **Yapılan:** GC3.1 (#87) birleşti; ölçüm ekranları bağlandı. `measurement_filter.dart` (`MeasurementFilter`, `==`/`hashCode`, varsayılan "Son 30 gün"); `measurements_controller.dart` (`measurementsProvider` family: aktif gebelik yoksa boş, `rangeBounds` ile gebelik başı = TDT − 280 gün; `measurementProvider(id)`); `measurement_form_controller.dart` (`save` create/update, `delete`, başarıda listeyi yeniler); `measurement_list_screen.dart` (`/takip`, silme hatasında SnackBar) ve `measurement_form_screen.dart` (`/takip/yeni`, `/takip/:id`, kayıt yoksa "Ölçüm bulunamadı."); router'da `/takip` alt rotaları. Repository'ye `fetch(id)` (`maybeSingle`, yoksa `null`) ve fake'e karşılığı eklendi. ATDD `atdd/BT3.3.md`.
 - **Testler:** `measurements_controller_test.dart` (9), `measurement_list_screen_test.dart` (8), `measurement_form_screen_test.dart` (5), `measurement_route_test.dart` (2); `flutter analyze` temiz, `flutter test` → 475/475; format, log, `DateTime.now()`, Supabase import, tasarım kapıları temiz. Gerçek istek (geçici dosya, commit'lenmedi, iki `@test.com` kullanıcı): `fetch` kendi kaydını yerel saatle döner, B için ve olmayan id için `null`; kilo 500 → `23514` → `ValidationFailure` ve kullanıcı mesajı; oturumsuz `fetch` veri döndürmez → 3/3.
