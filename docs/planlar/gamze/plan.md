@@ -5,6 +5,7 @@
 - **PR'larının gözden geçiricisi:** Büşra Tıraş ([ANA-PLAN §8](../ANA-PLAN.md#8-gözden-geçirme-eşleşmeleri)).
 - **Ek görev:** Hafta kilometre taşlarını ([ANA-PLAN §4](../ANA-PLAN.md#4-hafta-kilometre-taşları-gamze-haftalık-demo-sonunda-işaretler)) K maddelerinde işaretler; koşullu paket kararlarını (S: hafta 3 çarşamba, P: hafta 5 ilk gün) verir. Büşra Yaşar'ın içerik metinlerini kaynakla karşılaştırır (Q14, G3.R).
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum gamze`
+- **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: GC3.1, GC3.2, GC5.1, GC7.2. Yeni görev: **G3.R**. İçerik gözden geçirici artık sensin: 37 haftanın hepsi `draft` olduğu için uygulama her haftada "hazırlanıyor" gösteriyor. 9 demo haftasını ve tehlike işaretlerini kaynakla **senin** karşılaştırman gerekiyor; Claude bunun yerine geçemez. Büşra Yaşar'ın PR'larının gözden geçiricisi de sensin. **G3.2 artık başlayabilir:** ölçüm modeli BT3.2 ile birleşti. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
 
 ---
 
@@ -412,7 +413,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar)
 
 - [ ] **G3.2 — Ölçüm serileri ve tarih aralıkları**
-  - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.M · **Süre:** 4 saat
+  - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.2 · **Süre:** 4 saat
   - **Amaç:** Liste ile grafiğin aynı aralığı ve aynı veriyi göstermesi.
   - **Adımlar:** `lib/features/measurements/domain/measurement_series.dart`:
     1. `enum MeasurementRange { last7Days, last30Days, sincePregnancyStart }` + Türkçe etiket ("Son 7 gün", "Son 30 gün", "Gebelik başından beri").
@@ -424,7 +425,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Referans:** [mvp-scope](../../mvp-scope.md) (tek aralık seçimi)
 
 - [ ] **GC3.1 — Ölçüm listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
-  - **Dal:** `feature/gc3-olcum-listesi` · **Bağımlı:** BT3.M, G3.2 · **Süre:** 1 gün
+  - **Dal:** `feature/gc3-olcum-listesi` · **Bağımlı:** BT3.2, G3.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/presentation/measurement_format.dart`: `String formatMeasurementValue(Measurement m)` → "72,5 kg", "120/80 mmHg · nabız 72", "72 atım/dk", "95 mg/dl · açlık"; `String formatMeasuredAt(DateTime local)` → "12 Kas 09:30" (`DateFormat('d MMM HH:mm', 'tr_TR')`). Sayılar `NumberFormat.decimalPattern('tr_TR')`.
     2. `measurement_list_view.dart`: `MeasurementListView({required List<Measurement> items, required MeasurementType? selectedType, required MeasurementRange selectedRange, required void Function(MeasurementType?) onTypeChanged, required void Function(MeasurementRange) onRangeChanged, required VoidCallback onAdd, required void Function(Measurement) onEdit, required Future<void> Function(Measurement) onDelete, Widget? chart})`. Üstte tür çipleri ("Tümü" + 4 tür) ve aralık çipleri; `chart` doluysa listenin üstünde; satır: tür ikonu, değer, tarih, not varsa tek satır özet; kaydırarak veya menüden sil → onay diyaloğu ("Bu ölçümü silmek istiyor musun?"). Boş durum (GC1.0 metni) + "Ölçüm ekle". FAB "+". Altta `Disclaimers.measurements`.
