@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · Plan: Gülbahar devri · docs/bt-gulbahar-devri
+- **Yapılan:** Gülbahar gruptan ayrıldı; 15 açık görevi için dağıtım önerisi hazırlandı ve Meyrem onayladı (Gamze: GC3.2, GC4.2, GC7.2 · Büşra Tıraş: GC6.1 · Büşra Yaşar: GC3.1, GC4.1, GC5.1, GC6.2, GC7.1 · Meyrem: GC4.3, GC5.2, GC7.3; GC3.K, GC4.K, GC5.K, GC6.K, GC7.K `[-]`). Planıma GC6.1 (Arayüz cilası) aynı kimlik ve dal adıyla hafta 6'ya eklendi; BT6.K'nin bağımlılığına GC6.1 eklendi.
+- **Testler:** Yok (yalnızca plan).
+- **Sorun / karar:** Karar notu: görev kimlikleri değiştirilmedi, çünkü diğer planlar GC kimliklerine bağımlılık olarak bakıyor. Diğer planlar, Gülbahar'ın planı ve ANA-PLAN §7–§8 (tema/ortak bileşen sahibi Büşra Yaşar, içerik ve BY gözden geçiricisi Meyrem) kural 11 gereği Meyrem tarafından güncellenecek.
+- **Sıradaki:** BT3.2 (M3.1 birleşince)
+
 ## 2026-10-29 · BT4.1 · feature/bt4-randevu-tablolari
 - **Yapılan:** Üç migration (data-model §5.4–5.6 ile birebir): `20261029201244_create_appointments.sql` (bileşik FK → `pregnancies`, `appointments_id_user_unique`, indeks `(user_id, scheduled_at)`, `updated_at` trigger'ı), `20261029201246_create_appointment_questions.sql` (bileşik FK `(appointment_id, user_id) → appointments`, indeks `(appointment_id, position)`, trigger), `20261029201248_create_checklist_progress.sql` (yalnızca `id`, `created_at`; `unique (pregnancy_id, list_key, item_key)`; trigger yok). Üçünde RLS açık ve kilitli (GRANT yok). Planda BT2.K `[x]` yapıldı (#66 birleşti). ATDD: `atdd/BT4.1.md`.
 - **Testler:** `supabase db reset` hatasız; `supabase test db` → 42/42 (`010-rls-enabled` yeni tabloları da kapsıyor); `flutter analyze` temiz; `flutter test` → 362/362. Yerelde geri alınan işlemle elle denendi, 35/35: RLS açık, `anon`/`authenticated` yetkisi 0, `authenticated`/`anon` → `42501`; yalnız boşluk/121 karakter başlık, sınır aşan `doctor_name`/`location`/`notes`/soru/`answer_note`, geçersiz `status`, hatırlatma -1 ve 10081, geçersiz `list_key`/`item_key`, 65 karakter `item_key` → `23514`; 120 karakter başlık ve 10080 dakika geçer; A'nın randevusu/işareti B'nin gebeliğine, B'nin sorusu A'nın randevusuna → `23503`; aynı madde iki kez → `23505`; varsayılanlar (`planned`, `false`, `0`, `completed_at`) doğru; iki trigger çalışıyor; randevu silinince sorular, gebelik silinince randevu ve işaretler siliniyor.
