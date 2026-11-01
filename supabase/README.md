@@ -24,6 +24,25 @@
 - Android emülatör: `SUPABASE_URL = http://10.0.2.2:54321`
 - Gerçek telefon: `SUPABASE_URL = http://<bilgisayarın yerel IP'si>:54321`
 
+## Demo hesapları
+
+### Yerel (seed)
+`supabase db reset` sonunda `supabase/seed.sql` çalışır ve iki sentetik hesap açar. Bütün veri uydurmadır.
+
+| Hesap | Şifre | Veri |
+|---|---|---|
+| `ayse.demo@example.com` | `Demo1234!` | Rıza verilmiş; 24+0 hafta; 10 kilo, 3 tansiyon; bir geçmiş, bir yaklaşan randevu (3 soru); 5 çanta işareti |
+| `elif.demo@example.com` | `Demo1234!` | Rıza verilmiş; 10+0 hafta; 2 kilo. İki hesabın birbirinin verisini görmediğini göstermek için. |
+
+- Tarihler `db reset` gününe göre hesaplanır: Ayşe her zaman 24. haftadadır, yaklaşan randevu her zaman bir hafta sonradır (14:00).
+- `Demo1234!` yalnızca yerel seed şifresidir; bulutta kullanılmaz.
+- Şablona yeni çanta maddesi eklenip seed'deki bir anahtar kaldırılırsa veya rıza sürümü değişirse `test/unit/seed/demo_seed_sync_test.dart` kırılır; seed'i de güncelle.
+
+### Bulut
+- Bulutta seed **çalıştırılmaz**; `supabase db push` seed uygulamaz.
+- Demo hesapları uygulamadan kayıt olarak açılır (`<ad>.demo@example.com`), veriler elle girilir.
+- Bulut demo hesaplarının listesi ve şifreleri repoya yazılmaz; özel kanalda paylaşılır.
+
 ## Buluta gönderme
 
 ### Kurallar
