@@ -214,7 +214,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 3 (2–8 Kasım)
 
-- [~] **M3.1 — `health_measurements` yetki, politika ve testleri**
+- [x] **M3.1 — `health_measurements` yetki, politika ve testleri**
   - **Dal:** `feature/m3-olcum-rls` · **Bağımlı:** BT3.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `supabase migration new rls_health_measurements`: `grant select, insert, update, delete … to authenticated`; dört politika (`select`, `insert` with check, `update` using + with check, `delete` using), hepsi `(select auth.uid()) = user_id`.
@@ -249,14 +249,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
-- [ ] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
+- [~] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
   - **Dal:** `feature/m4-randevu-rls` · **Bağımlı:** BT4.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `rls_appointments`: `select, insert, update, delete` + dört politika.
     2. `rls_appointment_questions`: `select, insert, update, delete` + dört politika.
     3. `rls_checklist_progress`: yalnızca `select, insert, delete` (**UPDATE yok**, işaret = insert/delete) + üç politika.
     4. `060-appointments.test.sql`, `070-appointment-questions.test.sql`, `080-checklist-progress.test.sql`: her tabloda R1, R2, R3 (checklist hariç), R4, R5, R6 (checklist hariç), R7 (randevu ve checklist: B'nin gebeliğine bağlama → `23503`), **R8** (A, B'nin randevusuna soru ekler → `23503`), R9; checklist'te `update` → `42501`; aynı madde iki kez → `23505`; geçersiz `item_key` (`'Kimlik Kartı'`) → `23514`; randevu silinince soruları da siliniyor (cascade).
-  - **Kabul ölçütleri:** [ ] üç dosya yeşil
+  - **Kabul ölçütleri:** [x] üç dosya yeşil
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 

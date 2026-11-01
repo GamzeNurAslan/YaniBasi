@@ -110,9 +110,9 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 - [x] Release APK, Supabase'e bağlanabiliyor
 
 ### Hafta 2: Gebelik takibi
-- [ ] Demo: gebelik bilgisi girilir; hafta+gün, trimester, kalan gün, TDT görünür
-- [ ] Demo: haftalık içerik ve takvim, aynı hesaplamayla tutarlı
-- [ ] Kanıt: `gestational_age` birim testleri ve `pregnancies` pgTAP testleri yeşil; CI veritabanı işi çalışıyor
+- [x] Demo: gebelik bilgisi girilir; hafta+gün, trimester, kalan gün, TDT görünür
+- [x] Demo: haftalık içerik ve takvim, aynı hesaplamayla tutarlı
+- [x] Kanıt: `gestational_age` birim testleri ve `pregnancies` pgTAP testleri yeşil; CI veritabanı işi çalışıyor
 
 ### Hafta 3: Sağlık günlüğü
 - [ ] Demo: dört ölçüm türü eklenir, düzenlenir, silinir

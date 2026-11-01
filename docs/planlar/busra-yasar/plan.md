@@ -263,7 +263,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] 14:00 seçilen randevu 14:00 görünüyor · [ ] Riverpod/Supabase importu yok
   - **Testler:** `test/unit/appointments/appointment_validators_test.dart` (U4); görünümler için widget testleri (liste bölümleri, form doğrulama, durum değiştirme onayı).
 
-- [~] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
+- [x] **BY4.2 — Hazırlık listesi şablonu ve tehlike işaretleri**
   - **Dal:** `content/by4-hazirlik-ve-tehlike` · **Bağımlı:** BY1.2 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `assets/checklists/hospital_bag_tr.json`: `{ "list_key": "hospital_bag", "version": 1, "groups": [{"key": "anne", "title": "Senin için"}, {"key": "bebek", "title": "Bebek için"}, {"key": "belgeler", "title": "Belgeler"}], "items": [{ "key": "kimlik_karti", "title": "Kimlik kartı", "group": "belgeler" }, …] }`. 25–35 madde; `key` yalnızca `[a-z0-9_]`, benzersiz ve **asla yeniden kullanılmaz** (silinen madde kimliği yeni maddeye verilmez). `pubspec.yaml` assets'e `- assets/checklists/`.
