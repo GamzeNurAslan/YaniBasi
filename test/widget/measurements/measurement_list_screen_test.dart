@@ -40,13 +40,18 @@ Future<void> pumpList(
   FakeMeasurementRepository repo, {
   void Function(Measurement)? onEdit,
   VoidCallback? onAdd,
+  VoidCallback? onOpenSymptoms,
   bool settle = true,
 }) async {
   tester.view.physicalSize = const Size(400, 1600);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpApp(
-    MeasurementListScreen(onAdd: onAdd, onEdit: onEdit),
+    MeasurementListScreen(
+      onAdd: onAdd,
+      onEdit: onEdit,
+      onOpenSymptoms: onOpenSymptoms,
+    ),
     overrides: [
       measurementRepositoryProvider.overrideWithValue(repo),
       pregnancyRepositoryProvider.overrideWithValue(
@@ -168,5 +173,19 @@ void main() {
     await deleteFirst(tester);
 
     expect(find.text(const UnauthorizedFailure().userMessage), findsOneWidget);
+  });
+
+  testWidgets('"Belirti günlüğü" girişi onOpenSymptoms çağırır (BT3.5 AC-9)', (
+    tester,
+  ) async {
+    var opened = 0;
+    await pumpList(
+      tester,
+      FakeMeasurementRepository(),
+      onOpenSymptoms: () => opened++,
+    );
+
+    await tester.tap(find.text('Belirti günlüğü'));
+    expect(opened, 1);
   });
 }
