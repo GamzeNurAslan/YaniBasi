@@ -16,7 +16,7 @@ Argüman: `$ARGUMENTS`
 1. **Görevi bul.** Argüman yoksa dal adından (`git branch --show-current`) planlarda **Dal** alanı bu ada eşit olan görevi bul (`docs/planlar/*/plan.md`). Mevcut dal `main` ise **dur**: "main üzerinde çalışılmaz; önce plandaki dala geç" de.
 2. **Doğrula.** `.claude/skills/verify/SKILL.md` kapılarını çalıştır. Herhangi biri FAIL ise **dur, commit atma**: çıktıyı göster ve ne yapılacağını sor.
 3. **Planı ve günlüğü güncelle** (yalnızca görevin sahibinin dosyaları):
-   - Görev satırı `[~]`; sağlanan kabul ölçütleri `[x]`.
+   - Plan dosyasına dokunulmaz (`[~]` kullanılmaz); birleşmiş görevler bir sonraki `/durum` ile `[x]` yapılır.
    - Plan dışı bir şey yapıldıysa (ek dosya, ek karar) günlüğe "Karar notu:" olarak yaz; sessizce geçme.
    - `gunluk.md` en üstüne girdi (biçim: `/durum` SKILL.md §8).
 4. **Gizli bilgi kontrolü.** Commit'lenecek dosyalarda `.env.*.json`, anahtar, token, şifre, gerçek kişi verisi var mı? Şüphe varsa **commit atma**, sor.

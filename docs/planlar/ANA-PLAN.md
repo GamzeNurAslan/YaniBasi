@@ -36,7 +36,7 @@
 
 4. İş işaretleri:
    - `[ ]` yapılacak
-   - `[~]` dalda yapıldı, PR açık veya incelemede
+   - `[~]` artık yazılmaz; açık PR `gh pr list` ile görülür
    - `[x]` `main` dalına birleşti
    - `[-]` iptal edildi (nedeni günlükte yazar) veya başka plana devredildi (satırda yazar)
 5. Her **"K"** maddesi bir kontrol maddesidir. Birkaç iş bittikten sonra, yapılanların gerçekten çalıştığı `main` üzerinde doğrulanır.

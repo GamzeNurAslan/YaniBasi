@@ -35,22 +35,22 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
 ## 2. Özet modu (argüman yok)
 
 1. `git fetch origin` çalıştır.
-2. Dört aktif planın (gamze, busra-tiras, busra-yasar, meyrem) her birinde `- [x]`, `- [~]`, `- [ ]`, `- [-]` ile başlayan **görev satırlarını** say (kabul ölçütü alt maddelerini sayma; görev satırı `- [ ] **<ID> — …**` biçimindedir).
+2. Dört aktif planın (gamze, busra-tiras, busra-yasar, meyrem) her birinde `- [x]`, `- [ ]`, `- [-]` ile başlayan **görev satırlarını** say (kabul ölçütü alt maddelerini sayma; görev satırı `- [ ] **<ID> — …**` biçimindedir).
 3. Her kişi için sıradaki işi bul (§4'teki seçim kuralıyla, ama hiçbir şeyi değiştirmeden).
 4. Şu tabloyu göster:
 
-   | Kişi | Biten `[x]` | Açık PR `[~]` | Kalan `[ ]` | İptal `[-]` | Sıradaki iş | Bekledikleri |
+   | Kişi | Biten `[x]` | Açık PR (`gh pr list`) | Kalan `[ ]` | İptal `[-]` | Sıradaki iş | Bekledikleri |
    |---|---|---|---|---|---|---|
 
 5. `docs/planlar/ANA-PLAN.md §4` içindeki kilometre taşlarından içinde bulunulan haftanın işaretli/işaretsiz olanlarını özetle.
-6. `[~]` olup `origin/main`'de birleşmiş görünen işler varsa "Bu işler birleşmiş ama planda hâlâ `[~]`: …" diye belirt.
+6. `[ ]` olup `origin/main`'de birleşmiş görünen (`git log --grep "<ID>:"`) işler varsa "Bu işler birleşmiş ama planda hâlâ `[ ]`: …" diye belirt.
 7. **Hiçbir dosyayı değiştirme, commit veya push yapma.**
 
 ## 3. Hazırlık (isimli mod)
 
 1. `git fetch origin`. Kişinin planının başındaki `**Duyuru (YYYY-AA-GG):**` satırlarından 14 günden eski olmayanları kullanıcıya **aynen** göster ve durmadan devam et; ekip haberleri bu satırlarla iletilir.
 2. `git status --porcelain` çıktısını kontrol et. Çalışma ağacında başka bir işe ait commit'lenmemiş değişiklik varsa **dur**: değişen dosyaları listele ve kullanıcıdan commit'lemesini, `git stash` yapmasını ya da vazgeçmesini iste.
-3. Kişinin planındaki her `[~]` görev için: `git log origin/main --oneline -F --grep "<ID>:"`. Sonuç varsa bu görev birleşmiştir; `[x]` yapılacaklar listesine al (dosyayı §8'de, yeni dalda güncelleyeceksin).
+3. Kişinin planındaki her `[ ]` görev için: `git log origin/main --oneline -F --grep "<ID>:"`. Sonuç varsa bu görev birleşmiştir; `[x]` yapılacaklar listesine al (dosyayı §8'de, yeni dalda güncelleyeceksin).
 4. `[ ]` olup elle yapılan (dalı "yok" yazan) görevler için kullanıcıya sor: "<ID> tamamlandı mı?" Evet derse `[x]` listesine al.
 
 ## 4. Seçim
@@ -70,12 +70,12 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
 
 `docs/planlar/ANA-PLAN.md §2.1` kuralı geçerlidir.
 
-1. `docs/planlar/*/plan.md` içinde `- [ ] **<ID> ` satırını bul. Yoksa veya görev `[x]`, `[~]`, `[-]` ise bildir ve dur.
+1. `docs/planlar/*/plan.md` içinde `- [ ] **<ID> ` satırını bul. Yoksa veya görev `[x]`, `[-]` ise bildir ve dur.
 2. Görevin bağımlılıklarını §4 madde 2'deki gibi denetle. Birleşmemiş bağımlılık varsa hangisi olduğunu söyle ve dur; kullanıcı onu devralabilir.
 3. Plandaki **Dal** için `git ls-remote origin <dal>` ve `gh pr list --head <dal>` çalıştır. Açık PR varsa dur. Uzak dalda yarım iş varsa §5 madde 3'e göre üstüne devam et.
 4. Yetki sınırı: içerik inceleme görevinde (`reviewed_by`) kullanıcı metnin yazarıysa dur. Görevin dışında buluta `supabase db push` yapma.
 5. Onay beklemeden §5'ten devam et. Dalı açar açmaz §8'deki plan işaretiyle ilk commit'i yapıp push et; başkası aynı işi `git ls-remote` ile dolu görür.
-6. §8'de görevin satırını **sahibinin planında** `[~]` yap ve yanına `(devralındı → <ad>, YYYY-AA-GG)` yaz. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
+6. Plan dosyasına dokunma; devralmayı günlük girdisine `(devralındı → <ad>, YYYY-AA-GG)` diye yaz. ATDD dosyası görevin planının klasöründe kalır, günlük girdisi işi yapanın günlüğüne yazılır.
 
 ## 5. Dal
 
@@ -100,13 +100,13 @@ Plan dosyası: `docs/planlar/<klasör>/plan.md`. Günlük: `docs/planlar/<klasö
 2. `.claude/skills/verify/SKILL.md` kapılarının hepsini çalıştır (format, analyze, test, Supabase, yetkilendirme, gizli bilgi, log, kod kalıpları, tasarım yasakları, tıbbi sınır, ATDD kapsamı). `supabase/` değiştiyse `supabase-check` zorunludur; Docker veya Supabase CLI yoksa bunu açıkça bildir ve işi `[~]` yapma.
 3. Görevin **Testler** alanındaki testlerin gerçekten yazıldığını ve çalıştığını kontrol et.
 4. **Öz-inceleme:** `.claude/skills/red-team/SKILL.md` alanlarını kendi diff'ine uygula. Kritik veya yüksek bulgu varsa düzelt ve 2. adımı tekrarla. Kalan orta/düşük bulguları PR açıklamasının "Bilinen eksikler" bölümüne yaz.
-5. Bir kapı başarısızsa düzelt. Düzeltemiyorsan: işi `[~]` **yapma**, durumu günlüğe "Sorun:" olarak yaz, değişiklikleri commit'leyip dalı push et (PR açılmaz) ve kullanıcıya hatanın çıktısıyla bildir.
+5. Bir kapı başarısızsa düzelt. Düzeltemiyorsan: PR **açma**, durumu günlüğe "Sorun:" olarak yaz, değişiklikleri commit'leyip dalı push et (PR açılmaz) ve kullanıcıya hatanın çıktısıyla bildir.
 6. Testi geçirmek için beklenen sonucu zayıflatma, testi silme veya `skip` ekleme.
 7. Makinede Flutter 3.47.7 yoksa `.claude/CLAUDE.md` "Ortam" bölümündeki kopya yöntemini kullan.
 
 ## 8. Kayıt
 
-1. Planda görev satırını `[~]` yap. Kabul ölçütlerinden sağlananları `[x]` işaretle.
+1. **Görev PR'ında, 2. maddedeki `[x]` işaretleri dışında plan dosyasına dokunma** (`[~]` yok; çakışmayı önlemek için). Görevin bittiği PR'ın birleşmesiyle `git log`'dan anlaşılır.
 2. §3'te birleşmiş bulduğun görevleri `[x]` yap.
 3. `gunluk.md` dosyasının **en üstüne** (başlığın hemen altına) girdi ekle:
 
@@ -150,4 +150,4 @@ Seçilen görev bir K maddesiyse (`<harf><hafta>.K`):
 4. Eksik veya hatalı bulduğun her şey için plana, o haftanın K maddesinden hemen önce yeni bir düzeltme görevi ekle: `- [ ] **<harf><hafta>.F<n> — <başlık>**` (Dal, Bağımlı, Amaç, Adımlar, Kabul ölçütleri, Testler alanlarıyla).
 5. Günlüğe haftalık özet yaz: ne bitti, ne eksik, hangi F görevleri açıldı.
 6. Gamze'nin K maddesindeysen ayrıca `ANA-PLAN.md §4` o haftanın kilometre taşlarını işaretle.
-7. K maddesini `[~]` yap, commit'le, push et, PR bağlantısını ver (§9, §10).
+7. K maddesi için de plana dokunmadan commit'le, push et, PR bağlantısını ver (§9, §10).

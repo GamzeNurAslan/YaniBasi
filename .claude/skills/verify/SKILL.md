@@ -35,7 +35,7 @@ Argüman: `$ARGUMENTS`
 | 11 | Tasarım yasakları | [docs/ui/tasarim-kurallari.md §6](../../../docs/ui/tasarim-kurallari.md#6-kontrol): `git grep -nE "Colors\.(purple|deepPurple|indigo|pink)|fromSeed|Gradient\(|BackdropFilter|ImageFilter\.blur|Icons\.(auto_awesome|smart_toy|psychology)" -- lib` → boş; `git grep -n "Color(0x" -- lib ':!lib/app/theme.dart'` → boş; arayüz metinlerinde "AI", "yapay zekâ", "akıllı öneri" yok | `lib` değişmediyse |
 | 12 | Tıbbi sınır | Değişen arayüz metinlerinde "normal", "yüksek", "riskli", "tehlikeli değer" gibi yorum yok; sağlık değerleri renklendirilmemiş ([content-strategy §5](../../../docs/content-strategy.md#5-tıbbi-sınırlar)) | Arayüz metni değişmediyse |
 | 13 | ATDD kapsamı | `docs/planlar/<kişi>/atdd/<ID>.md` varsa: her AC ve her sözleşme satırı için en az bir test var mı (test adıyla eşle) | atdd dosyası yoksa (gerekçesini yaz) |
-| 14 | Plan ve günlük | Görev `[~]`, kabul ölçütleri işaretli, `gunluk.md` en üstte yeni girdi | K maddesi dışı belge görevlerinde de uygulanır |
+| 14 | Plan ve günlük | Plan dosyası değişmemiş (`[~]` yok), `gunluk.md` en üstte yeni girdi | K maddesi dışı belge görevlerinde de uygulanır |
 | 15 | İnsan onayı | Her zaman **BEKLİYOR**: PR'daki gözden geçirici onaylar | — |
 
 Makinede Flutter 3.47.7 yoksa 2–5. kapılar için `.claude/CLAUDE.md` "Ortam" bölümündeki kopya yöntemini kullan ve rapora yaz.
