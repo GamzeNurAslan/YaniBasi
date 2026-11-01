@@ -253,7 +253,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] boş soru eklenemiyor · [x] sıralama callback'i yeni sırayı veriyor · [x] Riverpod/Supabase importu yok
   - **Testler:** `test/widget/appointments/appointment_questions_view_test.dart` (W6 parçası): ekleme, işaretleme, silme onayı, `readOnly`.
 
-- [~] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC4.1 — Randevu görünümleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc4-randevu-gorunumleri` · **Bağımlı:** BT4.M, G4.1 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `lib/features/appointments/domain/appointment_validators.dart`: `titleError` (1–120), `doctorNameError` (≤ 120), `locationError` (≤ 200), `notesError` (≤ 2000), `scheduledAtWarning(DateTime at, DateTime now)` (geçmişse "Bu tarih geçmişte. Geçmiş bir randevuyu kaydediyorsan sorun yok.").
@@ -274,7 +274,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 
-- [~] **BT4.3 — Hazırlık listesi verisi** (Büşra Tıraş'tan devralındı, 2026-11-01) (devralındı → Büşra Tıraş, 2026-11-01)
+- [x] **BT4.3 — Hazırlık listesi verisi** (Büşra Tıraş'tan devralındı, 2026-11-01) (devralındı → Büşra Tıraş, 2026-11-01)
   - **Dal:** `feature/bt4-hazirlik-verisi` · **Bağımlı:** M4.1, BY4.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `lib/features/checklist/domain/checklist.dart`: `ChecklistTemplateItem { key, title, group }`, `ChecklistEntry { key, title, group, isDone }`, `List<ChecklistEntry> mergeChecklist(List<ChecklistTemplateItem> template, Set<String> completedKeys)` (şablonda olmayan anahtar yok sayılır, sıra şablondaki gibi), `({int done, int total}) progressOf(List<ChecklistEntry>)`.
@@ -284,10 +284,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
 
 
-- [ ] **GC4.3 — Hazırlık listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+- [~] **GC4.3 — Hazırlık listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc4-hazirlik-listesi` · **Bağımlı:** BT4.3 · **Süre:** 1,5 gün
   - **Adımlar:** `lib/features/checklist/presentation/checklist_view.dart`: `ChecklistView({required List<ChecklistEntry> entries, required Map<String, String> groupTitles, required Future<void> Function(String key, bool done) onToggle})` (`StatefulWidget`). Grup başlıkları, üstte ilerleme ("12/30 hazır" + çubuk). **İyimser işaretleme:** dokununca yerel durumda hemen işaretle, `onToggle`'ı bekle; hata fırlatırsa işareti geri al ve SnackBar "Kaydedilemedi, tekrar dene." Ardından `checklist_screen.dart` (`/ana-sayfa/hazirlik`; BT4.4'ten buraya alındı): `onToggle` → mark/unmark, hata olursa fırlatır ki görünüm geri alsın; router'a rota; kaydetme sonrası ilgili sağlayıcıları `invalidate` et.
-  - **Kabul ölçütleri:** [ ] hata olunca işaret geri alınıyor · [ ] ilerleme doğru · [ ] liste işaretleri kalıcı
+  - **Kabul ölçütleri:** [x] hata olunca işaret geri alınıyor · [x] ilerleme doğru · [x] liste işaretleri kalıcı (screen testinde mark/unmark + yeniden okuma; gerçek Supabase denemesi yapılmadı)
   - **Testler:** `test/widget/checklist/checklist_view_test.dart` (W7): işaretle → ilerleme artar; `onToggle` hata fırlatınca işaret geri alınır ve mesaj görünür; `test/widget/checklist/checklist_screen_test.dart` (W7): işaretle/kaldır, hata durumunda geri alma.
 
 - [ ] **BY4.K — Hafta 4 kontrolü**
