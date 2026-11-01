@@ -24,8 +24,7 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
       _MeasurementListScreenState();
 }
 
-class _MeasurementListScreenState
-    extends ConsumerState<MeasurementListScreen> {
+class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
   MeasurementFilter _filter = const MeasurementFilter();
 
   void _setType(MeasurementType? type) {
@@ -41,18 +40,15 @@ class _MeasurementListScreenState
   }
 
   Future<void> _delete(Measurement item) async {
-    await ref
-        .read(measurementFormControllerProvider.notifier)
-        .delete(item.id);
+    await ref.read(measurementFormControllerProvider.notifier).delete(item.id);
 
     if (!mounted) return;
 
     final state = ref.read(measurementFormControllerProvider);
 
     if (state.hasError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(userMessageOf(state.error!))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(userMessageOf(state.error!))));
     }
   }
 
@@ -61,16 +57,13 @@ class _MeasurementListScreenState
     final items = ref.watch(measurementsProvider(_filter));
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Takip'),
-      ),
+      appBar: AppBar(title: const Text('Takip')),
       body: AsyncValueView<List<Measurement>>(
         value: items,
         onRetry: () => ref.invalidate(measurementsProvider(_filter)),
         data: (list) {
           final chart =
-          _filter.type == null ||
-              _filter.type == MeasurementType.weight
+              _filter.type == null || _filter.type == MeasurementType.weight
               ? WeightChart(points: weightSeries(list))
               : null;
 

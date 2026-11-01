@@ -62,7 +62,7 @@ class WeightChart extends StatelessWidget {
             final point = points[spot.spotIndex];
             return LineTooltipItem(
               '${NumberFormat.decimalPattern('tr_TR').format(point.kg)} kg\n'
-                  '${DateFormat('d MMM HH:mm', 'tr_TR').format(point.at)}',
+              '${DateFormat('d MMM HH:mm', 'tr_TR').format(point.at)}',
               textStyle,
             );
           }).toList(),
