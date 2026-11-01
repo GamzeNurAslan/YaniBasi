@@ -274,13 +274,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 
-- [ ] **BT4.3 — Hazırlık listesi verisi** (Büşra Tıraş'tan devralındı, 2026-11-01)
+- [~] **BT4.3 — Hazırlık listesi verisi** (Büşra Tıraş'tan devralındı, 2026-11-01) (devralındı → Büşra Tıraş, 2026-11-01)
   - **Dal:** `feature/bt4-hazirlik-verisi` · **Bağımlı:** M4.1, BY4.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `lib/features/checklist/domain/checklist.dart`: `ChecklistTemplateItem { key, title, group }`, `ChecklistEntry { key, title, group, isDone }`, `List<ChecklistEntry> mergeChecklist(List<ChecklistTemplateItem> template, Set<String> completedKeys)` (şablonda olmayan anahtar yok sayılır, sıra şablondaki gibi), `({int done, int total}) progressOf(List<ChecklistEntry>)`.
     2. `data/checklist_repository.dart`: `loadTemplate()` (`rootBundle.loadString('assets/checklists/hospital_bag_tr.json')`; şablon biçimi BY4.2), `fetchCompletedKeys(String pregnancyId)`, `mark({pregnancyId, itemKey})` (insert), `unmark({pregnancyId, itemKey})` (delete). `list_key` = `'hospital_bag'`.
     3. `checklistProvider` (birleşik liste) ve `checklistProgressProvider` (G4.2 kullanır).
-  - **Kabul ölçütleri:** [ ] şablon her kullanıcıya kopyalanmıyor · [ ] aynı madde iki kez işaretlenince hata kullanıcıya gösterilmiyor (zaten işaretli sayılır)
+  - **Kabul ölçütleri:** [x] şablon her kullanıcıya kopyalanmıyor · [x] aynı madde iki kez işaretlenince hata kullanıcıya gösterilmiyor (zaten işaretli sayılır)
   - **Testler:** `test/unit/checklist/merge_checklist_test.dart` (U7): tamamlanma oranı; şablonda olmayan anahtar yok sayılır; boş ilerleme.
 
 

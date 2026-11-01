@@ -10,6 +10,18 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · Gerçek istek denemesi: BT3.3 ölçütü + BT4.3 · feature/bt4-hazirlik-verisi
+- **Yapılan:** M3.1 (#79) ve M4.1 (#82) birleşti; `main` dala alındı. `supabase db reset` sonrası uygulamanın kendi repository sınıfları (`MeasurementRepository`, `ChecklistRepository`, `PregnancyRepository`) geçici bir test dosyasıyla yerel Supabase'e (127.0.0.1) iki sentetik `@test.com` kullanıcıyla çalıştırıldı; dosya commit'lenmedi, sonra `db reset`. Ölçüm (9/9): dört tür eklenir ve `measured_at` azalan döner, yerel saat korunur; tür ve tarih filtresi; 104 satırda varsayılan limit 100, `limit: 3` → 3; tür değişince eski değer `null`; B, A'nın kaydını göremez, güncelleyemez ve silemez (`UnauthorizedFailure`, A'nın satırı yerinde); A → B'nin gebeliği `ValidationFailure` (`23503`); kilo 19 `ValidationFailure` (`23514`); kendi kaydı silinir, ikinci silme `UnauthorizedFailure`; oturumsuz `UnauthorizedFailure` (`42501`). Hazırlık listesi (6/6): şablon yüklenir; aynı madde iki kez işaretlenir, hata yok, tek satır; iki kez kaldırma hata vermez; B, A'nın işaretlerini göremez, kaldırma denemesi A'nın satırını silmez; A → B'nin gebeliği `23503`, geçersiz anahtar `23514`; oturumsuz `42501`. BT3.3'ün veritabanı ölçütü ve BT4.3'ün "aynı madde iki kez" ölçütü `[x]` yapıldı.
+- **Testler:** `supabase test db` → 176/176; gerçek istek denemesi 15/15.
+- **Sorun / karar:** `flutter_test` bağlaması HTTP isteklerine sahte 400 döndürüyor; deneme dosyasında `HttpOverrides.global = null` ile kapatıldı (yalnızca geçici dosyada). BT3.3'ün ekranları GC3.1'i (Gamze, açık) bekliyor; diğer üç ölçüt açık.
+- **Sıradaki:** #83 (BT4.3) birleştir; GC3.1 birleşince BT3.3 ekranları
+
+## 2026-11-01 · BT4.3 (devralındı) · feature/bt4-hazirlik-verisi
+- **Yapılan:** BT4.3 #75 ile Büşra Yaşar'a geçmişti; o başlamadığı ve görev M4.1'i beklerken ANA-PLAN §2.1'e göre devralındı. Dal #75 öncesinde yazılmıştı (`50ca69a`): `lib/features/checklist/domain/checklist.dart` (`ChecklistTemplate.fromJson`, `mergeChecklist`, `progressOf`), `data/checklist_repository.dart` (`loadTemplate`, `fetchCompletedKeys` yalnızca `item_key` + `limit(200)`, `mark` `23505`'i yutar, `unmark` tekrarlanabilir; `guardSupabase`, `user_id` yok), `presentation/checklist_providers.dart` (`checklistTemplateProvider`, `checklistProvider`, `checklistProgressProvider`), `test/fake/fake_checklist_repository.dart`. `main` dala birleştirildi; ATDD kural gereği `busra-yasar/atdd/BT4.3.md`'ye taşındı; Büşra Yaşar'ın planında satıra devralma notu yazıldı, `[~]`, "şablon kopyalanmıyor" ölçütü `[x]`.
+- **Testler:** `merge_checklist_test.dart` (5), `checklist_template_test.dart` (2, gerçek şablon), `checklist_providers_test.dart` (4); kod yokken kırmızı (dosya yok), sonra yeşil. `main` birleştirildikten sonra `flutter analyze` temiz, `flutter test` → 442/442; log, `select('*')`, `DateTime.now()`, tasarım kapıları temiz.
+- **Sorun / karar:** Karar notu: `unmark` 0 satırda hata vermez (istenen durum "işaretsiz" zaten sağlanmış). "Aynı madde iki kez" ölçütü gerçek istekle (`23505`) M4.1 birleşince denenecek; PR o zamana kadar birleştirilmez.
+- **Sıradaki:** M3.1 (#79) birleşince BT3.3 veritabanı denemeleri; M4.1 sonrası BT4.3 gerçek istek denemesi
+
 ## 2026-11-01 · BT3.M kapanışı · feature/bt3-olcum-modeli
 - **Yapılan:** Model ve testi (`measurement.dart`, `measurement_test.dart`) BT3.2 ile (#76) `main`'e girdi; Meyrem #78'de BT3.M'yi `[-]` yaptı ve `atdd/BT3.M.md`'yi `main`'e aldı. #80 dalına `main` birleştirildi; plan ve ATDD `main`'deki hâliyle bırakıldı, kod farkı yok. Bu PR yalnızca bu günlük girdisini getirir.
 - **Testler:** `flutter analyze` temiz; `flutter test` → 423/423.
