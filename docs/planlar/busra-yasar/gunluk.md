@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · BT4.M · feature/bt4-randevu-modeli
+- **Yapılan:** Gülbahar'dan devralınan BT4.M. `Appointment`, `AppointmentStatus`, `AppointmentInput` (`toWriteJson`, `scheduled_at` UTC yazılır, okunurken yerel) ve `AppointmentQuestion` modelleri; Supabase/Riverpod importu yok. ATDD: `atdd/BT4.M.md`.
+- **Testler:** `flutter test` → 494/494 geçti; `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)
+- **Sorun / karar:** Karar notu: plan "yazma için" dediği için `AppointmentInput.toWriteJson` eklendi (BT4.2 JSON'u yeniden yazmasın). Yerelde PATH'teki ayrı bir Dart SDK'sı `dart format`'ı kilitliyordu; Flutter'ın kendi Dart'ı kullanıldı. BY2.F2 (kaynak bağlantısı cihazda deneme) hâlâ bekliyor: 37 hafta `draft`, yayımlı hafta yok.
+- **Sıradaki:** BY4.1 (BT4.M birleşince)
+
 ## 2026-10-31 · BY4.2 · content/by4-hazirlik-ve-tehlike
 - **Yapılan:** `assets/checklists/hospital_bag_tr.json` (3 grup, 30 madde, anahtarlar `[a-z0-9_]`), `pubspec.yaml` assets, `Disclaimers.dangerSignsTitle/dangerSigns/emergencyCall`, `DangerSignsScreen` ve `/ana-sayfa/tehlike-isaretleri` rotası. Tehlike işaretleri Sağlık Bakanlığı rehberinin (WHO kopyası, PDF 2026-10-31'de okundu) madde 6.2 listesinin 13 maddesidir. BY3.K planda `[x]` yapıldı (#71).
 - **Testler:** `flutter test` → 404/404 geçti; `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A
