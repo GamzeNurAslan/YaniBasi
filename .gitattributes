@@ -3,3 +3,6 @@
 *.sh text eol=lf
 # Windows toplu dosyaları CRLF ile kalmalı (LF ile cmd çok satırlı blokları bozabiliyor).
 *.bat text eol=crlf
+
+# Günlükler yalnızca üstüne girdi eklenen dosyalar: aynı kişinin iki dalı çakışmasın.
+docs/planlar/*/gunluk.md merge=union
