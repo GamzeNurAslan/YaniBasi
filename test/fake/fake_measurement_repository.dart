@@ -13,6 +13,7 @@ class FakeMeasurementRepository implements MeasurementRepository {
   final List<Measurement> items;
 
   int listCalls = 0;
+  int fetchCalls = 0;
   int createCalls = 0;
   int updateCalls = 0;
   int deleteCalls = 0;
@@ -58,6 +59,17 @@ class FakeMeasurementRepository implements MeasurementRepository {
             .toList()
           ..sort((a, b) => b.measuredAt.compareTo(a.measuredAt));
     return result.take(limit).toList();
+  }
+
+  @override
+  Future<Measurement?> fetch(String id) async {
+    fetchCalls++;
+    lastId = id;
+    await _run();
+    for (final m in items) {
+      if (m.id == id) return m;
+    }
+    return null;
   }
 
   @override

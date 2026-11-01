@@ -12,6 +12,8 @@ import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/measurements/presentation/measurement_form_screen.dart';
+import '../features/measurements/presentation/measurement_list_screen.dart';
 import '../features/pregnancy/presentation/active_pregnancy_controller.dart';
 import '../features/pregnancy/presentation/onboarding_screen.dart';
 import '../features/pregnancy/presentation/pregnancy_calendar_screen.dart';
@@ -169,8 +171,26 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/takip',
-                builder: (context, state) =>
-                    const PlaceholderScreen(title: 'Takip'),
+                builder: (context, state) => MeasurementListScreen(
+                  onAdd: () => context.go('/takip/yeni'),
+                  onEdit: (m) => context.go('/takip/${m.id}'),
+                ),
+                routes: [
+                  // `yeni`, `:id`'den önce: aksi hâlde id olarak eşleşir.
+                  GoRoute(
+                    path: 'yeni',
+                    builder: (context, state) => MeasurementFormScreen(
+                      onSaved: () => context.go('/takip'),
+                    ),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    builder: (context, state) => MeasurementFormScreen(
+                      id: state.pathParameters['id'],
+                      onSaved: () => context.go('/takip'),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
