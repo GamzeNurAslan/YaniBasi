@@ -460,19 +460,19 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `git log origin/main --oneline` içinde `BY3.1:`, `BT3.2:`, `M3.1:` var mı bak. Hepsi varsa paket S **yapılacak**, yoksa **ertelendi**. Kararı günlüğüne yaz ve ekip kanalına duyur; G3.K'de ANA-PLAN §4 Hafta 3'e işle.
   - **Kabul ölçütleri:** [x] Karar günlükte ve kanalda
 
-- [ ] **G3.F1 — Takip ekranı küçük ekran taşması**
+- [x] **G3.F1 — Takip ekranı küçük ekran taşması**
   - **Dal:** `fix/g3-kucuk-ekran-tasmasi` · **Bağımlı:** G3.K · **Süre:** 2 saat
   - **Bulgu:** 360 dp genişlik ve 1,3 yazı ölçeğinde Takip ekranı `BOTTOM OVERFLOWED BY 857 PIXELS` hatası veriyor.
   - **Kabul ölçütü:** GC3.1 ve GC3.2 ekranları 360 dp / 1,3 yazı ölçeğinde taşmadan görüntüleniyor.
 
-- [ ] **G3.K — Hafta 3 kontrolü**
+- [x] **G3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/g3k-kontrol` · **Bağımlı:** G3.1, G3.2, BT3.3, GC3.2, M3.1 · **Süre:** 2 saat
   - **Adımlar:** G1.K adımları, hafta 3 için. Ek: dört ölçüm türü eklenip düzenlenip silinebiliyor mu; aynı aralıkta liste ve grafik aynı kilo değerlerini gösteriyor mu; `measurement_limits` ile SQL eşleşme testi (BT3.1) geçiyor mu; GC3.1 ve GC3.2 ekranları 360 dp ve 1,3 yazı ölçeğinde taşmıyor mu (GC3.K'den). ANA-PLAN hafta 3 kilometre taşlarını ve paket S kararını işaretle.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]` veya F görevi · [ ] ANA-PLAN hafta 3 işaretlendi
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]` veya F görevi · [x] ANA-PLAN hafta 3 işaretlendi
 
 ## Hafta 4 (9–15 Kasım): Randevular
 
-- [ ] **G4.1 — Hatırlatma zamanı**
+- [x] **G4.1 — Hatırlatma zamanı**
   - **Dal:** `feature/g4-hatirlatma-zamani` · **Bağımlı:** G1.1 · **Süre:** 3 saat
   - **Amaç:** Bildirimin ne zaman kurulacağını saf bir fonksiyonla belirlemek.
   - **Adımlar:** `lib/features/appointments/domain/reminder_time.dart`:
@@ -487,7 +487,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     ```
     `null` döner: `offsetMinutes == null`, `!isPlanned`, `offsetMinutes < 0` veya `> 10080`, ya da hesaplanan an `now`'dan önce veya eşit. Aksi hâlde `scheduledAt.subtract(Duration(minutes: offsetMinutes))`.
     Ek olarak `const reminderOffsetOptions = <int?>[null, 60, 1440, 2880];` ve etiketleri ("Yok", "1 saat önce", "1 gün önce", "2 gün önce") aynı dosyada.
-  - **Kabul ölçütleri:** [ ] saf fonksiyon · [ ] seçenekler tek yerde
+  - **Kabul ölçütleri:** [x] saf fonksiyon · [x] seçenekler tek yerde
   - **Testler:** `test/unit/appointments/reminder_time_test.dart` (U4 parçası): her `null` koşulu; geçerli durum; aynı an için `DateTime.utc` ve yerel `DateTime` girdileri aynı sonucu verir; sınır (hesaplanan an == now → null).
   - **Referans:** [ADR-007 bildirim davranışı](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp)
 

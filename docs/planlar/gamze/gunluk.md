@@ -1,3 +1,12 @@
+## 2026-11-01 · G4.1 · feature/g4-hatirlatma-zamani
+
+- **Yapılan:** `reminderTimeFor` saf fonksiyonu ve hatırlatma seçenekleri eklendi.
+- **Testler:** G4.1 testleri 9/9 geçti; tüm Flutter testleri 494/494 geçti; `flutter analyze` temiz.
+- **Sorun / karar:** Geçersiz veya geçmiş hatırlatma zamanı `null` döndürüyor. UTC ve yerel `DateTime` karşılaştırması doğrulandı.
+- **Sıradaki:** G4.2 — Ana sayfa özeti.
+
+---
+
 ## 2026-10-27 · G2.2 · feature/g2-gebelik-ozeti
 
 - **Yapılan:** `pregnancySummaryProvider`, `PregnancyGate` ve `redirectFor` kural 5, `pregnancyGateProvider` (router'a bağlı), `HomeScreen` (`/ana-sayfa`), ATDD G2.2; Gamze müsait olmadığı için Meyrem'in isteğiyle Claude Code yaptı.
