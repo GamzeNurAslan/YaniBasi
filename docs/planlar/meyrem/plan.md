@@ -249,7 +249,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım)
 
-- [~] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
+- [x] **M4.1 — Randevu, soru ve hazırlık listesi RLS ve testleri**
   - **Dal:** `feature/m4-randevu-rls` · **Bağımlı:** BT4.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. `rls_appointments`: `select, insert, update, delete` + dört politika.
