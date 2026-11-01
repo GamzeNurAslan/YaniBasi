@@ -43,7 +43,7 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 ## Sonuçlar ve ödünleşimler
 
 - (+) MVP'de Supabase dışında üçüncü taraf servis yok.
-- (−) Bildirimler cihaz üreticisinin pil optimizasyonundan etkilenebilir. Gerçek cihazda test edilmeli (görev dağılımı, Gülbahar hafta 4 ve 6).
+- (−) Bildirimler cihaz üreticisinin pil optimizasyonundan etkilenebilir. Gerçek cihazda test edilmeli (GC4.2 ve GC6.2).
 - (−) PDF, hafta 5 başındaki kapı kontrolüne bağlı (Q7); geçmezse paket P ertelenir.
 
 ## Güvenlik ve test etkileri

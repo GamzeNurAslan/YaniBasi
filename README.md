@@ -235,7 +235,7 @@ GitHub Actions her push ve PR'da format kontrolü, `flutter analyze` ve `flutter
 1. **Herkesin kendi planı vardır:** `docs/planlar/<kişi>/plan.md`. Her görevde dal adı, bağımlılıklar, adımlar, kabul ölçütleri ve testler yazar. Birkaç görevde bir "K" (kontrol) maddesi, yapılanların `main` üzerinde gerçekten çalıştığını doğrular.
 2. **`main` dalına doğrudan push yapılmaz.** Her görev kendi dalında yapılır (`feature/…`, `test/…`, `docs/…`, `chore/…`, `content/…`) ve Pull Request ile birleştirilir. Birleştirme için en az 1 onay ve yeşil CI gerekir; kendi PR'ını onaylamak yoktur. Birleştirme yöntemi: **Squash and merge**.
 3. **PR ve commit başlığı görev kimliğiyle başlar:** `BT1.3: Auth repository ve controller`.
-4. **`/durum <isim>` komutu** (Claude Code): o kişinin sıradaki uygun işini seçer, dalı açar, işi plana göre yapar, testleri çalıştırır, planı ve günlüğü günceller, dalı push eder ve PR bağlantısını verir. `/durum` (isimsiz) ekibin ilerleme özetini gösterir. İsimler: `gamze`, `büşra t`, `büşra y`, `meyrem`, `gülbahar`.
+4. **`/durum <isim>` komutu** (Claude Code): o kişinin sıradaki uygun işini seçer, dalı açar, işi plana göre yapar, testleri çalıştırır, planı ve günlüğü günceller, dalı push eder ve PR bağlantısını verir. `/durum` (isimsiz) ekibin ilerleme özetini gösterir. İsimler: `gamze`, `büşra t`, `büşra y`, `meyrem`. Bir iş sahibini bekliyorsa `/durum <isim> <ID>` ile başkası devralır.
 5. **Herkesin bir günlüğü vardır:** `docs/planlar/<kişi>/gunluk.md` (en yeni girdi en üstte).
 6. Kod yazmadan önce [docs/kod-kaliplari.md](docs/kod-kaliplari.md), ekran yapmadan önce [docs/ui/tasarim-kurallari.md](docs/ui/tasarim-kurallari.md) okunur. Claude Code için kurallar: [.claude/CLAUDE.md](.claude/CLAUDE.md).
 
@@ -279,7 +279,7 @@ GitHub Actions her push ve PR'da format kontrolü, `flutter analyze` ve `flutter
 | Büşra Tıraş | Kimlik doğrulama, Supabase, tablo migration'ları, veri katmanı, ekranların veriye bağlanması | [plan](docs/planlar/busra-tiras/plan.md) |
 | Büşra Yaşar | Gebelik ve sağlık formları, doğrulamalar, haftalık içerik, hazırlık ve tehlike işaretleri içerikleri | [plan](docs/planlar/busra-yasar/plan.md) |
 | Meyrem Şenge | Güvenlik ve kişisel veri: RLS politikaları, pgTAP testleri, açık rıza, gizlilik denetimleri, güvenlik raporu | [plan](docs/planlar/meyrem/plan.md) |
-| Gülbahar Çavlı | Kullanıcı deneyimi: tema, bileşenler, ekran görünümleri, grafik, bildirimler, PDF, APK | [plan](docs/planlar/gulbahar/plan.md) |
+| Gülbahar Çavlı | Açık görevleri devredildi ([dağılım](docs/planlar/ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)) | [plan](docs/planlar/gulbahar/plan.md) |
 
 ## Tasarım
 

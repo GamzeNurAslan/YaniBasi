@@ -1,6 +1,6 @@
 # Ekran Akışları
 
-- **Görev:** GC1.0 · **Sahibi:** Gülbahar · **Gözden geçiren:** Büşra Yaşar
+- **Görev:** GC1.0 · **Sahibi:** Büşra Yaşar · **Gözden geçiren:** Gamze
 - **Durum:** Taslak (2026-10-25); ekip ilk toplantıda itiraz ederse bu belge güncellenir.
 - **Amaç:** Herkes aynı ekranları, aynı metinleri ve aynı durumları hedefler. Görünümü yazan kişi (`*_view.dart`) ve ekranı bağlayan kişi (`*_screen.dart`) bu belgedeki metni **harfi harfine** kullanır; farklı bir metin gerekiyorsa önce bu belge bir PR ile güncellenir.
 - **Kaynaklar:** [architecture §3](../architecture.md#3-navigasyon-akışı) (rotalar), [mvp-scope](../mvp-scope.md), [content-strategy §5–6](../content-strategy.md#5-tıbbi-sınırlar), [tasarim-kurallari](tasarim-kurallari.md), kişisel planlardaki görev adımları.
@@ -11,7 +11,7 @@
 - **†** işareti: metin planlarda yoktu, bu belgede belirlendi. İşaretsiz metinler ilgili görevin planından ya da var olan koddan alındı.
 - Durum sütunlarında **—** "bu durum bu ekranda yoktur" demektir; nedeni yazılıdır, dolayısıyla durum eksik sayılmaz.
 - Paket **(P)** PDF rapor, paket **(S)** belirti günlüğüdür ([ANA-PLAN §6](../planlar/ANA-PLAN.md#6-koşullu-paketler)). Kapı geçilmezse ilgili ekranlar yapılmaz ve rotaları kaldırılır.
-- Kimlik harfleri: G = Gamze, BT = Büşra Tıraş, BY = Büşra Yaşar, M = Meyrem, GC = Gülbahar.
+- Kimlik harfleri: G = Gamze, BT = Büşra Tıraş, BY = Büşra Yaşar, M = Meyrem. GC görevleri Gülbahar'dan devredildi; sahipleri [ANA-PLAN §2.2](../planlar/ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı).
 
 ---
 
@@ -173,7 +173,7 @@ Saatler cihazın yerel saatinde gösterilir: 14:00 seçilen randevu 14:00 görü
 | 7 | `/ana-sayfa` | Günün özeti: hafta, içerik, randevu, liste | `home/presentation/home_view.dart` + `pregnancy_progress_card.dart` (GC2.1) + `weekly_content_card.dart` (GC2.3) | GC1.2, GC2.1, GC2.3, G4.2 | G2.2, G4.2 | |
 | 8 | `/ana-sayfa/hafta/:hafta` | Haftalık içerik ve kaynaklar | `content/presentation/week_detail_view.dart` | BY2.2 | BY2.2 | |
 | 9 | `/ana-sayfa/takvim` | 40 haftalık gebelik takvimi | `pregnancy/presentation/pregnancy_calendar_view.dart` | GC2.2 | GC2.2 | |
-| 10 | `/ana-sayfa/hazirlik` | Hastane çantası listesi | `checklist/presentation/checklist_view.dart` | GC4.3 | BT4.4 | |
+| 10 | `/ana-sayfa/hazirlik` | Hastane çantası listesi | `checklist/presentation/checklist_view.dart` | GC4.3 | GC4.3 | |
 | 11 | `/ana-sayfa/tehlike-isaretleri` | Ne zaman hemen yardım alınacağı | — (statik ekran, görünüm yok) | BY4.2 | BY4.2 | |
 | 12 | `/ana-sayfa/rapor` | Rapor kapsamını seçmek | `report/presentation/report_options_view.dart` | BY5.3 | BT5.2 | P |
 | 13 | `/ana-sayfa/rapor/onizleme` | Raporu önizlemek ve paylaşmak | `report/presentation/report_preview_view.dart` | GC5.1 | BT5.2, GC5.2 | P |
@@ -369,5 +369,5 @@ Bunlar belge ile mevcut kod ya da planlar arasındaki küçük ayrışmalardır;
 1. **"Rızamı geri al":** Çözüldü (GC1.K). `profile_view.dart` içindeki "Rızamı geri çek" metni belgeye ve M1.3 planına uygun "Rızamı geri al" yapıldı.
 2. **Profilde rıza satırı:** Kodda "Açık rıza verildi", plan "Açık rıza: 20 Ekim 2026'da verildi" diyor. Tarih biliniyorsa tarihli biçim, bilinmiyorsa "Açık rıza verildi" gösterilir.
 3. **Yer tutucu ekranlar:** `PlaceholderScreen` ("Yakında") yalnızca ilgili ekran yazılana kadar kalır; hiçbir ekran sahte veriyle doldurulmaz.
-4. **İçerik incelemesi:** `contentReview` metni, Q14 gereği Gülbahar incelemeyi tamamlayınca BY6.2'de güncellenir.
+4. **İçerik incelemesi:** `contentReview` metni, Q14 gereği Gamze incelemeyi tamamlayınca BY6.2'de güncellenir.
 5. **Tehlike işaretleri listesi:** Metin BY4.2'de kaynağıyla birlikte yazılır; bu belge yalnızca başlığı ve 112 cümlesini sabitler.

@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · Devir · docs/gulbahar-devri
+- **Yapılan:** Açık görevlerin hepsi Meyrem'in kararıyla dağıtıldı (ANA-PLAN §2.2). Görevler silinmedi; kimlikleri aynı kaldı.
+- **Testler:** Belge değişikliği.
+- **Sorun / karar:** Karar notu: içerik gözden geçirici Gamze oldu (Q14). Devralma kuralı eklendi (ANA-PLAN §2.1).
+- **Sıradaki:** —
+
 ## 2026-10-28 · GC2.F1 · chore/gc2-f1-cihaz
 - **Yapılan:** Hafta 2 ekranları gerçek cihazda denendi: Samsung SM-A235F (Android 14), `flutter run -d R68T602GG5E -t lib/main_gorunumler.dart` (galeri sürümü, Supabase gerekmedi). Ana sayfada gebelik ilerleme kartı ve haftalık içerik kartı, "Takvim" ve hafta detayı gezildi; ana sayfadaki hafta, takvimdeki vurgulu hafta ve içerik kartı/detay aynı haftayı gösteriyor; büyütülmüş yazı boyutunda taşma görülmedi.
 - **Testler:** Yeni kod yok; `main` üzerinde `flutter test` → 324/324 (GC2.K). Cihaz denemesi elle yapıldı.

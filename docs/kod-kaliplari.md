@@ -33,7 +33,7 @@ test/fakes/fake_<özellik>_repository.dart
 - **Screen** (`*_screen.dart`): `ConsumerWidget`. Controller'ı izler ve View'a veri ile callback geçirir. Rota tablosuna Screen eklenir.
 
 ```dart
-// presentation/pregnancy_form_view.dart — Büşra Yaşar / Gülbahar
+// presentation/pregnancy_form_view.dart — Büşra Yaşar
 class PregnancyFormView extends StatefulWidget {
   const PregnancyFormView({
     super.key,
@@ -257,7 +257,7 @@ String userMessageOf(Object error);                       // AppFailure ise mesa
 - Kullanıcıya **asla** `e.toString()`, SQL mesajı veya kayıt içeriği gösterilmez.
 - Log yalnızca debug modda yazılır (`dart:developer` `log()`), yalnızca hata türü ve kodu içerir. **Ölçüm değeri, not, soru, tarih, e-posta, token loglanmaz.** `print` yasak (`avoid_print` lint).
 
-## 7. Ortak widget'lar (Gülbahar, GC1.1)
+## 7. Ortak widget'lar (GC1.1, sahibi Büşra Yaşar)
 
 | Widget | Kullanım |
 |---|---|
