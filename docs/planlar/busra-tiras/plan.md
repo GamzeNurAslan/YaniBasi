@@ -379,7 +379,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] Supabase importu yok · [ ] kolon adları [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar) ile aynı
   - **Testler:** `test/unit/measurements/measurement_test.dart` (U5: dört türün gidiş-dönüşü, bilinmeyen tür hata).
 
-- [ ] **BT3.2 — Ölçüm modeli ve repository**
+- [~] **BT3.2 — Ölçüm modeli ve repository**
   - **Dal:** `feature/bt3-olcum-verisi` · **Bağımlı:** BT3.M, M3.1, BY3.1 · **Süre:** 1 gün
   - **Adımlar:**
     1. Model BT3.M'da yazıldı; burada kullanılır.
@@ -388,7 +388,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `Future<void> create({required String pregnancyId, required MeasurementInput input})`, `update({required String id, required MeasurementInput input})`, `delete(String id)`.
        - `Map<String, dynamic> _toWriteJson(MeasurementInput input)`: türe göre yalnızca ilgili kolonlar dolu, diğerleri açıkça `null` (güncellemede tür değişirse eski değer kalmasın); `measured_at` UTC ISO.
     3. `measurementRepositoryProvider`; `test/fakes/fake_measurement_repository.dart`.
-  - **Kabul ölçütleri:** [ ] `select('*')` yok · [ ] liste sınırlı (100)
+  - **Kabul ölçütleri:** [x] `select('*')` yok · [x] liste sınırlı (100)
   - **Testler:** `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 
@@ -426,7 +426,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 
-- [~] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
+- [x] **BT4.1 — Randevu, soru ve hazırlık listesi tabloları**
   - **Dal:** `feature/bt4-randevu-tablolari` · **Bağımlı:** BT2.1 · **Süre:** 4 saat
   - **Adımlar:** Üç ayrı migration ([data-model §5.4–5.6](../../data-model.md#54-appointments)), her biri ortak alanlar + `set_updated_at` trigger + RLS açık ve kilitli:
     1. `create_appointments`: alanlar §5.4; `title` `char_length(btrim(title)) between 1 and 120`; `doctor_name <= 120`, `location <= 200`, `notes <= 2000`; `status default 'planned' check in ('planned','completed','cancelled')`; `reminder_offset_minutes smallint check (between 0 and 10080)`; bileşik FK → `pregnancies`; `constraint appointments_id_user_unique unique (id, user_id)`; indeks `(user_id, scheduled_at)`.

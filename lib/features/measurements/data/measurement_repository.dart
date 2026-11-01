@@ -1,0 +1,102 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../../core/errors/app_failure.dart';
+import '../../../core/supabase/supabase_providers.dart';
+import '../domain/measurement.dart';
+import '../domain/measurement_input.dart';
+import '../domain/measurement_type.dart';
+
+class MeasurementRepository {
+  MeasurementRepository(this._client);
+
+  final SupabaseClient _client;
+
+  static const _table = 'health_measurements';
+  static const _columns =
+      'id, pregnancy_id, type, measured_at, weight_kg, systolic_mmhg, '
+      'diastolic_mmhg, pulse_bpm, glucose_mg_dl, glucose_context, note';
+
+  /// En yeni ölçüm önce; en fazla [limit] kayıt.
+  Future<List<Measurement>> list({
+    MeasurementType? type,
+    DateTime? from,
+    DateTime? to,
+    int limit = 100,
+  }) => guardSupabase(() async {
+    var query = _client.from(_table).select(_columns);
+    if (type != null) query = query.eq('type', type.dbValue);
+    if (from != null) {
+      query = query.gte('measured_at', from.toUtc().toIso8601String());
+    }
+    if (to != null) {
+      query = query.lte('measured_at', to.toUtc().toIso8601String());
+    }
+    final rows = await query
+        .order('measured_at', ascending: false)
+        .limit(limit);
+    return rows.map(Measurement.fromJson).toList();
+  });
+
+  /// `user_id` gönderilmez: DB varsayılanı `auth.uid()` doldurur.
+  Future<void> create({
+    required String pregnancyId,
+    required MeasurementInput input,
+  }) => guardSupabase(() async {
+    await _client.from(_table).insert({
+      ...toWriteJson(input),
+      'pregnancy_id': pregnancyId,
+    });
+  });
+
+  Future<void> update({required String id, required MeasurementInput input}) =>
+      guardSupabase(() async {
+        final rows = await _client
+            .from(_table)
+            .update(toWriteJson(input))
+            .eq('id', id)
+            .select('id');
+        // RLS yüzünden hiçbir satır güncellenmediyse sessizce başarı dönmez.
+        if (rows.isEmpty) throw const UnauthorizedFailure();
+      });
+
+  Future<void> delete(String id) => guardSupabase(() async {
+    final rows = await _client.from(_table).delete().eq('id', id).select('id');
+    if (rows.isEmpty) throw const UnauthorizedFailure();
+  });
+
+  /// Insert/update gövdesi. Türe ait olmayan değer kolonları açıkça `null`
+  /// gönderilir; tür değişirse eski değer kalmaz. id, user_id, pregnancy_id,
+  /// created_at, updated_at GÖNDERİLMEZ.
+  @visibleForTesting
+  static Map<String, dynamic> toWriteJson(MeasurementInput input) {
+    final type = input.type;
+    return {
+      'type': type.dbValue,
+      'measured_at': input.measuredAt.toUtc().toIso8601String(),
+      'weight_kg': type == MeasurementType.weight ? input.weightKg : null,
+      'systolic_mmhg': type == MeasurementType.bloodPressure
+          ? input.systolicMmhg
+          : null,
+      'diastolic_mmhg': type == MeasurementType.bloodPressure
+          ? input.diastolicMmhg
+          : null,
+      'pulse_bpm':
+          type == MeasurementType.pulse || type == MeasurementType.bloodPressure
+          ? input.pulseBpm
+          : null,
+      'glucose_mg_dl': type == MeasurementType.bloodGlucose
+          ? input.glucoseMgDl
+          : null,
+      'glucose_context': type == MeasurementType.bloodGlucose
+          ? input.glucoseContext?.dbValue
+          : null,
+      'note': input.note,
+    };
+  }
+}
+
+final measurementRepositoryProvider = Provider<MeasurementRepository>(
+  (ref) => MeasurementRepository(ref.watch(supabaseClientProvider)),
+);
