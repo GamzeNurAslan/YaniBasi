@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · BY2.F1 · chore/by2-f1-olcut-kapanisi
+- **Yapılan:** BY2.F1'de açık kalan "9 hafta `published`" ölçütü ve BY2.4'teki eski "hiçbir hafta yayımlanmadı" ölçütü, `weekly_tr.json` ve G3.R (#96, #97) kanıtıyla `[x]` yapıldı. Yalnızca plan dosyası değişti.
+- **Testler:** `flutter test test/unit/content/` → 12/12 geçti
+- **Sorun / karar:** Yok. Kanıt: 9 hafta yayımlı, hepsinde `reviewed_by` Gamze Nur Aslan ≠ `written_by` Büşra Yaşar, `reviewed_on` 2026-11-01; taslak haftalarda gözden geçiren kaydı yok.
+- **Sıradaki:** BY2.F2 (cihazda elle deneme), BY4.K
+
 ## 2026-11-01 · BY3.2 · feature/by3-belirti-gorunumu
 - **Yapılan:** (devralındı → Büşra Yaşar, 2026-11-01) Paket S belirti günlüğü görünümleri: `SymptomType` (`dbValue`/`fromDb`, data-model §5.8 listesiyle aynı), `SymptomInput`, `SymptomLog`, doğrulayıcılar, `SymptomFormView` (çipli belirti ve 1–5 şiddet seçimi, tarih-saat, not ≤ 500, üstte her zaman görünen uyarı kutusu), `SymptomListView` (liste, silme onayı, boş durum, uyarı) ve `Disclaimers.symptoms`. ATDD: `atdd/BY3.2.md`. GC4.3 planda `[x]` yapıldı.
 - **Testler:** `flutter test` → 565/565 geçti (yeni 17); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)
