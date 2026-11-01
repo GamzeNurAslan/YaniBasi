@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · M3.K · chore/m3k-kontrol (kapanış)
+- **Haftalık özet (Hafta 3, kapanış):** İlk kontrolde (#92) açık kalan M3.3 (S) #101 ile `main`'e birleşti; plan satırları `[x]` yapıldı. Meyrem'in hafta 3 işleri tamam. Hafta 3'te paket S'den yalnızca BT3.5 (Büşra Tıraş) ve BY3.2 (Büşra Yaşar) açık; bunlar başkasının görevi, F görevi gerekmedi.
+- **Testler:** `main` (45b0a84) üzerinde `supabase db reset && supabase test db` → 10 dosya, 208 test PASS; `flutter analyze` → sorun yok; `flutter test` → 494/494 geçti.
+- **Sorun / karar:** Bulutta `symptom_logs` politikaları henüz uygulanmadı (M3.3 migration'ı için `db push` Büşra Tıraş'ın işi); Dashboard kontrolü bu yüzden yapılmadı.
+- **Sıradaki:** GC4.2, M4.2
+
 ## 2026-11-01 · M3.3 · feature/m3-belirti-rls
 - **Yapılan:** `20261101140000_rls_symptom_logs.sql` (4 GRANT + 4 politika, `to authenticated`, `for all` yok); `050-symptom-logs.test.sql` (R1–R7, R9, olumlu, severity 0/6, geçersiz symptom, not 500/501). ATDD: `atdd/M3.3.md`. M3.2 birleşmiş olduğundan planda `[ ]` → `[x]` yapıldı.
 - **Testler:** `supabase db reset && supabase test db` → 10 dosya, 208 test, PASS (migration öncesi 050 kırmızıydı); `flutter analyze` → sorun yok; `flutter test` → 494/494 geçti.
