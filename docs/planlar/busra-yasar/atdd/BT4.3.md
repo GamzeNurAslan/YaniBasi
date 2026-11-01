@@ -1,6 +1,6 @@
 ---
 gorev: BT4.3
-sahip: busra-tiras
+sahip: busra-yasar   # devralan: busra-tiras (ANA-PLAN §2.1)
 dal: feature/bt4-hazirlik-verisi
 oncelik: yuksek
 threat_model: done

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · BT4.3 (devralındı) · feature/bt4-hazirlik-verisi
+- **Yapılan:** BT4.3 #75 ile Büşra Yaşar'a geçmişti; o başlamadığı ve görev M4.1'i beklerken ANA-PLAN §2.1'e göre devralındı. Dal #75 öncesinde yazılmıştı (`50ca69a`): `lib/features/checklist/domain/checklist.dart` (`ChecklistTemplate.fromJson`, `mergeChecklist`, `progressOf`), `data/checklist_repository.dart` (`loadTemplate`, `fetchCompletedKeys` yalnızca `item_key` + `limit(200)`, `mark` `23505`'i yutar, `unmark` tekrarlanabilir; `guardSupabase`, `user_id` yok), `presentation/checklist_providers.dart` (`checklistTemplateProvider`, `checklistProvider`, `checklistProgressProvider`), `test/fake/fake_checklist_repository.dart`. `main` dala birleştirildi; ATDD kural gereği `busra-yasar/atdd/BT4.3.md`'ye taşındı; Büşra Yaşar'ın planında satıra devralma notu yazıldı, `[~]`, "şablon kopyalanmıyor" ölçütü `[x]`.
+- **Testler:** `merge_checklist_test.dart` (5), `checklist_template_test.dart` (2, gerçek şablon), `checklist_providers_test.dart` (4); kod yokken kırmızı (dosya yok), sonra yeşil. `main` birleştirildikten sonra `flutter analyze` temiz, `flutter test` → 442/442; log, `select('*')`, `DateTime.now()`, tasarım kapıları temiz.
+- **Sorun / karar:** Karar notu: `unmark` 0 satırda hata vermez (istenen durum "işaretsiz" zaten sağlanmış). "Aynı madde iki kez" ölçütü gerçek istekle (`23505`) M4.1 birleşince denenecek; PR o zamana kadar birleştirilmez.
+- **Sıradaki:** M3.1 (#79) birleşince BT3.3 veritabanı denemeleri; M4.1 sonrası BT4.3 gerçek istek denemesi
+
 ## 2026-11-01 · BT3.M kapanışı · feature/bt3-olcum-modeli
 - **Yapılan:** Model ve testi (`measurement.dart`, `measurement_test.dart`) BT3.2 ile (#76) `main`'e girdi; Meyrem #78'de BT3.M'yi `[-]` yaptı ve `atdd/BT3.M.md`'yi `main`'e aldı. #80 dalına `main` birleştirildi; plan ve ATDD `main`'deki hâliyle bırakıldı, kod farkı yok. Bu PR yalnızca bu günlük girdisini getirir.
 - **Testler:** `flutter analyze` temiz; `flutter test` → 423/423.
