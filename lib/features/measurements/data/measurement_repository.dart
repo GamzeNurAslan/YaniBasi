@@ -39,6 +39,16 @@ class MeasurementRepository {
     return rows.map(Measurement.fromJson).toList();
   });
 
+  /// Tek kayıt; yoksa veya RLS gizliyorsa `null`.
+  Future<Measurement?> fetch(String id) => guardSupabase(() async {
+    final row = await _client
+        .from(_table)
+        .select(_columns)
+        .eq('id', id)
+        .maybeSingle();
+    return row == null ? null : Measurement.fromJson(row);
+  });
+
   /// `user_id` gönderilmez: DB varsayılanı `auth.uid()` doldurur.
   Future<void> create({
     required String pregnancyId,

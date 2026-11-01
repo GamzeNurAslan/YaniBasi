@@ -412,7 +412,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_type_test.dart`: her `dbValue` gidiş-dönüş, bilinmeyen değer hatası.
   - **Referans:** [data-model §5.3](../../data-model.md#53-health_measurements-tek-tablo-türe-özgü-kolonlar)
 
-- [~] **G3.2 — Ölçüm serileri ve tarih aralıkları**
+- [x] **G3.2 — Ölçüm serileri ve tarih aralıkları**
   - **Dal:** `feature/g3-olcum-serileri` · **Bağımlı:** BT3.2 · **Süre:** 4 saat
   - **Amaç:** Liste ile grafiğin aynı aralığı ve aynı veriyi göstermesi.
   - **Adımlar:** `lib/features/measurements/domain/measurement_series.dart`:
@@ -424,12 +424,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/measurements/measurement_series_test.dart`: her aralığın sınırları (sınırdaki ölçüm dahil, bir dakika önceki hariç); boş liste; karışık türlerden yalnızca kilo; sıralama.
   - **Referans:** [mvp-scope](../../mvp-scope.md) (tek aralık seçimi)
 
-- [ ] **GC3.1 — Ölçüm listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC3.1 — Ölçüm listesi görünümü** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc3-olcum-listesi` · **Bağımlı:** BT3.2, G3.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/presentation/measurement_format.dart`: `String formatMeasurementValue(Measurement m)` → "72,5 kg", "120/80 mmHg · nabız 72", "72 atım/dk", "95 mg/dl · açlık"; `String formatMeasuredAt(DateTime local)` → "12 Kas 09:30" (`DateFormat('d MMM HH:mm', 'tr_TR')`). Sayılar `NumberFormat.decimalPattern('tr_TR')`.
     2. `measurement_list_view.dart`: `MeasurementListView({required List<Measurement> items, required MeasurementType? selectedType, required MeasurementRange selectedRange, required void Function(MeasurementType?) onTypeChanged, required void Function(MeasurementRange) onRangeChanged, required VoidCallback onAdd, required void Function(Measurement) onEdit, required Future<void> Function(Measurement) onDelete, Widget? chart})`. Üstte tür çipleri ("Tümü" + 4 tür) ve aralık çipleri; `chart` doluysa listenin üstünde; satır: tür ikonu, değer, tarih, not varsa tek satır özet; kaydırarak veya menüden sil → onay diyaloğu ("Bu ölçümü silmek istiyor musun?"). Boş durum (GC1.0 metni) + "Ölçüm ekle". FAB "+". Altta `Disclaimers.measurements`.
-  - **Kabul ölçütleri:** [ ] değerler yorumsuz ve renksiz · [ ] silme onaylı
+  - **Kabul ölçütleri:** [x] değerler yorumsuz ve renksiz · [x] silme onaylı
   - **Testler:** `test/unit/measurements/measurement_format_test.dart`; `test/widget/measurements/measurement_list_view_test.dart` (W5): boş durum, dört tür satırı, çip seçimi callback'i, silme onayı (Vazgeç → `onDelete` çağrılmaz).
 
 

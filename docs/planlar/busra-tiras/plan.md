@@ -397,7 +397,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `measurement_list_screen.dart` (`/takip`): `MeasurementListView` (GC3.1); seçili tür ve aralık ekran durumunda (`setState` veya küçük bir `Notifier`); `onAdd` → `/takip/yeni`, `onEdit` → `/takip/:id`; `onDelete` → controller.
     5. `measurement_form_screen.dart` (`/takip/yeni`, `/takip/:id`): `MeasurementFormView` (BY3.1); düzenlemede mevcut kayıt listeden bulunur (yoksa `repo` ile tek kayıt getir: `fetch(String id)` metodu ekle); `now` = `clock.now()`; kaydedince `context.pop()`.
     6. Router'a rotalar.
-  - **Kabul ölçütleri:** [ ] dört tür eklenip düzenlenip silinebiliyor · [ ] tür ve aralık filtresi çalışıyor · [ ] DB reddettiğinde (ör. aralık dışı) kullanıcı dostu mesaj · [x] yerel Supabase'de gerçek istekle denendi (2026-11-01, 9/9; günlük): list, sıra, limit, filtre, başkasının kaydında update 0 satır, B'nin gebeliği → `23503` (BT3.2 M3.1'den önce birleştiği için buraya taşındı; `/supabase-check`)
+  - **Kabul ölçütleri:** [x] dört tür eklenip düzenlenip silinebiliyor · [x] tür ve aralık filtresi çalışıyor · [x] DB reddettiğinde (ör. aralık dışı) kullanıcı dostu mesaj · [x] yerel Supabase'de gerçek istekle denendi (2026-11-01, 9/9; günlük): list, sıra, limit, filtre, başkasının kaydında update 0 satır, B'nin gebeliği → `23503` (BT3.2 M3.1'den önce birleştiği için buraya taşındı; `/supabase-check`)
   - **Testler:** `test/widget/measurements/measurement_list_screen_test.dart` (W5): boş durum, veri, hata; `measurement_form_screen_test.dart`: kaydet → fake'e doğru girdi, listeye dönüş.
   - **Referans:** [testing-strategy W5](../../testing-strategy.md#5-widget-testleri-testwidget)
 
