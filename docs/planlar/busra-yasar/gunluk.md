@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-01 · BY3.2 · feature/by3-belirti-gorunumu
+- **Yapılan:** (devralındı → Büşra Yaşar, 2026-11-01) Paket S belirti günlüğü görünümleri: `SymptomType` (`dbValue`/`fromDb`, data-model §5.8 listesiyle aynı), `SymptomInput`, `SymptomLog`, doğrulayıcılar, `SymptomFormView` (çipli belirti ve 1–5 şiddet seçimi, tarih-saat, not ≤ 500, üstte her zaman görünen uyarı kutusu), `SymptomListView` (liste, silme onayı, boş durum, uyarı) ve `Disclaimers.symptoms`. ATDD: `atdd/BY3.2.md`. GC4.3 planda `[x]` yapıldı.
+- **Testler:** `flutter test` → 565/565 geçti (yeni 17); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)
+- **Sorun / karar:** Karar notu: liste görünümü için `SymptomLog` modeli (fromJson'suz) eklendi; BT3.5 `fromJson`'u ekler. Karar notu: not alanı `maxLength` ile 500'de keser, 501 girilemez; doğrulayıcı ayrıca birim testle kapsandı. Şiddet renklendirilmez, yalnızca "3/5 · Orta" metni. Görünümler cihazda denenmedi. Yerel `dart` PATH'te eski bir SDK'ya işaret ediyor ve `dart format` takılıyor; Flutter'ın kendi `dart`'ı kullanıldı.
+- **Sıradaki:** BY4.K (Hafta 4 kontrolü)
+
 ## 2026-11-01 · GC4.3 · feature/gc4-hazirlik-listesi
 - **Yapılan:** Gülbahar'dan devralınan GC4.3. `ChecklistView` (grup başlıkları, "N/M hazır" + çubuk, iyimser işaretleme, hata olunca geri alma + "Kaydedilemedi, tekrar dene." SnackBar), `ChecklistScreen` (`mark`/`unmark`, ardından `checklistProvider` ve `checklistProgressProvider` invalidate) ve `/ana-sayfa/hazirlik` rotası. ATDD: `atdd/GC4.3.md`. BT4.3 (#83) ve GC4.1 (#104) planda `[x]` yapıldı.
 - **Testler:** `flutter test` → 548/548 geçti (yeni 13: 7 view + 6 screen); `flutter analyze` → No issues found!; `dart format` → temiz; `supabase test db` → N/A (supabase/ değişmedi)

@@ -8,6 +8,10 @@ abstract final class Disclaimers {
   static const measurements =
       'Bu kayıtlar kişisel takip içindir. Değerlerin hakkında doktoruna danış.';
 
+  static const symptoms =
+      'Belirti kaydı tanı amaçlı değildir. Şiddetli ya da endişe verici bir '
+      'belirtin varsa 112\'yi ara veya bir sağlık kuruluşuna başvur.';
+
   static const contentReview =
       'Metinler kaynaklardan özetlenmiştir, bir sağlık profesyoneli tarafından incelenmemiştir.';
 
