@@ -388,7 +388,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `_toWriteJson` için test (tür değişince diğer kolonlar `null`).
   - **Referans:** [kod-kaliplari §3–4](../../kod-kaliplari.md#3-model)
 
-- [ ] **BT3.3 — Ölçüm ekranlarını bağlama**
+- [x] **BT3.3 — Ölçüm ekranlarını bağlama**
   - **Dal:** `feature/bt3-olcum-ekranlari` · **Bağımlı:** BT3.2, M3.1, GC3.1, G3.2 · **Süre:** 1 gün
   - **Adımlar:**
     1. `lib/features/measurements/presentation/measurement_filter.dart`: `class MeasurementFilter { final MeasurementType? type; final MeasurementRange range; }` + **`==` ve `hashCode`** (family anahtarı).
@@ -418,7 +418,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [ ] **BT3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/bt3k-kontrol` · **Bağımlı:** BT3.1, BT3.2, BT3.3 · **Süre:** 2 saat
   - **Adımlar:** BT1.K adımları, hafta 3 için; paket S yapıldıysa BT3.4/BT3.5 de; migration'ları buluta uygula.
-  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi · [ ] bulut güncel
+  - **Kabul ölçütleri:** [ ] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BT3.4/BT3.5 paket S kararı 4 Kasım) · [x] bulut güncel (2026-11-01, 14/14)
 
 ## Hafta 4 (9–15 Kasım): Randevular ve hazırlık listesi
 
