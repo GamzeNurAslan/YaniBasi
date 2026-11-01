@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-01 · Plan işaretleri · chore/bt-plan-isaretleri-2
+- **Yapılan:** BT3.K (#113) birleşti, `[x]`. Hafta 3 kapandı.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** BT4.K (BT4.3 Büşra Yaşar'da)
+
 ## 2026-11-01 · BT3.K · chore/bt3k-kontrol
 - **Yapılan:** Hafta 3 kapanışı. Durum: BT3.1 (#65), BT3.2 (#76), BT3.3 (#89), BT3.4 (#93), BT3.5 (#112) `[x]`; BT3.M `[-]` (#76 içinde). BT3.2'nin gerçek istek ölçütü BT3.3'te kapandı (9/9). Paket S (BT3.4/BT3.5) Meyrem kararıyla yapıldı, `main`'de. Plan: BT3.5 `[x]`, BT3.K `[~]`.
 - **Testler (`main`, `dcea2b0`):** `supabase db reset` hatasız, `supabase test db` → 208/208; `flutter analyze` temiz; `flutter test` → 620/620. `supabase migration list --linked`: Local ve Remote 16/16 aynı (`create_symptom_logs`, `rls_symptom_logs` dahil; Büşra Tıraş `db push` yaptı).
