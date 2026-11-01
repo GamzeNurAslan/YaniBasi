@@ -134,3 +134,12 @@
 
 ---
 
+## 2026-11-01 · GC3.1 · feature/gc3-olcum-listesi
+
+- **Yapılan:** Ölçüm değerlerini ve tarihlerini Türkçe biçimde gösteren yardımcılar ile ölçüm listesi görünümü eklendi. Tür ve tarih aralığı çipleri, boş durum, ekleme FAB’ı, isteğe bağlı grafik alanı, sorumluluk notu ve silme onay diyaloğu eklendi.
+- **Testler:** `measurement_format_test.dart` → 5/5 geçti; `measurement_list_view_test.dart` → 4/4 geçti; `flutter analyze` → sorun yok; `flutter test` → 440/440 geçti.
+- **Sorun / karar:** Liste 360 dp ve 1,3 yazı ölçeğinde boş durum taşması yapıyordu; boş durum kaydırılabilir listeye alınarak düzeltildi. Ölçüm değerleri tıbbi yorum veya renk kullanılmadan gösteriliyor.
+- **Sıradaki:** GC3.2, BT3.3 tamamlandığında başlanabilir. Bu arada G3.R içerik incelemesi yapılabilir.
+
+---
+
