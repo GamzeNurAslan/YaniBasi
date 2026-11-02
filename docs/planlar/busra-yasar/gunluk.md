@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-02 · BY4.K · chore/by4k-kontrol
+- **Yapılan:** Hafta 4 kapanışı. Görevler `main` üzerinde denendi: BT4.M (#102), BY4.1 (#103), GC4.1 (#104), BY4.2 (#72), BT4.3 (#83), GC4.3 (#106) birleşmiş, dosyalar ve testleri var. Randevu ve liste görünümleri 360 dp ve 1,3 yazı ölçeğinde: soru, liste, detay ve hazırlık listesi testlerinde bu ölçek zaten var; testi olmayan randevu formu geçici bir denemeyle aynı koşulda (bildirim izni kapalı bilgi kutusu açık) denendi, taşma yok (deneme dosyası silindi).
+- **Testler:** `dart format` → temiz; `flutter analyze` → No issues found!; `flutter test` → 620/620 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Eksik yok, F görevi gerekmedi. Not: BY4.2'deki "tehlike işaretleri ... incelemeden geçti" ölçütü planda `[ ]` kalmış, ama G3.R'de (Gamze, #96/#97) "tehlike işaretleri incelendi" `[x]`; sonraki plan-işareti PR'ında `[x]` yapılacak. Randevu ve hazırlık ekranları cihazda ve gerçek Supabase'e karşı BT4.K'de denendi (Büşra Tıraş günlüğü). BY2.F2 (cihazda kaynak bağlantısı) hâlâ elle bekliyor.
+- **Sıradaki:** BY5.1 (BY4.1 ve BT4.4 birleşmiş), BY2.F2 (elle)
+
 ## 2026-11-01 · BY2.F1 · chore/by2-f1-olcut-kapanisi
 - **Yapılan:** BY2.F1'de açık kalan "9 hafta `published`" ölçütü ve BY2.4'teki eski "hiçbir hafta yayımlanmadı" ölçütü, `weekly_tr.json` ve G3.R (#96, #97) kanıtıyla `[x]` yapıldı. Yalnızca plan dosyası değişti.
 - **Testler:** `flutter test test/unit/content/` → 12/12 geçti
