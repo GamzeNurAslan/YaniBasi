@@ -159,7 +159,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `lib/features/content/presentation/week_detail_view.dart`: parametreler `int week`, `WeekContent? content`, `List<ContentSource> sources`, `void Function(Uri) onOpenSource`. İçerik varsa başlık, "Bebeğin", "Sen", "Öneriler" bölümleri, kaynak listesi (dokununca `onOpenSource`), "Son gözden geçirme: 5 Kasım 2026", altında `Disclaimers.contentReview` ve `Disclaimers.general`. İçerik yoksa veya `draft` ise "Bu hafta için içerik hazırlanıyor."
     4. `week_detail_screen.dart` (`ConsumerWidget`): `weeklyContentProvider` + `AsyncValueView`; `onOpenSource` → `launchUrl(uri, mode: LaunchMode.externalApplication)`; açılamazsa SnackBar "Bağlantı açılamadı."
     5. Router: `/ana-sayfa/hafta/:hafta` → `WeekDetailScreen(week: int.parse(...))`; geçersiz sayı → "Bu hafta için içerik hazırlanıyor." (Gamze gözden geçirir).
-  - **Kabul ölçütleri:** [x] yalnızca `published` hafta gösteriliyor · [ ] kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)
+  - **Kabul ölçütleri:** [x] yalnızca `published` hafta gösteriliyor · [x] kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi, BY2.F2)
   - **Testler:** `test/widget/content/week_detail_view_test.dart`: yayımlanmış hafta, taslak hafta, olmayan hafta; kaynak dokunuşu `onOpenSource`'u çağırıyor.
   - **Referans:** [ADR-006 karar 3](../../adr/ADR-006-content-strategy.md#karar)
 
@@ -189,11 +189,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] 9 hafta `published` (8, 12, 16, 20, 24, 28, 32, 36, 40; `reviewed_by` Gamze Nur Aslan, `written_by` Büşra Yaşar; G3.R #96 ve #97 ile 2026-11-01'de yayımlandı) · [x] içerik doğrulama testi geçiyor · [x] düzeltme istenen cümle kalmadı (kaynak özetleriyle çapraz kontrolde 11 cümle düzeltildi)
   - **Testler:** `flutter test test/unit/content/`.
 
-- [ ] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
+- [x] **BY2.F2 — Kaynak bağlantısının cihazda denenmesi**
   - **Dal:** yok (elle) · **Bağımlı:** G3.R · **Süre:** 15 dakika
   - **Amaç:** BY2.2 ölçütü "kaynak bağlantısı tarayıcıda açılıyor (cihazda denendi)" henüz denenemedi, çünkü hiçbir hafta yayımlı değil.
   - **Adımlar:** Emülatörde veya telefonda bir yayımlı haftanın detay ekranını aç (`/ana-sayfa/hafta/12`), kaynağa dokun, tarayıcının açıldığını gör; ağ kapalıyken "Bağlantı açılamadı." mesajını gör. Sonucu günlüğe yaz.
-  - **Kabul ölçütleri:** [ ] bağlantı tarayıcıda açılıyor · [ ] açılamayınca SnackBar görünüyor
+  - **Kabul ölçütleri:** [x] bağlantı tarayıcıda açılıyor · [x] açılamayınca SnackBar görünüyor (2026-11-02, Pixel 7 emülatörü; Büşra Yaşar elle denedi)
 
 - [x] **BY2.K — Hafta 2 kontrolü**
   - **Dal:** `chore/by2k-kontrol` · **Bağımlı:** BY2.1, BY2.2, BY2.3 · **Süre:** 1 saat
