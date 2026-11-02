@@ -62,7 +62,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     6. Android Studio ile bir emülatör oluştur (Pixel, Android 14 veya üzeri) ya da telefonunda USB hata ayıklamayı aç ([ANA-PLAN §9.2](../ANA-PLAN.md#92-bir-kez-yapılacak-hazırlık-gösterimi-yapacak-kişinin-bilgisayarında)).
     7. Oku: `docs/README.md`, `docs/planlar/ANA-PLAN.md`, `docs/kod-kaliplari.md`, `docs/content-strategy.md`, `docs/data-model.md §4`, bu plan.
     8. `gunluk.md`'ye ilk girdini ekle; commit `BY0.1: Kurulum ve günlük başlangıcı`; push; PR; Gülbahar onaylasın; squash merge.
-  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [ ] PR birleşti
+  - **Kabul ölçütleri:** [x] `flutter test` geçiyor · [x] kanca kurulu · [x] PR birleşti (#2)
   - **Testler:** `flutter test`
   - **Referans:** [.claude/CLAUDE.md](../../../.claude/CLAUDE.md)
 
@@ -141,7 +141,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. Haftalar: **8, 12, 16, 20, 24, 28, 32, 36, 40**. Her hafta için `title` (kısa), `baby` (bebeğin gelişimi, 2–3 cümle), `mother` (annede olası değişiklikler, 2–3 cümle), `tips` (2–3 genel öneri; tanı/tedavi yok; "doktoruna danış" dili), `source_ids`, `written_by: "Büşra Yaşar"`, `status: "draft"`.
     2. Türkiye izlem takvimine uyan haftalarda (ilk 14 hafta, 18–24, 24–28, 36–38) "Bu dönemde doktor kontrolün olabilir; sorularını Randevular bölümüne not alabilirsin." gibi uygulama içi yönlendirme cümlesi (kaynak: Sağlık Bakanlığı rehberi).
     3. PR'ı Gülbahar'a ata. Gülbahar her haftayı kaynağıyla karşılaştırır; onaylanan haftalarda `reviewed_by: "Gülbahar Çavlı"`, `reviewed_on: "<tarih>"`, `status: "published"` yapılır (aynı PR'da, onaydan sonra).
-  - **Kabul ölçütleri:** [ ] 9 hafta `published` (G3.R'de incelenir) · [x] içerik doğrulama testi geçiyor · [x] tanı/tedavi ifadesi yok
+  - **Kabul ölçütleri:** [x] 9 hafta `published` (G3.R #96/#97 ile 2026-11-01) · [x] içerik doğrulama testi geçiyor · [x] tanı/tedavi ifadesi yok
   - **Testler:** `flutter test test/unit/content/`.
   - **Referans:** [content-strategy §4–5](../../content-strategy.md#4-gözden-geçirme-süreci)
 
@@ -222,7 +222,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. `lib/features/symptoms/domain/symptom_type.dart`: `enum SymptomType` — `nausea` "Bulantı", `vomiting` "Kusma", `headache` "Baş ağrısı", `backPain` ("back_pain") "Bel/sırt ağrısı", `abdominalPain` ("abdominal_pain") "Karın ağrısı", `fatigue` "Yorgunluk", `swelling` "Şişlik (ödem)", `heartburn` "Mide yanması", `contractions` "Kasılma", `other` "Diğer"; `dbValue` + `fromDb` (BT3.4 SQL listesiyle **aynı**).
     2. `presentation/symptom_form_view.dart`: belirti seçimi (çipler), şiddet 1–5 (`Slider` veya 5 düğme; etiketler "Çok hafif" … "Çok şiddetli"), tarih-saat, not (≤ 500), üstte uyarı kutusu: "Belirti kaydı tanı amaçlı değildir. Şiddetli ya da endişe verici bir belirtin varsa 112'yi ara veya bir sağlık kuruluşuna başvur." `onSubmit(SymptomInput)`.
     3. `presentation/symptom_list_view.dart`: liste (belirti, şiddet, tarih), silme onayı, boş durum.
-  - **Kabul ölçütleri:** [ ] uyarı her zaman görünür · [ ] renkli risk göstergesi yok
+  - **Kabul ölçütleri:** [x] uyarı her zaman görünür (`symptom_form_view_test`, `symptom_form_screen_test`) · [x] renkli risk göstergesi yok (renk yalnızca form hata mesajında)
   - **Testler:** widget testleri: gönderim, boş durum.
   - **Düzeltme (2026-11-02, Büşra Tıraş; Meyrem onayıyla, ANA-PLAN §2.1):** `symptom_form_view_test.dart` "isSubmitting iken Kaydet çağrılmaz" testi ekran dışındaki düğmeye kaydırmadan dokunuyordu (hit-test uyarısı; dokunuş düğmeye ulaşmadığı için test davranışı sınamıyordu). `ensureVisible` + `onPressed == null` kontrolü eklendi.
 
@@ -235,7 +235,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BY3.K — Hafta 3 kontrolü**
   - **Dal:** `chore/by3k-kontrol` · **Bağımlı:** BY3.1 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 3 için (paket S yapıldıysa BY3.2 de).
-  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BY3.1, BY3.3 `[x]`; BY3.2 (S) paket kararı bekliyor, karar çıkana kadar `[ ]`; yeni F görevi gerekmedi)
+  - **Kabul ölçütleri:** [x] Hafta 3 maddeleri `[x]`/`[-]` veya F görevi (BY3.1, BY3.3 `[x]`; BY3.2 (S) paket kararı bekliyor, BY3.2 sonradan yapıldı ve `[x]`; yeni F görevi gerekmedi)
 
 ## Hafta 4 (9–15 Kasım)
 
@@ -271,7 +271,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `test/unit/checklist/hospital_bag_template_test.dart`: anahtarlar benzersiz, regex'e uyuyor, her maddenin grubu `groups` içinde.
     3. `lib/features/content/domain/disclaimers.dart`'a ekle: `dangerSignsTitle` "Ne zaman hemen yardım almalısın?", `dangerSigns` (liste: Sağlık Bakanlığı rehberindeki tehlike işaretleri — vajinal kanama, su gelmesi, şiddetli baş ağrısı veya bulanık görme, yüksek ateş, şiddetli karın ağrısı, nefes darlığı, bebek hareketlerinde belirgin azalma, nöbet vb.; listeyi rehberden **doğrula** ve kaynağını yorumda belirt), `emergencyCall` "Bu belirtilerden biri varsa 112'yi ara veya en yakın sağlık kuruluşuna başvur. Bu uygulama acil yardım sağlamaz."
     4. `lib/features/content/presentation/danger_signs_screen.dart` (statik, veri yok): başlık, liste, 112 metni, kaynak bağlantısı. Router: `/ana-sayfa/tehlike-isaretleri`.
-  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [ ] tehlike işaretleri kaynaklı ve incelemeden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; inceleme G3.R'de) · [x] uygulama yardım vaat etmiyor
+  - **Kabul ölçütleri:** [x] şablon testi geçiyor · [x] tehlike işaretleri kaynaklı ve incelemeden geçti (kaynaklı: rehber madde 6.2'deki 13 işaretin hepsi; inceleme G3.R'de) · [x] uygulama yardım vaat etmiyor
   - **Testler:** şablon testi; `danger_signs_screen` duman testi.
   - **Referans:** [content-strategy §6](../../content-strategy.md#6-acil-durum-metinleri)
 
@@ -291,10 +291,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] hata olunca işaret geri alınıyor · [x] ilerleme doğru · [x] liste işaretleri kalıcı (screen testinde mark/unmark + yeniden okuma; gerçek Supabase denemesi yapılmadı)
   - **Testler:** `test/widget/checklist/checklist_view_test.dart` (W7): işaretle → ilerleme artar; `onToggle` hata fırlatınca işaret geri alınır ve mesaj görünür; `test/widget/checklist/checklist_screen_test.dart` (W7): işaretle/kaldır, hata durumunda geri alma.
 
-- [ ] **BY4.K — Hafta 4 kontrolü**
+- [x] **BY4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/by4k-kontrol` · **Bağımlı:** BY4.1, BY4.2, GC4.1, GC4.3 · **Süre:** 2 saat
   - **Adımlar:** BY1.K adımları, hafta 4 için; randevu ve liste ekranları 360 dp ve 1,3 yazı ölçeğinde (GC4.K'den).
-  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 4 maddeleri `[x]` veya F görevi (#118)
 
 ## Hafta 5 (16–22 Kasım)
 

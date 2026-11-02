@@ -12,6 +12,12 @@ En yeni girdi en üstte. Biçim:
 
 ---
 
+## 2026-11-02 · Hafta 0–4 kapanış işaretleri · chore/by-hafta0-4-kapanis
+- **Yapılan:** BY4.K (#118) birleşti, `[x]`. Önceki haftalarda kanıtı olan eski `[ ]` ölçütler `[x]` yapıldı: BY0.1 (PR #2), BY2.1 (9 hafta yayımlı), BY3.2 (uyarı testleri, renkli risk yok), BY4.2 (G3.R'de incelendi), BY3.K metni. Yalnızca plan/günlük.
+- **Testler:** Yalnızca plan/günlük.
+- **Sorun / karar:** Hafta 0–4'te tek açık kalan: BY2.F2 ve BY2.2'deki "kaynak bağlantısı tarayıcıda açılıyor" ölçütü; cihazda elle denenmesi gerekiyor.
+- **Sıradaki:** BY2.F2 (elle), sonra BY5.1
+
 ## 2026-11-02 · BY4.K · chore/by4k-kontrol
 - **Yapılan:** Hafta 4 kapanışı. Görevler `main` üzerinde denendi: BT4.M (#102), BY4.1 (#103), GC4.1 (#104), BY4.2 (#72), BT4.3 (#83), GC4.3 (#106) birleşmiş, dosyalar ve testleri var. Randevu ve liste görünümleri 360 dp ve 1,3 yazı ölçeğinde: soru, liste, detay ve hazırlık listesi testlerinde bu ölçek zaten var; testi olmayan randevu formu geçici bir denemeyle aynı koşulda (bildirim izni kapalı bilgi kutusu açık) denendi, taşma yok (deneme dosyası silindi).
 - **Testler:** `dart format` → temiz; `flutter analyze` → No issues found!; `flutter test` → 620/620 geçti; `supabase/` değişmedi.
