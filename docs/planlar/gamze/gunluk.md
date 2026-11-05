@@ -189,6 +189,15 @@
 
 ---
 
+## 2026-11-05 · G4.2 · feature/g4-ana-sayfa-ozeti
+
+- **Yapılan:** Ana sayfaya gerçek veriden beslenen yaklaşan randevu ve hazırlık listesi ilerleme kartları eklendi. Randevu yokken kullanıcıya "Randevu ekle" çağrısı gösteriliyor; kartlar ilgili detay ve hazırlık listesi ekranlarına yönlendiriyor.
+- **Testler:** `home_screen_test.dart` → 12/12 geçti; `flutter analyze` → sorun yok; `flutter test` → 632/632 geçti.
+- **Manuel doğrulama:** Android emülatörde gelecekteki "Kontrol" randevusu eklendi ve ana sayfada gösterildi. Hazırlık listesinden bir madde işaretlenince ilerleme `0/30`dan `1/30`a güncellendi.
+- **Sıradaki:** Commit, push ve G4.2 pull request'i.
+
+---
+
 
 
 
