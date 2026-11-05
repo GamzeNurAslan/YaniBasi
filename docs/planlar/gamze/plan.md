@@ -507,18 +507,21 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** G1.K adımları, hafta 4 için; tamamlanan görevlerin test, CI ve ANA-PLAN kilometre taşlarını kontrol et. Gerçek Android cihaz bildirim/izin doğrulaması GC4.2 ile proje sonu cihaz kabulüne bırakıldı.
   - **Kabul ölçütleri:** [x] Hafta 4 maddeleri `[x]` veya F görevi · [x] ANA-PLAN'da erteleme kararı kaydedildi
   - **Karar (2026-11-05):** Yerel bildirim, izin reddi ve uygulama yeniden açılışındaki kalıcılık doğrulaması GC4.2 ile proje sonu cihaz kabulüne taşındı.
+
 ## Hafta 5 (16–22 Kasım): Kapı, hazırlık ve rapor
 
-- [ ] **G5.0 — Kapı kontrolü (hafta 5 ilk gün)**
-  - **Dal:** `chore/g5-kapi` · **Bağımlı:** G4.K · **En erken:** 2026-11-16 · **Süre:** 3 saat
+- [~] **G5.0 — Kapı kontrolü (hafta 5 ilk gün)**
+  - **Dal:** `chore/g5-kapi` · **Bağımlı:** G4.K · **En erken:** 2026-11-05 (takvim kararıyla erkene alındı) · **Süre:** 3 saat
   - **Amaç:** PDF paketine (P) başlanıp başlanmayacağına kanıtla karar vermek (Q7).
   - **Adımlar:**
     1. `main` üzerinde E1–E8 adımlarını ([testing-strategy §6](../../testing-strategy.md#6-entegrasyon-uçtan-uca-testi-integration_test)) yerel Supabase + emülatörde **elle** uygula; her adımın sonucunu günlüğe yaz.
     2. `supabase db reset && supabase test db` → hepsi yeşil mi?
     3. GitHub'da son `main` CI çalışması yeşil mi?
-    4. Üçü de evetse: ANA-PLAN §4 Hafta 5'te "PDF ☒ yapılacak". Hayırsa "☒ ertelendi", ANA-PLAN §6'ya nedenini yaz; bu planda G5.1'i `[-]` yap ve ekip kanalına duyur (diğerleri kendi P maddelerini `[-]` yapar). Hafta 5'i kırık adımların düzeltilmesine ayır: her kırık adım için `G5.F<n>` görevi aç.
-  - **Kabul ölçütleri:** [ ] Karar ANA-PLAN'da kanıtıyla · [ ] ekip bilgilendirildi
-
+    4. Üçü de evetse: ANA-PLAN §4 Hafta 5'te "PDF ☒ yapılacak". Hayırsa "☒ ertelendi", ANA-PLAN §6'ya nedenini yaz; bu planda G5.1'i `[-]` yap ve ekip kanalına duyur.
+  - **Kanıt (2026-11-05):** E1–E8 yerel Supabase ve Android emülatöründe geçti. B istemcisiyle A'nın randevu ve ölçüm kimliklerine doğrudan erişim `[]` döndü. `supabase test db` 208/208 geçti; `main` CI #462’de `flutter` ve `database` işleri yeşil.
+  - **Karar (2026-11-05):** Paket P yapılacak. PDF raporu görevleri başlayabilir.
+  - **Kabul ölçütleri:** [x] Karar ANA-PLAN'da kanıtıyla · [x] ekip bilgilendirildi
+  
 - [ ] **G5.1 (P) — Rapor verisi**
   - **Dal:** `feature/g5-rapor-verisi` · **Bağımlı:** G5.0 · **Süre:** 1 gün
   - **Amaç:** PDF ve önizleme için içeriği saf bir fonksiyonla hazırlamak.
