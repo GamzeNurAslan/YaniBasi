@@ -491,14 +491,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/appointments/reminder_time_test.dart` (U4 parçası): her `null` koşulu; geçerli durum; aynı an için `DateTime.utc` ve yerel `DateTime` girdileri aynı sonucu verir; sınır (hesaplanan an == now → null).
   - **Referans:** [ADR-007 bildirim davranışı](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp)
 
-- [ ] **G4.2 — Ana sayfa özeti**
+- [x] **G4.2 — Ana sayfa özeti**
   - **Dal:** `feature/g4-ana-sayfa-ozeti` · **Bağımlı:** BT4.2, BT4.3, GC2.3 · **Süre:** 1 gün
   - **Amaç:** Ana sayfada gebelik, yaklaşan randevu ve hazırlık listesi ilerlemesini birlikte göstermek.
   - **Adımlar:**
     1. `lib/features/home/presentation/home_summary_provider.dart`: `class HomeSummary { final GestationalAge? pregnancy; final Appointment? nextAppointment; final ({int done, int total})? checklist; }` ve `final homeSummaryProvider = FutureProvider<HomeSummary>((ref) async { … })`: `ref.watch(currentUserIdProvider)`; `pregnancySummaryProvider`, BT4.2'nin yaklaşan randevu sağlayıcısı (ilk `planned` ve `scheduledAt > now`) ve BT4.3'ün checklist ilerlemesi.
     2. `HomeView`'a `nextAppointment` ve `checklistProgress` bölümleri: yaklaşan randevu kartı (başlık + "12 Kasım 14:00", dokununca `/randevular/:id`), hazırlık listesi kartı ("Hastane çantası: 12/30", dokununca `/ana-sayfa/hazirlik`), randevu yoksa "Yaklaşan randevun yok" + "Randevu ekle".
     3. `HomeScreen` `homeSummaryProvider`'ı kullanır.
-  - **Kabul ölçütleri:** [ ] randevu ekleyip ana sayfaya dönünce kart güncel · [ ] hiçbir kart sahte veri göstermiyor
+  - **Kabul ölçütleri:** [x] randevu ekleyip ana sayfaya dönünce kart güncel · [x] hiçbir kart sahte veri göstermiyor
   - **Testler:** `test/widget/home/home_screen_test.dart` genişletilir: randevu var/yok, liste ilerlemesi, bir kaynak hata verince diğer bölümlerin görünmesi (hata yalnızca o kartta).
   - **Referans:** [ADR-003 karar 4](../../adr/ADR-003-data-access-and-data-models.md#veri-erişimi)
 
