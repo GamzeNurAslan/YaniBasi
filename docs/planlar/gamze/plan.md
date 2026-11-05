@@ -510,7 +510,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım): Kapı, hazırlık ve rapor
 
-- [~] **G5.0 — Kapı kontrolü (hafta 5 ilk gün)**
+- [x] **G5.0 — Kapı kontrolü (hafta 5 ilk gün)**
   - **Dal:** `chore/g5-kapi` · **Bağımlı:** G4.K · **En erken:** 2026-11-05 (takvim kararıyla erkene alındı) · **Süre:** 3 saat
   - **Amaç:** PDF paketine (P) başlanıp başlanmayacağına kanıtla karar vermek (Q7).
   - **Adımlar:**
