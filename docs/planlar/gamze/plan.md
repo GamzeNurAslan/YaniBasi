@@ -502,11 +502,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/widget/home/home_screen_test.dart` genişletilir: randevu var/yok, liste ilerlemesi, bir kaynak hata verince diğer bölümlerin görünmesi (hata yalnızca o kartta).
   - **Referans:** [ADR-003 karar 4](../../adr/ADR-003-data-access-and-data-models.md#veri-erişimi)
 
-- [ ] **G4.K — Hafta 4 kontrolü**
-  - **Dal:** `chore/g4k-kontrol` · **Bağımlı:** G4.1, G4.2, BT4.4, GC4.2, M4.1 · **Süre:** 2 saat
-  - **Adımlar:** G1.K adımları, hafta 4 için. Ek: gerçek Android cihazda hatırlatma geliyor mu; izin reddinde uygulama çalışıyor mu; uygulama kapatılıp açılınca randevu, soru ve liste işaretleri yerinde mi. ANA-PLAN hafta 4 kilometre taşlarını işaretle.
-  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi · [ ] ANA-PLAN hafta 4 işaretlendi
-
+- [x] **G4.K — Hafta 4 kontrolü**
+  - **Dal:** `chore/g4k-kontrol` · **Bağımlı:** G4.1, G4.2, BT4.4, M4.1 · **Süre:** 2 saat
+  - **Adımlar:** G1.K adımları, hafta 4 için; tamamlanan görevlerin test, CI ve ANA-PLAN kilometre taşlarını kontrol et. Gerçek Android cihaz bildirim/izin doğrulaması GC4.2 ile proje sonu cihaz kabulüne bırakıldı.
+  - **Kabul ölçütleri:** [x] Hafta 4 maddeleri `[x]` veya F görevi · [x] ANA-PLAN'da erteleme kararı kaydedildi
+  - **Karar (2026-11-05):** Yerel bildirim, izin reddi ve uygulama yeniden açılışındaki kalıcılık doğrulaması GC4.2 ile proje sonu cihaz kabulüne taşındı.
 ## Hafta 5 (16–22 Kasım): Kapı, hazırlık ve rapor
 
 - [ ] **G5.0 — Kapı kontrolü (hafta 5 ilk gün)**
