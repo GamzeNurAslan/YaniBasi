@@ -298,10 +298,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım)
 
-- [ ] **BY5.1 — Randevu sonrası not**
+- [x] **BY5.1 — Randevu sonrası not**
   - **Dal:** `feature/by5-cevap-notu` · **Bağımlı:** BY4.1, BT4.4 · **Süre:** 4 saat
   - **Adımlar:** `appointment_questions_view.dart`'a her soru için "Doktorun cevabı / notun" alanı (`answerNote`, ≤ 2000 karakter) ve `onEditAnswerNote(String id, String note)` callback'i; `appointment_detail_screen.dart`'ta (Büşra Tıraş'ın dosyası; PR'a onu da ekle) `updateAnswerNote`'a bağla. Not alanı, randevu `completed` olduğunda öne çıkar.
-  - **Kabul ölçütleri:** [ ] not kaydedilip yeniden açınca görünüyor
+  - **Kabul ölçütleri:** [x] not kaydedilip yeniden açınca görünüyor (#120)
   - **Testler:** widget testi: not düzenleme callback'i.
 
 - [ ] **BY5.3 (P) — Rapor seçim görünümü**
