@@ -198,6 +198,14 @@
 
 ---
 
+## 2026-11-05 · G4.K · Hafta 4 kontrolü
+
+- **Yapılan:** G4.1, G4.2, BT4.4 ve M4.1 durumları kontrol edildi. G4.2 kapsamında ana sayfada gerçek randevu ve hazırlık listesi ilerlemesi emülatörde doğrulandı; liste işaretlenince ilerleme `0/30`dan `1/30`a güncellendi.
+- **Testler:** `flutter analyze` temiz; `flutter test` → 632/632 geçti; `home_screen_test.dart` → 12/12 geçti.
+- **Sorun / karar:** GC4.2 yerel bildirimler henüz tamamlanmadı. Gerçek Android cihazda bildirim alma, izin reddi sonrası uygulamanın çalışması ve uygulama kapatılıp açıldığında randevu/soru/liste verilerinin kalıcılığı GC4.2 sonrasına ertelendi.
+- **Sıradaki:** GC4.2 yerel bildirimler ve proje sonu gerçek cihaz kabulü.
+
+---
 
 
 
