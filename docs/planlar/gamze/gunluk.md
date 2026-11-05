@@ -207,5 +207,15 @@
 
 ---
 
+## 2026-11-05 · G5.0 · chore/g5-kapi
+
+- **Yapılan:** E1–E8 akışı yerel Supabase ve Android emülatöründe uygulandı. İkinci hesap, ilk hesabın randevu ve ölçüm kayıtlarını uygulama içinden ve doğrudan istemci sorgusuyla göremedi.
+- **Testler:** `supabase db reset` başarılı; `supabase test db` → 208/208 geçti; `main` CI #462’de `flutter` ve `database` yeşil.
+- **Karar:** Paket P yapılacak. PDF raporu görevleri başlayabilir.
+- **Ekip duyurusu:** Karar ekip kanalında paylaşıldı.
+- **Sıradaki:** G5.1 — Rapor verisi.
+
+---
+
 
 
