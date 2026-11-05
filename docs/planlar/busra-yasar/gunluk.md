@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-05 · BY5.1 · feature/by5-cevap-notu
+- **Yapılan:** Soru görünümüne "Doktorun cevabı / notun" alanı (≤ 2000 karakter, `onEditAnswerNote`); randevu `completed` iken alan notsuz da görünür, iptalde salt okunur. Controller'a `editAnswerNote` (boş → `null`), detay ekranına bağlama. ATDD: `atdd/BY5.1.md`.
+- **Testler:** `flutter test` → 629/629 geçti; `flutter analyze` temiz. `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: boş not kaydedilirse notu temizler (view `''` yollar, controller `null` yazar). Sürükleme testinin kaydırma mesafesi 300→400 yapıldı (satır yükseldi).
+- **Sıradaki:** BY5.3 (G5.1 bekliyor; P paketi kararı G5.0'a bağlı)
+
 ---
 
 ## 2026-11-02 · Hafta 0–4 kapanış işaretleri · chore/by-hafta0-4-kapanis

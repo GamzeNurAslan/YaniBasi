@@ -82,6 +82,9 @@ class _AppointmentDetailScreenState
             _question((c) => c.setAsked(id, isAsked)),
         onReorder: (ids) => _question((c) => c.reorder(ids)),
         onDelete: (id) => _question((c) => c.delete(id)),
+        emphasizeAnswerNote: appointment.status == AppointmentStatus.completed,
+        onEditAnswerNote: (id, note) =>
+            _question((c) => c.editAnswerNote(id, note)),
       ),
     );
   }

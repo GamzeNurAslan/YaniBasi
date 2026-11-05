@@ -7,12 +7,20 @@ import '../../../core/widgets/empty_state.dart';
 import '../domain/appointment_question.dart';
 
 const _maxQuestionLength = 500;
+const _maxAnswerNoteLength = 2000;
 
 String? _validateQuestion(String? value) {
   final text = (value ?? '').trim();
   if (text.isEmpty) return 'Soru boş olamaz.';
   if (text.length > _maxQuestionLength) {
     return 'Soru en fazla $_maxQuestionLength karakter olabilir.';
+  }
+  return null;
+}
+
+String? _validateAnswerNote(String? value) {
+  if ((value ?? '').trim().length > _maxAnswerNoteLength) {
+    return 'Not en fazla $_maxAnswerNoteLength karakter olabilir.';
   }
   return null;
 }
@@ -28,16 +36,24 @@ class AppointmentQuestionsView extends StatefulWidget {
     required this.onToggleAsked,
     required this.onReorder,
     required this.onDelete,
+    required this.onEditAnswerNote,
     this.readOnly = false,
+    this.emphasizeAnswerNote = false,
   });
 
   final List<AppointmentQuestion> questions;
   final bool readOnly;
+
+  /// Randevu tamamlandığında doktorun cevabı alanı notsuz da görünür.
+  final bool emphasizeAnswerNote;
   final Future<void> Function(String text) onAdd;
   final Future<void> Function(String id, String text) onEditText;
   final Future<void> Function(String id, bool isAsked) onToggleAsked;
   final Future<void> Function(List<String> orderedIds) onReorder;
   final Future<void> Function(String id) onDelete;
+
+  /// Boş metin notu temizlemek demektir.
+  final Future<void> Function(String id, String note) onEditAnswerNote;
 
   @override
   State<AppointmentQuestionsView> createState() =>
@@ -73,6 +89,61 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
       builder: (_) => _EditQuestionDialog(initial: item.question),
     );
     if (text != null) await widget.onEditText(item.id, text);
+  }
+
+  Future<void> _editAnswerNote(AppointmentQuestion item) async {
+    final text = await showDialog<String>(
+      context: context,
+      builder: (_) => _EditAnswerNoteDialog(initial: item.answerNote ?? ''),
+    );
+    if (text != null) await widget.onEditAnswerNote(item.id, text);
+  }
+
+  Widget _answerNote(AppointmentQuestion item) {
+    final note = item.answerNote;
+    final hasNote = note != null && note.isNotEmpty;
+    final show = hasNote || (widget.emphasizeAnswerNote && !widget.readOnly);
+    if (!show) {
+      return widget.readOnly
+          ? const SizedBox.shrink()
+          : Align(
+              alignment: Alignment.centerLeft,
+              child: Tooltip(
+                message: 'Cevap notu ekle',
+                child: TextButton.icon(
+                  onPressed: () => _editAnswerNote(item),
+                  icon: const Icon(Icons.edit_note_outlined),
+                  label: const Text('Cevap notu ekle'),
+                ),
+              ),
+            );
+    }
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Doktorun cevabı / notun',
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+              if (!widget.readOnly)
+                IconButton(
+                  tooltip: hasNote ? 'Cevap notunu düzenle' : 'Cevap notu ekle',
+                  icon: const Icon(Icons.edit_note_outlined),
+                  onPressed: () => _editAnswerNote(item),
+                ),
+            ],
+          ),
+          if (hasNote) Text(note) else const Text('Henüz not yok.'),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmDelete(AppointmentQuestion item) async {
@@ -137,6 +208,7 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
                 ],
               ],
             ),
+            _answerNote(item),
           ],
         ),
       ),
@@ -228,6 +300,60 @@ class _EditQuestionDialogState extends State<_EditQuestionDialog> {
           maxLines: 4,
           minLines: 1,
           decoration: const InputDecoration(labelText: 'Soru'),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Vazgeç'),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (_formKey.currentState?.validate() ?? false) {
+              Navigator.of(context).pop(_controller.text.trim());
+            }
+          },
+          child: const Text('Kaydet'),
+        ),
+      ],
+    );
+  }
+}
+
+class _EditAnswerNoteDialog extends StatefulWidget {
+  const _EditAnswerNoteDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_EditAnswerNoteDialog> createState() => _EditAnswerNoteDialogState();
+}
+
+class _EditAnswerNoteDialogState extends State<_EditAnswerNoteDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Cevap notu'),
+      content: Form(
+        key: _formKey,
+        child: TextFormField(
+          key: const Key('edit_answer_note_field'),
+          controller: _controller,
+          validator: _validateAnswerNote,
+          maxLines: 6,
+          minLines: 3,
+          decoration: const InputDecoration(
+            labelText: 'Doktorun cevabı / notun',
+          ),
         ),
       ),
       actions: [

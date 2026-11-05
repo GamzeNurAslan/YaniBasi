@@ -4,14 +4,19 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/appointments/domain/appointment_question.dart';
 import 'package:yanibasi_app/features/appointments/presentation/appointment_questions_view.dart';
 
-AppointmentQuestion q(String id, String text, {bool asked = false}) =>
-    AppointmentQuestion(
-      id: id,
-      appointmentId: 'a1',
-      question: text,
-      isAsked: asked,
-      position: 0,
-    );
+AppointmentQuestion q(
+  String id,
+  String text, {
+  bool asked = false,
+  String? note,
+}) => AppointmentQuestion(
+  id: id,
+  appointmentId: 'a1',
+  question: text,
+  answerNote: note,
+  isAsked: asked,
+  position: 0,
+);
 
 class Calls {
   final added = <String>[];
@@ -19,12 +24,14 @@ class Calls {
   final toggled = <(String, bool)>[];
   final reordered = <List<String>>[];
   final deleted = <String>[];
+  final notes = <(String, String)>[];
 }
 
 Widget host(
   Calls calls, {
   List<AppointmentQuestion> questions = const [],
   bool readOnly = false,
+  bool emphasize = false,
 }) {
   return MaterialApp(
     theme: buildAppTheme(),
@@ -37,11 +44,13 @@ Widget host(
         body: AppointmentQuestionsView(
           questions: questions,
           readOnly: readOnly,
+          emphasizeAnswerNote: emphasize,
           onAdd: (t) async => calls.added.add(t),
           onEditText: (id, t) async => calls.edited.add((id, t)),
           onToggleAsked: (id, v) async => calls.toggled.add((id, v)),
           onReorder: (ids) async => calls.reordered.add(ids),
           onDelete: (id) async => calls.deleted.add(id),
+          onEditAnswerNote: (id, n) async => calls.notes.add((id, n)),
         ),
       ),
     ),
@@ -114,7 +123,7 @@ void main() {
     );
     await tester.drag(
       find.byIcon(Icons.drag_handle).first,
-      const Offset(0, 300),
+      const Offset(0, 400),
     );
     await tester.pumpAndSettle();
     expect(calls.reordered, [
@@ -185,5 +194,102 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
+  });
+
+  group('cevap notu', () {
+    testWidgets('ekleme: trim edilmiş not onEditAnswerNote ile gider', (
+      tester,
+    ) async {
+      final calls = Calls();
+      await tester.pumpWidget(host(calls, questions: [q('q1', 'Birinci')]));
+      await tester.tap(find.byTooltip('Cevap notu ekle'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('edit_answer_note_field')),
+        '  Haftada üç kez yürü ',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+      await tester.pumpAndSettle();
+      expect(calls.notes, [('q1', 'Haftada üç kez yürü')]);
+    });
+
+    testWidgets('2001 karakter kaydedilmez, 2000 kaydedilir', (tester) async {
+      final calls = Calls();
+      await tester.pumpWidget(host(calls, questions: [q('q1', 'Birinci')]));
+      await tester.tap(find.byTooltip('Cevap notu ekle'));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('edit_answer_note_field')),
+        'a' * 2001,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+      await tester.pumpAndSettle();
+      expect(find.text('Not en fazla 2000 karakter olabilir.'), findsOneWidget);
+      expect(calls.notes, isEmpty);
+      await tester.enterText(
+        find.byKey(const Key('edit_answer_note_field')),
+        'a' * 2000,
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+      await tester.pumpAndSettle();
+      expect(calls.notes, [('q1', 'a' * 2000)]);
+    });
+
+    testWidgets('kayıtlı not görünür, diyalog onunla açılır, boş temizler', (
+      tester,
+    ) async {
+      final calls = Calls();
+      await tester.pumpWidget(
+        host(calls, questions: [q('q1', 'Birinci', note: 'Demir al')]),
+      );
+      expect(find.text('Demir al'), findsOneWidget);
+      await tester.tap(find.byTooltip('Cevap notunu düzenle'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextFormField, 'Demir al'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('edit_answer_note_field')),
+        '   ',
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+      await tester.pumpAndSettle();
+      expect(calls.notes, [('q1', '')]);
+    });
+
+    testWidgets('Vazgeç callback çağırmaz', (tester) async {
+      final calls = Calls();
+      await tester.pumpWidget(host(calls, questions: [q('q1', 'Birinci')]));
+      await tester.tap(find.byTooltip('Cevap notu ekle'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(calls.notes, isEmpty);
+    });
+
+    testWidgets('tamamlanmış randevuda başlık not yokken de görünür', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        host(Calls(), questions: [q('q1', 'Birinci')], emphasize: true),
+      );
+      expect(find.text('Doktorun cevabı / notun'), findsOneWidget);
+    });
+
+    testWidgets('tamamlanmamışta not yokken başlık görünmez', (tester) async {
+      await tester.pumpWidget(host(Calls(), questions: [q('q1', 'Birinci')]));
+      expect(find.text('Doktorun cevabı / notun'), findsNothing);
+    });
+
+    testWidgets('readOnly: not görünür, düzenleme düğmesi yok', (tester) async {
+      await tester.pumpWidget(
+        host(
+          Calls(),
+          questions: [q('q1', 'Birinci', note: 'Eski not')],
+          readOnly: true,
+        ),
+      );
+      expect(find.text('Eski not'), findsOneWidget);
+      expect(find.byTooltip('Cevap notunu düzenle'), findsNothing);
+      expect(find.byTooltip('Cevap notu ekle'), findsNothing);
+    });
   });
 }

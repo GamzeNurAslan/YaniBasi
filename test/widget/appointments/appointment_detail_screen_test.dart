@@ -310,4 +310,61 @@ void main() {
     expect(questions.listCalls, greaterThan(listsBefore));
     expect(find.byType(AppointmentDetailScreen), findsOneWidget);
   });
+
+  testWidgets('cevap notu kaydedilir, yeniden okunur ve temizlenir (AC-6)', (
+    tester,
+  ) async {
+    final questions = FakeAppointmentQuestionRepository(
+      items: [question('q1', 'Demir?', 0)],
+    );
+    await pumpDetail(
+      tester,
+      repo: FakeAppointmentRepository(
+        items: [visit(status: AppointmentStatus.completed)],
+      ),
+      questions: questions,
+    );
+
+    await tester.tap(find.byTooltip('Cevap notu ekle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('edit_answer_note_field')),
+      'Günde bir tablet',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+    await tester.pumpAndSettle();
+    expect(questions.items.single.answerNote, 'Günde bir tablet');
+    expect(find.text('Günde bir tablet'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Cevap notunu düzenle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('edit_answer_note_field')), '');
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+    await tester.pumpAndSettle();
+    expect(questions.items.single.answerNote, isNull);
+    expect(questions.updateAnswerNoteCalls, 2);
+  });
+
+  testWidgets('cevap notu kaydı hata verirse SnackBar gösterilir', (
+    tester,
+  ) async {
+    final questions = FakeAppointmentQuestionRepository(
+      items: [question('q1', 'Demir?', 0)],
+    );
+    await pumpDetail(
+      tester,
+      repo: FakeAppointmentRepository(items: [visit()]),
+      questions: questions,
+    );
+    questions.errorToThrow = const NetworkFailure();
+    await tester.tap(find.byTooltip('Cevap notu ekle'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('edit_answer_note_field')),
+      'x',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Kaydet'));
+    await tester.pumpAndSettle();
+    expect(find.text(const NetworkFailure().userMessage), findsWidgets);
+  });
 }
