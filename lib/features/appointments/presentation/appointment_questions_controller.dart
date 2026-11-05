@@ -29,6 +29,12 @@ class AppointmentQuestionsController
   Future<void> editText(String id, String question) =>
       _mutate(() => _repo.updateText(id: id, question: question));
 
+  /// Boş not `null` olarak kaydedilir (notu temizler).
+  Future<void> editAnswerNote(String id, String note) => _mutate(
+    () =>
+        _repo.updateAnswerNote(id: id, answerNote: note.isEmpty ? null : note),
+  );
+
   Future<void> setAsked(String id, bool isAsked) =>
       _mutate(() => _repo.setAsked(id: id, isAsked: isAsked));
 
