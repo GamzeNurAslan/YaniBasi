@@ -236,5 +236,17 @@
 
 - GC5.1 — Rapor önizleme görünümü.
 
+---
+
+### GC5.1 — Rapor önizleme görünümü
+
+- Rapor başlığı, tarih aralığı, ad, ölçümler, randevular ve soru yanıtları gösteriliyor.
+- Boş raporda EmptyState gösteriliyor.
+- Boş veya oluşturulmakta olan raporda paylaş düğmesi devre dışı.
+- E-posta, kullanıcı kimliği ve randevu notları görünmüyor.
+- Widget testleri: 4 test geçti.
+
+---
+
 
 

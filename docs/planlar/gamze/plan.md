@@ -534,10 +534,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/report/report_data_test.dart`: boş veri (`isEmpty`); tür filtresi; aralık sınırları; sıralama; `includeQuestions` kapalı; iptal randevusu dışarıda.
   - **Referans:** [ADR-007 PDF](../../adr/ADR-007-external-integrations.md)
 
-- [ ] **GC5.1 (P) — Rapor önizleme görünümü** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC5.1 (P) — Rapor önizleme görünümü** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc5-rapor-onizleme` · **Bağımlı:** G5.1 · **Süre:** 1 gün
   - **Adımlar:** `lib/features/report/presentation/report_preview_view.dart`: `ReportPreviewView({required ReportData data, required VoidCallback onShare, bool isGenerating = false})`. Flutter widget'larıyla PDF'in aynısı: başlık "Yanıbaşı kişisel kayıt özeti", oluşturma tarihi, ad (varsa), gebelik haftası ve TDT, seçilen aralık, ölçüm tablosu (tarih, tür, değer), randevular ve sorular/notlar, alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." `data.isEmpty` → `EmptyState("Bu aralıkta kayıt yok.")`, paylaş düğmesi devre dışı.
-  - **Kabul ölçütleri:** [ ] e-posta ve kullanıcı kimliği görünmüyor · [ ] yorum/renk yok
+  - **Kabul ölçütleri:** [x] e-posta ve kullanıcı kimliği görünmüyor · [x] yorum/renk yok
   - **Testler:** widget testi: boş ve dolu rapor.
 
 - [ ] **G5.K — Hafta 5 kontrolü**
