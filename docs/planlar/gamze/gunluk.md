@@ -217,5 +217,24 @@
 
 ---
 
+## 2026-11-16
+
+### G5.1 — Rapor verisi
+
+- `feature/g5-rapor-verisi` dalında `report_data.dart` oluşturuldu.
+- `ReportOptions`, `ReportData` ve saf `buildReportData` fonksiyonu eklendi.
+- Ölçüm türü ve tarih aralığı filtreleri uygulandı.
+- Ölçümler ve randevular tarihe göre sıralanıyor.
+- İptal edilmiş randevular rapora alınmıyor.
+- `includeQuestions` davranışı eklendi.
+- E-posta ve kullanıcı kimliği rapor verisine eklenmedi.
+- G5.1 birim testleri: **7 test geçti**.
+- `flutter analyze`: başarılı.
+- Tüm Flutter testleri: **639 test geçti**.
+
+### Sonraki adım
+
+- GC5.1 — Rapor önizleme görünümü.
+
 
 
