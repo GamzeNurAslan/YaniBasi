@@ -522,7 +522,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Karar (2026-11-05):** Paket P yapılacak. PDF raporu görevleri başlayabilir.
   - **Kabul ölçütleri:** [x] Karar ANA-PLAN'da kanıtıyla · [x] ekip bilgilendirildi
   
-- [ ] **G5.1 (P) — Rapor verisi**
+- [x] **G5.1 (P) — Rapor verisi**
   - **Dal:** `feature/g5-rapor-verisi` · **Bağımlı:** G5.0 · **Süre:** 1 gün
   - **Amaç:** PDF ve önizleme için içeriği saf bir fonksiyonla hazırlamak.
   - **Adımlar:** `lib/features/report/domain/report_data.dart`:
@@ -530,7 +530,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `class ReportData { final String? displayName; final GestationalAge? pregnancy; final DateTime generatedAt; final List<Measurement> measurements; final List<({Appointment appointment, List<AppointmentQuestion> questions})> appointments; final ReportOptions options; bool get isEmpty; }`
     3. `ReportData buildReportData({required ReportOptions options, required DateTime now, String? displayName, GestationalAge? pregnancy, required List<Measurement> measurements, required List<Appointment> appointments, required Map<String, List<AppointmentQuestion>> questionsByAppointment})`: tarih aralığı ve tür filtresi; ölçümler `measuredAt` artan; randevular `scheduledAt` artan; `includeQuestions == false` ise soru listeleri boş; iptal edilmiş randevular dahil değil.
     4. Raporda e-posta, kullanıcı kimliği, randevu notları (`notes`) **yer almaz**; yalnızca soru ve `answer_note`.
-  - **Kabul ölçütleri:** [ ] saf · [ ] e-posta/kimlik alanı yok
+  - **Kabul ölçütleri:** [x] saf · [x] e-posta/kimlik alanı yok
   - **Testler:** `test/unit/report/report_data_test.dart`: boş veri (`isEmpty`); tür filtresi; aralık sınırları; sıralama; `includeQuestions` kapalı; iptal randevusu dışarıda.
   - **Referans:** [ADR-007 PDF](../../adr/ADR-007-external-integrations.md)
 
