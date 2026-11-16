@@ -248,5 +248,16 @@
 
 ---
 
+### G5.K — Hafta 5 kontrolü (2026-11-16)
+
+- `flutter analyze`: başarılı.
+- `flutter test`: 643 test geçti.
+- `supabase db reset`: başarılı.
+- `supabase test db`: 208/208 geçti.
+- G5.1 ve GC5.1 tamamlandı.
+- M5.2 rapor izolasyonu testi henüz tamamlanmadı.
+- PDF oluşturma ve paylaşma akışı manuel olarak henüz doğrulanmadı.
+- G5.K şimdilik tamamlanmadı.
+
 
 
