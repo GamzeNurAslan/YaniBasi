@@ -41,6 +41,22 @@ class AppointmentRepository {
         return rows.map(Appointment.fromJson).toList();
       });
 
+  /// `from`–`to` (ikisi dahil) arasındaki randevular, en eski önce (rapor).
+  Future<List<Appointment>> listInRange({
+    required DateTime from,
+    required DateTime to,
+    int limit = 100,
+  }) => guardSupabase(() async {
+    final rows = await _client
+        .from(_table)
+        .select(_columns)
+        .gte('scheduled_at', from.toUtc().toIso8601String())
+        .lte('scheduled_at', to.toUtc().toIso8601String())
+        .order('scheduled_at')
+        .limit(limit);
+    return rows.map(Appointment.fromJson).toList();
+  });
+
   /// Tek kayıt; yoksa veya RLS gizliyorsa `null`.
   Future<Appointment?> fetch(String id) => guardSupabase(() async {
     final row = await _client
