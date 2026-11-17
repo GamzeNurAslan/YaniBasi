@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-17 · BT6.1 (kısmi) · test/bt6-regresyon
+- **Yapılan:** Temiz klonda (`git clone --no-hardlinks`) `supabase db reset` hatasız, `supabase test db` → 208/208. Yerel CRUD 7/7 (profil, gebelik, ölçüm, belirti, randevu, soru, hazırlık listesi; gerçek repository'ler, test kullanıcısı). Ağ kesintisi veri katmanında: bütün okumalar `NetworkFailure`, çökme yok, ama her biri ~15 sn (postgrest otomatik yeniden deneme) → issue #130. Ekranlarda hata + "Tekrar dene" 12 widget test dosyasında sınanıyor. Kayıt: `docs/test-kayitlari/veri-hafta6.md`.
+- **Testler:** yukarıda; deneme dosyası commit'lenmedi.
+- **Sorun / karar:** Bulut projesi `INACTIVE` (ücretsiz planda duraklatılmış): `supabase db diff --linked` bağlantı zaman aşımı; bulut CRUD ve fark kontrolü proje yeniden başlatılınca yapılacak. Emülatörde uçak modu denemesi elle yapılacak. B2 (`PregnancyEditScreen` sürekli yükleniyor) pratikte ulaşılamaz, issue açılmadı, GC6.1'de düzeltilebilir. GitHub Actions 16 Kasım'dan beri `startup_failure` (depo sahibi Gamze bakmalı).
+- **Sıradaki:** bulut yeniden başlatılınca BT6.1 adım 2–3; BT5.1 (#129) CI düzelince birleştir
+
 ## 2026-11-02 · Plan işaretleri · chore/bt-plan-isaretleri-3
 - **Yapılan:** BT4.K (#116) birleşti, `[x]`. Hafta 4'teki görevlerim kapandı.
 - **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.

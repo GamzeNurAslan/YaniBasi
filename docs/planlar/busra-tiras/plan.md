@@ -477,7 +477,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım): Regresyon
 
-- [ ] **BT6.1 — Veri katmanı regresyonu**
+- [~] **BT6.1 — Veri katmanı regresyonu**
   - **Dal:** `test/bt6-regresyon` · **Bağımlı:** G5.0 · **Süre:** 1 gün
   - **Adımlar:**
     1. Temiz klonda `supabase db reset` baştan sona hatasız; `supabase test db` yeşil.
@@ -485,7 +485,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Her özellik için elle CRUD (ekle, listele, düzenle, sil) yerel ve bulutta.
     4. Ağ kesintisi: uçak modunda her ekranı aç → çökme yok, `NetworkFailure` mesajı ve "Tekrar dene" var; ağ gelince tekrar dene çalışıyor.
     5. Bulguları `docs/test-kayitlari/veri-hafta6.md` dosyasına yaz; hataları GitHub Issue olarak aç (etiket: öncelik + modül).
-  - **Kabul ölçütleri:** [ ] fark yok · [ ] ağ kesintisinde çökme yok · [ ] kayıt dosyası var
+  - **Kabul ölçütleri:** [ ] fark yok (bulut projesi duraklatılmış, bekliyor) · [ ] ağ kesintisinde çökme yok (veri katmanı ve widget testleri ✓; emülatörde uçak modu bekliyor) · [x] kayıt dosyası var (`docs/test-kayitlari/veri-hafta6.md`)
   - **Testler:** yukarıdaki elle testler.
 
 - [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
