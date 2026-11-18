@@ -288,7 +288,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/appointments/notification_id_test.dart` (aynı UUID → aynı kimlik, 31 bit sınırı); `test/unit/appointments/reminder_sync_test.dart` (fake scheduler: liste değişince `rescheduleAll`, kullanıcı `null` olunca `cancelAll`).
   - **Referans:** [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp), [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği)
 
-- [ ] **M4.2 — Bildirim gizliliği**
+- [x] **M4.2 — Bildirim gizliliği**
   - **Dal:** `feature/m4-bildirim-gizliligi` · **Bağımlı:** GC4.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. `lib/features/appointments/domain/reminder_text.dart`: `String reminderTitle()` → "Yanıbaşı"; `String reminderBody(DateTime scheduledAtLocal)` → "Yaklaşan randevun var: 14:00" (`DateFormat.Hm('tr_TR')`). İmza yalnızca zaman alır: başlık, doktor adı, konum, not **parametre olarak bile yok**.
