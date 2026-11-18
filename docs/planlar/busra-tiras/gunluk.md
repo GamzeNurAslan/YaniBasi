@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · Plan işaretleri · chore/bt-plan-isaretleri-5
+- **Yapılan:** GC6.1 (#138) birleşti, `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** BY5.3 (#135) birleşti; BT5.2 başlayabilir.
+- **Sıradaki:** BT5.2; BT6.K
+
 ## 2026-11-18 · GC6.1 · feature/gc6-arayuz-cilasi
 - **Yapılan:** Her ekran GC1.0 (`docs/ui/ekran-akislari.md`) ile karşılaştırıldı; sonuç belgenin yeni §6 bölümünde (20 ekran ✓, rapor ekranları BT5.2'de). Geçici tarama: 22 rota 360×800 dp, yazı ölçeği 1,3; taşma, 48 dp dokunma alanı, etiketli dokunma alanı, `tooltip`. Düzeltmeler: `/takip` 1,3'te 123 px taşma (çipler ve grafik `CustomScrollView` ile listeyle kayar); `UnsavedChangesScope` (core/widgets) + ölçüm, randevu, belirti, gebelik formlarında "Değişiklikler kaydedilmesin mi?"; §2.3 diyalog metinleri (ölçüm/randevu/soru/belirti silme, randevu iptali, tamamlama); §3.2 boş metinler, "Bu aralıkta ölçüm yok.", "Geçmiş randevun yok.", "Bu ölçüm/randevu bulunamadı.", "İçerik yüklenemedi. Tekrar dene.", "Randevu notu ekle"; BT6.1 B2 (`/profil/gebelik` ilk yükleme hatası → `ErrorState`). ATDD `atdd/GC6.1.md`.
 - **Testler:** `flutter test` → 667/667 (yeni: kaydedilmemiş değişiklik 4 + rota 3, filtreli boş liste, geçmiş boş, randevu notu, B2; metni değişen 20 test güncellendi); `flutter analyze` temiz. Tarama: 21/22 rota temiz; `/ana-sayfa/hafta/24` yalnızca toplu taramada bir önceki testten sızan hata yüzünden zaman aşımı, tek başına temiz.
