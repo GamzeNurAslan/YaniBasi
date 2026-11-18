@@ -5,8 +5,8 @@ import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../domain/appointment.dart';
+import '../domain/reminder_text.dart';
 import '../domain/reminder_time.dart';
-import '../presentation/appointment_format.dart';
 
 /// Bildirim kimliği: UUID'nin ilk 8 hanesi, 31 bite indirilmiş (Android int).
 int notificationIdFor(String uuid) =>
@@ -95,8 +95,8 @@ class ReminderScheduler {
       ),
       // Kesin alarm izni istenmez; bildirim yaklaşık zamanda gelir.
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      title: 'Yanıbaşı',
-      body: 'Yaklaşan randevun var: ${formatAppointmentTime(scheduledAtLocal)}',
+      title: reminderTitle(),
+      body: reminderBody(scheduledAtLocal),
     );
   }
 

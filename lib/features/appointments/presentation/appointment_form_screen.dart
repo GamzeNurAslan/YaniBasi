@@ -7,6 +7,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../pregnancy/domain/pregnancy.dart';
 import '../../pregnancy/presentation/active_pregnancy_controller.dart';
+import '../data/reminder_scheduler.dart';
 import '../domain/appointment.dart';
 import 'appointment_actions_controller.dart';
 import 'appointment_form_view.dart';
@@ -36,7 +37,27 @@ class _AppointmentFormScreenState extends ConsumerState<AppointmentFormScreen> {
         .read(appointmentActionsControllerProvider.notifier)
         .save(id: widget.id, input: input);
     if (!mounted || id == null) return;
+    await _warnIfNotificationsOff(input);
+    if (!mounted) return;
     widget.onSaved?.call(id);
+  }
+
+  /// Hatırlatma seçili ama bildirim izni kapalıysa bilgi verir; kaydı etkilemez.
+  Future<void> _warnIfNotificationsOff(AppointmentInput input) async {
+    if (input.reminderOffsetMinutes == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final enabled = await ref
+          .read(reminderSchedulerProvider)
+          .areNotificationsEnabled();
+      if (!enabled) {
+        messenger.showSnackBar(
+          const SnackBar(
+            content: Text('Bildirim izni kapalı, hatırlatma gönderilemez.'),
+          ),
+        );
+      }
+    } catch (_) {}
   }
 
   Widget _form({required String pregnancyId, AppointmentInput? initial}) {

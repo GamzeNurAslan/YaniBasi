@@ -35,6 +35,7 @@ Future<void> pumpForm(
   String? id,
   void Function(String id)? onSaved,
   Pregnancy? pregnancy,
+  FakeReminderScheduler? scheduler,
 }) async {
   tester.view.physicalSize = const Size(400, 1600);
   tester.view.devicePixelRatio = 1.0;
@@ -54,7 +55,9 @@ Future<void> pumpForm(
               ),
         ),
       ),
-      reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
+      reminderSchedulerProvider.overrideWithValue(
+        scheduler ?? FakeReminderScheduler(),
+      ),
       currentUserIdProvider.overrideWithValue('user-a'),
       clockProvider.overrideWithValue(FixedClock(_now)),
     ],
@@ -85,6 +88,46 @@ void main() {
     expect(repo.lastInput!.title, 'Ultrason');
     expect(repo.lastInput!.status, AppointmentStatus.planned);
     expect(saved, ['a1']);
+  });
+
+  testWidgets(
+    'hatırlatma seçili, izin kapalı: bilgi görünür, kayıt durur (AC-5)',
+    (tester) async {
+      final repo = FakeAppointmentRepository(items: [cancelledVisit()]);
+      final scheduler = FakeReminderScheduler()..permissionResult = false;
+      final saved = <String>[];
+      await pumpForm(
+        tester,
+        repo,
+        id: 'a1',
+        onSaved: saved.add,
+        scheduler: scheduler,
+      );
+
+      await save(tester);
+
+      expect(
+        find.text('Bildirim izni kapalı, hatırlatma gönderilemez.'),
+        findsOneWidget,
+      );
+      expect(repo.updateCalls, 1);
+      expect(saved, ['a1']);
+    },
+  );
+
+  testWidgets('hatırlatma seçili, izin açık: bilgi görünmez (AC-6)', (
+    tester,
+  ) async {
+    final repo = FakeAppointmentRepository(items: [cancelledVisit()]);
+    await pumpForm(tester, repo, id: 'a1');
+
+    await save(tester);
+
+    expect(
+      find.text('Bildirim izni kapalı, hatırlatma gönderilemez.'),
+      findsNothing,
+    );
+    expect(repo.updateCalls, 1);
   });
 
   testWidgets('boş başlık: istek gitmez', (tester) async {
