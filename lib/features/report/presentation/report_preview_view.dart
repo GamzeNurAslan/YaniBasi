@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
 import 'package:yanibasi_app/core/widgets/app_card.dart';
 import 'package:yanibasi_app/core/widgets/empty_state.dart';
-import 'package:yanibasi_app/features/measurements/domain/measurement.dart';
-import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
+import 'package:yanibasi_app/features/report/domain/report_format.dart';
 
 class ReportPreviewView extends StatelessWidget {
   const ReportPreviewView({
@@ -16,7 +15,7 @@ class ReportPreviewView extends StatelessWidget {
 
   final ReportData data;
 
-  /// `null` iken "Paylaş" devre dışıdır (PDF ve paylaşım GC5.2'de bağlanır).
+  /// `null` iken "Paylaş" devre dışıdır.
   final VoidCallback? onShare;
   final bool isGenerating;
 
@@ -69,7 +68,7 @@ class _ReportContent extends StatelessWidget {
           style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
-        Text('Oluşturulma tarihi: ${_formatDate(data.generatedAt)}'),
+        Text('Oluşturulma tarihi: ${formatReportDate(data.generatedAt)}'),
         if (data.displayName case final name?) ...[
           const SizedBox(height: 4),
           Text('Ad: $name'),
@@ -77,12 +76,12 @@ class _ReportContent extends StatelessWidget {
         if (pregnancy != null) ...[
           const SizedBox(height: 4),
           Text('Gebelik: ${pregnancy.weeks} hafta ${pregnancy.days} gün'),
-          Text('Tahmini doğum tarihi: ${_formatDate(pregnancy.edd)}'),
+          Text('Tahmini doğum tarihi: ${formatReportDate(pregnancy.edd)}'),
         ],
         const SizedBox(height: 4),
         Text(
-          'Aralık: ${_formatDate(data.options.from)} - '
-          '${_formatDate(data.options.to)}',
+          'Aralık: ${formatReportDate(data.options.from)} - '
+          '${formatReportDate(data.options.to)}',
         ),
         if (data.measurements.isNotEmpty) ...[
           const SizedBox(height: 20),
@@ -98,8 +97,8 @@ class _ReportContent extends StatelessWidget {
                     (measurement) => ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(measurement.type.label),
-                      subtitle: Text(_formatDate(measurement.measuredAt)),
-                      trailing: Text(_measurementValue(measurement)),
+                      subtitle: Text(formatReportDate(measurement.measuredAt)),
+                      trailing: Text(reportMeasurementValue(measurement)),
                     ),
                   )
                   .toList(),
@@ -122,7 +121,7 @@ class _ReportContent extends StatelessWidget {
                     entry.appointment.title,
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  Text(_formatDate(entry.appointment.scheduledAt)),
+                  Text(formatReportDate(entry.appointment.scheduledAt)),
                   for (final question in entry.questions) ...[
                     const SizedBox(height: 8),
                     Text(question.question),
@@ -142,26 +141,4 @@ class _ReportContent extends StatelessWidget {
       ],
     );
   }
-}
-
-String _formatDate(DateTime date) {
-  return '${date.day.toString().padLeft(2, '0')}.'
-      '${date.month.toString().padLeft(2, '0')}.'
-      '${date.year}';
-}
-
-String _measurementValue(Measurement measurement) {
-  return switch (measurement.type) {
-    MeasurementType.weight =>
-      measurement.weightKg == null ? '-' : '${measurement.weightKg} kg',
-    MeasurementType.bloodPressure =>
-      '${measurement.systolicMmhg ?? '-'} / '
-          '${measurement.diastolicMmhg ?? '-'} mmHg',
-    MeasurementType.pulse =>
-      measurement.pulseBpm == null ? '-' : '${measurement.pulseBpm} bpm',
-    MeasurementType.bloodGlucose =>
-      measurement.glucoseMgDl == null
-          ? '-'
-          : '${measurement.glucoseMgDl} mg/dL',
-  };
 }

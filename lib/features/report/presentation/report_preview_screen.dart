@@ -2,25 +2,55 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/error_state.dart';
+import '../data/report_share.dart';
 import '../domain/report_data.dart';
 import 'report_preview_view.dart';
 import 'report_provider.dart';
 
-/// `/ana-sayfa/rapor/onizleme`: seçeneklerle raporu önizlemek.
-class ReportPreviewScreen extends ConsumerWidget {
+/// `/ana-sayfa/rapor/onizleme`: seçeneklerle raporu önizlemek ve paylaşmak.
+class ReportPreviewScreen extends ConsumerStatefulWidget {
   const ReportPreviewScreen({super.key, required this.options});
 
   final ReportOptions options;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final provider = reportDataProvider(options);
+  ConsumerState<ReportPreviewScreen> createState() =>
+      _ReportPreviewScreenState();
+}
+
+class _ReportPreviewScreenState extends ConsumerState<ReportPreviewScreen> {
+  bool _isGenerating = false;
+
+  /// Yalnızca kullanıcı "Paylaş"a basınca çalışır. Hata metni genel tutulur.
+  Future<void> _share(ReportData data) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final sharer = ref.read(reportSharerProvider);
+    final now = ref.read(clockProvider).now();
+    setState(() => _isGenerating = true);
+    try {
+      await sharer(data, now: now);
+    } catch (_) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Rapor paylaşılamadı. Tekrar dene.')),
+      );
+    } finally {
+      if (mounted) setState(() => _isGenerating = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = reportDataProvider(widget.options);
     final value = ref.watch(provider);
     final data = value.value;
     if (data != null) {
-      // PDF ve paylaşım GC5.2'de bağlanır; o zamana kadar "Paylaş" kapalı.
-      return ReportPreviewView(data: data);
+      return ReportPreviewView(
+        data: data,
+        isGenerating: _isGenerating,
+        onShare: () => _share(data),
+      );
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Rapor önizleme')),
