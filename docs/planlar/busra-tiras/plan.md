@@ -496,10 +496,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] GC1.0'daki her ekran kontrol edildi (belgede ✓; [ekran-akislari §6](../../ui/ekran-akislari.md#6-gc61-kontrolü-2026-11-18); rapor ekranları BT5.2'de)
   - **Testler:** mevcut widget testleri yeşil; gerekiyorsa yeni test.
 
-- [ ] **BT6.K — Hafta 6 kontrolü**
+- [~] **BT6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/bt6k-kontrol` · **Bağımlı:** BT6.1, GC6.1 · **Süre:** 1 saat
   - **Adımlar:** Açık issue'larından kritik/yüksek kalmadı mı; düzeltmeler birleşti mi; GC6.1'in kontrol listesi GC1.0 belgesinde tamam mı; açık kritik/yüksek arayüz issue'su kalmadı mı (GC6.K'den).
-  - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
+  - **Kabul ölçütleri:** [x] kritik/yüksek issue yok (2026-11-18: tek açık issue #130, orta; karar Gamze'de)
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
