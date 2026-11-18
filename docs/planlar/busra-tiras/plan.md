@@ -458,7 +458,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım): Rapor (paket P)
 
-- [~] **BT5.1 (P) — Rapor veri sağlayıcısı**
+- [x] **BT5.1 (P) — Rapor veri sağlayıcısı**
   - **Dal:** `feature/bt5-rapor-saglayicisi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider = FutureProvider.autoDispose.family<ReportData, ReportOptions>`: `currentUserIdProvider`'ı izler; profil, gebelik özeti, `measurementRepository.list(from:, to:, limit: 500)`, randevular (aralıktaki) ve sorularını alır; `buildReportData(...)` çağırır.
   - **Kabul ölçütleri:** [x] veri yalnızca oturumdaki kullanıcıdan (RLS; yerel Supabase gerçek istek, 2026-11-17) · [x] sorgu sayısı randevu başına 1'i geçmiyor (iptal randevu için 0)
@@ -477,7 +477,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım): Regresyon
 
-- [ ] **BT6.1 — Veri katmanı regresyonu**
+- [~] **BT6.1 — Veri katmanı regresyonu**
   - **Dal:** `test/bt6-regresyon` · **Bağımlı:** G5.0 · **Süre:** 1 gün
   - **Adımlar:**
     1. Temiz klonda `supabase db reset` baştan sona hatasız; `supabase test db` yeşil.
@@ -485,12 +485,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Her özellik için elle CRUD (ekle, listele, düzenle, sil) yerel ve bulutta.
     4. Ağ kesintisi: uçak modunda her ekranı aç → çökme yok, `NetworkFailure` mesajı ve "Tekrar dene" var; ağ gelince tekrar dene çalışıyor.
     5. Bulguları `docs/test-kayitlari/veri-hafta6.md` dosyasına yaz; hataları GitHub Issue olarak aç (etiket: öncelik + modül).
-  - **Kabul ölçütleri:** [ ] fark yok · [ ] ağ kesintisinde çökme yok · [ ] kayıt dosyası var
+  - **Kabul ölçütleri:** [x] fark yok (`supabase db diff --linked` → "No schema changes found", migration listesi 16/16; 2026-11-18) · [x] ağ kesintisinde çökme yok (veri katmanı denemesi ve 12/12 ekran testi; emülatörde uçak modu yerel emülatör çöktüğü için atlandı) · [x] kayıt dosyası var (`docs/test-kayitlari/veri-hafta6.md`)
   - **Testler:** yukarıdaki elle testler.
 
 - [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc6-arayuz-cilasi` · **Bağımlı:** G5.0 · **Süre:** 2 gün
   - **Not:** Büşra Yaşar'ın GC6.2'si (cihaz testleri) bu göreve bağlı; hafta 6'nın başında bitir.
+  - **BT6.1'den gelen (B2):** `PregnancyEditScreen` (`/profil/gebelik`) gebelik hiç yüklenemezse sürekli yükleniyor göstergesi gösteriyor; `AsyncValueView` ile hata ve "Tekrar dene" göster ([kayıt](../../test-kayitlari/veri-hafta6.md#bulgular)).
   - **Adımlar:** Her ekranı GC1.0 belgesiyle karşılaştır: metinler, boş ve hata durumları, onay diyalogları, geri tuşu davranışı (kaydedilmemiş form → "Değişiklikler kaydedilmesin mi?"), klavye alanları kapatmıyor, 360 dp genişlik, yazı ölçeği 1.3, dokunma alanları ≥ 48 dp, ikon butonlarında `tooltip`. Bulduğun her sorunu düzelt (başkasının dosyasıysa sahibini PR'a ekle; `lib/app/theme.dart` ve `lib/core/widgets/` artık Büşra Yaşar'ın).
   - **Kabul ölçütleri:** [ ] GC1.0'daki her ekran kontrol edildi (belgede ✓)
   - **Testler:** mevcut widget testleri yeşil; gerekiyorsa yeni test.

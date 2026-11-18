@@ -10,6 +10,17 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · BT6.1 (bulut) · test/bt6-regresyon
+- **Yapılan:** GitHub Actions düzeldi (Gamze faturalandırma kilidini açtı); BT5.1 (#129) main ile güncellendi, CI yeşil, birleştirildi → plan `[x]`. Bulut projesi `ACTIVE_HEALTHY`: `supabase migration list --linked` 16/16 aynı, `supabase db diff --linked` → "No schema changes found". Kayıt dosyası ve "fark yok" ölçütü güncellendi.
+- **Testler:** `flutter test` → 656/656 (main + BT5.1), `flutter analyze` temiz.
+- **Sorun / karar:** Bulutta CRUD (3b) yapılmadı: repoda bulut giriş bilgisi yok, demo şifreleri özel kanalda; bulutta yeni test kullanıcısı açmak silinemeyen kayıt bırakırdı. Şema/yetki eşitliği 2. adımda kanıtlandı; elle deneme GC6.2'de demo hesabıyla yapılabilir.
+- **Sıradaki:** BT6.1 `[x]` (birleşince); BT5.2 (BY5.3 bekleniyor); GC6.1
+
+## 2026-11-17 · BT6.1 (kısmi) · test/bt6-regresyon
+- **Yapılan:** Temiz klonda (`git clone --no-hardlinks`) `supabase db reset` hatasız, `supabase test db` → 208/208. Yerel CRUD 7/7 (profil, gebelik, ölçüm, belirti, randevu, soru, hazırlık listesi; gerçek repository'ler, test kullanıcısı). Ağ kesintisi veri katmanında: bütün okumalar `NetworkFailure`, çökme yok, ama her biri ~15 sn (postgrest otomatik yeniden deneme) → issue #130. Ekranlarda hata + "Tekrar dene" 12 widget test dosyasında sınanıyor. Kayıt: `docs/test-kayitlari/veri-hafta6.md`.
+- **Testler:** yukarıda; deneme dosyası commit'lenmedi.
+- **Sorun / karar:** Bulut projesi `INACTIVE` (ücretsiz planda duraklatılmış): `supabase db diff --linked` bağlantı zaman aşımı; bulut CRUD ve fark kontrolü proje yeniden başlatılınca yapılacak. Emülatörde uçak modu denemesi atlandı: yerel Android emülatörü açılırken çöktü (düşük RAM, OpenGL); aynı davranış 12/12 otomatik ekran testinde sınanıyor. B2 (`PregnancyEditScreen` sürekli yükleniyor) pratikte ulaşılamaz, issue açılmadı, GC6.1'e bırakıldı (plana not düşüldü). GitHub Actions 16 Kasım'dan beri `startup_failure` (depo sahibi Gamze bakmalı).
+- **Sıradaki:** bulut yeniden başlatılınca BT6.1 adım 2–3; BT5.1 (#129) CI düzelince birleştir
 ## 2026-11-17 · BT5.1 (P) · feature/bt5-rapor-saglayicisi
 - **Yapılan:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider` (`FutureProvider.autoDispose.family<ReportData, ReportOptions>`): `currentUserIdProvider`'ı izler; ad `profileControllerProvider`'dan, gebelik özeti `activePregnancyProvider` + `clockProvider` bugününden (`calculateGestationalAge`); ölçümler tek sorgu (`from`, `to`, `limit: 500`; tek türde tür de sorguda, tür yoksa sorgu yok); randevular aralıkla tek sorgu; sorular randevu başına 1 sorgu (paralel; iptal randevu için yok; kapalıysa hiç yok); G5.1 `buildReportData` çağrılır. `AppointmentRepository.listInRange({from, to, limit = 100})` (`scheduled_at` iki uç dahil, artan) ve fake karşılığı eklendi. ATDD `atdd/BT5.1.md`.
 - **Testler:** `flutter test` → 654/654 (yeni: sağlayıcı 11); `flutter analyze` temiz. `supabase/` değişmedi. Gerçek istek denemesi (yerel Supabase, iki kullanıcı, gerçek repository + sağlayıcı) 1/1: A'nın raporunda adı, 26. hafta, yalnızca aralıktaki kilo (31 Ekim 23:59 dışarıda), 30 Kasım 23:00 randevusu ve sorusu; iptal ve 1 Aralık randevusu yok; B'nin ölçüm ve randevusu A'nın raporunda yok, B'nin raporunda yalnızca kendi verisi. Deneme dosyası silindi.
