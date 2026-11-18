@@ -48,3 +48,13 @@ Ek kanıt: `supabase test db` → 6 dosya, 97 test, `Result: PASS` (`040-health-
 ### Testin yakalama gücü
 - INSERT politikası `with check (true)` yapılınca R5'in iki testi kırmızı oldu (geri alındı).
 - UPDATE politikası `with check (true)` yapılınca R6 yine `42501` aldı: `where` içeren güncellemede yeni satırı SELECT politikası da denetliyor. R6 iki katmanla korunuyor, bu tek bozmayla kırmızıya dönmez.
+
+## M5.2 — Rapor veri izolasyonu (widget testi)
+
+- **Tarih:** 2026-11-18
+- **Test:** `test/widget/security/report_isolation_test.dart` (3 test). Oturumdaki kullanıcıya göre yalnızca onun satırlarını dönen sahte depolarla (RLS'in istemci tarafı taklidi): A'nın önizlemesinde A'nın ölçümü, randevusu, sorusu ve adı var; B'ye (ve araya giren oturumsuzluğa) geçince önizlemede A'nın hiçbir değeri yok, B'nin verisi var.
+- **Sonuç:** `flutter test` → 712/712 geçti.
+
+### Yapılmayanlar
+- Plandaki yerel Supabase'de iki hesapla elle deneme yapılmadı (okul projesi; Docker kapalıydı). Satır düzeyi güvenlik pgTAP'ta (`040`, `060`, `070`) sınanıyor; bu test yalnızca arayüzün kullanıcı değişince eski veriyi tutmadığını gösterir.
+- Depolar kullanıcıya göre sahte; testin kendisi RLS'i kanıtlamaz.

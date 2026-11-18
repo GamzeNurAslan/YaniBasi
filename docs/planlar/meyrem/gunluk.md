@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · M5.2 · test/m5-rapor-izolasyonu
+- **Yapılan:** `test/widget/security/report_isolation_test.dart` (3 test): A → B ve A → çıkış → B geçişlerinde rapor önizlemesinde A'nın ölçümü, randevusu, sorusu ve adı yok. Sonuç `docs/guvenlik/test-sonuclari.md`'ye eklendi. ATDD: `atdd/M5.2.md`.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 712/712 geçti.
+- **Sorun / karar:** Karar notu: plandaki yerel Supabase'de iki hesapla elle deneme yapılmadı (okul projesi, Docker kapalı); test sonuçları dosyasında "Yapılmayanlar" olarak belirtildi. Test sahte depolarla çalışır, RLS'i pgTAP kanıtlar.
+- **Sıradaki:** M5.K
+
 ## 2026-11-18 · M5.1 · feature/m5-rapor-paylasimi
 - **Yapılan:** Paylaşmadan önce bilgilendirme diyaloğu (Paylaş / Vazgeç); `reportFileName` → `yanibasi-rapor-YYYYMMDD.pdf`; `shareReportFile` geçici dosyayı paylaşım bitince, iptalde veya hatada siliyor (`try/finally`). ATDD: `atdd/M5.1.md`.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 709/709 geçti. `git grep storage|upload` `lib/features/report` içinde boş. Gerçek cihazda paylaşım denenmedi (okul projesi).
