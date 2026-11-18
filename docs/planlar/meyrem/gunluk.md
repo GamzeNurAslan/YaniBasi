@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · M5.1 · feature/m5-rapor-paylasimi
+- **Yapılan:** Paylaşmadan önce bilgilendirme diyaloğu (Paylaş / Vazgeç); `reportFileName` → `yanibasi-rapor-YYYYMMDD.pdf`; `shareReportFile` geçici dosyayı paylaşım bitince, iptalde veya hatada siliyor (`try/finally`). ATDD: `atdd/M5.1.md`.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 709/709 geçti. `git grep storage|upload` `lib/features/report` içinde boş. Gerçek cihazda paylaşım denenmedi (okul projesi).
+- **Sorun / karar:** Yok. Mevcut ekran testleri diyalog adımını içerecek şekilde güncellendi.
+- **Sıradaki:** M5.2
+
 ## 2026-11-18 · GC5.2 · feature/gc5-pdf
 - **Yapılan:** `pdf`, `share_plus`, `path_provider` eklendi; Noto Sans Regular/Bold + OFL lisansı `assets/fonts/`. `report_pdf_builder.dart` (`buildReportPdf`, içerik önizlemeyle aynı sıra), `report_share.dart` (geçici dosyaya yaz + `SharePlus.instance.share`; `reportSharerProvider`), önizleme ekranında "Paylaş" bağlandı (`isGenerating`, hata → genel mesaj). Ekran ve PDF'in ortak biçimleri `report_format.dart`'a çıkarıldı. ATDD: `atdd/GC5.2.md`.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 705/705 geçti. `git grep storage|upload` `lib/features/report` içinde boş. Gerçek cihazda paylaşım penceresi ve PDF'in görsel kontrolü yapılmadı (okul projesi).

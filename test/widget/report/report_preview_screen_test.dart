@@ -77,6 +77,20 @@ final _weight = Measurement(
   weightKg: 65,
 );
 
+Finder get pageShareButton => find.widgetWithText(FilledButton, 'Paylaş');
+
+Future<void> confirmShare(WidgetTester tester) async {
+  await tester.tap(pageShareButton);
+  await tester.pumpAndSettle();
+  await tester.tap(
+    find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text('Paylaş'),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 FilledButton shareButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Paylaş'));
 
@@ -133,10 +147,36 @@ void main() {
     expect(shareButton(tester).onPressed, isNotNull);
     expect(shared, isEmpty);
 
-    await tester.tap(find.text('Paylaş'));
-    await tester.pumpAndSettle();
+    await confirmShare(tester);
 
     expect(shared, hasLength(1));
+  });
+
+  testWidgets('paylaşmadan önce bilgilendirme; Vazgeç paylaşmaz (AC-1)', (
+    tester,
+  ) async {
+    final shared = <ReportData>[];
+    await pumpPreview(
+      tester,
+      FakeMeasurementRepository(items: [_weight]),
+      sharer: (data, {required now}) async => shared.add(data),
+    );
+
+    await tester.tap(pageShareButton);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(
+      find.textContaining('Rapor sağlık bilgilerini içerir.'),
+      findsOneWidget,
+    );
+    expect(shared, isEmpty);
+
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(shared, isEmpty);
   });
 
   testWidgets('üretim sürerken buton yükleniyor (AC-5)', (tester) async {
@@ -147,8 +187,17 @@ void main() {
       sharer: (data, {required now}) => gate.future,
     );
 
-    await tester.tap(find.text('Paylaş'));
+    await tester.tap(pageShareButton);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Paylaş'),
+      ),
+    );
     await tester.pump();
+    // Diyalog kapanış animasyonu bitsin (spinner sonsuz döndüğünden settle yok).
+    await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.text('Paylaş'), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -171,8 +220,7 @@ void main() {
       sharer: (data, {required now}) async => throw StateError('gizli ayrıntı'),
     );
 
-    await tester.tap(find.text('Paylaş'));
-    await tester.pumpAndSettle();
+    await confirmShare(tester);
 
     expect(find.text('Rapor paylaşılamadı. Tekrar dene.'), findsOneWidget);
     expect(find.textContaining('gizli ayrıntı'), findsNothing);
