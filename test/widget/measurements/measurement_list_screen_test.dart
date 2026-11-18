@@ -94,7 +94,12 @@ void main() {
     var added = 0;
     await pumpList(tester, FakeMeasurementRepository(), onAdd: () => added++);
 
-    expect(find.text('Henüz ölçüm eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz ölçüm eklemedin. İlk ölçümünü eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip('Ölçüm ekle'));
     expect(added, 1);
   });
@@ -160,7 +165,12 @@ void main() {
     expect(repo.deleteCalls, 1);
     expect(repo.lastId, 'm1');
     expect(find.text('66,5 kg'), findsNothing);
-    expect(find.text('Henüz ölçüm eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz ölçüm eklemedin. İlk ölçümünü eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('silme hatasında SnackBar kullanıcı mesajı gösterir', (

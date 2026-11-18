@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/measurement_input.dart';
@@ -35,6 +36,14 @@ class MeasurementFormView extends StatefulWidget {
 
 class _MeasurementFormViewState extends State<MeasurementFormView> {
   final _formKey = GlobalKey<FormState>();
+
+  // Kullanıcı bir alanı değiştirdiyse geri tuşu onay ister (GC6.1).
+  bool _changed = false;
+
+  void _change(VoidCallback update) => setState(() {
+    update();
+    _changed = true;
+  });
   late MeasurementType _type = widget.initial?.type ?? MeasurementType.weight;
   late DateTime _measuredAt = widget.initial?.measuredAt ?? widget.now;
   late GlucoseContext? _context = widget.initial?.glucoseContext;
@@ -88,7 +97,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
       lastDate: today,
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _measuredAt = DateTime(
         picked.year,
         picked.month,
@@ -105,7 +114,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
       initialTime: TimeOfDay.fromDateTime(_measuredAt),
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _measuredAt = DateTime(
         _measuredAt.year,
         _measuredAt.month,
@@ -220,7 +229,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
                 ChoiceChip(
                   label: Text(option.label),
                   selected: _context == option,
-                  onSelected: (_) => setState(() => _context = option),
+                  onSelected: (_) => _change(() => _context = option),
                 ),
             ],
           ),
@@ -243,7 +252,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
     final locked = widget.initial != null;
     final dateError = _measuredAtError;
 
-    return SafeArea(
+    final content = SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -277,11 +286,12 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
               selected: {_type},
               onSelectionChanged: locked
                   ? null
-                  : (selection) => setState(() => _type = selection.first),
+                  : (selection) => _change(() => _type = selection.first),
             ),
             const SizedBox(height: 24),
             Form(
               key: _formKey,
+              onChanged: () => _change(() {}),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -324,6 +334,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
         ),
       ),
     );
+    return UnsavedChangesScope(hasChanges: _changed, child: content);
   }
 }
 

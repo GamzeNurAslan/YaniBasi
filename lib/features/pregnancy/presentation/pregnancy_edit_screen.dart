@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/widgets/error_state.dart';
 import '../domain/pregnancy.dart';
 import 'active_pregnancy_controller.dart';
 import 'end_pregnancy_dialog.dart';
@@ -54,7 +55,14 @@ class _PregnancyEditScreenState extends ConsumerState<PregnancyEditScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Gebelik bilgileri')),
       body: pregnancy == null
-          ? const Center(child: CircularProgressIndicator())
+          // Hiç yüklenemediyse sonsuz gösterge değil, hata ve "Tekrar dene"
+          // (BT6.1 bulgu B2).
+          ? state.hasError
+                ? ErrorState(
+                    message: userMessageOf(state.error!),
+                    onRetry: () => ref.invalidate(activePregnancyProvider),
+                  )
+                : const Center(child: CircularProgressIndicator())
           : Column(
               children: [
                 Expanded(

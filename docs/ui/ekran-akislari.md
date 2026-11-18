@@ -108,9 +108,11 @@ Biçim: **başlık** (soru), **gövde** (sonuç, tek cümle), iki düğme: "Vazg
 | Ölçüm silme | "Bu ölçümü silmek istiyor musun?" | "Bu işlem geri alınamaz." † | Vazgeç · Sil |
 | Randevu silme | "Bu randevuyu silmek istiyor musun?" † | "Randevu ve soruları silinecek." | Vazgeç · Sil |
 | Randevu iptali | "Bu randevuyu iptal etmek istiyor musun?" † | "Randevu listede \"İptal edildi\" olarak kalır, hatırlatma gönderilmez." † | Vazgeç · İptal et |
+| Randevuyu tamamlama | "Bu randevuyu tamamlandı olarak işaretlemek istiyor musun?" † (GC6.1) | "Randevu listede \"Tamamlandı\" olarak kalır." † (GC6.1) | Vazgeç · İşaretle |
 | Soru silme | "Bu soruyu silmek istiyor musun?" † | "Bu işlem geri alınamaz." † | Vazgeç · Sil |
 | Belirti silme (S) | "Bu kaydı silmek istiyor musun?" † | "Bu işlem geri alınamaz." † | Vazgeç · Sil |
 | Rıza geri alma | "Rızanı geri almak istiyor musun?" † | "Rızanı geri alırsan uygulamayı kullanmaya devam etmek için yeniden onay vermen gerekir." | Vazgeç · Rızamı geri al |
+| Kaydedilmemiş formdan geri tuşu | "Değişiklikler kaydedilmesin mi?" (GC6.1) | "Yaptığın değişiklikler kaybolacak." † (GC6.1) | Vazgeç · Kaydetmeden çık. Yalnızca formda bir değişiklik varsa ve geri dönülecek ekran varsa sorulur (ölçüm, randevu, belirti ve gebelik formları) |
 | Gebelik takibini sonlandırma | "Gebelik takibini sonlandırmak istiyor musun?" † | "İstediğin zaman yeni bir takip başlatabilirsin." † | Vazgeç · iki seçenek: "Doğum gerçekleşti" · "Takibi sonlandır" (ek açıklama istenmez, yargısız dil) |
 
 ### 2.4 Hata mesajı biçimi
@@ -225,7 +227,7 @@ Her ekranın dört durumu: **yükleniyor**, **boş**, **hata**, **veri**. Veri d
 | Kilo grafiği | Gösterge | Kilo ölçümü yok: "Grafik için kilo ölçümü ekle." Tek ölçüm: nokta + "Grafik için en az iki ölçüm gerekli." | Liste ile aynı `ErrorState` | Tarih (gün/ay, Türkçe) ve kg ekseni (virgüllü); dokununca değer + tarih. Liste ve grafik **aynı** filtrelenmiş listeden beslenir |
 | `/takip/yeni`, `/takip/:id` | Düzenlemede kayıt yüklenirken gösterge | — (form ekranı) | Formun üstünde `errorMessage`; alan hataları: "Bu alanı doldur.", "Geçerli bir sayı gir.", "Bu değer geçerli bir ölçüm aralığında değil, kontrol et.", "Büyük tansiyon küçük tansiyondan büyük olmalı.", "Not en fazla 500 karakter olabilir." Kayıt bulunamazsa: "Bu ölçüm bulunamadı." † | Tür seçimi (düzenlemede kilitli); türe göre alanlar ve birim; kan şekerinde "Açlık", "Tokluk", "Rastgele"; tarih ve saat (varsayılan şimdi, gelecek seçilemez); "Not"; `measurements`; "Kaydet" |
 | `/takip/belirti` (S) | Gösterge | "Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun." † | `ErrorState` + "Tekrar dene" | Belirti, şiddet, tarih satırları; silme onaylı. Şiddet etiketi yorum değildir, kullanıcının verdiği derecedir |
-| `/takip/belirti/yeni` (S) | "Kaydet" devre dışı + gösterge | — | Formun üstünde `errorMessage` | Üstte uyarı kutusu: "Belirti kaydı tanı amaçlı değildir. Şiddetli ya da endişe verici bir belirtin varsa doktoruna ya da sağlık kuruluşuna başvur." †; belirti çipleri; şiddet 1–5 ("Çok hafif" … "Çok şiddetli"); tarih-saat; not (en fazla 500); "Kaydet" |
+| `/takip/belirti/yeni` (S) | "Kaydet" devre dışı + gösterge | — | Formun üstünde `errorMessage` | Üstte uyarı kutusu: "Belirti kaydı tanı amaçlı değildir. Şiddetli ya da endişe verici bir belirtin varsa 112'yi ara veya bir sağlık kuruluşuna başvur." (BY3.2 planı; `Disclaimers.symptoms`); belirti çipleri; şiddet 1–5 ("Çok hafif" … "Çok şiddetli"); tarih-saat; not (en fazla 500); "Kaydet" |
 
 #### Randevular
 
@@ -371,3 +373,39 @@ Bunlar belge ile mevcut kod ya da planlar arasındaki küçük ayrışmalardır;
 3. **Yer tutucu ekranlar:** `PlaceholderScreen` ("Yakında") yalnızca ilgili ekran yazılana kadar kalır; hiçbir ekran sahte veriyle doldurulmaz.
 4. **İçerik incelemesi:** `contentReview` metni, Q14 gereği Gamze incelemeyi tamamlayınca BY6.2'de güncellenir.
 5. **Tehlike işaretleri listesi:** Metin BY4.2'de kaynağıyla birlikte yazılır; bu belge yalnızca başlığı ve 112 cümlesini sabitler.
+
+---
+
+## 6. GC6.1 kontrolü (2026-11-18)
+
+Her ekran bu belgeyle karşılaştırıldı (Büşra Tıraş, GC6.1). Otomatik tarama: her rota 360×800 dp ve yazı ölçeği 1,3'te açıldı. Taramada taşma, 48 dp dokunma alanı (`androidTapTargetGuideline`), etiketli dokunma alanı (`labeledTapTargetGuideline`) ve ikon düğmelerinde `tooltip` denetlendi; tarama dosyası commit'lenmedi. Metinler §2–§3.2 ile karşılaştırıldı.
+
+| # | Rota | Sonuç | Düzeltme |
+|---|---|---|---|
+| 1 | `/acilis` | ✓ | — |
+| 2 | `/giris` | ✓ | — |
+| 3 | `/kayit` | ✓ | — |
+| 4 | `/sifre-sifirla` | ✓ | — |
+| 5 | `/riza` | ✓ | — |
+| 6 | `/baslangic` | ✓ | Geri dönülecek ekran olmadığı için kaydedilmemiş değişiklik sorusu çıkmaz |
+| 7 | `/ana-sayfa` | ✓ | — |
+| 8 | `/ana-sayfa/hafta/:hafta` | ✓ | Yükleme hatasında "İçerik yüklenemedi. Tekrar dene." |
+| 9 | `/ana-sayfa/takvim` | ✓ | — |
+| 10 | `/ana-sayfa/hazirlik` | ✓ | — |
+| 11 | `/ana-sayfa/tehlike-isaretleri` | ✓ | — |
+| 12 | `/ana-sayfa/rapor` (P) | — | Ekran BT5.2'de bağlanacak; kontrol o görevde |
+| 13 | `/ana-sayfa/rapor/onizleme` (P) | — | Ekran BT5.2'de bağlanacak; kontrol o görevde |
+| 14 | `/takip` | ✓ | 1,3 yazı ölçeğinde 123 px taşma giderildi (çipler ve grafik listeyle birlikte kayar); ilk kullanım boş metni tam hâliyle; filtre seçiliyken "Bu aralıkta ölçüm yok."; silme diyaloğu §2.3 |
+| 15 | `/takip/yeni`, `/takip/:id` | ✓ | Kaydedilmemiş değişiklik sorusu; "Bu ölçüm bulunamadı." |
+| 16 | `/takip/belirti` (S) | ✓ | Boş metin ve silme diyaloğu §2.3 |
+| 17 | `/takip/belirti/yeni` (S) | ✓ | Kaydedilmemiş değişiklik sorusu; uyarı metni belgeye işlendi |
+| 18 | `/randevular` | ✓ | Boş metin tam hâliyle; "Geçmiş randevun yok." |
+| 19 | `/randevular/yeni`, `/randevular/:id/duzenle` | ✓ | Kaydedilmemiş değişiklik sorusu; "Bu randevu bulunamadı." |
+| 20 | `/randevular/:id` | ✓ | İptal, tamamlama, silme ve soru silme diyalogları §2.3; not yoksa "Randevu notu ekle"; "Bu randevu bulunamadı." |
+| 21 | `/profil` | ✓ | — |
+| 22 | `/profil/gebelik` | ✓ | Kaydedilmemiş değişiklik sorusu; ilk yükleme hatasında sonsuz gösterge yerine `ErrorState` + "Tekrar dene" (BT6.1 B2) |
+
+Bilinçli olarak bırakılan farklar:
+
+- **Kayıttan sonra yönlendirme:** §1.2 `context.pop()` diyor. Ekranlar router callback'leriyle `context.go(...)` kullanıyor; sonuç aynı (liste ya da detay açılır). Kaydedilmemiş değişiklik sorusu `go` ile tetiklenmez.
+- **Kilo grafiği boş durumları:** GC3.2 görünümünde; bu kontrolde değişmedi.

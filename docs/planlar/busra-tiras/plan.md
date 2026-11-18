@@ -488,12 +488,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] fark yok (`supabase db diff --linked` → "No schema changes found", migration listesi 16/16; 2026-11-18) · [x] ağ kesintisinde çökme yok (veri katmanı denemesi ve 12/12 ekran testi; emülatörde uçak modu yerel emülatör çöktüğü için atlandı) · [x] kayıt dosyası var (`docs/test-kayitlari/veri-hafta6.md`)
   - **Testler:** yukarıdaki elle testler.
 
-- [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
+- [~] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc6-arayuz-cilasi` · **Bağımlı:** G5.0 · **Süre:** 2 gün
   - **Not:** Büşra Yaşar'ın GC6.2'si (cihaz testleri) bu göreve bağlı; hafta 6'nın başında bitir.
   - **BT6.1'den gelen (B2):** `PregnancyEditScreen` (`/profil/gebelik`) gebelik hiç yüklenemezse sürekli yükleniyor göstergesi gösteriyor; `AsyncValueView` ile hata ve "Tekrar dene" göster ([kayıt](../../test-kayitlari/veri-hafta6.md#bulgular)).
   - **Adımlar:** Her ekranı GC1.0 belgesiyle karşılaştır: metinler, boş ve hata durumları, onay diyalogları, geri tuşu davranışı (kaydedilmemiş form → "Değişiklikler kaydedilmesin mi?"), klavye alanları kapatmıyor, 360 dp genişlik, yazı ölçeği 1.3, dokunma alanları ≥ 48 dp, ikon butonlarında `tooltip`. Bulduğun her sorunu düzelt (başkasının dosyasıysa sahibini PR'a ekle; `lib/app/theme.dart` ve `lib/core/widgets/` artık Büşra Yaşar'ın).
-  - **Kabul ölçütleri:** [ ] GC1.0'daki her ekran kontrol edildi (belgede ✓)
+  - **Kabul ölçütleri:** [x] GC1.0'daki her ekran kontrol edildi (belgede ✓; [ekran-akislari §6](../../ui/ekran-akislari.md#6-gc61-kontrolü-2026-11-18); rapor ekranları BT5.2'de)
   - **Testler:** mevcut widget testleri yeşil; gerekiyorsa yeni test.
 
 - [ ] **BT6.K — Hafta 6 kontrolü**

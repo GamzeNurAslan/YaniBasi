@@ -6,18 +6,20 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/appointments/domain/appointment.dart';
 import 'package:yanibasi_app/features/appointments/presentation/appointment_detail_view.dart';
 
-Appointment appt({AppointmentStatus status = AppointmentStatus.planned}) =>
-    Appointment(
-      id: 'a1',
-      pregnancyId: 'p1',
-      title: 'Kontrol',
-      scheduledAt: DateTime(2026, 11, 12, 14),
-      status: status,
-      doctorName: 'Dr. Deneme',
-      location: 'Poliklinik 3',
-      notes: 'Aç gel',
-      reminderOffsetMinutes: 1440,
-    );
+Appointment appt({
+  AppointmentStatus status = AppointmentStatus.planned,
+  String? notes = 'Aç gel',
+}) => Appointment(
+  id: 'a1',
+  pregnancyId: 'p1',
+  title: 'Kontrol',
+  scheduledAt: DateTime(2026, 11, 12, 14),
+  status: status,
+  doctorName: 'Dr. Deneme',
+  location: 'Poliklinik 3',
+  notes: notes,
+  reminderOffsetMinutes: 1440,
+);
 
 class Calls {
   int edited = 0;
@@ -81,18 +83,26 @@ void main() {
     expect(calls.statuses, isEmpty);
     await tester.tap(find.text('Tamamlandı olarak işaretle'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Onayla'));
+    expect(
+      find.text('Bu randevuyu tamamlandı olarak işaretlemek istiyor musun?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'İşaretle'));
     await tester.pumpAndSettle();
     expect(calls.statuses, [AppointmentStatus.completed]);
   });
 
-  testWidgets('iptal et onayla', (tester) async {
+  testWidgets('iptal et: belge metni ve "İptal et" onayı', (tester) async {
     await bigScreen(tester);
     final calls = Calls();
     await tester.pumpWidget(host(calls, appt()));
     await tester.tap(find.text('İptal et'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Onayla'));
+    expect(
+      find.text('Bu randevuyu iptal etmek istiyor musun?'),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'İptal et'));
     await tester.pumpAndSettle();
     expect(calls.statuses, [AppointmentStatus.cancelled]);
   });
@@ -120,6 +130,20 @@ void main() {
     await tester.pumpWidget(host(calls, appt()));
     await tester.tap(find.text('Düzenle'));
     expect(calls.edited, 1);
+  });
+
+  testWidgets('not yoksa "Randevu notu ekle" düzenlemeyi açar (GC6.1)', (
+    tester,
+  ) async {
+    await bigScreen(tester);
+    final calls = Calls();
+    await tester.pumpWidget(host(calls, appt(notes: null)));
+    await tester.tap(find.text('Randevu notu ekle'));
+    expect(calls.edited, 1);
+
+    await tester.pumpWidget(host(calls, appt()));
+    expect(find.text('Randevu notu ekle'), findsNothing);
+    expect(find.text('Aç gel'), findsOneWidget);
   });
 
   testWidgets('iptal edilmişte durum düğmeleri yok', (tester) async {

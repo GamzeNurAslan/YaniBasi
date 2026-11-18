@@ -51,7 +51,12 @@ void main() {
     // `belirti` rotası `:id` olarak (ölçüm formu) eşleşmemeli.
     await tester.tap(find.text('Belirti günlüğü'));
     await tester.pumpAndSettle();
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
 
     await tester.tap(find.byTooltip('Belirti ekle'));
     await tester.pumpAndSettle();

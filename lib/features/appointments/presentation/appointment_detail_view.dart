@@ -62,11 +62,14 @@ class AppointmentDetailView extends StatelessWidget {
     final completing = status == AppointmentStatus.completed;
     final ok = await _confirm(
       context,
-      title: completing ? 'Randevuyu tamamla' : 'Randevuyu iptal et',
-      message: completing
+      title: completing
           ? 'Bu randevuyu tamamlandı olarak işaretlemek istiyor musun?'
           : 'Bu randevuyu iptal etmek istiyor musun?',
-      confirmLabel: 'Onayla',
+      message: completing
+          ? 'Randevu listede "Tamamlandı" olarak kalır.'
+          : 'Randevu listede "İptal edildi" olarak kalır, hatırlatma '
+                'gönderilmez.',
+      confirmLabel: completing ? 'İşaretle' : 'İptal et',
     );
     if (ok) await onChangeStatus(status);
   }
@@ -74,7 +77,7 @@ class AppointmentDetailView extends StatelessWidget {
   Future<void> _delete(BuildContext context) async {
     final ok = await _confirm(
       context,
-      title: 'Randevuyu sil',
+      title: 'Bu randevuyu silmek istiyor musun?',
       message: 'Randevu ve soruları silinecek.',
       confirmLabel: 'Sil',
     );
@@ -115,7 +118,16 @@ class AppointmentDetailView extends StatelessWidget {
                       text: 'Hatırlatma: ${reminderOffsetLabel(reminder)}',
                     ),
                   if (_has(a.notes))
-                    _InfoRow(icon: Icons.notes_outlined, text: a.notes!),
+                    _InfoRow(icon: Icons.notes_outlined, text: a.notes!)
+                  else
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: TextButton.icon(
+                        onPressed: onEdit,
+                        icon: const Icon(Icons.notes_outlined),
+                        label: const Text('Randevu notu ekle'),
+                      ),
+                    ),
                 ],
               ),
             ),

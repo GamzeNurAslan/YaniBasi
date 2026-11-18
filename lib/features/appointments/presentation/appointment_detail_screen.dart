@@ -103,7 +103,7 @@ class _AppointmentDetailScreenState
         value: ref.watch(appointmentProvider(id)),
         onRetry: () => ref.invalidate(appointmentProvider(id)),
         isEmpty: (a) => a == null,
-        empty: const EmptyState(message: 'Randevu bulunamadı.'),
+        empty: const EmptyState(message: 'Bu randevu bulunamadı.'),
         data: (a) => AppointmentDetailView(
           appointment: a!,
           questionsSection: SizedBox(

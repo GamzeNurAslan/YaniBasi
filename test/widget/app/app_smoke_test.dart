@@ -32,7 +32,12 @@ void main() {
     await tester.tap(find.text('Randevular'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Henüz randevu eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz randevu eklemedin. İlk randevunu eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('yapılandırma hatası ekranı görünür', (tester) async {

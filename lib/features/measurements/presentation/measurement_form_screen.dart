@@ -64,7 +64,7 @@ class _MeasurementFormScreenState extends ConsumerState<MeasurementFormScreen> {
               value: ref.watch(measurementProvider(id)),
               onRetry: () => ref.invalidate(measurementProvider(id)),
               isEmpty: (m) => m == null,
-              empty: const EmptyState(message: 'Ölçüm bulunamadı.'),
+              empty: const EmptyState(message: 'Bu ölçüm bulunamadı.'),
               data: (m) => _form(initial: _inputOf(m!)),
             ),
     );

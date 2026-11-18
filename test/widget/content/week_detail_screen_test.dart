@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:yanibasi_app/app/theme.dart';
-import 'package:yanibasi_app/core/errors/app_failure.dart';
 import 'package:yanibasi_app/features/content/data/weekly_content_source.dart';
 import 'package:yanibasi_app/features/content/domain/weekly_content.dart';
 import 'package:yanibasi_app/features/content/presentation/week_detail_screen.dart';
@@ -99,25 +98,24 @@ void main() {
     expect(find.text('Taslak'), findsNothing);
   });
 
-  testWidgets('yükleme hatası userMessageOf ile gösterilir, tekrar dene var', (
-    tester,
-  ) async {
-    final source = FakeWeeklyContentSource(fileWith('https://example.com'))
-      ..errorToThrow = const FormatException('/secret/path bozuk');
-    await pump(tester, source);
-    await tester.pumpAndSettle();
-    expect(
-      find.text(userMessageOf(const FormatException('x'))),
-      findsOneWidget,
-    );
-    expect(find.textContaining('secret'), findsNothing);
-    expect(find.text('Tekrar dene'), findsOneWidget);
+  testWidgets(
+    'yükleme hatası: belgedeki metin, teknik ayrıntı yok, tekrar dene '
+    '(GC6.1)',
+    (tester) async {
+      final source = FakeWeeklyContentSource(fileWith('https://example.com'))
+        ..errorToThrow = const FormatException('/secret/path bozuk');
+      await pump(tester, source);
+      await tester.pumpAndSettle();
+      expect(find.text('İçerik yüklenemedi. Tekrar dene.'), findsOneWidget);
+      expect(find.textContaining('secret'), findsNothing);
+      expect(find.text('Tekrar dene'), findsOneWidget);
 
-    source.errorToThrow = null;
-    await tester.tap(find.text('Tekrar dene'));
-    await tester.pumpAndSettle();
-    expect(find.text('On ikinci hafta'), findsOneWidget);
-  });
+      source.errorToThrow = null;
+      await tester.tap(find.text('Tekrar dene'));
+      await tester.pumpAndSettle();
+      expect(find.text('On ikinci hafta'), findsOneWidget);
+    },
+  );
 
   testWidgets('kaynak https ile açılır', (tester) async {
     final opened = <Uri>[];

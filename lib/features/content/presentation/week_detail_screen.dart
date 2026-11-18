@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/error_state.dart';
 import '../data/weekly_content_source.dart';
 import '../domain/weekly_content.dart';
 import 'week_detail_view.dart';
@@ -41,8 +42,17 @@ class WeekDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final value = ref.watch(weeklyContentProvider);
+    // İçerik yerel dosyadan gelir: ağ mesajı yerine belgedeki metin
+    // (ekran-akislari §3.2).
+    if (value.hasError && !value.hasValue) {
+      return ErrorState(
+        message: 'İçerik yüklenemedi. Tekrar dene.',
+        onRetry: () => ref.invalidate(weeklyContentProvider),
+      );
+    }
     return AsyncValueView<WeeklyContentFile>(
-      value: ref.watch(weeklyContentProvider),
+      value: value,
       onRetry: () => ref.invalidate(weeklyContentProvider),
       data: (file) {
         final content = file.publishedWeek(week);

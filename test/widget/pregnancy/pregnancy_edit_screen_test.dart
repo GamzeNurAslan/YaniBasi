@@ -44,6 +44,20 @@ Future<void> openEndDialog(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('ilk yükleme hatası: sonsuz gösterge değil, mesaj ve Tekrar dene '
+      '(BT6.1 B2)', (tester) async {
+    final fake = existing()..errorToThrow = const NetworkFailure();
+    await pumpEdit(tester, fake);
+
+    expect(find.text(const NetworkFailure().userMessage), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+
+    fake.errorToThrow = null;
+    await tester.tap(find.text('Tekrar dene'));
+    await tester.pumpAndSettle();
+    expect(find.text('17 Mayıs 2026'), findsOneWidget);
+  });
+
   testWidgets('mevcut tarih dolu gelir, ad alanı yoktur', (tester) async {
     await pumpEdit(tester, existing());
 

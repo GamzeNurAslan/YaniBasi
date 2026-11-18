@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../../content/domain/disclaimers.dart';
@@ -33,6 +34,14 @@ class SymptomFormView extends StatefulWidget {
 
 class _SymptomFormViewState extends State<SymptomFormView> {
   final _formKey = GlobalKey<FormState>();
+
+  // Kullanıcı bir alanı değiştirdiyse geri tuşu onay ister (GC6.1).
+  bool _changed = false;
+
+  void _change(VoidCallback update) => setState(() {
+    update();
+    _changed = true;
+  });
   final _note = TextEditingController();
   late DateTime _loggedAt = widget.initialLoggedAt ?? widget.now;
   SymptomType? _symptom;
@@ -63,7 +72,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
       lastDate: today,
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _loggedAt = DateTime(
         picked.year,
         picked.month,
@@ -80,7 +89,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
       initialTime: TimeOfDay.fromDateTime(_loggedAt),
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _loggedAt = DateTime(
         _loggedAt.year,
         _loggedAt.month,
@@ -130,7 +139,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
     final severityError = _severityError;
     final severity = _severity;
 
-    return SafeArea(
+    final content = SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -170,7 +179,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
                   ChoiceChip(
                     label: Text(type.label),
                     selected: _symptom == type,
-                    onSelected: (_) => setState(() => _symptom = type),
+                    onSelected: (_) => _change(() => _symptom = type),
                   ),
               ],
             ),
@@ -190,7 +199,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
                   ChoiceChip(
                     label: Text('$value'),
                     selected: _severity == value,
-                    onSelected: (_) => setState(() => _severity = value),
+                    onSelected: (_) => _change(() => _severity = value),
                   ),
               ],
             ),
@@ -203,6 +212,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
             const SizedBox(height: 24),
             Form(
               key: _formKey,
+              onChanged: () => _change(() {}),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -241,6 +251,7 @@ class _SymptomFormViewState extends State<SymptomFormView> {
         ),
       ),
     );
+    return UnsavedChangesScope(hasChanges: _changed, child: content);
   }
 }
 

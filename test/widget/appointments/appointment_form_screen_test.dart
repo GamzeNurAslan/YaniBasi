@@ -131,12 +131,12 @@ void main() {
     expect(saved, ['a1']);
   });
 
-  testWidgets('düzenleme: kayıt yoksa "Randevu bulunamadı." (AC-3, AC-S2)', (
+  testWidgets('düzenleme: kayıt yoksa "Bu randevu bulunamadı." (AC-3, AC-S2)', (
     tester,
   ) async {
     await pumpForm(tester, FakeAppointmentRepository(), id: 'baskasi');
 
-    expect(find.text('Randevu bulunamadı.'), findsOneWidget);
+    expect(find.text('Bu randevu bulunamadı.'), findsOneWidget);
     expect(find.text('Kaydet'), findsNothing);
   });
 }
