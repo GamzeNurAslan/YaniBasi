@@ -20,6 +20,7 @@ String reportMeasurementValue(Measurement measurement) {
     MeasurementType.bloodGlucose =>
       measurement.glucoseMgDl == null
           ? '-'
-          : '${measurement.glucoseMgDl} mg/dL',
+          : '${measurement.glucoseMgDl} mg/dL'
+                '${measurement.glucoseContext == null ? '' : ' (${measurement.glucoseContext!.label})'}',
   };
 }

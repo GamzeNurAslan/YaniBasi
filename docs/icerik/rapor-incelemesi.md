@@ -29,4 +29,4 @@ Tıbbi sınır açısından kritik bulgu yok (B1 dışında): rapor yorum, tanı
 
 ## Durum
 
-B1–B5 için düzeltme GC5.2'nin sahibi Meyrem'e issue olarak açıldı; B1 (alt bilgi) öncelikli. Düzeltme ekran önizlemesi (`report_preview_view.dart`) ile PDF'in aynı sırada kalmasını da korumalı.
+B1–B4 aynı PR'da düzeltildi (2026-11-19): uyarı cümlesi ve "Sayfa N / M" her sayfanın altında (`MultiPage.footer`), kan şekeri değeri koşuluyla yazılıyor ("95 mg/dL (Açlık)"; önizleme ile PDF aynı biçimi kullanır), not etiketi "Not:". B5 bilgi notudur, eklenmedi; karar Meyrem'in. Düzeltme sonrası örnek PDF yeniden üretilip okundu.

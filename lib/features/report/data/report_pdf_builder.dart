@@ -19,6 +19,20 @@ Future<Uint8List> buildReportPdf(
 
   doc.addPage(
     pw.MultiPage(
+      footer: (context) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          pw.Text(
+            'Bu rapor kişisel kayıtlardan oluşturulmuştur, '
+            'tıbbi değerlendirme içermez.',
+            style: const pw.TextStyle(fontSize: 9),
+          ),
+          pw.Text(
+            'Sayfa ${context.pageNumber} / ${context.pagesCount}',
+            style: const pw.TextStyle(fontSize: 9),
+          ),
+        ],
+      ),
       build: (context) => [
         pw.Text(
           'Yanıbaşı kişisel kayıt özeti',
@@ -72,17 +86,12 @@ Future<Uint8List> buildReportPdf(
                     pw.SizedBox(height: 4),
                     pw.Text(question.question),
                     if (question.answerNote case final note?)
-                      pw.Text('Yanıt: $note'),
+                      pw.Text('Not: $note'),
                   ],
                 ],
               ),
             ),
         ],
-        pw.SizedBox(height: 16),
-        pw.Text(
-          'Bu rapor kişisel kayıtlardan oluşturulmuştur, '
-          'tıbbi değerlendirme içermez.',
-        ),
       ],
     ),
   );
