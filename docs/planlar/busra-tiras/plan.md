@@ -6,6 +6,7 @@
 - **Ek görev:** Buluta `supabase db push` yalnızca senin tarafından (yedek: Gamze) ve yalnızca `main` dalından yapılır. Her K maddesinde o haftanın migration'larını buluta uygularsın.
 - **Günlük:** [gunluk.md](gunluk.md) · **Komut:** `/durum büşra t`
 - **Duyuru (2026-11-01):** Gülbahar projeden ayrıldı, görevleri dağıtıldı ([ANA-PLAN §2.2](../ANA-PLAN.md#22-gülbaharın-görevlerinin-dağılımı)). Sana geçen görevler: GC6.1, GC7.1. BT3.2 (#76) birleşti ve modeli de içeriyor, bu yüzden BT3.M kapatıldı; `feature/bt3-olcum-modeli` dalı artık gerekmez. **Açık kalan:** #76 M3.1'den önce birleştiği için gerçek istek denemesi yapılmadı; bu ölçüt BT3.3'e taşındı. BT3.3 ve BT4.2 şu an M3.1, M4.1, GC3.1 ve BT4.M'yi bekliyor; beklemek yerine bunlardan birini devralabilirsin. BT4.3 ve `checklist_screen.dart` Büşra Yaşar'a geçti; BT4.4 artık onları beklemiyor. Bir iş, sahibi yapamadığı için bekliyorsa `/durum <adın> <ID>` ile sen yapabilirsin ([§2.1](../ANA-PLAN.md#21-devralma-kuralı)); izin veya onay beklemen gerekmez.
+- **Duyuru (2026-11-19):** M7.1 (RLS son kontrolü: `supabase link` + `db diff`) bulut erişimin olduğu için sana devredildi. Hafta 7 bölümünde, BT7.K'den önce.
 
 ---
 
@@ -503,7 +504,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
-- [~] **BT7.1 — Kurulum rehberi**
+- [x] **BT7.1 — Kurulum rehberi**
   - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
   - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
   - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı (taslak `docs/kurulum.md` hazır, 2026-11-18; ekipten biri uygulayacak)
@@ -520,6 +521,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
   - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
   - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
+
+- [ ] **M7.1 — RLS son kontrolü** (Meyrem'den devralındı, 2026-11-19)
+  - **Dal:** `chore/m7-rls-son-kontrol` · **Bağımlı:** M6.K · **Süre:** 3 saat
+  - **Adımlar:** `supabase link` (kendi erişiminle) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye ("M7.1" başlığıyla; tarih, komut, sonuç). Politikalar yerelden farklıysa `docs/guvenlik/guvenlik-raporu.md` §6 (Bekleyenler) tablosuna da not düş; Meyrem raporu kapatır.
+  - **Kabul ölçütleri:** [ ] fark yok · [ ] `anon` için hiçbir tabloda yetki yok
 
 - [ ] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat

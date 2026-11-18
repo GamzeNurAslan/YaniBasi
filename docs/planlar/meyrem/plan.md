@@ -362,10 +362,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
-- [ ] **M7.1 — RLS son kontrolü**
-  - **Dal:** `chore/m7-rls-son-kontrol` · **Bağımlı:** M6.K · **Süre:** 3 saat
-  - **Adımlar:** `supabase link` (Büşra Tıraş'tan erişim) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye.
-  - **Kabul ölçütleri:** [ ] fark yok · [ ] `anon` için hiçbir tabloda yetki yok
+- [-] **M7.1 — RLS son kontrolü** → devredildi: [Büşra Tıraş](../busra-tiras/plan.md) (bulut erişimi onda; M7.2 bu görevi bekler, 2026-11-19)
 
 - [ ] **M7.2 — Güvenlik raporu**
   - **Dal:** `docs/m7-guvenlik-raporu` · **Bağımlı:** M7.1 · **Süre:** 4 saat
