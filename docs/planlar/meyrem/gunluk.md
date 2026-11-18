@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · M6.2 + M6.K · chore/m6-plan-isareti
+- **Yapılan:** M6.1 (#157) birleşti. M6.2: açık güvenlik issue'su yok (açık olanlar #130 arayüz/orta, #158 PDF alt bilgi/BY5.2 bulgusu); matris güncel, ✗ hücre yok. M6.K: matris son hâlinde. Planda M6.1, M6.2, M6.K `[x]`.
+- **Testler:** `main` üzerinde `supabase db reset && supabase test db` → 11 dosya, 224 test PASS; `flutter test` → 716/716.
+- **Sorun / karar:** Karar notu: hafta 6'da başkalarının açık işleri var (BY6.1, BY6.2, GC6.2 → Büşra Yaşar; BY6.K, G6.K); bunlar benim kontrolümün dışında. #158 (GC5.2'nin PDF'inde alt bilgi her sayfada olmalı) benim işimdir, ayrı PR ile düzeltilecek.
+- **Sıradaki:** #158 düzeltmesi, M7.1 (bulut erişimi gerekir), M7.2, M7.3
+
 ## 2026-11-19 · M6.1 · test/m6-guvenlik-matrisi
 - **Yapılan:** R15 için `090-account-deletion.test.sql` (16 test: silmeden önce A'nın 7 tabloda satırı var, `delete from auth.users` sonrası hepsi 0, B'nin 7 satırı duruyor). R16 için `session_switch_screens_test.dart` (ölçüm ve randevu ekranları, A → B ve A → çıkış → B). `docs/guvenlik/test-matrisi.md` (R1–R16 × 7 tablo, test dosyalarındaki `R#` etiketlerinden üretildi). ATDD: `atdd/M6.1.md`.
 - **Testler:** Temiz klonda `supabase db reset && supabase test db` → 11 dosya, 224 test, PASS (önceden 208); `flutter analyze` → sorun yok; `flutter test` → 716/716 geçti.
