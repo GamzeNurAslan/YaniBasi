@@ -4,12 +4,14 @@ import 'package:yanibasi_app/core/errors/app_failure.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/core/time/clock.dart';
 import 'package:yanibasi_app/features/appointments/data/appointment_repository.dart';
+import 'package:yanibasi_app/features/appointments/data/reminder_scheduler.dart';
 import 'package:yanibasi_app/features/appointments/domain/appointment.dart';
 import 'package:yanibasi_app/features/appointments/presentation/appointment_form_screen.dart';
 import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
 import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
 
 import '../../fake/fake_appointment_repository.dart';
+import '../../fake/fake_reminder_scheduler.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../helpers/pump_app.dart';
 
@@ -52,6 +54,7 @@ Future<void> pumpForm(
               ),
         ),
       ),
+      reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
       currentUserIdProvider.overrideWithValue('user-a'),
       clockProvider.overrideWithValue(FixedClock(_now)),
     ],
