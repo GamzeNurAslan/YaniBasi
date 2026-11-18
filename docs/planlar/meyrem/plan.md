@@ -318,7 +318,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] Türkçe karakterler (ğ, ş, ı, İ, ö, ü, ç) PDF'te doğru · [ ] paylaşımı kullanıcı başlatıyor · [ ] dosya sunucuya gönderilmiyor
   - **Testler:** `test/unit/report/report_pdf_builder_test.dart`: fontları `File('assets/fonts/…').readAsBytesSync()` ile yükle; çıktı `%PDF` ile başlıyor; boş rapor da PDF üretiyor.
 
-- [ ] **M5.1 (P) — Paylaşım güvenliği**
+- [x] **M5.1 (P) — Paylaşım güvenliği**
   - **Dal:** `feature/m5-rapor-paylasimi` · **Bağımlı:** GC5.2 · **Süre:** 4 saat
   - **Adımlar:**
     1. Paylaşımdan önce bilgilendirme diyaloğu: "Rapor sağlık bilgilerini içerir. Yalnızca güvendiğin kişilerle (ör. doktorunla) paylaş. Paylaştığın uygulama dosyanın bir kopyasını saklayabilir." → "Paylaş" / "Vazgeç".
@@ -327,7 +327,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] diyalog var · [ ] dosya adı kişisel veri içermiyor · [ ] geçici dosya siliniyor
   - **Testler:** dosya adı üretici için birim testi (`reportFileName(DateTime(2026,11,20))` → `yanibasi-rapor-20261120.pdf`).
 
-- [ ] **M5.2 (P) — Rapor veri izolasyonu testi**
+- [x] **M5.2 (P) — Rapor veri izolasyonu testi**
   - **Dal:** `test/m5-rapor-izolasyonu` · **Bağımlı:** BT5.2, M5.1 · **Süre:** 3 saat
   - **Adımlar:** `test/widget/security/report_isolation_test.dart`: M2.3'teki kullanıcı değiştirme düzeniyle; A'nın verileri → rapor önizlemesinde A'nın ölçümleri; kullanıcı B'ye geçince önizlemede A'nın hiçbir değeri yok. Ek olarak yerel Supabase'de iki hesapla elle: B'nin raporunda A'nın verisi yok; sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
   - **Kabul ölçütleri:** [ ] test geçiyor · [ ] elle deneme kaydedildi
