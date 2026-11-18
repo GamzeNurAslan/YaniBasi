@@ -503,10 +503,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
-- [ ] **BT7.1 — Kurulum rehberi**
+- [~] **BT7.1 — Kurulum rehberi**
   - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
   - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
-  - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı
+  - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı (taslak `docs/kurulum.md` hazır, 2026-11-18; ekipten biri uygulayacak)
 
 - [x] **BT7.2 — Sentetik demo verisi**
   - **Dal:** `feature/bt7-demo-verisi` · **Bağımlı:** BT6.1 · **Süre:** 4 saat
