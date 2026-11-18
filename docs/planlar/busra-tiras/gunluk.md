@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · Plan işaretleri · chore/bt-plan-isaretleri-4
+- **Yapılan:** BT6.1 (#131) birleşti, `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** BT5.2 (BY5.3 bekleniyor); GC6.1
+
 ## 2026-11-18 · BT6.1 (bulut) · test/bt6-regresyon
 - **Yapılan:** GitHub Actions düzeldi (Gamze faturalandırma kilidini açtı); BT5.1 (#129) main ile güncellendi, CI yeşil, birleştirildi → plan `[x]`. Bulut projesi `ACTIVE_HEALTHY`: `supabase migration list --linked` 16/16 aynı, `supabase db diff --linked` → "No schema changes found". Kayıt dosyası ve "fark yok" ölçütü güncellendi.
 - **Testler:** `flutter test` → 656/656 (main + BT5.1), `flutter analyze` temiz.
