@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · M4.K · chore/m4k-kontrol
+- **Haftalık özet (Hafta 4):** Hafta 4'ün bütün görevleri `main`'de birleşmiş ve planlarda `[x]` (BT4.1–BT4.4, BY4.1, BY4.2, BT4.3 devralınmış, GC4.1/GC4.3 → Büşra Yaşar'a devredilmiş, G4.1, G4.2, M4.1, GC4.2, M4.2); kontrol maddeleri BT4.K, BY4.K, G4.K `[x]`. Açık kalan F görevi yok, yeni F görevi açılmadı.
+- **Testler:** `main` üzerinde son CI (#142, #143) yeşil; `flutter test` → 691/691, `flutter analyze` → sorun yok (M4.2 PR'ında yerelde). `supabase/` son olarak M3.3'te (#101) değişti, o zamandan beri değişmedi; `supabase db reset && supabase test db` bu oturumda **çalıştırılamadı** (Docker kapalı), son geçen sonuç 10 dosya / 208 test.
+- **Sorun / karar:** Karar notu: gerçek Android cihaz bildirim denemeleri (bildirim gelmesi, yeniden başlatma, izin reddi, çıkış) yapılmadı; okul projesi olduğu için kod ve testlerle doğrulandı. Debug APK derlemesi takılıp durduruldu, Gradle desugaring ve manifest ayarlarının derlendiği doğrulanmadı; cihazda derleme hatası çıkarsa ilk bakılacak yer burası.
+- **Sıradaki:** M5.1, M5.2 (BY5.3 birleşti)
+
 ## 2026-11-18 · M4.2 · feature/m4-bildirim-gizliligi
 - **Yapılan:** `reminder_text.dart` (`reminderTitle`, `reminderBody`; yalnızca zaman alır); scheduler metni buradan alıyor. Randevu formunda hatırlatma seçili ve bildirim izni kapalıysa kayıt sonrası "Bildirim izni kapalı, hatırlatma gönderilemez." bilgisi. Çıkışta `cancelAll` GC4.2'deki `reminderSyncProvider` ile zaten var (testli). ATDD: `atdd/M4.2.md`.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 691/691 geçti. Kilit ekranı ve gerçek cihaz denemesi yapılmadı (okul projesi, kapsam dışı).
