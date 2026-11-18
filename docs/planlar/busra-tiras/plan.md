@@ -458,10 +458,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım): Rapor (paket P)
 
-- [ ] **BT5.1 (P) — Rapor veri sağlayıcısı**
+- [~] **BT5.1 (P) — Rapor veri sağlayıcısı**
   - **Dal:** `feature/bt5-rapor-saglayicisi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider = FutureProvider.autoDispose.family<ReportData, ReportOptions>`: `currentUserIdProvider`'ı izler; profil, gebelik özeti, `measurementRepository.list(from:, to:, limit: 500)`, randevular (aralıktaki) ve sorularını alır; `buildReportData(...)` çağırır.
-  - **Kabul ölçütleri:** [ ] veri yalnızca oturumdaki kullanıcıdan (RLS) · [ ] sorgu sayısı randevu başına 1'i geçmiyor
+  - **Kabul ölçütleri:** [x] veri yalnızca oturumdaki kullanıcıdan (RLS; yerel Supabase gerçek istek, 2026-11-17) · [x] sorgu sayısı randevu başına 1'i geçmiyor (iptal randevu için 0)
   - **Testler:** fake repository'lerle: seçenekler doğru repository çağrılarına dönüşüyor.
 
 - [ ] **BT5.2 (P) — Rapor ekranlarını bağlama**

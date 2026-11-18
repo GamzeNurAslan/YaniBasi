@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -7,7 +8,11 @@ import '../core/config/app_config.dart';
 import 'app.dart';
 import 'config_error_app.dart';
 
-Future<void> bootstrap() async {
+// Aynı işlem içinde uygulama yeniden pump edildiğinde Supabase yeniden
+// başlatılmaz. Bu, entegrasyon testindeki E6 yeniden başlatma adımı içindir.
+var _supabaseInitialized = false;
+
+Future<void> bootstrap({List<Override> overrides = const []}) async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('tr_TR');
 
@@ -20,12 +25,15 @@ Future<void> bootstrap() async {
     return;
   }
 
-  await Supabase.initialize(
-    url: config.supabaseUrl,
-    publishableKey: config.supabasePublishableKey,
-    // Varsayılan kDebugMode'dur; istek/oturum ayrıntısı konsola yazılmasın.
-    debug: false,
-  );
+  if (!_supabaseInitialized) {
+    await Supabase.initialize(
+      url: config.supabaseUrl,
+      publishableKey: config.supabasePublishableKey,
+      // Varsayılan kDebugMode'dur; istek/oturum ayrıntısı konsola yazılmasın.
+      debug: false,
+    );
+    _supabaseInitialized = true;
+  }
 
-  runApp(const ProviderScope(child: YanibasiApp()));
+  runApp(ProviderScope(overrides: overrides, child: const YanibasiApp()));
 }

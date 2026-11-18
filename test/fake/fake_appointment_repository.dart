@@ -12,6 +12,7 @@ class FakeAppointmentRepository implements AppointmentRepository {
 
   int listUpcomingCalls = 0;
   int listPastCalls = 0;
+  int listInRangeCalls = 0;
   int fetchCalls = 0;
   int createCalls = 0;
   int updateCalls = 0;
@@ -22,6 +23,8 @@ class FakeAppointmentRepository implements AppointmentRepository {
   Completer<void>? gate;
 
   DateTime? lastNow;
+  DateTime? lastFrom;
+  DateTime? lastTo;
   int? lastLimit;
   String? lastId;
   AppointmentInput? lastInput;
@@ -61,6 +64,28 @@ class FakeAppointmentRepository implements AppointmentRepository {
     await _run();
     final result = items.where((a) => a.scheduledAt.isBefore(now)).toList()
       ..sort((a, b) => b.scheduledAt.compareTo(a.scheduledAt));
+    return result.take(limit).toList();
+  }
+
+  @override
+  Future<List<Appointment>> listInRange({
+    required DateTime from,
+    required DateTime to,
+    int limit = 100,
+  }) async {
+    listInRangeCalls++;
+    lastFrom = from;
+    lastTo = to;
+    lastLimit = limit;
+    await _run();
+    final result =
+        items
+            .where(
+              (a) =>
+                  !a.scheduledAt.isBefore(from) && !a.scheduledAt.isAfter(to),
+            )
+            .toList()
+          ..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
     return result.take(limit).toList();
   }
 
