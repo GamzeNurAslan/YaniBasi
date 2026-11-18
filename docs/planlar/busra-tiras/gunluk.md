@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · Plan işaretleri · chore/bt-plan-isaretleri-7
+- **Yapılan:** BT6.K (#147) birleşti, `[x]`. Hafta 6'daki görevlerim kapandı.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** BT5.K (GC5.2 Meyrem'de); BT7.1
+
 ## 2026-11-18 · BT6.K · chore/bt6k-kontrol
 - **Yapılan:** Hafta 6 kontrolü. BT6.1 (#131) ve GC6.1 (#138) `[x]`. Issue'lar: tek açık issue #130 (BT6.1 B1, ağ yokken ~15 sn; öncelik orta, karar `bootstrap.dart` sahibi Gamze'de, yorum yok); kritik/yüksek issue yok. BT6.1 bulguları: B1 → #130 açık (orta), B2 → GC6.1'de düzeltildi. GC6.1 kontrol listesi `docs/ui/ekran-akislari.md` §6'da 22/22 ✓ (rapor ekranları BT5.2'de). Açık PR'ım yok. Plan: BT6.K `[~]`.
 - **Testler (`main`, `1bb15ba`):** `supabase db reset` hatasız, `supabase test db` → 208/208; `flutter analyze` temiz; `flutter test` → 701/701. `supabase migration list --linked` 16/16 aynı (hafta 6'da yeni migration yok).
