@@ -260,7 +260,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki dosyalar.
   - **Referans:** [security-and-privacy §3.1](../../security-and-privacy.md#31-işlem-matrisi)
 
-- [ ] **GC4.2 — Yerel bildirimler** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC4.2 — Yerel bildirimler** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc4-bildirimler` · **Bağımlı:** G4.1, BT4.2 · **Süre:** 2 gün
   - **Adımlar:**
     1. `flutter pub add flutter_local_notifications timezone flutter_timezone` (sürümler: `^22.3.2`, `^0.11.2`, `^5.1.1`; 23.x ön sürümüne geçme).

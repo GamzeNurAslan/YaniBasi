@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../features/appointments/presentation/reminder_sync.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -10,6 +11,8 @@ class YanibasiApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Uygulama köküne bağlı: AppShell çıkışta dispose olur, cancelAll çalışmaz.
+    ref.watch(reminderSyncProvider);
     return MaterialApp.router(
       title: 'Yanıbaşı',
       debugShowCheckedModeBanner: false,
