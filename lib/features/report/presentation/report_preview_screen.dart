@@ -25,6 +25,28 @@ class _ReportPreviewScreenState extends ConsumerState<ReportPreviewScreen> {
 
   /// Yalnızca kullanıcı "Paylaş"a basınca çalışır. Hata metni genel tutulur.
   Future<void> _share(ReportData data) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Raporu paylaş'),
+        content: const Text(
+          'Rapor sağlık bilgilerini içerir. Yalnızca güvendiğin kişilerle '
+          '(ör. doktorunla) paylaş. Paylaştığın uygulama dosyanın bir '
+          'kopyasını saklayabilir.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Vazgeç'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Paylaş'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     final sharer = ref.read(reportSharerProvider);
     final now = ref.read(clockProvider).now();
