@@ -86,7 +86,7 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
   Widget build(BuildContext context) {
     final start = widget.pregnancyStart;
     return Scaffold(
-      appBar: AppBar(title: const Text('Rapor seçimi')),
+      appBar: AppBar(title: const Text('Rapor oluştur')),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),

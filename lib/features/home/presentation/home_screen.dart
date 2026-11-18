@@ -109,6 +109,25 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
       ),
+      reportSection: AppCard(
+        onTap: () => context.go('/ana-sayfa/rapor'),
+        child: Row(
+          children: [
+            Icon(
+              Icons.description_outlined,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                'Doktor için rapor',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+      ),
     );
   }
 }
