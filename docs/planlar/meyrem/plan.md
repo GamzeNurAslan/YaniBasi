@@ -339,7 +339,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım)
 
-- [ ] **M6.1 — Güvenlik matrisi (R1–R16)**
+- [x] **M6.1 — Güvenlik matrisi (R1–R16)**
   - **Dal:** `test/m6-guvenlik-matrisi` · **Bağımlı:** G5.0 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. Temiz klonda `supabase db reset && supabase test db` → bütün dosyalar yeşil.
@@ -350,12 +350,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** yukarıdaki.
   - **Referans:** [security-and-privacy §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları)
 
-- [ ] **M6.2 — Bulguların kapatılması**
+- [x] **M6.2 — Bulguların kapatılması**
   - **Dal:** `fix/m6-guvenlik-bulgulari` (gerekirse) · **Bağımlı:** M6.1 · **Süre:** hafta boyunca
   - **Adımlar:** M6.1 issue'larını sahipleriyle takip et; düzeltme PR'larını gözden geçir; her düzeltme için ilgili pgTAP/widget testinin önce kırmızı sonra yeşil olduğunu gör; matrisi güncelle.
   - **Kabul ölçütleri:** [ ] açık kritik/yüksek güvenlik issue'su yok
 
-- [ ] **M6.K — Hafta 6 kontrolü**
+- [x] **M6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/m6k-kontrol` · **Bağımlı:** M6.1, M6.2 · **Süre:** 1 saat
   - **Adımlar:** Matris güncel; günlüğe özet.
   - **Kabul ölçütleri:** [ ] matris son hâlinde
