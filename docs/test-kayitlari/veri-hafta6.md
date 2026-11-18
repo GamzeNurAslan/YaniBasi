@@ -1,7 +1,7 @@
 # Veri katmanı regresyonu — hafta 6 (BT6.1)
 
 - **Yapan:** Büşra Tıraş (Claude Code ile)
-- **Tarih:** 2026-11-17
+- **Tarih:** 2026-11-17 (bulut adımı 2026-11-18)
 - **Kod:** `main` @ `53274ef`
 - **Ortam:** Windows 11, Flutter 3.47.7, Supabase CLI 2.122.0, yerel Supabase (Docker)
 
@@ -10,9 +10,9 @@
 | # | Adım | Sonuç |
 |---|---|---|
 | 1 | Temiz klonda `supabase db reset` + `supabase test db` | ✅ Geçti: kurulum hatasız, pgTAP 208/208 |
-| 2 | `supabase db diff --linked` (bulut ile migration farkı) | ⏸ Yapılamadı: bulut projesi `INACTIVE` (duraklatılmış) |
+| 2 | `supabase db diff --linked` (bulut ile migration farkı) | ✅ Fark yok (2026-11-18; proje önce `INACTIVE` idi, Gamze yeniden açtı) |
 | 3a | Her özellik için CRUD, **yerel** | ✅ Geçti: 7/7 |
-| 3b | Her özellik için CRUD, **bulut** | ⏸ Yapılamadı: bulut projesi `INACTIVE` (duraklatılmış) |
+| 3b | Her özellik için CRUD, **bulut** | ⏸ Yapılmadı: bulut giriş bilgisi yok (bkz. 3. bölüm) |
 | 4a | Ağ kesintisi, veri katmanı | ⚠️ Çökme yok, `NetworkFailure` geliyor; ancak okumalarda yaklaşık 15 sn gecikme var (bulgu B1) |
 | 4b | Ağ kesintisi, ekranlar (widget testleri) | ✅ Geçti: 12/12 test dosyası; hata mesajı ve "Tekrar dene" çalışıyor |
 | 4c | Ağ kesintisi, emülatörde uçak modu | ⏭ Atlandı: yerel emülatör çöktü; 4b'deki 12/12 otomatik ekran testi bu davranışı zaten sınıyor |
@@ -25,10 +25,10 @@
 
 ## 2. Bulut şema farkı
 
-- **Sonuç:** `supabase db diff --linked` iki denemede de `DbConfigLoginRoleStatusError` (bağlantı zaman aşımı) verdi.
-- **Neden:** `supabase projects list` projenin durumunu `INACTIVE` gösteriyor. Ücretsiz planda kullanılmayan projeler duraklatılıyor.
-- **Durum:** bulut projesi bu kayıt yazıldığında `INACTIVE` (paused). Gamze projeyi Supabase panelinden yeniden başlatacak; fark kontrolü ve bulut CRUD (3b) ondan sonra yapılacak.
-- **Son bilinen durum:** 2026-11-02'de (BT4.K) `supabase migration list --linked` yerel ve bulut 16/16 aynıydı. O tarihten bu yana yeni migration eklenmedi.
+- **İlk deneme (2026-11-17):** `supabase db diff --linked` iki kez `DbConfigLoginRoleStatusError` (bağlantı zaman aşımı) verdi. Neden: `supabase projects list` projeyi `INACTIVE` (paused) gösteriyordu; ücretsiz planda kullanılmayan projeler duraklatılıyor.
+- **İkinci deneme (2026-11-18):** Gamze projeyi yeniden açtı (`ACTIVE_HEALTHY`).
+  - `supabase migration list --linked`: yerel ve bulut 16/16 aynı.
+  - `supabase db diff --linked`: 16 migration gölge veritabanına uygulandı, sonuç **"No schema changes found"**. Bulut şeması migration'larla birebir aynı.
 
 ## 3. CRUD (yerel)
 
@@ -44,7 +44,9 @@ Yeni bir test kullanıcısıyla (`@test.com`) gerçek repository'ler üzerinden 
 | Randevu sorusu | ekle, metni düzenle, cevap notu yaz, işaretle, sil | ✅ |
 | Hazırlık listesi | işaretle, oku, işareti kaldır | ✅ |
 
-Bulutta aynı adımlar yapılamadı: proje `INACTIVE` (paused). Proje yeniden başlatılınca 2. adımla birlikte yapılacak.
+**Bulut (3b) yapılmadı.** Repoda yalnızca yerel yapılandırma (`.env.local.json`) var. Bulut demo hesaplarının şifreleri özel kanalda tutuluyor (`supabase/README.md`). Bulutta yeni bir test kullanıcısı açmak ise ortak veritabanında, gizli anahtar olmadan silinemeyen bir kayıt bırakırdı.
+
+Bulut şemasının ve yetkilerinin yerelle aynı olduğu 2. adımda doğrulandı. Yerelde aynı şema üzerinde CRUD 7/7 geçti. Bulutta elle bir deneme isteniyorsa demo hesabıyla uygulamadan yapılabilir (GC6.2 cihaz testleri).
 
 ## 4. Ağ kesintisi
 

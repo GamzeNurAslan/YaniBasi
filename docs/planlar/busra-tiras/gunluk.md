@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · BT6.1 (bulut) · test/bt6-regresyon
+- **Yapılan:** GitHub Actions düzeldi (Gamze faturalandırma kilidini açtı); BT5.1 (#129) main ile güncellendi, CI yeşil, birleştirildi → plan `[x]`. Bulut projesi `ACTIVE_HEALTHY`: `supabase migration list --linked` 16/16 aynı, `supabase db diff --linked` → "No schema changes found". Kayıt dosyası ve "fark yok" ölçütü güncellendi.
+- **Testler:** `flutter test` → 656/656 (main + BT5.1), `flutter analyze` temiz.
+- **Sorun / karar:** Bulutta CRUD (3b) yapılmadı: repoda bulut giriş bilgisi yok, demo şifreleri özel kanalda; bulutta yeni test kullanıcısı açmak silinemeyen kayıt bırakırdı. Şema/yetki eşitliği 2. adımda kanıtlandı; elle deneme GC6.2'de demo hesabıyla yapılabilir.
+- **Sıradaki:** BT6.1 `[x]` (birleşince); BT5.2 (BY5.3 bekleniyor); GC6.1
+
 ## 2026-11-17 · BT6.1 (kısmi) · test/bt6-regresyon
 - **Yapılan:** Temiz klonda (`git clone --no-hardlinks`) `supabase db reset` hatasız, `supabase test db` → 208/208. Yerel CRUD 7/7 (profil, gebelik, ölçüm, belirti, randevu, soru, hazırlık listesi; gerçek repository'ler, test kullanıcısı). Ağ kesintisi veri katmanında: bütün okumalar `NetworkFailure`, çökme yok, ama her biri ~15 sn (postgrest otomatik yeniden deneme) → issue #130. Ekranlarda hata + "Tekrar dene" 12 widget test dosyasında sınanıyor. Kayıt: `docs/test-kayitlari/veri-hafta6.md`.
 - **Testler:** yukarıda; deneme dosyası commit'lenmedi.

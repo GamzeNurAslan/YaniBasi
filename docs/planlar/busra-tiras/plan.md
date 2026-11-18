@@ -458,7 +458,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım): Rapor (paket P)
 
-- [~] **BT5.1 (P) — Rapor veri sağlayıcısı**
+- [x] **BT5.1 (P) — Rapor veri sağlayıcısı**
   - **Dal:** `feature/bt5-rapor-saglayicisi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider = FutureProvider.autoDispose.family<ReportData, ReportOptions>`: `currentUserIdProvider`'ı izler; profil, gebelik özeti, `measurementRepository.list(from:, to:, limit: 500)`, randevular (aralıktaki) ve sorularını alır; `buildReportData(...)` çağırır.
   - **Kabul ölçütleri:** [x] veri yalnızca oturumdaki kullanıcıdan (RLS; yerel Supabase gerçek istek, 2026-11-17) · [x] sorgu sayısı randevu başına 1'i geçmiyor (iptal randevu için 0)
@@ -485,7 +485,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Her özellik için elle CRUD (ekle, listele, düzenle, sil) yerel ve bulutta.
     4. Ağ kesintisi: uçak modunda her ekranı aç → çökme yok, `NetworkFailure` mesajı ve "Tekrar dene" var; ağ gelince tekrar dene çalışıyor.
     5. Bulguları `docs/test-kayitlari/veri-hafta6.md` dosyasına yaz; hataları GitHub Issue olarak aç (etiket: öncelik + modül).
-  - **Kabul ölçütleri:** [ ] fark yok (bulut projesi `INACTIVE`/paused; Gamze açınca yapılacak) · [x] ağ kesintisinde çökme yok (veri katmanı denemesi ve 12/12 ekran testi; emülatörde uçak modu yerel emülatör çöktüğü için atlandı) · [x] kayıt dosyası var (`docs/test-kayitlari/veri-hafta6.md`)
+  - **Kabul ölçütleri:** [x] fark yok (`supabase db diff --linked` → "No schema changes found", migration listesi 16/16; 2026-11-18) · [x] ağ kesintisinde çökme yok (veri katmanı denemesi ve 12/12 ekran testi; emülatörde uçak modu yerel emülatör çöktüğü için atlandı) · [x] kayıt dosyası var (`docs/test-kayitlari/veri-hafta6.md`)
   - **Testler:** yukarıdaki elle testler.
 
 - [ ] **GC6.1 — Arayüz cilası** (Gülbahar'dan devralındı, 2026-11-01)
