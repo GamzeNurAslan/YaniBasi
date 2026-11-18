@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · M7.2 (taslak) · docs/m7-guvenlik-raporu
+- **Yapılan:** `docs/guvenlik/guvenlik-raporu.md`: tehdit modeli, test kanıtları (224 pgTAP, 716 Flutter testi, matris, CI), uygulanan önlemler (RLS, GRANT, bileşik FK, hesap silme, anahtarlar, rıza ve log, bildirim ve rapor gizliliği), bilinen sınırlamalar, gerçek kullanıcıya açılırsa yapılacaklar (KVKK ⚖️ maddeleri). Her önlemin yanında dosya veya test kanıtı var; iddia edilen her şey yerelde doğrulandı.
+- **Testler:** Belge değişikliği. Kanıt komutları: `supabase test db` → 224 PASS; `git grep service_role|sb_secret` ve `storage|upload` taramaları boş.
+- **Sorun / karar:** Karar notu: M7.1 (bulut karşılaştırması) ve M7.3 (demo verisi) bekliyor, çünkü bulut erişimi gerekiyor; rapor bunları "Bekleyenler" bölümünde açıkça işaretler ve "bulut yerelle aynı" gibi cümleler iddia etmez. Bu yüzden M7.2 `[x]` yapılmadı: bağımlılığı M7.1 henüz kapanmadı. İlk taslakta iki kanıt satırı yanlıştı (`table_privs_are` 020/030'da yok; log denetimindeki B2 durumu), yazarken kaynakta kontrol edilip düzeltildi.
+- **Sıradaki:** M7.1 (Büşra Tıraş'tan bulut erişimi), M7.3, sonra raporun "Bekleyenler" bölümü ve M7.K
+
 ## 2026-11-19 · M6.2 + M6.K · chore/m6-plan-isareti
 - **Yapılan:** M6.1 (#157) birleşti. M6.2: açık güvenlik issue'su yok (açık olanlar #130 arayüz/orta, #158 PDF alt bilgi/BY5.2 bulgusu); matris güncel, ✗ hücre yok. M6.K: matris son hâlinde. Planda M6.1, M6.2, M6.K `[x]`.
 - **Testler:** `main` üzerinde `supabase db reset && supabase test db` → 11 dosya, 224 test PASS; `flutter test` → 716/716.
