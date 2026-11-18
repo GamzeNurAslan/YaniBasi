@@ -30,7 +30,9 @@ class AppointmentListView extends StatelessWidget {
         children: [
           if (isEmpty)
             EmptyState(
-              message: 'Henüz randevu eklemedin.',
+              message:
+                  'Henüz randevu eklemedin. İlk randevunu eklemek için + '
+                  'düğmesine dokun.',
               icon: Icons.event_outlined,
               actionLabel: 'Randevu ekle',
               onAction: onAdd,
@@ -48,12 +50,13 @@ class AppointmentListView extends StatelessWidget {
                   )
                 else
                   for (final item in upcoming) _tile(item),
-                if (past.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  const SectionHeader(title: 'Geçmiş'),
-                  const SizedBox(height: 12),
+                const SizedBox(height: 12),
+                const SectionHeader(title: 'Geçmiş'),
+                const SizedBox(height: 12),
+                if (past.isEmpty)
+                  const Text('Geçmiş randevun yok.')
+                else
                   for (final item in past) _tile(item),
-                ],
               ],
             ),
           Positioned(

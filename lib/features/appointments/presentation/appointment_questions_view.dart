@@ -150,8 +150,8 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Soruyu sil'),
-        content: const Text('Bu soruyu silmek istiyor musun?'),
+        title: const Text('Bu soruyu silmek istiyor musun?'),
+        content: const Text('Bu işlem geri alınamaz.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),

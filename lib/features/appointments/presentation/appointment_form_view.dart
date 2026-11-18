@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../domain/appointment.dart';
@@ -37,6 +38,14 @@ class AppointmentFormView extends StatefulWidget {
 
 class _AppointmentFormViewState extends State<AppointmentFormView> {
   final _formKey = GlobalKey<FormState>();
+
+  // Kullanıcı bir alanı değiştirdiyse geri tuşu onay ister (GC6.1).
+  bool _changed = false;
+
+  void _change(VoidCallback update) => setState(() {
+    update();
+    _changed = true;
+  });
   late DateTime _scheduledAt =
       widget.initial?.scheduledAt ??
       DateTime(
@@ -74,7 +83,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
       lastDate: CalendarDate.addDays(today, 730),
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _scheduledAt = DateTime(
         picked.year,
         picked.month,
@@ -91,7 +100,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
       initialTime: TimeOfDay.fromDateTime(_scheduledAt),
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       _scheduledAt = DateTime(
         _scheduledAt.year,
         _scheduledAt.month,
@@ -127,7 +136,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final warning = scheduledAtWarning(_scheduledAt, widget.now);
-    return SafeArea(
+    final content = SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -154,6 +163,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
             ],
             Form(
               key: _formKey,
+              onChanged: () => _change(() {}),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -213,7 +223,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
                           child: Text(reminderOffsetLabel(option)),
                         ),
                     ],
-                    onChanged: (value) => setState(() => _reminder = value),
+                    onChanged: (value) => _change(() => _reminder = value),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -242,6 +252,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
         ),
       ),
     );
+    return UnsavedChangesScope(hasChanges: _changed, child: content);
   }
 }
 

@@ -81,14 +81,40 @@ void main() {
   ) async {
     var addCalls = 0;
 
-    await tester.pumpWidget(host(view(onAdd: () => addCalls++)));
+    // Varsayılan filtre (bütün türler, son 30 gün): ilk kullanım metni.
+    await tester.pumpWidget(
+      host(
+        view(
+          selectedRange: MeasurementRange.last30Days,
+          onAdd: () => addCalls++,
+        ),
+      ),
+    );
 
-    expect(find.text('Henüz ölçüm eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz ölçüm eklemedin. İlk ölçümünü eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text(Disclaimers.measurements), findsOneWidget);
     expect(find.byTooltip('Ölçüm ekle'), findsOneWidget);
 
     await tester.tap(find.byTooltip('Ölçüm ekle'));
     expect(addCalls, 1);
+  });
+
+  testWidgets('filtre seçiliyken boş: "Bu aralıkta ölçüm yok." (GC6.1)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(host(view(selectedType: MeasurementType.pulse)));
+    expect(find.text('Bu aralıkta ölçüm yok.'), findsOneWidget);
+    expect(find.textContaining('Henüz ölçüm eklemedin'), findsNothing);
+
+    await tester.pumpWidget(
+      host(view(selectedRange: MeasurementRange.sincePregnancyStart)),
+    );
+    expect(find.text('Bu aralıkta ölçüm yok.'), findsOneWidget);
   });
 
   testWidgets('tür ve aralık çipleri doğru callback çağırır', (tester) async {

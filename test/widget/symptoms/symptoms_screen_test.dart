@@ -76,14 +76,24 @@ void main() {
     repo.errorToThrow = null;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('boş durum ve uyarı metni; ekle onAdd (AC-6)', (tester) async {
     var added = 0;
     await pumpList(tester, FakeSymptomRepository(), onAdd: () => added++);
 
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text(Disclaimers.symptoms), findsOneWidget);
 
     await tester.tap(find.byTooltip('Belirti ekle'));
@@ -120,7 +130,12 @@ void main() {
 
     expect(repo.deleteCalls, 1);
     expect(repo.lastId, 's1');
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('silme hatası SnackBar, kayıt kalır (AC-7)', (tester) async {
@@ -152,6 +167,11 @@ void main() {
 
     expect(repo.listCalls, 2);
     expect(find.text('Bulantı'), findsNothing);
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 }

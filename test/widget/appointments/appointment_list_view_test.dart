@@ -74,7 +74,22 @@ void main() {
     expect(opened?.id, 'a1');
   });
 
-  testWidgets('yaklaşan boşken mesaj, geçmiş boşken bölüm yok', (tester) async {
+  testWidgets('geçmiş boşken "Geçmiş randevun yok." (GC6.1)', (tester) async {
+    await tester.pumpWidget(
+      host(
+        AppointmentListView(
+          upcoming: [appt('a1', 'Yeni')],
+          past: const [],
+          onOpen: (_) {},
+          onAdd: () {},
+        ),
+      ),
+    );
+    expect(find.text('Geçmiş'), findsOneWidget);
+    expect(find.text('Geçmiş randevun yok.'), findsOneWidget);
+  });
+
+  testWidgets('yaklaşan boşken mesaj', (tester) async {
     await tester.pumpWidget(
       host(
         AppointmentListView(
@@ -101,7 +116,12 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Henüz randevu eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz randevu eklemedin. İlk randevunu eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Randevu ekle'));
     expect(added, 1);
   });

@@ -38,48 +38,58 @@ class MeasurementListView extends StatelessWidget {
     return SafeArea(
       child: Stack(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
+          // Çipler ve grafik listeyle birlikte kayar: küçük ekranda ve büyük
+          // yazı ölçeğinde (1,3) sabit başlık sığmayıp taşıyordu (GC6.1).
+          CustomScrollView(
+            slivers: [
+              SliverPadding(
                 padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _TypeChips(
-                      selectedType: selectedType,
-                      onChanged: onTypeChanged,
-                    ),
-                    const SizedBox(height: 16),
-                    _RangeChips(
-                      selectedRange: selectedRange,
-                      onChanged: onRangeChanged,
-                    ),
-                  ],
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _TypeChips(
+                        selectedType: selectedType,
+                        onChanged: onTypeChanged,
+                      ),
+                      const SizedBox(height: 16),
+                      _RangeChips(
+                        selectedRange: selectedRange,
+                        onChanged: onRangeChanged,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               if (chart != null)
-                Padding(
+                SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                  child: chart,
+                  sliver: SliverToBoxAdapter(child: chart),
                 ),
-              Expanded(
-                child: items.isEmpty
-                    ? ListView(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+                sliver: items.isEmpty
+                    ? SliverList.list(
                         children: [
                           const SizedBox(height: 24),
-                          EmptyState(
-                            message: 'Henüz ölçüm eklemedin.',
-                            actionLabel: 'Ölçüm ekle',
-                            onAction: onAdd,
-                          ),
+                          // Varsayılan filtrede (bütün türler, son 30 gün) kayıt
+                          // yoksa ilk kullanım; aksi hâlde seçim boş.
+                          if (selectedType == null &&
+                              selectedRange == MeasurementRange.last30Days)
+                            EmptyState(
+                              message:
+                                  'Henüz ölçüm eklemedin. İlk ölçümünü eklemek '
+                                  'için + düğmesine dokun.',
+                              actionLabel: 'Ölçüm ekle',
+                              onAction: onAdd,
+                            )
+                          else
+                            const EmptyState(message: 'Bu aralıkta ölçüm yok.'),
                           const SizedBox(height: 24),
                           const Text(Disclaimers.measurements),
                         ],
                       )
-                    : ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
+                    : SliverList.separated(
                         itemCount: items.length + 1,
                         separatorBuilder: (_, _) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
@@ -225,8 +235,8 @@ class _MeasurementTile extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Ölçümü sil'),
-          content: const Text('Bu ölçümü silmek istiyor musun?'),
+          title: const Text('Bu ölçümü silmek istiyor musun?'),
+          content: const Text('Bu işlem geri alınamaz.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),

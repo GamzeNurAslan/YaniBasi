@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../../auth/domain/auth_validators.dart';
@@ -55,6 +56,14 @@ class OnboardingView extends StatefulWidget {
 
 class _OnboardingViewState extends State<OnboardingView> {
   final _formKey = GlobalKey<FormState>();
+
+  // Kullanıcı bir alanı değiştirdiyse geri tuşu onay ister (GC6.1).
+  bool _changed = false;
+
+  void _change(VoidCallback update) => setState(() {
+    update();
+    _changed = true;
+  });
   late final _name = TextEditingController(text: widget.initialDisplayName);
   late DateTime? _lmp = widget.initialLmpDate;
   late DateTime? _due = widget.initialDoctorDueDate;
@@ -101,7 +110,7 @@ class _OnboardingViewState extends State<OnboardingView> {
       lastDate: last,
     );
     if (picked == null || !mounted) return;
-    setState(() {
+    _change(() {
       if (isLmp) {
         _lmp = CalendarDate.dateOnly(picked);
       } else {
@@ -133,7 +142,7 @@ class _OnboardingViewState extends State<OnboardingView> {
     final warning = isLmp ? lmpDateWarning(_lmp, today: widget.today) : null;
     final dateError = _dateError;
 
-    return SafeArea(
+    final content = SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -169,6 +178,7 @@ class _OnboardingViewState extends State<OnboardingView> {
             if (widget.showNameField) ...[
               Form(
                 key: _formKey,
+                onChanged: () => _change(() {}),
                 child: AppTextField(
                   label: 'Adın',
                   controller: _name,
@@ -194,7 +204,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               ],
               selected: {_mode},
               onSelectionChanged: (selection) =>
-                  setState(() => _mode = selection.first),
+                  _change(() => _mode = selection.first),
             ),
             const SizedBox(height: 16),
             _DateField(
@@ -221,6 +231,7 @@ class _OnboardingViewState extends State<OnboardingView> {
         ),
       ),
     );
+    return UnsavedChangesScope(hasChanges: _changed, child: content);
   }
 }
 

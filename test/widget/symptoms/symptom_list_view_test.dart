@@ -68,7 +68,12 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Henüz belirti eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz belirti kaydı eklemedin. Eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
     expect(find.text(Disclaimers.symptoms), findsOneWidget);
     await tester.tap(find.text('Belirti ekle'));
     expect(added, 1);

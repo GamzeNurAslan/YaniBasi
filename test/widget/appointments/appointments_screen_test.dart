@@ -55,7 +55,12 @@ void main() {
 
     repo.gate!.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Henüz randevu eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz randevu eklemedin. İlk randevunu eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('hata: kullanıcı mesajı ve tekrar dene (AC-1)', (tester) async {
@@ -69,7 +74,12 @@ void main() {
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Henüz randevu eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz randevu eklemedin. İlk randevunu eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('boş durumda ekle onAdd çağırır (AC-1)', (tester) async {
@@ -108,7 +118,12 @@ void main() {
   testWidgets('kayıttan sonra liste yeniden okunur (AC-10)', (tester) async {
     final repo = FakeAppointmentRepository();
     await pumpList(tester, repo);
-    expect(find.text('Henüz randevu eklemedin.'), findsOneWidget);
+    expect(
+      find.text(
+        'Henüz randevu eklemedin. İlk randevunu eklemek için + düğmesine dokun.',
+      ),
+      findsOneWidget,
+    );
 
     final container = ProviderScope.containerOf(
       tester.element(find.byType(AppointmentsScreen)),

@@ -112,10 +112,10 @@ void main() {
     );
   });
 
-  testWidgets('randevu yoksa "Randevu bulunamadı." (AC-S2)', (tester) async {
+  testWidgets('randevu yoksa "Bu randevu bulunamadı." (AC-S2)', (tester) async {
     await pumpDetail(tester, repo: FakeAppointmentRepository(), id: 'baskasi');
 
-    expect(find.text('Randevu bulunamadı.'), findsOneWidget);
+    expect(find.text('Bu randevu bulunamadı.'), findsOneWidget);
     expect(find.byType(AppointmentQuestionsView), findsNothing);
   });
 
@@ -238,7 +238,7 @@ void main() {
     final repo = FakeAppointmentRepository(items: [visit()]);
     await pumpDetail(tester, repo: repo);
 
-    await confirm(tester, 'İptal et', 'Onayla');
+    await confirm(tester, 'İptal et', 'İptal et');
 
     expect(repo.setStatusCalls, 1);
     expect(repo.lastStatus, AppointmentStatus.cancelled);

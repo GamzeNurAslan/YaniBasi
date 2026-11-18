@@ -30,7 +30,9 @@ class SymptomListView extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 96),
                   children: [
                     EmptyState(
-                      message: 'Henüz belirti eklemedin.',
+                      message:
+                          'Henüz belirti kaydı eklemedin. Eklemek için + '
+                          'düğmesine dokun.',
                       actionLabel: 'Belirti ekle',
                       onAction: onAdd,
                     ),
@@ -103,8 +105,8 @@ class _SymptomTile extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Belirtiyi sil'),
-          content: const Text('Bu belirti kaydını silmek istiyor musun?'),
+          title: const Text('Bu kaydı silmek istiyor musun?'),
+          content: const Text('Bu işlem geri alınamaz.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),

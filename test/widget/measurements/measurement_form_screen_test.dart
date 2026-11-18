@@ -111,10 +111,10 @@ void main() {
     expect(saved, 1);
   });
 
-  testWidgets('düzenleme: kayıt yoksa "Ölçüm bulunamadı."', (tester) async {
+  testWidgets('düzenleme: kayıt yoksa "Bu ölçüm bulunamadı."', (tester) async {
     await pumpForm(tester, FakeMeasurementRepository(), id: 'yok');
 
-    expect(find.text('Ölçüm bulunamadı.'), findsOneWidget);
+    expect(find.text('Bu ölçüm bulunamadı.'), findsOneWidget);
     expect(find.text('Kaydet'), findsNothing);
   });
 
