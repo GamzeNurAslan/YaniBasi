@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/appointment_repository.dart';
+import '../data/reminder_scheduler.dart';
 import '../domain/appointment.dart';
 import 'appointments_providers.dart';
 
@@ -25,7 +26,15 @@ class AppointmentActionsController extends AsyncNotifier<void> {
         savedId = await repo.create(input);
       }
     });
-    return state.hasError ? null : savedId;
+    if (state.hasError) return null;
+
+    if (input.reminderOffsetMinutes != null) {
+      // İzin reddi veya eklenti hatası randevu kaydını bozmaz.
+      try {
+        await ref.read(reminderSchedulerProvider).requestPermission();
+      } catch (_) {}
+    }
+    return savedId;
   }
 
   Future<void> setStatus({

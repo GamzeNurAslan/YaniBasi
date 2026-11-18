@@ -9,6 +9,9 @@ import 'package:yanibasi_app/app/redirect.dart';
 import 'package:yanibasi_app/app/router.dart';
 import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
+import 'package:yanibasi_app/features/appointments/data/reminder_scheduler.dart';
+
+import '../fake/fake_reminder_scheduler.dart';
 
 import 'package:flutter_riverpod/misc.dart';
 
@@ -103,6 +106,8 @@ extension PumpApp on WidgetTester {
           sessionStatusProvider.overrideWith(
             (ref) => ref.watch(testSessionProvider),
           ),
+          // Gerçek eklenti testlerde çağrılmaz.
+          reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
           ...overrides,
           initialLocationProvider.overrideWithValue(initialLocation),
         ],

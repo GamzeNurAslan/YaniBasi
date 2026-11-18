@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · GC4.2 · feature/gc4-bildirimler
+- **Yapılan:** `flutter_local_notifications`, `timezone`, `flutter_timezone` eklendi; Android desugaring ve boot receiver'ları (kesin alarm izni yok). `reminder_scheduler.dart` (nötr metin, `inexactAllowWhileIdle`, `notificationIdFor`), `reminder_sync.dart` (`reminderSyncProvider`), izin isteği `AppointmentActionsController.save` içinde (hata kaydı bozmaz). ATDD: `atdd/GC4.2.md`.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 676/676 geçti. Gerçek cihaz denemeleri (bildirim gelmesi, yeniden başlatma, izin reddi, çıkış) **henüz yapılmadı**; `docs/test-kayitlari/cihaz-hafta4.md` cihazda denenince yazılacak.
+- **Sorun / karar:** Karar notu: `reminderSyncProvider` plandaki gibi `AppShell`'e değil `YanibasiApp`'e bağlandı; `AppShell` çıkışta dispose olur ve `cancelAll` çalışamazdı. Fake'ler `test/fake/` altında (plandaki `test/fakes/` yanlış). `pump_app.dart` ve form ekranı testi gerçek eklenti çağrılmasın diye fake scheduler ile override edilir.
+- **Sıradaki:** M4.2 (cihaz denemesi sonrası), M4.K
+
 ## 2026-11-01 · M3.K · chore/m3k-kontrol (kapanış)
 - **Haftalık özet (Hafta 3, kapanış):** İlk kontrolde (#92) açık kalan M3.3 (S) #101 ile `main`'e birleşti; plan satırları `[x]` yapıldı. Meyrem'in hafta 3 işleri tamam. Hafta 3'te paket S'den yalnızca BT3.5 (Büşra Tıraş) ve BY3.2 (Büşra Yaşar) açık; bunlar başkasının görevi, F görevi gerekmedi.
 - **Testler:** `main` (45b0a84) üzerinde `supabase db reset && supabase test db` → 10 dosya, 208 test PASS; `flutter analyze` → sorun yok; `flutter test` → 494/494 geçti.
