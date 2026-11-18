@@ -307,7 +307,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 5 (16–22 Kasım): Rapor gizliliği (paket P)
 
-- [ ] **GC5.2 (P) — PDF üretimi ve paylaşım** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC5.2 (P) — PDF üretimi ve paylaşım** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `feature/gc5-pdf` · **Bağımlı:** GC5.1, BT5.2 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `flutter pub add pdf share_plus path_provider` (`pdf` 3.13.1, `share_plus` 13.3.1).
