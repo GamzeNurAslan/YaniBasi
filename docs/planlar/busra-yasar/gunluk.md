@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-17 · BY5.3 · feature/by5-rapor-secimi
+- **Yapılan:** `report_options_view.dart` (tarih ön ayarları, ölçüm türü kutuları, randevu/soru anahtarları, `onPreview(ReportOptions)`, gizlilik metni); ATDD dosyası ve widget testleri.
+- **Testler:** `flutter test` → 650/650 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: G5.1 commit başlığı `G5.1:` biçiminde değil (`feat: G5.1 …`), içeriği main'de olduğu için bağımlılık sağlanmış sayıldı. Karar notu: "Bitiş" günü 23:59:59.999'a çekilir; soru anahtarı randevu kapalıyken pasif ve `false` döner.
+- **Sıradaki:** BY5.2 (GC5.2 bekliyor)
+
 ## 2026-11-05 · BY5.1 · feature/by5-cevap-notu
 - **Yapılan:** Soru görünümüne "Doktorun cevabı / notun" alanı (≤ 2000 karakter, `onEditAnswerNote`); randevu `completed` iken alan notsuz da görünür, iptalde salt okunur. Controller'a `editAnswerNote` (boş → `null`), detay ekranına bağlama. ATDD: `atdd/BY5.1.md`.
 - **Testler:** `flutter test` → 629/629 geçti; `flutter analyze` temiz. `supabase/` değişmedi.

@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:yanibasi_app/app/theme.dart';
+import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
+import 'package:yanibasi_app/features/report/domain/report_data.dart';
+import 'package:yanibasi_app/features/report/presentation/report_options_view.dart';
+
+final today = DateTime(2026, 11, 17);
+
+Widget host(List<ReportOptions> calls, {DateTime? pregnancyStart}) {
+  return MaterialApp(
+    theme: buildAppTheme(),
+    home: MediaQuery(
+      data: const MediaQueryData(
+        size: Size(360, 3000),
+        textScaler: TextScaler.linear(1.3),
+      ),
+      child: ReportOptionsView(
+        today: today,
+        pregnancyStart: pregnancyStart,
+        onPreview: calls.add,
+      ),
+    ),
+  );
+}
+
+Finder preview() => find.widgetWithText(FilledButton, 'Önizle');
+
+void main() {
+  setUp(() {
+    final b = TestWidgetsFlutterBinding.ensureInitialized();
+    b.platformDispatcher.views.first.physicalSize = const Size(360, 3000);
+    b.platformDispatcher.views.first.devicePixelRatio = 1;
+  });
+  tearDown(() {
+    final b = TestWidgetsFlutterBinding.ensureInitialized();
+    b.platformDispatcher.views.first.resetPhysicalSize();
+    b.platformDispatcher.views.first.resetDevicePixelRatio();
+  });
+
+  testWidgets('varsayılan seçim son 30 gün ve her şey açık', (tester) async {
+    final calls = <ReportOptions>[];
+    await tester.pumpWidget(host(calls));
+    await tester.tap(preview());
+    expect(calls, hasLength(1));
+    final o = calls.single;
+    expect(o.from, DateTime(2026, 10, 18));
+    expect(o.to, DateTime(2026, 11, 17, 23, 59, 59, 999));
+    expect(o.types, MeasurementType.values.toSet());
+    expect(o.includeAppointments, isTrue);
+    expect(o.includeQuestions, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('gebelik başından beri ön ayarı', (tester) async {
+    final calls = <ReportOptions>[];
+    await tester.pumpWidget(
+      host(calls, pregnancyStart: DateTime(2026, 3, 2, 14)),
+    );
+    await tester.tap(find.text('Gebelik başından beri'));
+    await tester.pump();
+    await tester.tap(preview());
+    expect(calls.single.from, DateTime(2026, 3, 2));
+  });
+
+  testWidgets('başlangıç yoksa ön ayar görünmez', (tester) async {
+    await tester.pumpWidget(host([]));
+    expect(find.text('Gebelik başından beri'), findsNothing);
+  });
+
+  testWidgets('tür seçimi yansır', (tester) async {
+    final calls = <ReportOptions>[];
+    await tester.pumpWidget(host(calls));
+    await tester.tap(find.text('Kilo'));
+    await tester.tap(find.text('Nabız'));
+    await tester.pump();
+    await tester.tap(preview());
+    expect(calls.single.types, {
+      MeasurementType.bloodPressure,
+      MeasurementType.bloodGlucose,
+    });
+  });
+
+  testWidgets('tür yok ve randevu kapalıyken önizle pasif', (tester) async {
+    await tester.pumpWidget(host([]));
+    for (final t in MeasurementType.values) {
+      await tester.tap(find.text(t.label));
+    }
+    await tester.pump();
+    await tester.tap(find.text('Randevuları ekle'));
+    await tester.pump();
+    expect(tester.widget<FilledButton>(preview()).onPressed, isNull);
+    await tester.tap(find.text('Randevuları ekle'));
+    await tester.pump();
+    expect(tester.widget<FilledButton>(preview()).onPressed, isNotNull);
+  });
+
+  testWidgets('randevu kapalıyken soru anahtarı pasif ve false döner', (
+    tester,
+  ) async {
+    final calls = <ReportOptions>[];
+    await tester.pumpWidget(host(calls));
+    await tester.tap(find.text('Randevuları ekle'));
+    await tester.pump();
+    final tile = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Soruları ve notları ekle'),
+    );
+    expect(tile.onChanged, isNull);
+    await tester.tap(preview());
+    expect(calls.single.includeAppointments, isFalse);
+    expect(calls.single.includeQuestions, isFalse);
+  });
+
+  testWidgets('gizlilik metni görünür', (tester) async {
+    await tester.pumpWidget(host([]));
+    await tester.scrollUntilVisible(
+      find.textContaining('Rapor yalnızca bu telefonda oluşturulur.'),
+      200,
+    );
+    expect(
+      find.textContaining('Paylaşıp paylaşmamaya sen karar verirsin.'),
+      findsOneWidget,
+    );
+  });
+}
