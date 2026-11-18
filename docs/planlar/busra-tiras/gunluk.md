@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · Plan işaretleri · chore/bt-plan-isaretleri-6
+- **Yapılan:** BT5.2 (#141) birleşti, `[x]`.
+- **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
+- **Sorun / karar:** Yok.
+- **Sıradaki:** BT5.K (GC5.2 Meyrem'de); BT6.K
+
 ## 2026-11-18 · BT5.2 (P) · feature/bt5-rapor-ekranlari
 - **Yapılan:** `report_options_screen.dart` (`/ana-sayfa/rapor`: BY5.3 görünümü, bugün `clockProvider`'dan, gebelik başlangıcı TDT − 280), `report_preview_screen.dart` (`/ana-sayfa/rapor/onizleme`: `reportDataProvider(options)`; yükleniyor "Rapor hazırlanıyor.", hata `ErrorState` + "Tekrar dene", veri GC5.1 görünümü). Seçenekler `extra` ile taşınır; `extra` yoksa seçime yönlenir. Ana sayfaya "Doktor için rapor" kartı (`HomeView.reportSection`). `ReportPreviewView.onShare` isteğe bağlı: GC5.2 bağlanana kadar "Paylaş" devre dışı. Seçim başlığı belgeye göre "Rapor oluştur"; ekran-akislari §6'da rapor ekranları ✓. ATDD `atdd/BT5.2.md`.
 - **Testler:** `flutter test` → 684/684 (yeni: seçim ekranı 3, önizleme ekranı 4, router akışı 3); `flutter analyze` temiz.

@@ -464,7 +464,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] veri yalnızca oturumdaki kullanıcıdan (RLS; yerel Supabase gerçek istek, 2026-11-17) · [x] sorgu sayısı randevu başına 1'i geçmiyor (iptal randevu için 0)
   - **Testler:** fake repository'lerle: seçenekler doğru repository çağrılarına dönüşüyor.
 
-- [~] **BT5.2 (P) — Rapor ekranlarını bağlama**
+- [x] **BT5.2 (P) — Rapor ekranlarını bağlama**
   - **Dal:** `feature/bt5-rapor-ekranlari` · **Bağımlı:** BT5.1, BY5.3, GC5.1 · **Süre:** 4 saat
   - **Adımlar:** `report_options_screen.dart` (`/ana-sayfa/rapor`: BY5.3 görünümü; varsayılan aralık son 30 gün, bütün türler) → "Önizle" → `report_preview_screen.dart` (`/ana-sayfa/rapor/onizleme`: GC5.1 görünümü + `AsyncValueView`; seçenekler `extra` ile aktarılır). Ana sayfaya "Doktor için rapor" girişi.
   - **Kabul ölçütleri:** [x] seçim → önizleme akışı çalışıyor (router testi: ana sayfa → seçim → önizleme; seçim değişince farklı seçenekler) · [x] boş veri durumunda "Bu aralıkta kayıt yok" ("Paylaş" devre dışı)
