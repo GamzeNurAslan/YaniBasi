@@ -259,5 +259,14 @@
 - PDF oluşturma ve paylaşma akışı manuel olarak henüz doğrulanmadı.
 - G5.K şimdilik tamamlanmadı.
 
+---
+
+## 2026-11-18 · G6.1 · test/g6-uctan-uca
+
+- **Yapılan:** E1–E8 çekirdek kullanıcı akışını kapsayan tekrar çalıştırılabilir Android entegrasyon testi eklendi. Akış; kayıt/giriş, rıza, gebelik oluşturma, hafta hesabı, ölçüm, randevu, soru, yeniden pump, çıkış ve kullanıcılar arası veri izolasyonunu kapsıyor.
+- **Yerel ortam koruması:** Test, yalnızca `127.0.0.1`, `localhost` veya `10.0.2.2` ile başlayan yerel Supabase URL’lerinde çalışıyor; bulut URL’sinde başlamadan hata veriyor.
+- **Testler:** `dart analyze lib/app/bootstrap.dart integration_test test/unit/integration` → sorun yok; `flutter test test/unit/integration/local_only_test.dart` → 2/2 geçti; `flutter test integration_test/app_flow_test.dart -d emulator-5554 --dart-define-from-file=.env.local.json` → E1–E8 geçti.
+- **Manuel doğrulama:** Android API 37 emülatöründe yerel Supabase ile çalıştırıldı.
+- **Sıradaki:** Commit, push ve G6.1 pull request’i.
 
 

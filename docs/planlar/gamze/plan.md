@@ -547,7 +547,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım): Entegrasyon
 
-- [ ] **G6.1 — Uçtan uca test (E1–E8)**
+- [x] **G6.1 — Uçtan uca test (E1–E8)**
   - **Dal:** `test/g6-uctan-uca` · **Bağımlı:** G5.0 · **Süre:** 2 gün
   - **Amaç:** Çekirdek akışı tekrar çalıştırılabilir bir testle kanıtlamak.
   - **Adımlar:**
@@ -556,7 +556,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `integration_test/helpers/local_only.dart`: `SUPABASE_URL` `http://127.0.0.1`, `http://localhost` veya `http://10.0.2.2` ile başlamıyorsa `fail('Uçtan uca test yalnızca yerel Supabase ile çalışır')`. Her testin ilk satırında çağrılır.
     4. `integration_test/app_flow_test.dart`: E1–E8 ([testing-strategy §6](../../testing-strategy.md#6-entegrasyon-uçtan-uca-testi-integration_test)). Benzersiz e-posta: `a.<zaman damgası>@example.com`. E3'te beklenen değer `calculateGestationalAge` ile aynı girdiden hesaplanır. E6 (yeniden başlatma) uygulamayı yeniden pump ederek yapılır; gerçek süreç yeniden başlatması manuel listede kalır. E8'de B'nin istemcisiyle A'nın ölçüm `id`'sine `select` → boş liste.
     5. Çalıştırma: `supabase start` → emülatör açık → `flutter test integration_test/app_flow_test.dart --dart-define-from-file=.env.local.json`. Komutu `integration_test/README.md` dosyasına yaz.
-  - **Kabul ölçütleri:** [ ] E1–E8 yerelde geçiyor · [ ] bulut URL'siyle çalıştırınca test başlamadan duruyor
+  - **Kabul ölçütleri:** [x] E1–E8 yerelde geçiyor · [x] bulut URL'siyle çalıştırınca test başlamadan duruyor
   - **Testler:** kendisi; sonuç PR açıklamasında.
   - **Referans:** [testing-strategy §6–7](../../testing-strategy.md#6-entegrasyon-uçtan-uca-testi-integration_test)
 
