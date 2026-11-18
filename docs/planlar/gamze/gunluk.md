@@ -269,4 +269,13 @@
 - **Manuel doğrulama:** Android API 37 emülatöründe yerel Supabase ile çalıştırıldı.
 - **Sıradaki:** Commit, push ve G6.1 pull request’i.
 
+---
+
+## 2026-11-18 · G6.2 · fix/g6-triyaj
+
+- **Yapılan:** GitHub'a `kritik`, `yüksek`, `orta`, `düşük` öncelik etiketleri ile `auth`, `gebelik`, `ölçüm`, `randevu`, `içerik`, `güvenlik` ve `arayüz` modül etiketleri eklendi.
+- **Triyaj:** Açık #130 (çevrimdışı ekranda bekleme) `orta` ve `arayüz` olarak sınıflandırıldı; sorumlu GamzeNurAslan atandı. Mevcut `bug` etiketi korundu.
+- **Kontrol:** Açık `kritik` veya `yüksek` issue yok. Bu turda kod düzeltmesi yapılmadığından yeni regresyon testi gerekmedi; sonraki her düzeltme önce kırmızı regresyon testiyle başlayacak.
+- **Sıradaki:** G5.K, M5.2 ve PDF akışının tamamlanmasını bekliyor; G6.K, M6.1 güvenlik matrisi tamamlanınca ele alınacak.
+
 
