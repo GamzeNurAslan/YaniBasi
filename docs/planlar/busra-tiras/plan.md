@@ -477,7 +477,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım): Regresyon
 
-- [~] **BT6.1 — Veri katmanı regresyonu**
+- [x] **BT6.1 — Veri katmanı regresyonu**
   - **Dal:** `test/bt6-regresyon` · **Bağımlı:** G5.0 · **Süre:** 1 gün
   - **Adımlar:**
     1. Temiz klonda `supabase db reset` baştan sona hatasız; `supabase test db` yeşil.
