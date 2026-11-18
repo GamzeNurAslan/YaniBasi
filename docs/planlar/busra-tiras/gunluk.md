@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · BT7.1 (taslak) · docs/bt7-kurulum
+- **Yapılan:** `docs/kurulum.md`: Windows ve macOS için sıfırdan kurulum (Git, Flutter 3.47.7 + FVM seçeneği, Android Studio/emülatör, Docker Desktop, Supabase CLI), klonlama, kanca, `.env.local.json` (yalnızca publishable key), `supabase start`/`db reset`/`test db`, `flutter run` (emülatör, USB'li telefon `adb reverse`, `baslat.bat`), testler, kontrol listesi. "Sık hatalar" tablosu bu projede gerçekten yaşananlardan: SDK sürümü, emülatörde `127.0.0.1`, Docker kapalı, bulut projesi `INACTIVE`, emülatör RAM çökmesi, kendiliğinden değişen `pubspec.lock`, push kancası, #130.
+- **Testler:** Yalnızca belge; komutlar ve iddialar repo dosyalarıyla (`.gitignore`, `pre-push`, `baslat.bat`, `seed.sql`, CI) karşılaştırıldı.
+- **Sorun / karar:** Kabul ölçütü "bir başkası rehberle kurulumu tamamladı" ekipten birinin denemesini gerektiriyor; görev `[~]`. README'nin kurulum bölümüne bağlantı README sahibine bırakıldı.
+- **Sıradaki:** Ekipten biri rehberi denesin → düzelt → BT7.1 `[x]`; BT5.K (GC5.2 bekleniyor)
+
 ## 2026-11-18 · Plan işaretleri · chore/bt-plan-isaretleri-7
 - **Yapılan:** BT6.K (#147) birleşti, `[x]`. Hafta 6'daki görevlerim kapandı.
 - **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
