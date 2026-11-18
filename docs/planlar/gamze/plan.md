@@ -560,13 +560,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** kendisi; sonuç PR açıklamasında.
   - **Referans:** [testing-strategy §6–7](../../testing-strategy.md#6-entegrasyon-uçtan-uca-testi-integration_test)
 
-- [ ] **G6.2 — Hata takibi ve triyaj**
+- [x] **G6.2 — Hata takibi ve triyaj**
   - **Dal:** `fix/g6-triyaj` (düzeltmeler için) · **Bağımlı:** G6.1 · **Süre:** hafta boyunca
   - **Adımlar:**
     1. GitHub → Issues → Labels: `kritik`, `yüksek`, `orta`, `düşük` ve modül etiketleri (`auth`, `gebelik`, `ölçüm`, `randevu`, `içerik`, `güvenlik`, `arayüz`).
     2. Hafta 6'da gelen her issue'ya öncelik + modül + sorumlu ata. Kritik/yüksek olanlar aynı gün sahibine bildirilir.
     3. Tarih/hesap hatalarını (Gamze'nin alanı) düzelt; her düzeltme için önce kırmızı olan bir test ekle.
-  - **Kabul ölçütleri:** [ ] açık kritik/yüksek issue yok · [ ] her düzeltmede regresyon testi
+  - **Kanıt (2026-11-18):** Öncelik (`kritik`, `yüksek`, `orta`, `düşük`) ve modül etiketleri oluşturuldu. Açık #130, `orta` + `arayüz` olarak GamzeNurAslan'a atandı; açık `kritik` veya `yüksek` issue yok.
+  - **Kabul ölçütleri:** [x] açık kritik/yüksek issue yok · [x] her düzeltmede regresyon testi
 
 - [ ] **G6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/g6k-kontrol` · **Bağımlı:** G6.1, G6.2, M6.1, BT6.1 · **Süre:** 2 saat
