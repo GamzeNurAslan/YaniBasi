@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · M5.K · chore/m5k-kontrol
+- **Haftalık özet (Hafta 5):** Paket P yapılıyor (G5.0 işaretli). `main`'de birleşmiş: BT5.1, BT5.2, BY5.1, BY5.3, G5.1, GC5.1 (Gamze'ye devredilmiş, planda `[x]`), GC5.2, M5.1, M5.2. Açık kalanlar: BY5.2 (Rapor metin incelemesi, Büşra Yaşar; GC5.2 birleştiği için artık başlanabilir) ve BT5.K, BY5.K, G5.K kontrolleri. Eksik veya hatalı bir şey bulunmadı, F görevi açılmadı. M5.1 ve M5.2'nin `[x]` işareti #155 ile geliyor.
+- **Testler:** `main` (M5.2 sonrası) üzerinde `flutter analyze` → sorun yok; `flutter test` → 712/712 geçti. `supabase/` değişmedi (son M3.3); `supabase test db` çalıştırılmadı (Docker kapalı). `git grep storage|upload` `lib/features/report` içinde boş.
+- **Sorun / karar:** Karar notu: PDF'in görsel kontrolü ve paylaşım penceresi gerçek cihazda denenmedi (okul projesi); PDF üretimi birim testle, paylaşım akışı widget testle doğrulandı. Bu eksik, BY5.2 incelemesi için örnek PDF üretilirken ayrıca görülecek.
+- **Sıradaki:** M6.1 (güvenlik matrisi), M7.3
+
 ## 2026-11-18 · M5.2 · test/m5-rapor-izolasyonu
 - **Yapılan:** `test/widget/security/report_isolation_test.dart` (3 test): A → B ve A → çıkış → B geçişlerinde rapor önizlemesinde A'nın ölçümü, randevusu, sorusu ve adı yok. Sonuç `docs/guvenlik/test-sonuclari.md`'ye eklendi. ATDD: `atdd/M5.2.md`.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 712/712 geçti.

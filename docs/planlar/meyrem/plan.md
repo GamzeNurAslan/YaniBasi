@@ -332,7 +332,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `test/widget/security/report_isolation_test.dart`: M2.3'teki kullanıcı değiştirme düzeniyle; A'nın verileri → rapor önizlemesinde A'nın ölçümleri; kullanıcı B'ye geçince önizlemede A'nın hiçbir değeri yok. Ek olarak yerel Supabase'de iki hesapla elle: B'nin raporunda A'nın verisi yok; sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
   - **Kabul ölçütleri:** [ ] test geçiyor · [ ] elle deneme kaydedildi
 
-- [ ] **M5.K — Hafta 5 kontrolü**
+- [x] **M5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/m5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 5 için. P ertelendiyse GC5.2/M5.1/M5.2 `[-]`.
   - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
