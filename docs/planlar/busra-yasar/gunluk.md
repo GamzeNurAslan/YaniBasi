@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · BY5.2 · docs/by5-rapor-incelemesi
+- **Yapılan:** Sentetik veriyle örnek PDF üretildi (3 sayfa), metni okundu; bulgular `docs/icerik/rapor-incelemesi.md` dosyasına yazıldı. Yorum/tanı/renkli uyarı yok, alt bilgi metni doğru. Bulgular: B1 (orta) uyarı cümlesi yalnızca son sayfada; B2–B5 düşük/bilgi. Düzeltmeler için Meyrem'e issue açıldı (#158); B1–B4 aynı PR'da düzeltildi (alt bilgi + sayfa no her sayfada, glukoz koşulu, "Not:" etiketi), B5 eklenmedi.
+- **Testler:** Yalnızca belge. Örnek PDF için geçici test dosyası yazıldı, çalıştırıldı ve silindi (repoda yok). `supabase/` değişmedi. Düzeltmelerden sonra `flutter test` → 714/714 geçti, analyze temiz.
+- **Sorun / karar:** Karar notu: B5 (randevu durumu) bilgi notu olarak bırakıldı; bulgular kapatıldı sayıldı.
+- **Sıradaki:** BY5.K
+
 ## 2026-11-17 · BY5.3 · feature/by5-rapor-secimi
 - **Yapılan:** `report_options_view.dart` (tarih ön ayarları, ölçüm türü kutuları, randevu/soru anahtarları, `onPreview(ReportOptions)`, gizlilik metni); ATDD dosyası ve widget testleri.
 - **Testler:** `flutter test` → 650/650 geçti; `flutter analyze` temiz; `supabase/` değişmedi.

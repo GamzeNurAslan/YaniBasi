@@ -103,7 +103,7 @@ void main() {
     expect(find.text('Randevular'), findsOneWidget);
     expect(find.text('Doktor kontrolü'), findsOneWidget);
     expect(find.text('Bu değer normal mi?'), findsOneWidget);
-    expect(find.text('Yanıt: Doktor yanıtı'), findsOneWidget);
+    expect(find.text('Not: Doktor yanıtı'), findsOneWidget);
     expect(
       find.text(
         'Bu rapor kişisel kayıtlardan oluşturulmuştur, '

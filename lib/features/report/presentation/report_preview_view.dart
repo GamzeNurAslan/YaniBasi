@@ -126,7 +126,7 @@ class _ReportContent extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(question.question),
                     if (question.answerNote case final note?)
-                      Text('Yanıt: $note'),
+                      Text('Not: $note'),
                   ],
                 ],
               ),
