@@ -300,7 +300,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Testler:** `test/unit/appointments/reminder_text_test.dart`: biçim; metinde rakam ve iki nokta dışında randevuya özgü bilgi yok.
   - **Referans:** [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği), [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp)
 
-- [ ] **M4.K — Hafta 4 kontrolü**
+- [x] **M4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/m4k-kontrol` · **Bağımlı:** M4.1, M4.2 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 4 için; `010-rls-enabled` hâlâ yeşil (yeni tabloların hepsinde RLS açık); **gerçek Android cihazda** [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) bildirim maddeleri ve cihaz kaydı (GC4.K'den).
   - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
