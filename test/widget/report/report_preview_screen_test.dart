@@ -13,6 +13,7 @@ import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart'
 import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
 import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
 import 'package:yanibasi_app/features/profile/data/profile_repository.dart';
+import 'package:yanibasi_app/features/report/data/report_share.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
 import 'package:yanibasi_app/features/report/presentation/report_preview_screen.dart';
 
@@ -35,6 +36,7 @@ Future<void> pumpPreview(
   WidgetTester tester,
   FakeMeasurementRepository measurements, {
   bool settle = true,
+  ReportSharer? sharer,
 }) async {
   tester.view.physicalSize = const Size(400, 1600);
   tester.view.devicePixelRatio = 1.0;
@@ -59,12 +61,21 @@ Future<void> pumpPreview(
         ),
       ),
       profileRepositoryProvider.overrideWithValue(FakeProfileRepository()),
+      if (sharer != null) reportSharerProvider.overrideWithValue(sharer),
       currentUserIdProvider.overrideWithValue('user-a'),
       clockProvider.overrideWithValue(FixedClock(DateTime(2026, 11, 18, 10))),
     ],
   );
   if (settle) await tester.pumpAndSettle();
 }
+
+final _weight = Measurement(
+  id: 'm1',
+  pregnancyId: 'p1',
+  type: MeasurementType.weight,
+  measuredAt: DateTime(2026, 11, 10, 8),
+  weightKg: 65,
+);
 
 FilledButton shareButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Paylaş'));
@@ -107,25 +118,64 @@ void main() {
     expect(shareButton(tester).onPressed, isNull);
   });
 
-  testWidgets('veri: rapor görünür; GC5.2 bağlanana kadar Paylaş kapalı '
-      '(AC-4, AC-7)', (tester) async {
+  testWidgets('veri: rapor görünür; Paylaş açık, basınca paylaşır (AC-3)', (
+    tester,
+  ) async {
+    final shared = <ReportData>[];
     await pumpPreview(
       tester,
-      FakeMeasurementRepository(
-        items: [
-          Measurement(
-            id: 'm1',
-            pregnancyId: 'p1',
-            type: MeasurementType.weight,
-            measuredAt: DateTime(2026, 11, 10, 8),
-            weightKg: 65,
-          ),
-        ],
-      ),
+      FakeMeasurementRepository(items: [_weight]),
+      sharer: (data, {required now}) async => shared.add(data),
     );
 
     expect(find.text('Yanıbaşı kişisel kayıt özeti'), findsOneWidget);
     expect(find.text('Ölçümler'), findsOneWidget);
-    expect(shareButton(tester).onPressed, isNull);
+    expect(shareButton(tester).onPressed, isNotNull);
+    expect(shared, isEmpty);
+
+    await tester.tap(find.text('Paylaş'));
+    await tester.pumpAndSettle();
+
+    expect(shared, hasLength(1));
+  });
+
+  testWidgets('üretim sürerken buton yükleniyor (AC-5)', (tester) async {
+    final gate = Completer<void>();
+    await pumpPreview(
+      tester,
+      FakeMeasurementRepository(items: [_weight]),
+      sharer: (data, {required now}) => gate.future,
+    );
+
+    await tester.tap(find.text('Paylaş'));
+    await tester.pump();
+
+    expect(find.text('Paylaş'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
+    );
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(shareButton(tester).onPressed, isNotNull);
+  });
+
+  testWidgets('paylaşım hata verirse genel mesaj, ayrıntı yok (AC-5, AC-S1)', (
+    tester,
+  ) async {
+    await pumpPreview(
+      tester,
+      FakeMeasurementRepository(items: [_weight]),
+      sharer: (data, {required now}) async => throw StateError('gizli ayrıntı'),
+    );
+
+    await tester.tap(find.text('Paylaş'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Rapor paylaşılamadı. Tekrar dene.'), findsOneWidget);
+    expect(find.textContaining('gizli ayrıntı'), findsNothing);
+    expect(shareButton(tester).onPressed, isNotNull);
   });
 }

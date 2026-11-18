@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · GC5.2 · feature/gc5-pdf
+- **Yapılan:** `pdf`, `share_plus`, `path_provider` eklendi; Noto Sans Regular/Bold + OFL lisansı `assets/fonts/`. `report_pdf_builder.dart` (`buildReportPdf`, içerik önizlemeyle aynı sıra), `report_share.dart` (geçici dosyaya yaz + `SharePlus.instance.share`; `reportSharerProvider`), önizleme ekranında "Paylaş" bağlandı (`isGenerating`, hata → genel mesaj). Ekran ve PDF'in ortak biçimleri `report_format.dart`'a çıkarıldı. ATDD: `atdd/GC5.2.md`.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 705/705 geçti. `git grep storage|upload` `lib/features/report` içinde boş. Gerçek cihazda paylaşım penceresi ve PDF'in görsel kontrolü yapılmadı (okul projesi).
+- **Sorun / karar:** Karar notu: GC5.1 planda `[x]` ve dosyaları `main`'de, ama commit başlığı `GC5.1:` ile başlamıyor; bağımlılık bu nedenle dosya ve plan işaretine bakılarak sağlanmış sayıldı. `report_preview_screen_test.dart`'taki "Paylaş kapalı" beklentisi GC5.2 gereği "açık" olarak güncellendi. Dosya adı M5.1'e kadar sabit `yanibasi-rapor.pdf`; diyalog ve silme M5.1'de.
+- **Sıradaki:** M5.1, M5.2
+
 ## 2026-11-18 · M4.K · chore/m4k-kontrol
 - **Haftalık özet (Hafta 4):** Hafta 4'ün bütün görevleri `main`'de birleşmiş ve planlarda `[x]` (BT4.1–BT4.4, BY4.1, BY4.2, BT4.3 devralınmış, GC4.1/GC4.3 → Büşra Yaşar'a devredilmiş, G4.1, G4.2, M4.1, GC4.2, M4.2); kontrol maddeleri BT4.K, BY4.K, G4.K `[x]`. Açık kalan F görevi yok, yeni F görevi açılmadı.
 - **Testler:** `main` üzerinde son CI (#142, #143) yeşil; `flutter test` → 691/691, `flutter analyze` → sorun yok (M4.2 PR'ında yerelde). `supabase/` son olarak M3.3'te (#101) değişti, o zamandan beri değişmedi; `supabase db reset && supabase test db` bu oturumda **çalıştırılamadı** (Docker kapalı), son geçen sonuç 10 dosya / 208 test.
