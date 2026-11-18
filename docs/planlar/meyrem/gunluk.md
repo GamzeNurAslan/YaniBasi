@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-18 · M4.2 · feature/m4-bildirim-gizliligi
+- **Yapılan:** `reminder_text.dart` (`reminderTitle`, `reminderBody`; yalnızca zaman alır); scheduler metni buradan alıyor. Randevu formunda hatırlatma seçili ve bildirim izni kapalıysa kayıt sonrası "Bildirim izni kapalı, hatırlatma gönderilemez." bilgisi. Çıkışta `cancelAll` GC4.2'deki `reminderSyncProvider` ile zaten var (testli). ATDD: `atdd/M4.2.md`.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 691/691 geçti. Kilit ekranı ve gerçek cihaz denemesi yapılmadı (okul projesi, kapsam dışı).
+- **Sorun / karar:** Karar notu: `docs/guvenlik/test-sonuclari.md` cihaz kaydı eklenmedi, cihaz denemesi yapılmadığı için. Bilgi, kayıt başarılı olduktan sonra SnackBar ile verilir; kaydı engellemez.
+- **Sıradaki:** M4.K
+
 ## 2026-11-18 · GC4.2 · feature/gc4-bildirimler
 - **Yapılan:** `flutter_local_notifications`, `timezone`, `flutter_timezone` eklendi; Android desugaring ve boot receiver'ları (kesin alarm izni yok). `reminder_scheduler.dart` (nötr metin, `inexactAllowWhileIdle`, `notificationIdFor`), `reminder_sync.dart` (`reminderSyncProvider`), izin isteği `AppointmentActionsController.save` içinde (hata kaydı bozmaz). ATDD: `atdd/GC4.2.md`.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 676/676 geçti. Gerçek cihaz denemeleri (bildirim gelmesi, yeniden başlatma, izin reddi, çıkış) **henüz yapılmadı**; `docs/test-kayitlari/cihaz-hafta4.md` cihazda denenince yazılacak.
