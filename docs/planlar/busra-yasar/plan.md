@@ -304,7 +304,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] not kaydedilip yeniden açınca görünüyor (#120)
   - **Testler:** widget testi: not düzenleme callback'i.
 
-- [ ] **BY5.3 (P) — Rapor seçim görünümü**
+- [x] **BY5.3 (P) — Rapor seçim görünümü**
   - **Dal:** `feature/by5-rapor-secimi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/report/presentation/report_options_view.dart`: tarih aralığı (başlangıç–bitiş seçicileri, ön ayarlar "Son 30 gün", "Gebelik başından beri"), ölçüm türü onay kutuları, "Randevuları ekle", "Soruları ve notları ekle" anahtarları; `onPreview(ReportOptions)`. Hiç tür seçilmeden ve randevu kapalıyken "Önizle" devre dışı. Altta: "Rapor yalnızca bu telefonda oluşturulur. Paylaşıp paylaşmamaya sen karar verirsin."
   - **Kabul ölçütleri:** [ ] seçimler `ReportOptions`'a doğru dönüşüyor
