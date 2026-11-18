@@ -90,7 +90,7 @@ Aşağıdakiler yapılmadan uygulama gerçek gebelere dağıtılmamalıdır ([se
 
 | Madde | Neden bekliyor | Kapanış |
 |---|---|---|
-| Buluttaki politikaların yerel migration'larla aynı olduğu | `supabase link` için Büşra Tıraş'ın erişimi gerekiyor (M7.1) | `supabase db diff --linked --schema public` farksız çıkınca ve `anon` için hiçbir tabloda yetki olmadığı görülünce |
+| Buluttaki politikaların yerel migration'larla aynı olduğu | Bulut erişimi Büşra Tıraş'ta olduğu için M7.1 ona devredildi (2026-11-19) | `supabase db diff --linked --schema public` farksız çıkınca ve `anon` için hiçbir tabloda yetki olmadığı görülünce |
 | Demo veritabanında demo dışı hesap olmadığı | Bulut SQL Editor'da elle sorgu gerekiyor (M7.3) | `select count(*) from auth.users where email not like '%.demo@example.com'` → 0 |
 
 Bu iki madde kapanana kadar "bulut yerelle aynı" ve "demo verisi temiz" cümleleri **iddia edilmez**.

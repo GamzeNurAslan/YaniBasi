@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · M7.1 devri · chore/m7-1-devir
+- **Yapılan:** M7.1 (RLS son kontrolü) bulut erişimi Büşra Tıraş'ta olduğu için ona devredildi: bende `[-] devredildi`, onun planında Hafta 7'de `[ ]` (Meyrem'den devralındı) ve plan başında duyuru. Aynı PR'da BT7.1 `main`'de birleşmiş olduğundan onun planında `[x]` yapıldı (Meyrem yetkisi). Güvenlik raporu §6'daki not güncellendi.
+- **Testler:** Belge değişikliği.
+- **Sorun / karar:** Karar notu: M7.2 hâlâ M7.1'e bağlı; Büşra Tıraş'ın sonucu gelince raporun "Bekleyenler" bölümünü kapatıp M7.2'yi `[x]` yapacağım. M7.3 (demo verisi) bende kaldı, Dashboard'dan benim erişimimle yapılabilir.
+- **Sıradaki:** M7.3, M7.1 sonucu → M7.2 kapanışı, M7.K
+
 ## 2026-11-19 · M7.2 (taslak) · docs/m7-guvenlik-raporu
 - **Yapılan:** `docs/guvenlik/guvenlik-raporu.md`: tehdit modeli, test kanıtları (224 pgTAP, 716 Flutter testi, matris, CI), uygulanan önlemler (RLS, GRANT, bileşik FK, hesap silme, anahtarlar, rıza ve log, bildirim ve rapor gizliliği), bilinen sınırlamalar, gerçek kullanıcıya açılırsa yapılacaklar (KVKK ⚖️ maddeleri). Her önlemin yanında dosya veya test kanıtı var; iddia edilen her şey yerelde doğrulandı.
 - **Testler:** Belge değişikliği. Kanıt komutları: `supabase test db` → 224 PASS; `git grep service_role|sb_secret` ve `storage|upload` taramaları boş.
