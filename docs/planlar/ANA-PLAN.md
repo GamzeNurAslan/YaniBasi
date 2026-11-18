@@ -115,24 +115,24 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 - [x] Kanıt: `gestational_age` birim testleri ve `pregnancies` pgTAP testleri yeşil; CI veritabanı işi çalışıyor
 
 ### Hafta 3: Sağlık günlüğü
-- [ ] Demo: dört ölçüm türü eklenir, düzenlenir, silinir
-- [ ] Demo: geçmiş listesi ile kilo grafiği aynı veriyi gösteriyor
-- [ ] Kanıt: `health_measurements` pgTAP (bileşik FK dahil) yeşil
-- [ ] Paket S (belirti günlüğü): yapıldı / yapılmadı (karar günlükte)
+- [x] Demo: dört ölçüm türü eklenir, düzenlenir, silinir
+- [x] Demo: geçmiş listesi ile kilo grafiği aynı veriyi gösteriyor
+- [x] Kanıt: `health_measurements` pgTAP (bileşik FK dahil) yeşil
+- [x] Paket S (belirti günlüğü): yapıldı / yapılmadı (karar günlükte)
   - **Karar (2026-11-01, Meyrem):** **yapılacak.** Koşul sağlandı (BY3.1, BT3.2, M3.1 birleşti); 4 Kasım beklenmedi. Görevler: BT3.4 → M3.3 → BT3.5 ← BY3.2. Kutu, özellik `main`'de çalışınca `[x]` olur.
 
 ### Hafta 4: Randevular
 - [ ] Demo: randevu + sorular + not; hatırlatma gerçek Android cihazda geliyor; izin reddinde uygulama çalışıyor
-- [ ] Demo: hastane çantası listesi işaretleniyor; uygulama yeniden açılınca veriler yerinde
-- [ ] Kanıt: `appointments`, `appointment_questions`, `checklist_progress` pgTAP yeşil
+- [x] Demo: hastane çantası listesi işaretleniyor; uygulama yeniden açılınca veriler yerinde
+- [x] Kanıt: `appointments`, `appointment_questions`, `checklist_progress` pgTAP yeşil
 
 ### Hafta 5: Hazırlık ve rapor
-- [ ] **Kapı kontrolü yapıldı (G5.0):** PDF ☐ yapılacak ☐ ertelendi
+- [x] **Kapı kontrolü yapıldı (G5.0):** PDF ☒ yapılacak ☐ ertelendi (2026-11-05, kanıt: E1–E8 geçti, `supabase test db` 208/208, CI yeşil)
 - [ ] Demo: soru ve not hazırlanır; (kapı geçildiyse) kayıt seçilir, PDF oluşturulur, paylaşımı kullanıcı başlatır
 - [ ] Kanıt: rapor yalnızca oturumdaki kullanıcının verisini içeriyor (M5.2)
 
 ### Hafta 6: Entegrasyon
-- [ ] Uçtan uca test E1–E8 geçiyor
+- [x] Uçtan uca test E1–E8 geçiyor (G6.1, yerel Supabase + emülatör)
 - [ ] Güvenlik matrisi R1–R16 çalıştırıldı, kritik bulgu yok
 - [ ] Bilinen kritik/yüksek hata yok (GitHub Issues)
 
