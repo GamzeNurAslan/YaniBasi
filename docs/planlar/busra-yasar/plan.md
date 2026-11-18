@@ -310,10 +310,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [ ] seçimler `ReportOptions`'a doğru dönüşüyor
   - **Testler:** widget testi.
 
-- [ ] **BY5.2 (P) — Rapor metin incelemesi**
+- [x] **BY5.2 (P) — Rapor metin incelemesi**
   - **Dal:** `docs/by5-rapor-incelemesi` · **Bağımlı:** GC5.2 · **Süre:** 2 saat
   - **Adımlar:** Örnek bir PDF üret (sentetik verilerle) ve her metni oku: yorum, tanı, "normal/yüksek" ifadesi, renkli uyarı yok mu; başlıklar doğru mu; alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." var mı. Bulguları `docs/icerik/rapor-incelemesi.md` dosyasına yaz; düzeltme gerekiyorsa GC5.2'nin sahibi Meyrem'e issue aç.
-  - **Kabul ölçütleri:** [ ] inceleme dosyası var, bulgular kapatıldı
+  - **Kabul ölçütleri:** [x] inceleme dosyası var, bulgular kapatıldı (#159)
 
 - [ ] **BY5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/by5k-kontrol` · **Bağımlı:** BY5.1, G5.0 · **Süre:** 1 saat
