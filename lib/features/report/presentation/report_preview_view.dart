@@ -10,12 +10,14 @@ class ReportPreviewView extends StatelessWidget {
   const ReportPreviewView({
     super.key,
     required this.data,
-    required this.onShare,
+    this.onShare,
     this.isGenerating = false,
   });
 
   final ReportData data;
-  final VoidCallback onShare;
+
+  /// `null` iken "Paylaş" devre dışıdır (PDF ve paylaşım GC5.2'de bağlanır).
+  final VoidCallback? onShare;
   final bool isGenerating;
 
   @override
@@ -37,7 +39,9 @@ class ReportPreviewView extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: AppButton(
                 label: 'Paylaş',
-                onPressed: data.isEmpty || isGenerating ? null : onShare,
+                onPressed: data.isEmpty || isGenerating || onShare == null
+                    ? null
+                    : onShare,
                 isLoading: isGenerating,
               ),
             ),

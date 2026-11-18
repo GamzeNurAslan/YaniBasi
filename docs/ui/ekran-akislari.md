@@ -393,8 +393,8 @@ Her ekran bu belgeyle karşılaştırıldı (Büşra Tıraş, GC6.1). Otomatik t
 | 9 | `/ana-sayfa/takvim` | ✓ | — |
 | 10 | `/ana-sayfa/hazirlik` | ✓ | — |
 | 11 | `/ana-sayfa/tehlike-isaretleri` | ✓ | — |
-| 12 | `/ana-sayfa/rapor` (P) | — | Ekran BT5.2'de bağlanacak; kontrol o görevde |
-| 13 | `/ana-sayfa/rapor/onizleme` (P) | — | Ekran BT5.2'de bağlanacak; kontrol o görevde |
+| 12 | `/ana-sayfa/rapor` (P) | ✓ (BT5.2) | Başlık "Rapor seçimi" → "Rapor oluştur" |
+| 13 | `/ana-sayfa/rapor/onizleme` (P) | ✓ (BT5.2) | Yükleniyor "Rapor hazırlanıyor."; "Paylaş" GC5.2 bağlanana kadar devre dışı |
 | 14 | `/takip` | ✓ | 1,3 yazı ölçeğinde 123 px taşma giderildi (çipler ve grafik listeyle birlikte kayar); ilk kullanım boş metni tam hâliyle; filtre seçiliyken "Bu aralıkta ölçüm yok."; silme diyaloğu §2.3 |
 | 15 | `/takip/yeni`, `/takip/:id` | ✓ | Kaydedilmemiş değişiklik sorusu; "Bu ölçüm bulunamadı." |
 | 16 | `/takip/belirti` (S) | ✓ | Boş metin ve silme diyaloğu §2.3 |

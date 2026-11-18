@@ -24,6 +24,9 @@ import '../features/pregnancy/presentation/pregnancy_calendar_screen.dart';
 import '../features/pregnancy/presentation/pregnancy_edit_screen.dart';
 import '../features/profile/presentation/profile_controller.dart';
 import '../features/profile/presentation/profile_screen.dart';
+import '../features/report/domain/report_data.dart';
+import '../features/report/presentation/report_options_screen.dart';
+import '../features/report/presentation/report_preview_screen.dart';
 import '../features/symptoms/presentation/symptom_form_screen.dart';
 import '../features/symptoms/presentation/symptoms_screen.dart';
 import 'app_shell.dart';
@@ -148,6 +151,29 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'hazirlik',
                     builder: (context, state) => const ChecklistScreen(),
+                  ),
+                  GoRoute(
+                    path: 'rapor',
+                    builder: (context, state) => ReportOptionsScreen(
+                      // Seçenekler URL'ye yazılmaz, `extra` ile taşınır.
+                      onPreview: (options) => context.go(
+                        '/ana-sayfa/rapor/onizleme',
+                        extra: options,
+                      ),
+                    ),
+                    routes: [
+                      GoRoute(
+                        path: 'onizleme',
+                        // `extra` yoksa (ör. yeniden başlatma) seçime dön.
+                        redirect: (context, state) =>
+                            state.extra is ReportOptions
+                            ? null
+                            : '/ana-sayfa/rapor',
+                        builder: (context, state) => ReportPreviewScreen(
+                          options: state.extra! as ReportOptions,
+                        ),
+                      ),
+                    ],
                   ),
                   GoRoute(
                     path: 'tehlike-isaretleri',

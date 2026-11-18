@@ -10,6 +10,7 @@ class HomeView extends StatelessWidget {
     this.weeklyContentSection,
     this.appointmentSection,
     this.checklistSection,
+    this.reportSection,
     this.onOpenDangerSigns,
   });
 
@@ -18,6 +19,9 @@ class HomeView extends StatelessWidget {
   final Widget? weeklyContentSection;
   final Widget? appointmentSection;
   final Widget? checklistSection;
+
+  /// "Doktor için rapor" girişi (paket P).
+  final Widget? reportSection;
   final VoidCallback? onOpenDangerSigns;
 
   @override
@@ -29,6 +33,7 @@ class HomeView extends StatelessWidget {
       weeklyContentSection,
       appointmentSection,
       checklistSection,
+      reportSection,
     ].whereType<Widget>();
     return SafeArea(
       child: SingleChildScrollView(
