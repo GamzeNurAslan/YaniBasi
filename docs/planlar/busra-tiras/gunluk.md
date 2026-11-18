@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-17 · BT5.1 (P) · feature/bt5-rapor-saglayicisi
+- **Yapılan:** `lib/features/report/presentation/report_provider.dart`: `reportDataProvider` (`FutureProvider.autoDispose.family<ReportData, ReportOptions>`): `currentUserIdProvider`'ı izler; ad `profileControllerProvider`'dan, gebelik özeti `activePregnancyProvider` + `clockProvider` bugününden (`calculateGestationalAge`); ölçümler tek sorgu (`from`, `to`, `limit: 500`; tek türde tür de sorguda, tür yoksa sorgu yok); randevular aralıkla tek sorgu; sorular randevu başına 1 sorgu (paralel; iptal randevu için yok; kapalıysa hiç yok); G5.1 `buildReportData` çağrılır. `AppointmentRepository.listInRange({from, to, limit = 100})` (`scheduled_at` iki uç dahil, artan) ve fake karşılığı eklendi. ATDD `atdd/BT5.1.md`.
+- **Testler:** `flutter test` → 654/654 (yeni: sağlayıcı 11); `flutter analyze` temiz. `supabase/` değişmedi. Gerçek istek denemesi (yerel Supabase, iki kullanıcı, gerçek repository + sağlayıcı) 1/1: A'nın raporunda adı, 26. hafta, yalnızca aralıktaki kilo (31 Ekim 23:59 dışarıda), 30 Kasım 23:00 randevusu ve sorusu; iptal ve 1 Aralık randevusu yok; B'nin ölçüm ve randevusu A'nın raporunda yok, B'nin raporunda yalnızca kendi verisi. Deneme dosyası silindi.
+- **Sorun / karar:** Karar notu: plan "aralıktaki randevular" diyordu, mevcut sorgular "şimdi"ye göre böldüğü için `listInRange` eklendi. `to`'nun gün sonu olması BT5.2 seçim ekranının işi. Docker kapalıydı, deneme için başlatıldı.
+- **Sıradaki:** BT5.2 (BY5.3 bekleniyor); bu arada BT6.1
+
 ## 2026-11-02 · Plan işaretleri · chore/bt-plan-isaretleri-3
 - **Yapılan:** BT4.K (#116) birleşti, `[x]`. Hafta 4'teki görevlerim kapandı.
 - **Testler:** Yalnızca plan/günlük; CI kod denetimi atlanır.
