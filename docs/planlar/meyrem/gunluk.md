@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-19 · M6.1 · test/m6-guvenlik-matrisi
+- **Yapılan:** R15 için `090-account-deletion.test.sql` (16 test: silmeden önce A'nın 7 tabloda satırı var, `delete from auth.users` sonrası hepsi 0, B'nin 7 satırı duruyor). R16 için `session_switch_screens_test.dart` (ölçüm ve randevu ekranları, A → B ve A → çıkış → B). `docs/guvenlik/test-matrisi.md` (R1–R16 × 7 tablo, test dosyalarındaki `R#` etiketlerinden üretildi). ATDD: `atdd/M6.1.md`.
+- **Testler:** Temiz klonda `supabase db reset && supabase test db` → 11 dosya, 224 test, PASS (önceden 208); `flutter analyze` → sorun yok; `flutter test` → 716/716 geçti.
+- **Sorun / karar:** Karar notu: matrisde ✗ hücre çıkmadı, Issue açılmadı. İlk R16 denemesi iki test hatası verdi (Türkçe ondalık "71,5" ve grafikte ikinci etiket); ikisi de testteydi, veri sızıntısı yoktu. Matris etiket taramasına dayanır; hücre içerikleri tek tek yeniden doğrulanmadı. Gerçek cihazda bildirim iptali denenmedi.
+- **Sıradaki:** M6.2 (bulgu yok, kısa), M6.K
+
 ## 2026-11-19 · M5.K · chore/m5k-kontrol
 - **Haftalık özet (Hafta 5):** Paket P yapılıyor (G5.0 işaretli). `main`'de birleşmiş: BT5.1, BT5.2, BY5.1, BY5.3, G5.1, GC5.1 (Gamze'ye devredilmiş, planda `[x]`), GC5.2, M5.1, M5.2. Açık kalanlar: BY5.2 (Rapor metin incelemesi, Büşra Yaşar; GC5.2 birleştiği için artık başlanabilir) ve BT5.K, BY5.K, G5.K kontrolleri. Eksik veya hatalı bir şey bulunmadı, F görevi açılmadı. M5.1 ve M5.2'nin `[x]` işareti #155 ile geliyor.
 - **Testler:** `main` (M5.2 sonrası) üzerinde `flutter analyze` → sorun yok; `flutter test` → 712/712 geçti. `supabase/` değişmedi (son M3.3); `supabase test db` çalıştırılmadı (Docker kapalı). `git grep storage|upload` `lib/features/report` içinde boş.
