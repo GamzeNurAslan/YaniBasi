@@ -52,6 +52,13 @@
 
 Bu ADR'nin kendisi bir test kararıdır. Ek olarak test verisi yalnızca sentetiktir ve secret key hiçbir test yapılandırmasında bulunmaz.
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Birim ve widget testleri fake repository/ProviderScope
+override'ları kullanır; pgTAP testleri yerel Supabase'de çalışır. E1–E8 akışı
+Android emülatörü ve yerel Supabase ile doğrulandı. GitHub Actions'ta `flutter`
+ve `database` işleri çalışır; entegrasyon testi bulut URL'sine bağlanmayı reddeder.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

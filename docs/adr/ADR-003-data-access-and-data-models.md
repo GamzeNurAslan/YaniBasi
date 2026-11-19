@@ -80,6 +80,13 @@ Ayrı `appointment_questions` tablosu (seçildi) ile `appointments.questions jso
 - U5 (model gidiş-dönüş), U2 (tarih), U6 (hata eşleme) testleri.
 - Repository'ler `user_id` göndermez; DB varsayılanı `auth.uid()` kullanılır. Gönderilirse RLS yine doğrular.
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Özellik repository'leri somut Dart sınıflarıdır; testlerde
+fake repository'ler kullanılır. Gebelik, ölçüm, randevu, içerik, kontrol listesi,
+belirti ve rapor modelleri elle yazılmış değişmez domain sınıflarındadır;
+`freezed` veya JSON kod üretimi eklenmedi.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

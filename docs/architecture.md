@@ -8,9 +8,296 @@ Bu belge üst düzey bir özettir. Kararların gerekçeleri ilgili ADR'lerde, ay
 
 ---
 
-## 1. Mevcut durum (doğrulanmış bulgular)
+## 1. Mevcut durum (2026-11-19)
 
-### 1.1 İncelenen dosyalar
+Yanıbaşı, Android öncelikli bir Flutter uygulamasıdır. Uygulama doğrudan
+Supabase Auth ve PostgreSQL/RLS ile konuşur; ayrı bir Node.js veya REST API
+katmanı yoktur. Gerçek kaynak kodu, migration'lar, pgTAP testleri ve Flutter
+testleri aynı depoda tutulur.
+
+### 1.1 Çalışan yapı
+
+| Alan | Uygulanan durum |
+|---|---|
+| Uygulama | Flutter / Dart; `MaterialApp.router`, Türkçe (`tr_TR`) yerelleştirme ve Material 3 tema |
+| Durum | Riverpod 3; `Provider`, `Notifier` ve `AsyncNotifier`; testte `ProviderScope(overrides:)` |
+| Yönlendirme | `go_router` + `StatefulShellRoute.indexedStack`; dört alt sekme |
+| Kimlik / veri | Supabase Auth, PostgreSQL, RLS, migration'lar ve pgTAP |
+| Yerel içerik | `assets/content/`, `assets/checklists/`, Noto Sans fontları |
+| Rapor | Cihazda PDF üretimi ve kullanıcı başlatmalı paylaşım |
+| Bildirim | Randevular için cihaz içi zamanlama; çıkışta tüm bildirimler iptal edilir |
+| Test | Birim, widget, yerel Supabase/pgTAP ve Android emülatöründe E1–E8 entegrasyon testi |
+
+Başlatma `bootstrap()` içindedir: Flutter bağlamı ve Türkçe tarih biçimi
+hazırlanır, `SUPABASE_URL` ile `SUPABASE_PUBLISHABLE_KEY` doğrulanır,
+Supabase bir kez başlatılır ve uygulama `ProviderScope` içinde açılır.
+Yapılandırma hatası uygulamayı çöktürmek yerine `ConfigErrorApp` ile gösterilir.
+
+### 1.2 Gerçek `lib/` dizin ağacı
+
+```text
+lib/
+  main.dart
+  main_gorunumler.dart
+  app/
+    app.dart
+    app_shell.dart
+    bootstrap.dart
+    config_error_app.dart
+    redirect.dart
+    router.dart
+    theme.dart
+  core/
+    config/app_config.dart
+    dates/calendar_date.dart
+    errors/app_failure.dart
+    supabase/supabase_providers.dart
+    time/clock.dart
+    widgets/
+      app_button.dart
+      app_card.dart
+      app_text_field.dart
+      async_value_view.dart
+      empty_state.dart
+      error_state.dart
+      info_banner.dart
+      section_header.dart
+      unsaved_changes_scope.dart
+  features/
+    appointments/
+      data/appointment_question_repository.dart
+      data/appointment_repository.dart
+      data/reminder_scheduler.dart
+      domain/appointment.dart
+      domain/appointment_question.dart
+      domain/appointment_validators.dart
+      domain/reminder_text.dart
+      domain/reminder_time.dart
+      presentation/appointment_actions_controller.dart
+      presentation/appointment_detail_screen.dart
+      presentation/appointment_detail_view.dart
+      presentation/appointment_form_screen.dart
+      presentation/appointment_form_view.dart
+      presentation/appointment_format.dart
+      presentation/appointment_list_view.dart
+      presentation/appointment_questions_controller.dart
+      presentation/appointment_questions_view.dart
+      presentation/appointment_status_badge.dart
+      presentation/appointments_providers.dart
+      presentation/appointments_screen.dart
+      presentation/reminder_sync.dart
+    auth/
+      data/auth_error_mapper.dart
+      data/auth_repository.dart
+      domain/auth_validators.dart
+      presentation/auth_controller.dart
+      presentation/auth_form_layout.dart
+      presentation/password_reset_controller.dart
+      presentation/reset_password_screen.dart
+      presentation/reset_password_view.dart
+      presentation/sign_in_screen.dart
+      presentation/sign_in_view.dart
+      presentation/sign_out_button.dart
+      presentation/sign_up_screen.dart
+      presentation/sign_up_view.dart
+    checklist/
+      data/checklist_repository.dart
+      domain/checklist.dart
+      presentation/checklist_providers.dart
+      presentation/checklist_screen.dart
+      presentation/checklist_view.dart
+    consent/
+      domain/consent_texts.dart
+      presentation/consent_screen.dart
+      presentation/consent_view.dart
+    content/
+      data/weekly_content_source.dart
+      domain/disclaimers.dart
+      domain/weekly_content.dart
+      presentation/danger_signs_screen.dart
+      presentation/week_detail_screen.dart
+      presentation/week_detail_view.dart
+      presentation/weekly_content_card.dart
+    home/
+      presentation/home_screen.dart
+      presentation/home_view.dart
+    measurements/
+      data/measurement_repository.dart
+      domain/measurement.dart
+      domain/measurement_input.dart
+      domain/measurement_limits.dart
+      domain/measurement_series.dart
+      domain/measurement_type.dart
+      domain/measurement_validators.dart
+      presentation/measurement_filter.dart
+      presentation/measurement_form_controller.dart
+      presentation/measurement_form_screen.dart
+      presentation/measurement_form_view.dart
+      presentation/measurement_format.dart
+      presentation/measurement_list_screen.dart
+      presentation/measurement_list_view.dart
+      presentation/measurements_controller.dart
+      presentation/weight_chart.dart
+    pregnancy/
+      data/pregnancy_repository.dart
+      domain/gestational_age.dart
+      domain/pregnancy.dart
+      domain/pregnancy_validators.dart
+      presentation/active_pregnancy_controller.dart
+      presentation/end_pregnancy_dialog.dart
+      presentation/onboarding_screen.dart
+      presentation/onboarding_view.dart
+      presentation/pregnancy_calendar_screen.dart
+      presentation/pregnancy_calendar_view.dart
+      presentation/pregnancy_edit_screen.dart
+      presentation/pregnancy_progress_card.dart
+      presentation/pregnancy_summary_provider.dart
+    profile/
+      data/profile_repository.dart
+      domain/profile.dart
+      presentation/profile_controller.dart
+      presentation/profile_screen.dart
+      presentation/profile_view.dart
+      presentation/withdraw_consent_dialog.dart
+    report/
+      data/report_pdf_builder.dart
+      data/report_share.dart
+      domain/report_data.dart
+      domain/report_format.dart
+      presentation/report_options_screen.dart
+      presentation/report_options_view.dart
+      presentation/report_preview_screen.dart
+      presentation/report_preview_view.dart
+      presentation/report_provider.dart
+    symptoms/
+      data/symptom_repository.dart
+      domain/symptom_input.dart
+      domain/symptom_log.dart
+      domain/symptom_type.dart
+      domain/symptom_validators.dart
+      presentation/symptom_form_screen.dart
+      presentation/symptom_form_view.dart
+      presentation/symptom_list_view.dart
+      presentation/symptoms_controller.dart
+      presentation/symptoms_screen.dart
+  showcase/
+    gorunum_galerisi.dart
+```
+
+### 1.3 Katman ve veri kuralları
+
+1. Ekranlar `presentation/` altında Riverpod sağlayıcılarını izler; Supabase'i
+   doğrudan çağırmaz.
+2. Özellik başına somut repository'ler `data/` altındadır. Sorgular
+   `guardSupabase` ile kullanıcıya gösterilebilen `AppFailure` türlerine
+   dönüştürülür; hassas veri loglanmaz.
+3. Saf iş kuralları ve değişmez modeller `domain/` altındadır. Örneğin
+   gebelik yaşı, ölçüm doğrulama/seri işlemleri ve randevu doğrulama kuralları
+   Flutter, Riverpod veya Supabase import etmez.
+4. Son güvenlik ve bütünlük katmanı PostgreSQL'dir: RLS, `CHECK`, FK ve
+   bileşik FK'ler. İstemci doğrulaması yalnızca kullanıcı deneyimini iyileştirir.
+5. Ortak kod yalnızca birden fazla özellik kullanıyorsa `core/` altına taşınır.
+   Tarih hesabı için tek kaynak `CalendarDate`, bugün için tek kaynak
+   `clockProvider`dır.
+
+---
+
+## 2. Uygulanan mimari
+
+```text
+Flutter ekranları / görünümleri
+          │ Riverpod sağlayıcıları ve controller'lar
+          ▼
+Özellik repository'leri ─── saf domain fonksiyonları
+          │
+          ▼
+Supabase Auth + PostgreSQL (RLS, kısıtlar, migration'lar)
+
+Yerel varlıklar ─── haftalık içerik, hazırlık listesi, PDF fontları
+Yerel cihaz servisleri ─── randevu bildirimi, PDF paylaşımı
+```
+
+- `YanibasiApp`, `MaterialApp.router` ile uygulama kökünü kurar ve
+  `reminderSyncProvider`ı izleyerek oturum değişiminde bildirimleri temizler.
+- `AppShell`, `/ana-sayfa`, `/takip`, `/randevular` ve `/profil` için
+  `StatefulShellRoute.indexedStack` kullanır; sekme yığınları korunur.
+- Yerel rapor, `report_data.dart` ile kullanıcının kendi verilerinden üretilir;
+  `report_pdf_builder.dart` Noto Sans gömülü PDF üretir ve `report_share.dart`
+  geçici dosyayı kullanıcı paylaşımı tamamlandığında siler.
+- `AppConfig`, yalnızca publishable istemci yapılandırmasını kabul eder.
+  Secret/service-role anahtarı uygulama veya test ortamına yazılmaz.
+- Android birincil hedeftir. macOS eklenti kaydının son derleme doğrulaması
+  macOS ortamında ayrıca yapılmalıdır.
+
+---
+
+## 3. Navigasyon akışı (kodla doğrulandı)
+
+Başlangıç konumu `/ana-sayfa`dır; `redirectFor` oturum, rıza ve aktif gebelik
+kapılarını uygulayarak kullanıcıyı doğru ekrana gönderir.
+
+```text
+/acilis
+├─ signedOut → /giris ↔ /kayit ↔ /sifre-sifirla
+└─ signedIn
+   ├─ rıza yükleniyor → /acilis
+   ├─ rıza yok → /riza
+   ├─ gebelik yükleniyor → /acilis
+   ├─ aktif gebelik yok → /baslangic
+   └─ aktif gebelik var → dört sekmeli uygulama kabuğu
+      ├─ /ana-sayfa
+      │  ├─ /takvim
+      │  ├─ /hazirlik
+      │  ├─ /rapor → /rapor/onizleme
+      │  ├─ /tehlike-isaretleri
+      │  └─ /hafta/:hafta
+      ├─ /takip
+      │  ├─ /yeni, /:id
+      │  └─ /belirti → /belirti/yeni
+      ├─ /randevular
+      │  ├─ /yeni
+      │  └─ /:id → /:id/duzenle
+      └─ /profil → /gebelik
+```
+
+Rota tam yolları sırasıyla şunlardır: `/ana-sayfa/takvim`,
+`/ana-sayfa/hazirlik`, `/ana-sayfa/rapor`,
+`/ana-sayfa/rapor/onizleme`, `/ana-sayfa/tehlike-isaretleri`,
+`/ana-sayfa/hafta/:hafta`, `/takip/yeni`, `/takip/:id`,
+`/takip/belirti`, `/takip/belirti/yeni`, `/randevular/yeni`,
+`/randevular/:id`, `/randevular/:id/duzenle` ve `/profil/gebelik`tir.
+`yeni` ve `belirti` statik yolları, `:id` dinamik yolundan önce tanımlanır.
+Rapor önizleme seçenekleri URL'ye yazılmaz; `GoRouterState.extra` ile taşınır
+ve uygulama yeniden açıldığında seçenek ekranına dönülür.
+
+---
+
+## 4. Gebelik yaşının hesaplanması
+
+Hesap, `features/pregnancy/domain/gestational_age.dart` içindeki saf
+`calculateGestationalAge` fonksiyonudur. Fonksiyon saat dilimi/saat farkından
+etkilenmemek için tüm girdileri `CalendarDate.dateOnly` ile yalnızca tarih
+olarak ele alır ve `DateTime.now()` çağırmaz.
+
+1. Hem SAT hem doktorun TDT'si yoksa `ArgumentError` fırlatılır.
+2. Doktor TDT'si verilmişse önceliklidir: `edd = dateOnly(doctorDueDate)`.
+3. Aksi hâlde: `edd = addDays(dateOnly(lmpDate), 280)`.
+4. `daysToEdd = daysBetween(dateOnly(today), edd)`.
+5. `gaDays = 280 - daysToEdd`.
+6. `weeks = gaDays ~/ 7`, `days = gaDays % 7`; gebelik başlamadan önce bu iki
+   değer `0` gösterilir. Trimester sınırları 98 ve 196 gündür.
+
+Örnek: SAT `2026-01-01`, bugün `2026-01-01` ise TDT `2026-10-08` olur.
+`daysToEdd = 280`, `gaDays = 0`; sonuç **0 hafta 0 gün, 1. trimester**dir.
+TDT üç gün geçtiğinde `daysToEdd = -3` ve `isPastDue = true` olur. Doktorun
+verdiği TDT mevcutsa, SAT'tan hesaplanan tarih yerine her zaman o tarih
+kullanılır.
+
+---
+
+## Ek A. 2026-10-17 ilk inceleme kaydı (tarihsel)
+
+### A.1 İncelenen dosyalar
 
 | Dosya / alan | Durum |
 |---|---|
@@ -30,7 +317,7 @@ Bu belge üst düzey bir özettir. Kararların gerekçeleri ilgili ADR'lerde, ay
 
 Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti `c03dd75` commit'iyle eklenmiş.
 
-### 1.2 Bulgular (öncelik sırasıyla)
+### A.2 Bulgular (öncelik sırasıyla)
 
 | # | Öncelik | Bulgu | Etki |
 |---|---|---|---|
@@ -44,7 +331,7 @@ Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti 
 | B8 | Düşük | macOS entitlements dosyalarında `com.apple.security.network.client` yok. | Yalnızca macOS hedeflenirse önem taşır; MVP hedefi Android'dir. |
 | B9 | Bilgi | Supabase başlatma `String.fromEnvironment` + `--dart-define` ile yapılıyor ve `publishableKey` parametresi kullanılıyor. | **Doğru ve güncel.** `supabase_flutter` 2.18.3'te `anonKey` *deprecated*, `publishableKey` önerilen parametre. Korunmalı. |
 
-### 1.3 `main.dart` sorumlulukları
+### A.3 `main.dart` sorumlulukları
 
 | Sorumluluk | Mevcut | Gerçek / örnek |
 |---|---|---|
@@ -61,7 +348,7 @@ Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti 
 
 **Ayrıştırılacaklar:** tema, kabuk, ekranlar ve başlatma kodu ayrı dosyalara taşınmalı (bkz. §2). Sabit örnek veriler gerçek veriye bağlanmalı ya da kaldırılmalı.
 
-### 1.4 Sürüm uyumluluğu (2026-10-17 itibarıyla kontrol edildi)
+### A.4 Sürüm uyumluluğu (2026-10-17 itibarıyla kontrol edildi)
 
 | Bileşen | Projede | Güncel durum | Not |
 |---|---|---|---|
@@ -73,9 +360,9 @@ Git geçmişi: 5 commit, en sonuncusu `a7ba9bd` (2026-10-13). Uygulama iskeleti 
 
 ---
 
-## 2. Önerilen mimari
+## Ek B. İlk önerilen mimari (tarihsel)
 
-### 2.1 Bileşenler
+### B.1 Bileşenler
 
 ```text
 ┌───────────────────────────── Flutter (Android öncelikli) ─────────────────────────────┐
@@ -97,7 +384,7 @@ Yerel varlıklar: assets/content/*.json (haftalık içerik, hazırlık listesi �
 - Güvenlik sınırı veritabanıdır: RLS, kısıtlar ve bileşik yabancı anahtarlar. İstemci kontrolleri yalnızca kullanıcı deneyimi içindir ([ADR-004](adr/ADR-004-security-and-rls.md)).
 - Haftalık içerik uygulamaya gömülü JSON dosyalarından gelir ([ADR-006](adr/ADR-006-content-strategy.md)).
 
-### 2.2 Dizin ağacı (MVP özelliklerine göre)
+### B.2 Dizin ağacı (MVP özelliklerine göre)
 
 ```text
 lib/
@@ -165,7 +452,7 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 5. `core/` yalnızca en az iki özelliğin gerçekten kullandığı kodu barındırır.
 6. Ekip sahipliği özellik klasörleriyle örtüşür. Aynı dosyada çakışma riski taşıyan ortak dosyalar şunlardır: `app/router.dart`, `app/theme.dart`, `core/`, `supabase/migrations/`. Bunlar için tek bir sorumlu belirlenmesi önerilir ([open-questions.md](open-questions.md) Q12).
 
-### 2.3 Katman sorumlulukları
+### B.3 Katman sorumlulukları
 
 | Sorumluluk | Yeri |
 |---|---|
@@ -180,7 +467,7 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 | Yapılandırma | `core/config/app_config.dart` (`--dart-define` / `--dart-define-from-file`) |
 | Bildirimler (MVP'de varsa) | `features/appointments/data/reminder_scheduler.dart`: cihaz içi, DB'ye bağımlı değil |
 
-### 2.4 Hata yönetimi
+### B.4 Hata yönetimi
 
 - Repository'ler `PostgrestException`, `AuthException` ve ağ hatalarını yakalar ve sealed bir `AppFailure` türüne çevirir: `network`, `unauthorized`, `validation`, `notFound`, `unknown`.
 - Kullanıcıya yalnızca Türkçe, teknik olmayan mesaj gösterilir. Örneğin *"Bağlantı kurulamadı, tekrar deneyin."* SQL hatası, token veya kayıt içeriği gösterilmez.
@@ -188,7 +475,7 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 - MVP'de üçüncü taraf hata izleme servisi (Sentry, Crashlytics) **kullanılmaz**, çünkü sağlık verisinin üçüncü tarafa çıkma riski taşır ([security-and-privacy.md §9](security-and-privacy.md#9-üçüncü-taraf-servisler)).
 - Hatalar sessizce yutulmaz. Her `AsyncValue.error` durumu, tekrar dene seçeneği olan bir hata görünümüyle gösterilir.
 
-### 2.5 Yapılandırma ve ortamlar
+### B.5 Yapılandırma ve ortamlar
 
 - İstemcide yalnızca `SUPABASE_URL` ve `SUPABASE_PUBLISHABLE_KEY` bulunur. Bu değerler **gizli değildir**; koruma RLS'den gelir ([ADR-004](adr/ADR-004-security-and-rls.md)).
 - Yöntem: `flutter run --dart-define-from-file=.env.local.json`. Kökteki `.env.example.json` örnektir ve commit'lenir; `.env.local.json` (yerel Supabase) ve `.env.demo.json` (bulut demo projesi) `.gitignore` içindeki `.env.*` kuralıyla git dışında kalır. Android emülatöründen yerel Supabase'e erişim adresi `http://10.0.2.2:54321`'dir.
@@ -197,7 +484,7 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 
 ---
 
-## 3. Navigasyon akışı
+## Ek C. İlk navigasyon taslağı (tarihsel)
 
 ```text
 /acilis                     (oturum, profil ve gebelik yüklenirken bekleme ekranı)
@@ -238,7 +525,7 @@ Kurallar G1.4 (1–3, 6), M1.3 (4) ve G2.2 (5) görevlerinde eklenir.
 
 ---
 
-## 4. Brifle karşılaştırma özeti
+## Ek D. Brifle ilk karşılaştırma özeti (tarihsel)
 
 Brifin §14 tablosu, bağımsız araştırma ve proje bulgularıyla karşılaştırılmıştır.
 
@@ -264,7 +551,7 @@ Brifin §14 tablosu, bağımsız araştırma ve proje bulgularıyla karşılaşt
 
 ---
 
-## 5. Kaynaklar
+## Ek E. İlk araştırma kaynakları (tarihsel)
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |
 |---|---|---|---|---|

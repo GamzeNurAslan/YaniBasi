@@ -294,5 +294,11 @@
 
 - **Yapılan:** `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` güncellendi. `flutter_local_notifications`, `flutter_timezone` ve `share_plus` macOS eklentileri kayıt altına alındı.
 - **Platform sınırı:** `flutter build macos` Windows Flutter SDK'sında kullanılabilir değil. Bu nedenle macOS derlemesi macOS ortamında çalıştırılana kadar görev `[~]` durumunda kalacak.
+## 2026-11-19 · G7.1 · docs/g7-mimari
+
+- **Yapılan:** `docs/architecture.md` güncel uygulamaya göre yeniden yazıldı. Gerçek `lib/` dizin ağacı, Flutter/Supabase/Riverpod katmanları, bütün rota ağacı ve rapor/bildirim entegrasyonları belgelendi.
+- **Gebelik hesabı:** SAT veya doktor TDT'sinden TDT üretimi, doktor TDT önceliği, 280 gün formülü, hafta/gün ve trimester sınırları formül ve örnekle eklendi.
+- **ADR:** ADR-001–ADR-007'ye 2026-11-19 tarihli uygulama sonuç notları eklendi.
+- **Kontrol:** Dizin ağacı `lib/` altındaki mevcut Dart dosyalarıyla karşılaştırıldı; rota ve hesap anlatımı sırasıyla `router.dart` ve `gestational_age.dart` kaynaklıdır.
 
 

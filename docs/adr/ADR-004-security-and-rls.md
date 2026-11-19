@@ -53,6 +53,13 @@
 - Uygulama: W8 ve E8 (kullanıcı değişimi).
 - Kod incelemesi kontrol listesi: yeni tablo → RLS açık mı, 4 işlem değerlendirildi mi, `with check` var mı, GRANT açık mı, `anon` için yetki yok mu, test var mı?
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Public tablolar migration'lar, RLS politikaları, açık GRANT'lar
+ve pgTAP testleriyle korunuyor. Güncel R1–R16 matrisi 11 dosya ve 224 testle
+yerel Supabase üzerinde geçti; kullanıcı değişiminde istemci önbelleğinin
+temizliği ayrıca Flutter testleriyle kapsanıyor.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |
