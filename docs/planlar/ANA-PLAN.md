@@ -133,8 +133,8 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 
 ### Hafta 6: Entegrasyon
 - [x] Uçtan uca test E1–E8 geçiyor (G6.1, yerel Supabase + emülatör)
-- [ ] Güvenlik matrisi R1–R16 çalıştırıldı, kritik bulgu yok
-- [ ] Bilinen kritik/yüksek hata yok (GitHub Issues)
+- [x] Güvenlik matrisi R1–R16 çalıştırıldı, kritik bulgu yok (M6.1; 11 dosya, 224 pgTAP testi geçti)
+- [x] Bilinen kritik/yüksek hata yok (GitHub Issues; G6.2 triyajı)
 
 ### Hafta 7: Final
 - [ ] Kurulum rehberi, kullanıcı rehberi, güvenlik raporu, mimari belgesi güncel

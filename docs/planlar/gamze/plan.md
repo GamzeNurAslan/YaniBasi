@@ -569,10 +569,17 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kanıt (2026-11-18):** Öncelik (`kritik`, `yüksek`, `orta`, `düşük`) ve modül etiketleri oluşturuldu. Açık #130, `orta` + `arayüz` olarak GamzeNurAslan'a atandı; açık `kritik` veya `yüksek` issue yok.
   - **Kabul ölçütleri:** [x] açık kritik/yüksek issue yok · [x] her düzeltmede regresyon testi
 
-- [ ] **G6.K — Hafta 6 kontrolü**
+- [ ] **G6.F1 — macOS eklenti kaydı**
+  - **Dal:** `fix/g6f1-macos-eklenti-kaydi` · **Bağımlı:** GC4.2, GC5.2 · **Süre:** 30 dk
+  - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
+  - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan `macos/Flutter/GeneratedPluginRegistrant.swift` farkını gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini ayrı PR ile ekle.
+  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
+
+- [x] **G6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/g6k-kontrol` · **Bağımlı:** G6.1, G6.2, M6.1, BT6.1 · **Süre:** 2 saat
   - **Adımlar:** G1.K adımları, hafta 6 için: E1–E8 geçiyor; R1–R16 matrisi çalıştırıldı (M6.1); açık kritik/yüksek issue yok. ANA-PLAN hafta 6'yı işaretle.
-  - **Kabul ölçütleri:** [ ] ANA-PLAN hafta 6 işaretlendi
+  - **Kanıt (2026-11-19):** G6.1'in E1–E8 akışı geçti. Yerelde `supabase db reset && supabase test db` sonucu 11 dosya ve 224 testle başarılı; R1–R16 matrisinde kritik bulgu yok. GitHub Issues'ta açık `kritik` veya `yüksek` issue yok.
+  - **Kabul ölçütleri:** [x] ANA-PLAN hafta 6 işaretlendi
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
