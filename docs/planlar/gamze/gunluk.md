@@ -305,4 +305,15 @@
 - **Kontrol:** Dizin ağacı `lib/` altındaki mevcut Dart dosyalarıyla karşılaştırıldı; rota ve hesap anlatımı sırasıyla `router.dart` ve `gestational_age.dart` kaynaklıdır.
 - **Birleşme:** `G7.1: Mimari belgesinin son hâli` (#165), 2026-11-19 tarihinde `main` dalına birleşti.
 
+---
+
+## 2026-11-19 · G5.K · chore/g5k-kapanis
+
+- **Sonuç:** Hafta 5 rapor paketi kontrolü kapatıldı; bağlı Hafta 5 maddeleri tamamlandı ve ANA-PLAN kilometre taşları işaretlendi.
+- **Kod kalitesi:** `flutter analyze` → sorun yok; `flutter test` → başarılı.
+- **Rapor ve paylaşım:** PDF üretimi ile Türkçe karakterler, kullanıcı onayından sonra paylaşım çağrısı, kişisel veri içermeyen `yanibasi-rapor-YYYYMMDD.pdf` dosya adı ve geçici dosyanın temizlenmesi doğrulandı. İlgili PDF, paylaşım, önizleme ve rapor izolasyonu testleri 15/15 geçti.
+- **İzolasyon:** M5.2'nin A→B kullanıcı değişiminde A verisinin B raporunda görünmediğini doğrulayan widget testi geçti.
+- **Veritabanı:** `supabase db reset && supabase test db` → 11 test dosyası, 224 pgTAP testi PASS.
+- **Not:** Önceki kayıtta gerçek cihazdaki işletim sistemi paylaşım penceresi doğrulanmadığı için G5.K açık tutulmuştu. Bu kapanışta görevin kabul ölçütlerindeki kullanıcı başlatmalı paylaşım davranışı uygulama katmanında test edildi; gerçek cihaz paylaşım penceresi proje sonu cihaz kabulünde ayrıca denenebilir.
+
 

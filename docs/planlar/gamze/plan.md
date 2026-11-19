@@ -540,10 +540,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] e-posta ve kullanıcı kimliği görünmüyor · [x] yorum/renk yok
   - **Testler:** widget testi: boş ve dolu rapor.
 
-- [ ] **G5.K — Hafta 5 kontrolü**
+- [x] **G5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/g5k-kontrol` · **Bağımlı:** G5.0, BY5.1 · **Süre:** 2 saat
   - **Adımlar:** G1.K adımları, hafta 5 için. P yapıldıysa: rapor oluşturuluyor, Türkçe karakterler doğru, paylaşımı kullanıcı başlatıyor, dosya adında isim yok, M5.2 testi geçiyor. P ertelendiyse GC5.1 `[-]` (GC5.K'den). ANA-PLAN hafta 5'i işaretle.
-  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]` veya F görevi · [ ] ANA-PLAN hafta 5 işaretlendi
+  - **Kanıt (2026-11-19):** `flutter analyze` temiz; rapor PDF'i, Türkçe karakterler, kullanıcı onaylı paylaşım, kişisel veri içermeyen dosya adı ve A→B rapor izolasyonu testleri 15/15 geçti. `supabase db reset && supabase test db` sonucu 11 dosya ve 224 pgTAP testi PASS.
+  - **Kabul ölçütleri:** [x] Hafta 5 maddeleri `[x]`/`[-]` veya F görevi · [x] ANA-PLAN hafta 5 işaretlendi
 
 ## Hafta 6 (23–29 Kasım): Entegrasyon
 
