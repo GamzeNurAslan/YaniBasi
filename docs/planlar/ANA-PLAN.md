@@ -128,8 +128,8 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 
 ### Hafta 5: Hazırlık ve rapor
 - [x] **Kapı kontrolü yapıldı (G5.0):** PDF ☒ yapılacak ☐ ertelendi (2026-11-05, kanıt: E1–E8 geçti, `supabase test db` 208/208, CI yeşil)
-- [ ] Demo: soru ve not hazırlanır; (kapı geçildiyse) kayıt seçilir, PDF oluşturulur, paylaşımı kullanıcı başlatır
-- [ ] Kanıt: rapor yalnızca oturumdaki kullanıcının verisini içeriyor (M5.2)
+- [x] Demo: soru ve not hazırlanır; (kapı geçildiyse) kayıt seçilir, PDF oluşturulur, paylaşımı kullanıcı başlatır (G5.K: rapor oluşturma ve kullanıcı onaylı paylaşım testlerle doğrulandı)
+- [x] Kanıt: rapor yalnızca oturumdaki kullanıcının verisini içeriyor (M5.2; A→B rapor izolasyonu testi geçti)
 
 ### Hafta 6: Entegrasyon
 - [x] Uçtan uca test E1–E8 geçiyor (G6.1, yerel Supabase + emülatör)
