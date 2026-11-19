@@ -585,7 +585,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 7 (30 Kasım – 6 Aralık): Final
 
-- [~] **G7.1 — Mimari belgesinin son hâli**
+- [x] **G7.1 — Mimari belgesinin son hâli**
   - **Dal:** `docs/g7-mimari` · **Bağımlı:** G6.K · **Süre:** 3 saat
   - **Adımlar:** `docs/architecture.md` §1 "Mevcut durum" bölümünü uygulandığı hâliyle yeniden yaz (gerçek dizin ağacı: `find lib -name "*.dart"`), §3 rotaları kontrol et, gebelik hesabı algoritmasını (formüller + örnek) ekle, değişen kararları ilgili ADR'ye "Sonuç" notu olarak yaz.
   - **Kanıt (2026-11-19):** `lib/` altındaki güncel Dart dosyaları, `router.dart` rota tablosu ve `gestational_age.dart` hesap kuralı mimari belgesine işlendi. ADR-001–ADR-007'ye uygulama sonuç notları eklendi.
