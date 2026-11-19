@@ -62,6 +62,14 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 
 Form doğrulama için paket gerekmez (Flutter `Form`). Tarih hesapları için paket gerekmez (`DateTime` + yardımcılar).
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Randevu hatırlatmaları cihaz içinde zamanlanır ve çıkışta
+iptal edilir; FCM veya başka bir sunucu bildirim servisi yoktur. Paket P ile
+rapor PDF'i cihazda Noto Sans kullanılarak üretilir ve paylaşımı kullanıcı
+başlatır. macOS eklenti kaydının son derleme doğrulaması macOS ortamında
+ayrıca yapılmalıdır.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

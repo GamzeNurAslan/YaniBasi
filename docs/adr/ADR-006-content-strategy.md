@@ -50,6 +50,13 @@
 - İçerik doğrulama birim testi eklenir.
 - Tıbbi sınır metinleri: [content-strategy.md §5](../content-strategy.md#5-tıbbi-sınırlar).
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Haftalık içerik ve hastane çantası şablonu yerel asset JSON
+dosyalarındadır. Uygulama yalnızca yayımlanmış içeriği gösterir; kaynak ve
+gözden geçirme bilgileri içerik modelinde korunur. İçerik için Supabase tablosu
+ve yönetim paneli eklenmedi.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

@@ -81,6 +81,13 @@ Flutter rehberi `go_router` kullanımını "Recommend" olarak sınıflandırıyo
 - W1 testi: redirect kuralları (oturum yok, gebelik yok, ikisi de var).
 - `redirect` yalnızca kullanıcı deneyimi içindir; RLS testleri ayrıca yapılır.
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Riverpod 3 kod üretimi olmadan kullanılıyor; asenkron
+controller'lar ve test override'ları yerleşik. `go_router`, saf `redirectFor`
+fonksiyonu ile oturum/rıza/gebelik kapılarını ve `StatefulShellRoute.indexedStack`
+ile dört sekmeli kabuğu yönetiyor.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

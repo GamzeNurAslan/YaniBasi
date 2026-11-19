@@ -46,6 +46,13 @@
 - Release APK için ana `AndroidManifest.xml` dosyasına INTERNET izni eklendi (2026-10-18, [architecture.md](../architecture.md) B4).
 - Her tablonun RLS politikası ve pgTAP testi, tablo migration'ından hemen sonra ayrı bir PR ile gelir ([ADR-004](ADR-004-security-and-rls.md) karar 6).
 
+## Sonuç (2026-11-19)
+
+Karar uygulandı. Flutter istemcisi Supabase Auth ve PostgreSQL/RLS ile doğrudan
+çalışıyor; ayrı Node.js/REST API veya Edge Function yok. Uygulama yapılandırmayı
+`AppConfig` ile doğruluyor, özellik repository'leri Supabase erişimini taşıyor ve
+saf hesaplama kuralları Dart domain dosyalarında tutuluyor.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |
