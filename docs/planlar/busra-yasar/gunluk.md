@@ -1,5 +1,13 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-19 · G6.F1 · Gamze'den devralındı
+
+- **Başlangıç:** `fix/g6f1-macos-eklenti-kaydi` dalında macOS eklenti kaydı güncellendi; `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kaydı eklendi.
+- **Mevcut kanıt:** Windows'ta hedefli paylaşım/bildirim testleri 8/8 geçti.
+- **Sıradaki:** macOS ortamında `flutter pub get` ve `flutter build macos` çalıştır; başarılı olursa F1'i `[~]` yapıp `G6.F1: macOS eklenti kaydı` başlıklı PR aç.
+
+---
+
 En yeni girdi en üstte. Biçim:
 
 ```markdown
