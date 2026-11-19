@@ -340,6 +340,13 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
   - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
 
+- [ ] **G6.F1 — macOS eklenti kaydı** (Gamze'den devralındı, 2026-11-19)
+  - **Dal:** `fix/g6f1-macos-eklenti-kaydi` · **Bağımlı:** GC4.2, GC5.2 · **Süre:** 30 dk
+  - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
+  - **Başlangıç durumu:** Gamze, `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` dosyasına `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kayıtlarını ekledi. Hedefli paylaşım/bildirim testleri 8/8 geçti.
+  - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan kaydı gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini `G6.F1: macOS eklenti kaydı` başlıklı PR ile gönder.
+  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
+
 - [ ] **BY6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2, GC6.2 · **Süre:** 1 saat
   - **Adımlar:** Açtığın issue'ların durumu; kritik/yüksek kaldı mı.
