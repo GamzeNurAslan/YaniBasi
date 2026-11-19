@@ -278,4 +278,14 @@
 - **Kontrol:** Açık `kritik` veya `yüksek` issue yok. Bu turda kod düzeltmesi yapılmadığından yeni regresyon testi gerekmedi; sonraki her düzeltme önce kırmızı regresyon testiyle başlayacak.
 - **Sıradaki:** G5.K, M5.2 ve PDF akışının tamamlanmasını bekliyor; G6.K, M6.1 güvenlik matrisi tamamlanınca ele alınacak.
 
+---
+
+## 2026-11-19 · G6.K · chore/g6k-kontrol
+
+- **E1–E8:** G6.1 uçtan uca akışı yerel Supabase ve Android emülatöründe daha önce başarıyla çalıştırıldı; ilgili PR'ın CI kontrolleri yeşil.
+- **Güvenlik:** Güncel `main` üzerinde `supabase db reset && supabase test db` çalıştırıldı; 11 dosya ve 224 pgTAP testi geçti. R1–R16 matrisi eksiksiz, kritik bulgu yok.
+- **Hata triyajı:** GitHub Issues'ta açık `kritik` veya `yüksek` öncelikli issue yok.
+- **G5.K notu:** PDF üretimi, paylaşım davranışı ve rapor izolasyonu testleri 8/8 geçti; ancak gerçek cihazdaki paylaşım penceresi doğrulaması için bu bilgisayarda kullanılabilir Android emülatörü yok. Bu nedenle G5.K açık bırakıldı.
+- **Takip:** Windows'ta `flutter pub get` macOS eklenti kaydında bekleyen fark gösterdi. macOS derlemesi bu ortamda doğrulanamadığından G6.F1 açıldı; G6.K'de doğrulanmış güvenlik ve entegrasyon maddeleri kapatıldı.
+
 
