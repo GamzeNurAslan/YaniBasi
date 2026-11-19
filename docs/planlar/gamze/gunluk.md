@@ -288,4 +288,11 @@
 - **G5.K notu:** PDF üretimi, paylaşım davranışı ve rapor izolasyonu testleri 8/8 geçti; ancak gerçek cihazdaki paylaşım penceresi doğrulaması için bu bilgisayarda kullanılabilir Android emülatörü yok. Bu nedenle G5.K açık bırakıldı.
 - **Takip:** Windows'ta `flutter pub get` macOS eklenti kaydında bekleyen fark gösterdi. macOS derlemesi bu ortamda doğrulanamadığından G6.F1 açıldı; G6.K'de doğrulanmış güvenlik ve entegrasyon maddeleri kapatıldı.
 
+---
+
+## 2026-11-19 · G6.F1 · fix/g6f1-macos-eklenti-kaydi
+
+- **Yapılan:** `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` güncellendi. `flutter_local_notifications`, `flutter_timezone` ve `share_plus` macOS eklentileri kayıt altına alındı.
+- **Platform sınırı:** `flutter build macos` Windows Flutter SDK'sında kullanılabilir değil. Bu nedenle macOS derlemesi macOS ortamında çalıştırılana kadar görev `[~]` durumunda kalacak.
+
 

@@ -569,11 +569,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kanıt (2026-11-18):** Öncelik (`kritik`, `yüksek`, `orta`, `düşük`) ve modül etiketleri oluşturuldu. Açık #130, `orta` + `arayüz` olarak GamzeNurAslan'a atandı; açık `kritik` veya `yüksek` issue yok.
   - **Kabul ölçütleri:** [x] açık kritik/yüksek issue yok · [x] her düzeltmede regresyon testi
 
-- [ ] **G6.F1 — macOS eklenti kaydı**
+- [~] **G6.F1 — macOS eklenti kaydı**
   - **Dal:** `fix/g6f1-macos-eklenti-kaydi` · **Bağımlı:** GC4.2, GC5.2 · **Süre:** 30 dk
   - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
   - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan `macos/Flutter/GeneratedPluginRegistrant.swift` farkını gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini ayrı PR ile ekle.
-  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
+  - **Kanıt (2026-11-19):** Windows'ta `flutter pub get`, bildirim, saat dilimi ve paylaşım eklentilerini `GeneratedPluginRegistrant.swift` dosyasına ekledi. `flutter build macos` Windows'ta desteklenmediği için macOS derlemesi bekliyor.
+  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [x] üretilmiş eklenti kaydı gözden geçirildi
 
 - [x] **G6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/g6k-kontrol` · **Bağımlı:** G6.1, G6.2, M6.1, BT6.1 · **Süre:** 2 saat
