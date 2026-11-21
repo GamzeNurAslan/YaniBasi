@@ -1,5 +1,15 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-21 · BY5.K · chore/by5k-kontrol
+- **Yapılan:** Hafta 5 kontrolü `main` (`80e13c9`) üzerinde yapıldı.
+  - BY5.1: `answerNote` alanı ve `onEditAnswerNote` callback'i var, "cevap notu" widget testleri geçiyor.
+  - BY5.3: `report_options_view.dart` ve `report_options_screen.dart` main'de; görünüm testleri (varsayılan seçim, gebelik başından beri ön ayarı, tür seçimi, "Önizle" pasifliği, soru anahtarı, gizlilik metni) geçiyor.
+  - BY5.2: `docs/icerik/rapor-incelemesi.md` var; B1–B4 düzeltmesi kodda doğrulandı (`report_pdf_builder.dart` alt bilgisinde uyarı cümlesi ve "Sayfa N / M").
+  - Hafta 5 PDF paketi (BT5.2, GC5.2, M5.x, G5.K) main'de.
+- **Testler:** `dart format` 0 değişiklik; `flutter analyze` → sorun yok; `flutter test` → 718/718 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: BY5.3'ün kabul ölçütü satırı (`[ ] seçimler ReportOptions'a doğru dönüşüyor`) görev `[x]` olduğu hâlde işaretsiz kalmış; testlerle doğrulandı. Plan dosyasına bu PR'da dokunulmadı, F görevi açılmadı; satır ve BY5.K `[x]` işareti sonraki küçük plan PR'ında yapılacak. Bu makinede `git fetch` günlerce çalışmadığı için eski `feature/by5-rapor-secimi` dalı (BY5.3'ün ikinci kopyası) yanlışlıkla push'landı; main'deki #135 ile çakışıyor, PR açılmadı, dal silinebilir. Elle cihaz kontrolü bu görevin kapsamı değil (GC6.2).
+- **Sıradaki:** BY6.1 (Fonksiyonel testler)
+
 ## 2026-11-19 · G6.F1 · Gamze'den devralındı
 
 - **Başlangıç:** `fix/g6f1-macos-eklenti-kaydi` dalında macOS eklenti kaydı güncellendi; `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kaydı eklendi.
