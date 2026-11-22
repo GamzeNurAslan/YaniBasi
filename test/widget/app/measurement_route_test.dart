@@ -85,4 +85,58 @@ void main() {
     expect(find.text('Ölçümü düzenle'), findsOneWidget);
     expect(find.text('66,5'), findsOneWidget);
   });
+
+  Future<void> addAndSave(
+    WidgetTester tester,
+    FakeMeasurementRepository repo,
+    String typeLabel,
+    Map<String, String> fields, {
+    String? context,
+  }) async {
+    await pumpTakip(tester, repo);
+    await tester.tap(find.byTooltip('Ölçüm ekle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(typeLabel));
+    await tester.pumpAndSettle();
+    for (final e in fields.entries) {
+      await tester.enterText(
+        find.widgetWithText(TextFormField, e.key),
+        e.value,
+      );
+    }
+    if (context != null) {
+      await tester.ensureVisible(find.text(context));
+      await tester.tap(find.text(context));
+      await tester.pumpAndSettle();
+    }
+    await tester.ensureVisible(find.text('Kaydet'));
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('W5: tansiyon kaydedilir ve listede görünür', (tester) async {
+    final repo = FakeMeasurementRepository();
+    await addAndSave(tester, repo, 'Tansiyon', {
+      'Büyük tansiyon (mmHg)': '120',
+      'Küçük tansiyon (mmHg)': '80',
+    });
+    expect(repo.createCalls, 1);
+    expect(find.textContaining('120/80 mmHg'), findsOneWidget);
+  });
+
+  testWidgets('W5: nabız kaydedilir ve listede görünür', (tester) async {
+    final repo = FakeMeasurementRepository();
+    await addAndSave(tester, repo, 'Nabız', {'Nabız (atım/dk)': '72'});
+    expect(repo.createCalls, 1);
+    expect(find.textContaining('72 atım/dk'), findsOneWidget);
+  });
+
+  testWidgets('W5: kan şekeri kaydedilir ve listede görünür', (tester) async {
+    final repo = FakeMeasurementRepository();
+    await addAndSave(tester, repo, 'Kan şekeri', {
+      'Kan şekeri (mg/dl)': '95',
+    }, context: 'Açlık');
+    expect(repo.createCalls, 1);
+    expect(find.textContaining('95 mg/dl'), findsOneWidget);
+  });
 }
