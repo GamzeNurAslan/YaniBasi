@@ -10,6 +10,7 @@ import '../../appointments/presentation/appointments_providers.dart';
 import '../../checklist/presentation/checklist_providers.dart';
 import '../../content/data/weekly_content_source.dart';
 import '../../content/domain/weekly_content.dart';
+import '../../content/presentation/emergency_call_button.dart';
 import '../../content/presentation/weekly_content_card.dart';
 import '../../pregnancy/domain/gestational_age.dart';
 import '../../pregnancy/presentation/active_pregnancy_controller.dart';
@@ -128,6 +129,8 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
+      onOpenDangerSigns: () => context.go('/ana-sayfa/tehlike-isaretleri'),
+      emergencyAction: const EmergencyCallButton(),
     );
   }
 }

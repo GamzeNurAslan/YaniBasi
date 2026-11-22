@@ -12,6 +12,7 @@ class HomeView extends StatelessWidget {
     this.checklistSection,
     this.reportSection,
     this.onOpenDangerSigns,
+    this.emergencyAction,
   });
 
   final String? displayName;
@@ -23,6 +24,9 @@ class HomeView extends StatelessWidget {
   /// "Doktor için rapor" girişi (paket P).
   final Widget? reportSection;
   final VoidCallback? onOpenDangerSigns;
+
+  /// Tehlike kartının altındaki "112'yi ara" alanı (M7.5).
+  final Widget? emergencyAction;
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +71,10 @@ class HomeView extends StatelessWidget {
                 ],
               ),
             ),
+            if (emergencyAction case final action?) ...[
+              const SizedBox(height: 16),
+              action,
+            ],
           ],
         ),
       ),

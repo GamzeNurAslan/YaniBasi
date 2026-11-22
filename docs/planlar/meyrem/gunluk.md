@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-22 · M7.5 · feature/m7-acil-arama
+- **Yapılan:** "112'yi ara" butonu (`EmergencyCallButton`): tehlike işaretleri ekranındaki 112 kutusunda ve ana sayfada yardım kartının altında. `tel:112` telefonun arama ekranını açar; açılamazsa "Arama ekranı açılamadı. 112'yi telefonundan ara." Manifeste `tel` sorgusu eklendi. Ana sayfadaki "Ne zaman hemen yardım almalısın?" kartı hiçbir yere gitmiyordu (`onOpenDangerSigns` bağlı değildi); tehlike işaretleri ekranına bağlandı.
+- **Testler:** `flutter analyze` → sorun yok; `flutter test` → 726/726 geçti; yeni: `emergency_call_button_test` (5), `danger_signs_screen_test` (+1), `home_view_test` (+1), `home_screen_test` (+1).
+- **Sorun / karar:** Karar notu: doğrudan arama (`CALL_PHONE`) yerine arama ekranı açılır; izin gerektirmez, yanlışlıkla aramayı önler. Buton `primary` renkte; kırmızı/alarm rengi yok (tasarım kuralları §4). Final haftasında yeni özellik: proje yöneticisi kararı.
+- **Sıradaki:** M7.3
+
 ## 2026-11-22 · M7.4 · feature/m7-acik-tema
 - **Yapılan:** Tema açıldı: krem (`#FFF7EC`) kaldırıldı, sayfa zemini beyaz; kart, alt gezinme ve diyalog zemini görseldeki bej `#EDE5DA` (`paper`). Tasarım kuralları (palet, kontrast, ColorScheme), ekran akışları, kural özeti ve karar kaydı güncellendi.
 - **Testler:** `dart format` temiz; `flutter analyze` → sorun yok; `flutter test` → 718/718 geçti. Tasarım yasakları ve gizli anahtar taraması temiz.

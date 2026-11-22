@@ -48,4 +48,29 @@ void main() {
     expect(opened, isTrue);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('acil arama alanı tehlike kartının altında gösterilir (M7.5)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(
+        const HomeView(
+          onOpenDangerSigns: null,
+          emergencyAction: Text('Acil arama alanı'),
+        ),
+      ),
+    );
+    final action = find.text('Acil arama alanı');
+    await tester.scrollUntilVisible(
+      action,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(action, findsOneWidget);
+    final card = find.text('Ne zaman hemen yardım almalısın?');
+    expect(
+      tester.getTopLeft(action).dy,
+      greaterThan(tester.getTopLeft(card).dy),
+    );
+  });
 }
