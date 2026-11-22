@@ -11,6 +11,8 @@ import 'package:yanibasi_app/features/appointments/presentation/appointments_pro
 import 'package:yanibasi_app/features/checklist/presentation/checklist_providers.dart';
 import 'package:yanibasi_app/features/content/data/weekly_content_source.dart';
 import 'package:yanibasi_app/features/content/domain/weekly_content.dart';
+import 'package:yanibasi_app/features/content/domain/disclaimers.dart';
+import 'package:yanibasi_app/features/content/presentation/emergency_call_button.dart';
 import 'package:yanibasi_app/features/home/presentation/home_screen.dart';
 import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
 import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
@@ -272,4 +274,24 @@ void main() {
     expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
     expect(find.text('Hastane çantası: 12/30'), findsOneWidget);
   });
+
+  testWidgets(
+    'yardım kartı tehlike işaretleri ekranını açar; 112 butonu var (M7.5)',
+    (tester) async {
+      final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+      await tester.pumpRouterApp(overrides: homeOverrides(fake));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text(EmergencyCallButton.label));
+      await tester.pumpAndSettle();
+      expect(find.text(EmergencyCallButton.label), findsOneWidget);
+
+      await tester.ensureVisible(find.text('Ne zaman hemen yardım almalısın?'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ne zaman hemen yardım almalısın?'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(Disclaimers.emergencyCall), findsOneWidget);
+    },
+  );
 }

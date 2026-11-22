@@ -4,13 +4,17 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
 import '../domain/disclaimers.dart';
+import 'emergency_call_button.dart';
 
 /// Gebelikte tehlike işaretleri. Statik metin; veri çekmez.
 class DangerSignsScreen extends StatelessWidget {
-  const DangerSignsScreen({super.key, this.onOpenSource});
+  const DangerSignsScreen({super.key, this.onOpenSource, this.onCall});
 
   /// Testlerde bağlantı açmayı değiştirmek için; boşsa tarayıcı açılır.
   final void Function(Uri uri)? onOpenSource;
+
+  /// Testlerde 112 aramasını değiştirmek için (M7.5).
+  final EmergencyCallLauncher? onCall;
 
   static const sourceTitle =
       'Doğum Öncesi Bakım Yönetim Rehberi (2018), madde 6.2';
@@ -55,9 +59,16 @@ class DangerSignsScreen extends StatelessWidget {
             children: [
               AppCard(
                 color: AppColors.peach,
-                child: Text(
-                  Disclaimers.emergencyCall,
-                  style: theme.textTheme.titleMedium,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      Disclaimers.emergencyCall,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    EmergencyCallButton(onCall: onCall),
+                  ],
                 ),
               ),
               const SizedBox(height: 24),

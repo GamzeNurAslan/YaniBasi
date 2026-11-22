@@ -380,6 +380,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `lib/app/theme.dart`: `cream` kaldırılır, `surface`/`scaffoldBackgroundColor` beyaz, `paper` `#EDE5DA`; `docs/ui/tasarim-kurallari.md` palet, kontrast ve `ColorScheme` tabloları; `docs/ui/ekran-akislari.md`, `.claude/rules/tasarim.md`, `docs/open-questions.md`.
   - **Kabul ölçütleri:** [ ] `theme.dart` dışında renk sabiti yok · [ ] kontrast tablosu yeni değerlerle · [ ] `flutter test` geçiyor
 
+- [ ] **M7.5 — Acil arama (112) butonu** (2026-11-22, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-acil-arama` · **Bağımlı:** — · **Süre:** 2 saat
+  - **Amaç:** Tehlike işaretleri ekranında ve ana sayfada "112'yi ara" butonu; telefonun arama ekranı numara yazılı açılır, aramayı kullanıcı başlatır. ATDD: [atdd/M7.5.md](atdd/M7.5.md)
+  - **Adımlar:** `lib/features/content/domain/emergency.dart`, `lib/features/content/presentation/emergency_call_button.dart`; `DangerSignsScreen` 112 kutusu, `HomeView.emergencyAction`; ana sayfadaki yardım kartının tehlike işaretleri ekranına bağlanması; manifest `tel` sorgusu. Yeni paket yok.
+  - **Kabul ölçütleri:** [ ] buton iki ekranda · [ ] `tel:112` açılır, `CALL_PHONE` yok · [ ] açılamazsa mesaj · [ ] yardım kartı tehlike ekranını açar
+
 - [ ] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.
