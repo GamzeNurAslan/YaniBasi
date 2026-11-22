@@ -374,6 +374,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Bulut SQL Editor: `select count(*) from auth.users where email not like '%.demo@example.com';` → 0 olmalı. Değilse hesapları ekiple kontrol et; demo dışı hesapları Dashboard'dan sil (cascade). Ölçüm notlarında, randevu notlarında ve sorularda gerçek kişi adı/telefon var mı göz at (`select note from public.health_measurements where note is not null limit 50;` — sonucu **dosyaya kopyalama**, yalnızca "temiz/temizlendi" yaz). Sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
   - **Kabul ölçütleri:** [ ] demo dışı hesap 0 · [ ] kayıt yazıldı
 
+- [ ] **M7.4 — Açık tema: beyaz zemin, bej kart** (2026-11-22, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-acik-tema` · **Bağımlı:** — · **Süre:** 1 saat
+  - **Amaç:** Krem zemin uygulamayı karanlık gösteriyordu; sayfa zemini beyaz, kart ve alt gezinme görseldeki bej (`#EDE5DA`) olur.
+  - **Adımlar:** `lib/app/theme.dart`: `cream` kaldırılır, `surface`/`scaffoldBackgroundColor` beyaz, `paper` `#EDE5DA`; `docs/ui/tasarim-kurallari.md` palet, kontrast ve `ColorScheme` tabloları; `docs/ui/ekran-akislari.md`, `.claude/rules/tasarim.md`, `docs/open-questions.md`.
+  - **Kabul ölçütleri:** [ ] `theme.dart` dışında renk sabiti yok · [ ] kontrast tablosu yeni değerlerle · [ ] `flutter test` geçiyor
+
 - [ ] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.

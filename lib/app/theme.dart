@@ -5,11 +5,10 @@ abstract final class AppColors {
   static const primary = Color(0xFF407C87);
   static const rose = Color(0xFF89687D);
   static const peach = Color(0xFFFCD8CC);
-  static const cream = Color(0xFFFFF7EC);
   static const aqua = Color(0xFFA7E0E9);
   static const seafoam = Color(0xFFA5DBDD);
   static const mist = Color(0xFFEEF1F6);
-  static const paper = Color(0xFFF7F2EF);
+  static const paper = Color(0xFFEDE5DA);
   static const stone = Color(0xFFE1DDD2);
   static const pebble = Color(0xFFBFBBAF);
   static const ink = Color(0xFF555A54);
@@ -35,9 +34,9 @@ const _colorScheme = ColorScheme(
   onError: AppColors.white,
   errorContainer: AppColors.peach,
   onErrorContainer: AppColors.ink,
-  surface: AppColors.cream,
+  surface: AppColors.white,
   onSurface: AppColors.ink,
-  surfaceContainerLowest: AppColors.cream,
+  surfaceContainerLowest: AppColors.white,
   surfaceContainerLow: AppColors.paper,
   surfaceContainer: AppColors.paper,
   surfaceContainerHigh: AppColors.mist,
@@ -48,7 +47,7 @@ const _colorScheme = ColorScheme(
   surfaceTint: Colors.transparent,
   shadow: AppColors.ink,
   inverseSurface: AppColors.ink,
-  onInverseSurface: AppColors.cream,
+  onInverseSurface: AppColors.white,
   inversePrimary: AppColors.seafoam,
   scrim: AppColors.ink,
 );
@@ -63,7 +62,7 @@ ThemeData buildAppTheme() {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: _colorScheme,
-    scaffoldBackgroundColor: AppColors.cream,
+    scaffoldBackgroundColor: AppColors.white,
   );
   return base.copyWith(
     textTheme: base.textTheme
@@ -150,7 +149,7 @@ ThemeData buildAppTheme() {
     ),
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: AppColors.ink,
-      contentTextStyle: TextStyle(color: AppColors.cream),
+      contentTextStyle: TextStyle(color: AppColors.white),
       behavior: SnackBarBehavior.floating,
     ),
   );

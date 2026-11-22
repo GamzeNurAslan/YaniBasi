@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-22 · M7.4 · feature/m7-acik-tema
+- **Yapılan:** Tema açıldı: krem (`#FFF7EC`) kaldırıldı, sayfa zemini beyaz; kart, alt gezinme ve diyalog zemini görseldeki bej `#EDE5DA` (`paper`). Tasarım kuralları (palet, kontrast, ColorScheme), ekran akışları, kural özeti ve karar kaydı güncellendi.
+- **Testler:** `dart format` temiz; `flutter analyze` → sorun yok; `flutter test` → 718/718 geçti. Tasarım yasakları ve gizli anahtar taraması temiz.
+- **Sorun / karar:** Karar notu: "Uygulama karartıcı duruyor" geri bildirimiyle zemin beyaz, kart bej seçildi (ikisi birlikte; bej zemin kremden daha koyu olduğu için zemin yapılmadı). `primary` beyaz üstünde 4.72 ile her boyutta metne uygun; bej kart üstünde 3.78, yalnızca büyük/kalın metin. Tema sahibi Büşra Yaşar'a bilgi verilmeli; GC7.3 ekran görüntüleri bu temayla alınmalı.
+- **Sıradaki:** M7.3
+
 ## 2026-11-19 · M7.1 devri · chore/m7-1-devir
 - **Yapılan:** M7.1 (RLS son kontrolü) bulut erişimi Büşra Tıraş'ta olduğu için ona devredildi: bende `[-] devredildi`, onun planında Hafta 7'de `[ ]` (Meyrem'den devralındı) ve plan başında duyuru. Aynı PR'da BT7.1 `main`'de birleşmiş olduğundan onun planında `[x]` yapıldı (Meyrem yetkisi). Güvenlik raporu §6'daki not güncellendi.
 - **Testler:** Belge değişikliği.
