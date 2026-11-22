@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-22 · BY6.1 · test/by6-fonksiyonel
+- **Yapılan:** `docs/test-kayitlari/fonksiyonel-hafta6.md` (18 senaryo) yazıldı; otomatik sütun gerçek testlerle dolduruldu, yerel/bulut elle sütunları ⏳ bırakıldı. W3/W5/W6 denetlendi: tek eksik W5 "kaydet → listede görünür" idi (yalnız kilo); `measurement_route_test.dart`'a tansiyon, nabız, kan şekeri testleri eklendi. ATDD: `atdd/BY6.1.md`. Plan: BY5.K ve G6.F1 `[x]` yapıldı (main'de birleşmişti).
+- **Testler:** `flutter test` → 729/729 geçti; `flutter analyze` temiz; `supabase/` değişmedi.
+- **Sorun / karar:** Elle yerel + bulut denemesi ve issue açma yapılmadı (kullanıcı adımı); BY6.1'in "kayıt dosyası dolu" ölçütü bunlar bitince tamamlanır. Bu makinede `gh` yok.
+- **Sıradaki:** BY6.2 (En erken 2026-11-23)
+
 ## 2026-11-21 · BY5.K · chore/by5k-kontrol
 - **Yapılan:** Hafta 5 kontrolü `main` (`80e13c9`) üzerinde yapıldı.
   - BY5.1: `answerNote` alanı ve `onEditAnswerNote` callback'i var, "cevap notu" widget testleri geçiyor.

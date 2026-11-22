@@ -315,7 +315,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Örnek bir PDF üret (sentetik verilerle) ve her metni oku: yorum, tanı, "normal/yüksek" ifadesi, renkli uyarı yok mu; başlıklar doğru mu; alt bilgi "Bu rapor kişisel kayıtlardan oluşturulmuştur, tıbbi değerlendirme içermez." var mı. Bulguları `docs/icerik/rapor-incelemesi.md` dosyasına yaz; düzeltme gerekiyorsa GC5.2'nin sahibi Meyrem'e issue aç.
   - **Kabul ölçütleri:** [x] inceleme dosyası var, bulgular kapatıldı (#159)
 
-- [ ] **BY5.K — Hafta 5 kontrolü**
+- [x] **BY5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/by5k-kontrol` · **Bağımlı:** BY5.1, G5.0 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 5 için. P ertelendiyse BY5.2, BY5.3 `[-]`.
   - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
@@ -340,7 +340,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
   - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
 
-- [ ] **G6.F1 — macOS eklenti kaydı** (Gamze'den devralındı, 2026-11-19)
+- [x] **G6.F1 — macOS eklenti kaydı** (Gamze'den devralındı, 2026-11-19)
   - **Dal:** `fix/g6f1-macos-eklenti-kaydi` · **Bağımlı:** GC4.2, GC5.2 · **Süre:** 30 dk
   - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
   - **Başlangıç durumu:** Gamze, `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` dosyasına `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kayıtlarını ekledi. Hedefli paylaşım/bildirim testleri 8/8 geçti.
