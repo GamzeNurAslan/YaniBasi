@@ -1,6 +1,6 @@
 # Tasarım Kuralları
 
-- **Durum:** Accepted (2026-10-18). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
+- **Durum:** Accepted (2026-10-18; zemin ve kart rengi 2026-11-22'de güncellendi: krem yerine beyaz zemin, bej kart — karar: Meyrem, "uygulama karartıcı duruyor"). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
 - **Sahibi:** Büşra Yaşar (tema ve bileşenler). Her ekran PR'ında gözden geçirici bu belgeye göre kontrol eder; `/verify` komutu yasaklı kalıpları otomatik arar.
 - **Amaç:** Uygulama, gebelik sürecindeki birine **sakin, sıcak ve güven veren** bir his vermeli. Göz yormayan, yumuşak, düz (flat) renkler; bol boşluk; net ve kısa metin.
 
@@ -17,7 +17,7 @@ Kodda renkler **yalnızca** `lib/app/theme.dart` içindeki `AppColors` sabitleri
 | `primary` | `#407C87` | Petrol | Ana eylem butonları, seçili sekme, ilerleme çubuğu, büyük/kalın vurgu metni, ikonlar |
 | `rose` | `#89687D` | Gül kurusu | İkincil vurgu; **az** kullanılır (ör. gebelik kartındaki hafta rozeti, ikincil dolgu buton) |
 | `peach` | `#FCD8CC` | Şeftali | Sıcak kart zemini (gebelik kartı), uyarı kutusu zemini |
-| `cream` | `#FFF7EC` | Krem | Sayfa zemini (`scaffoldBackgroundColor`) |
+| `white` | `#FFFFFF` | Beyaz | Sayfa zemini (`scaffoldBackgroundColor`, `surface`); `primary`, `rose` ve `error` dolgular üzerindeki metin |
 | `aqua` | `#A7E0E9` | Açık su | Bilgi kutusu zemini, takvimde "bu hafta" zemini |
 | `seafoam` | `#A5DBDD` | Deniz köpüğü | Seçili çip zemini, `primaryContainer` |
 | `mist` | `#EEF1F6` | Sis | Giriş alanı dolgusu, ikincil yüzey |
@@ -26,7 +26,7 @@ Kodda renkler **yalnızca** `lib/app/theme.dart` içindeki `AppColors` sabitleri
 
 | Sabit | Hex | Ad | Kullanım |
 |---|---|---|---|
-| `paper` | `#F7F2EF` | Kâğıt | Kart yüzeyi, alt gezinme çubuğu zemini |
+| `paper` | `#EDE5DA` | Bej | Kart yüzeyi, alt gezinme çubuğu ve diyalog zemini |
 | `stone` | `#E1DDD2` | Taş | Kenarlık, ayırıcı çizgi |
 | `pebble` | `#BFBBAF` | Çakıl | Devre dışı öğe, pasif ikon, boş ilerleme izi. **Metin rengi olarak kullanılmaz** |
 | `ink` | `#555A54` | Mürekkep | Bütün gövde metni, başlıklar, ikonlar |
@@ -37,19 +37,20 @@ Kodda renkler **yalnızca** `lib/app/theme.dart` içindeki `AppColors` sabitleri
 |---|---|---|
 | `error` | `#9C4A3F` | Yalnızca form hata metni ve hatalı alanın kenarı. Paletteki tonlarla uyumlu, yumuşak bir kiremit. Kırmızı/alarm rengi **kullanılmaz** |
 
-Beyaz (`#FFFFFF`) yalnızca `primary`, `rose` ve `error` dolgular **üzerindeki metin** için kullanılır.
+Beyaz (`#FFFFFF`) sayfa zemini ve `primary`, `rose`, `error` dolgular **üzerindeki metin** için kullanılır. Krem (`#FFF7EC`) 2026-11-22'de kaldırıldı.
 
 ### Kontrast (WCAG AA, hesaplandı)
 
 | Metin / zemin | Oran | Sonuç |
 |---|---|---|
-| `ink` / `cream`, `paper`, `mist` | 6.2–6.6 | Her boyutta metin ✓ |
+| `ink` / beyaz, `paper`, `mist` | 5.7–7.1 | Her boyutta metin ✓ |
 | `ink` / `peach`, `aqua`, `seafoam`, `stone` | 4.6–5.3 | Her boyutta metin ✓ |
 | Beyaz / `primary` | 4.72 | Buton metni ✓ |
 | Beyaz / `rose` | 4.84 | Buton metni ✓ |
-| `error` / `cream` | 5.71 | Hata metni ✓ |
-| `primary` / `cream`, `paper` | 4.25–4.44 | Yalnızca **büyük** (≥ 18 sp) veya **kalın** (≥ 14 sp) metin ve ikon |
-| `pebble` / `cream` | 1.81 | Metin ✗, yalnızca süsleme |
+| `error` / beyaz | 6.06 | Hata metni ✓ |
+| `primary` / beyaz | 4.72 | Her boyutta metin ✓ |
+| `primary` / `paper` | 3.78 | Yalnızca **büyük** (≥ 18 sp) veya **kalın** (≥ 14 sp) metin ve ikon |
+| `pebble` / beyaz | 1.92 | Metin ✗, yalnızca süsleme |
 
 ## 2. `ColorScheme` (Material 3)
 
@@ -65,13 +66,13 @@ Beyaz (`#FFFFFF`) yalnızca `primary`, `rose` ve `error` dolgular **üzerindeki 
 | `tertiaryContainer` | `aqua` | `onTertiaryContainer` | `ink` |
 | `error` | `error` | `onError` | beyaz |
 | `errorContainer` | `peach` | `onErrorContainer` | `ink` |
-| `surface` | `cream` | `onSurface` | `ink` |
-| `surfaceContainerLowest` | `cream` | `surfaceContainerLow` | `paper` |
+| `surface` | beyaz | `onSurface` | `ink` |
+| `surfaceContainerLowest` | beyaz | `surfaceContainerLow` | `paper` |
 | `surfaceContainer` | `paper` | `surfaceContainerHigh` | `mist` |
 | `surfaceContainerHighest` | `stone` | `onSurfaceVariant` | `ink` |
 | `outline` | `pebble` | `outlineVariant` | `stone` |
 | `surfaceTint` | `Colors.transparent` | `shadow` | `ink` |
-| `inverseSurface` | `ink` | `onInverseSurface` | `cream` |
+| `inverseSurface` | `ink` | `onInverseSurface` | beyaz |
 | `inversePrimary` | `seafoam` | `scrim` | `ink` |
 
 `surfaceTint` saydam yapılır; böylece Material 3'ün yükseltilmiş yüzeylere bindirdiği renk tonu (çoğunlukla morumsu) oluşmaz.
@@ -102,7 +103,7 @@ Beyaz (`#FFFFFF`) yalnızca `primary`, `rose` ve `error` dolgular **üzerindeki 
 
 ## 5. Ekran örnekleri
 
-- **Ana sayfa:** `cream` zemin; üstte "Merhaba, Ayşe" (`ink`); gebelik kartı `peach` zeminli, hafta rozeti `rose`, ilerleme çubuğu `primary` üstünde `stone` iz; diğer kartlar `paper` + `stone` kenarlık.
+- **Ana sayfa:** beyaz zemin; üstte "Merhaba, Ayşe" (`ink`); gebelik kartı `peach` zeminli, hafta rozeti `rose`, ilerleme çubuğu `primary` üstünde `stone` iz; diğer kartlar `paper` + `stone` kenarlık.
 - **Formlar:** alanlar `mist` dolgulu, odakta `primary` kenarlık, hata `error` metin + kenar; ana buton `primary` dolgu + beyaz metin, ikincil buton kenarlıklı.
 - **Bilgi ve uyarı kutuları:** bilgi `aqua`, uyarı `peach` zemin; ikon + `ink` metin. Sorumluluk notları küçük `ink` metin.
 - **Alt gezinme:** `paper` zemin, seçili sekmede `seafoam` gösterge + `primary` ikon.

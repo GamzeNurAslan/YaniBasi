@@ -246,28 +246,28 @@ Her ekranın dört durumu: **yükleniyor**, **boş**, **hata**, **veri**. Veri d
 
 ### 3.3 Renkler
 
-Renkler yalnızca [`AppColors` / `colorScheme`](tasarim-kurallari.md#1-palet) adlarıyla verilir. Aksi belirtilmedikçe: sayfa zemini `cream`, metin ve ikon `ink`, kart yüzeyi `paper` + `stone` kenarlık, ana buton `primary` + beyaz metin, alanlar `mist`, hata `error`, alt gezinme `paper` + `seafoam` gösterge + `primary` ikon.
+Renkler yalnızca [`AppColors` / `colorScheme`](tasarim-kurallari.md#1-palet) adlarıyla verilir. Aksi belirtilmedikçe: sayfa zemini `white`, metin ve ikon `ink`, kart yüzeyi `paper` + `stone` kenarlık, ana buton `primary` + beyaz metin, alanlar `mist`, hata `error`, alt gezinme `paper` + `seafoam` gösterge + `primary` ikon.
 
 | Ekran | Zemin | Vurgu ve özel yüzeyler |
 |---|---|---|
-| `/acilis` | `cream` | Gösterge `primary` |
-| `/giris`, `/sifre-sifirla` | `cream` | Alan dolgusu `mist`, odakta `primary` kenar; hata `error`; bilgi mesajı `aqua` zemin |
-| `/kayit` | `cream` | Öğrenci projesi uyarısı `peach` zemin; diğerleri giriş ekranı gibi |
-| `/riza` | `cream` | `studentProject` kutusu `peach`; onay kutusu `primary` |
-| `/baslangic`, `/profil/gebelik` | `cream` | Tarih uyarısı `peach`; seçili segment `seafoam`; `estimate` küçük `ink` metin |
-| `/ana-sayfa` | `cream` | Gebelik kartı `peach`, hafta rozeti `rose`, ilerleme `primary` üstünde `stone` iz; diğer kartlar `paper` + `stone`; yardım kartı `aqua` |
-| `/ana-sayfa/hafta/:hafta` | `cream` | Bölüm başlıkları `ink` (en çok `w600`); kaynak bağlantıları `primary` (yalnızca ≥ 14 sp kalın) |
-| `/ana-sayfa/takvim` | `cream` | Bu hafta `aqua` zemin + kalın yazı; geçmiş haftalar `paper` + `ink` soluk (metin `pebble` olmaz); trimester başlıkları `rose` |
-| `/ana-sayfa/hazirlik` | `cream` | Onay kutusu ve ilerleme `primary`; grup başlıkları `ink` |
-| `/ana-sayfa/tehlike-isaretleri` | `cream` | Liste `paper` kartta; 112 metni `peach` kutuda (kırmızı yok) |
-| `/ana-sayfa/rapor`, `/ana-sayfa/rapor/onizleme` | `cream` | Önizleme "kâğıdı" `paper`; tablo ayırıcıları `stone`; renkli değer yok |
-| `/takip` | `cream` | Seçili çip `seafoam`; grafik çizgisi `primary`, ızgara `stone`; **değerler renklendirilmez** |
-| `/takip/yeni`, `/takip/:id` | `cream` | Seçili tür `seafoam`; alanlar `mist` |
-| `/takip/belirti`, `/takip/belirti/yeni` (S) | `cream` | Uyarı kutusu `peach`; seçili çip `seafoam` |
-| `/randevular` | `cream` | Rozetler: Planlandı `aqua`, Tamamlandı `seafoam`, İptal edildi `stone`; hepsinde `ink` metin |
-| `/randevular/yeni`, `/randevular/:id/duzenle` | `cream` | Bildirim izni bilgi kutusu `peach` |
-| `/randevular/:id` | `cream` | Bilgi kartı `paper`; sorular `paper`; "Soruldu" kutusu `primary` |
-| `/profil` | `cream` | Kartlar `paper`; "Çıkış yap" ikincil (kenarlıklı) |
+| `/acilis` | `white` | Gösterge `primary` |
+| `/giris`, `/sifre-sifirla` | `white` | Alan dolgusu `mist`, odakta `primary` kenar; hata `error`; bilgi mesajı `aqua` zemin |
+| `/kayit` | `white` | Öğrenci projesi uyarısı `peach` zemin; diğerleri giriş ekranı gibi |
+| `/riza` | `white` | `studentProject` kutusu `peach`; onay kutusu `primary` |
+| `/baslangic`, `/profil/gebelik` | `white` | Tarih uyarısı `peach`; seçili segment `seafoam`; `estimate` küçük `ink` metin |
+| `/ana-sayfa` | `white` | Gebelik kartı `peach`, hafta rozeti `rose`, ilerleme `primary` üstünde `stone` iz; diğer kartlar `paper` + `stone`; yardım kartı `aqua` |
+| `/ana-sayfa/hafta/:hafta` | `white` | Bölüm başlıkları `ink` (en çok `w600`); kaynak bağlantıları `primary` (yalnızca ≥ 14 sp kalın) |
+| `/ana-sayfa/takvim` | `white` | Bu hafta `aqua` zemin + kalın yazı; geçmiş haftalar `paper` + `ink` soluk (metin `pebble` olmaz); trimester başlıkları `rose` |
+| `/ana-sayfa/hazirlik` | `white` | Onay kutusu ve ilerleme `primary`; grup başlıkları `ink` |
+| `/ana-sayfa/tehlike-isaretleri` | `white` | Liste `paper` kartta; 112 metni `peach` kutuda (kırmızı yok) |
+| `/ana-sayfa/rapor`, `/ana-sayfa/rapor/onizleme` | `white` | Önizleme "kâğıdı" `paper`; tablo ayırıcıları `stone`; renkli değer yok |
+| `/takip` | `white` | Seçili çip `seafoam`; grafik çizgisi `primary`, ızgara `stone`; **değerler renklendirilmez** |
+| `/takip/yeni`, `/takip/:id` | `white` | Seçili tür `seafoam`; alanlar `mist` |
+| `/takip/belirti`, `/takip/belirti/yeni` (S) | `white` | Uyarı kutusu `peach`; seçili çip `seafoam` |
+| `/randevular` | `white` | Rozetler: Planlandı `aqua`, Tamamlandı `seafoam`, İptal edildi `stone`; hepsinde `ink` metin |
+| `/randevular/yeni`, `/randevular/:id/duzenle` | `white` | Bildirim izni bilgi kutusu `peach` |
+| `/randevular/:id` | `white` | Bilgi kartı `paper`; sorular `paper`; "Soruldu" kutusu `primary` |
+| `/profil` | `white` | Kartlar `paper`; "Çıkış yap" ikincil (kenarlıklı) |
 
 ---
 
@@ -278,7 +278,7 @@ Renkler yalnızca [`AppColors` / `colorScheme`](tasarim-kurallari.md#1-palet) ad
 ### 4.1 Ana sayfa
 
 ```text
-┌──────────────────────────────────┐   cream
+┌──────────────────────────────────┐   white
 │ Merhaba, Ayşe                    │   ink, 24 sp
 │                                  │
 │ ┌──────────────────────────────┐ │   peach kart
