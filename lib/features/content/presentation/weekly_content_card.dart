@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../domain/weekly_content.dart';
 
 /// Ana sayfadaki haftalık içerik kartı. Yalnızca yayımlanmış içerik gösterilir;
@@ -37,22 +38,12 @@ class WeeklyContentCard extends StatelessWidget {
         : null;
 
     return AppCard(
+      color: theme.colorScheme.tertiaryContainer,
       onTap: onOpen,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.tertiaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.menu_book_outlined,
-              color: theme.colorScheme.onSurface,
-            ),
-          ),
+          const IconBadge(icon: Icons.menu_book_outlined),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

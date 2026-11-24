@@ -18,6 +18,10 @@ class AppCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: color,
+      // Renkli kartta kenarlık yok; beyaz kart temadaki ince kenarlığı korur.
+      shape: color == null
+          ? null
+          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,

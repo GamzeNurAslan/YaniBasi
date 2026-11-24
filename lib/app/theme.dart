@@ -7,8 +7,10 @@ abstract final class AppColors {
   static const peach = Color(0xFFFCD8CC);
   static const aqua = Color(0xFFA7E0E9);
   static const seafoam = Color(0xFFA5DBDD);
+  static const butter = Color(0xFFFBEBC0);
+  static const deep = Color(0xFF1F3A40);
   static const mist = Color(0xFFEEF1F6);
-  static const paper = Color(0xFFEDE5DA);
+  static const paper = Color(0xFFF7F3EE);
   static const stone = Color(0xFFE1DDD2);
   static const pebble = Color(0xFFBFBBAF);
   static const ink = Color(0xFF555A54);
@@ -68,14 +70,26 @@ ThemeData buildAppTheme() {
     textTheme: base.textTheme
         .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink)
         .copyWith(
+          headlineMedium: const TextStyle(
+            color: AppColors.deep,
+            fontSize: 30,
+            fontWeight: FontWeight.w700,
+            height: 1.2,
+          ),
           headlineSmall: const TextStyle(
-            color: AppColors.ink,
+            color: AppColors.deep,
             fontSize: 24,
             fontWeight: FontWeight.w600,
             height: 1.3,
           ),
+          titleLarge: const TextStyle(
+            color: AppColors.deep,
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+            height: 1.3,
+          ),
           titleMedium: const TextStyle(
-            color: AppColors.ink,
+            color: AppColors.deep,
             fontSize: 18,
             fontWeight: FontWeight.w600,
             height: 1.3,
@@ -136,7 +150,7 @@ ThemeData buildAppTheme() {
       ),
     ),
     navigationBarTheme: const NavigationBarThemeData(
-      backgroundColor: AppColors.paper,
+      backgroundColor: AppColors.white,
       indicatorColor: AppColors.seafoam,
     ),
     chipTheme: const ChipThemeData(
