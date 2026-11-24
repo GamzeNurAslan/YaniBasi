@@ -112,7 +112,7 @@ ThemeData buildAppTheme() {
         ),
     cardTheme: CardThemeData(
       elevation: 0,
-      color: AppColors.paper,
+      color: AppColors.white,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),

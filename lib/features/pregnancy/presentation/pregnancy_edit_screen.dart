@@ -83,8 +83,11 @@ class _PregnancyEditScreenState extends ConsumerState<PregnancyEditScreen> {
                   top: false,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                    child: TextButton(
+                    child: OutlinedButton(
                       onPressed: state.isLoading ? null : _end,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Theme.of(context).colorScheme.error,
+                      ),
                       child: const Text('Gebelik takibini sonlandır'),
                     ),
                   ),

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-24 · M7.6 · feature/m7-arayuz-hafta-gebelik
+- **Yapılan:** Beyaz kartların kremsi görünümü giderildi (kart zemini artık beyaz, ince kenarlık). Haftalık içerik ekranı: şeftali hafta başlığı, ikonlu renkli bölüm kartları (Bebeğin açık su, Sen deniz köpüğü, Öneriler sarı, onay ikonlu maddeler). Gebelik bilgileri: sıkışık düğme yerine iki radyo kartı, tahmin uyarısı `InfoBanner`, "Gebelik takibini sonlandır" kenarlıklı buton (onay diyaloğu aynı). `InfoBanner`a isteğe bağlı `icon`.
+- **Testler:** `flutter test -j 12` → 729/729 geçti; `flutter analyze` temiz.
+- **Sorun / karar:** Karar notu: Meyrem ana sayfayı beğendi, beyaz üstündeki bej kartı beğenmedi; kart zemini beyaza çevrildi.
+- **Sıradaki:** M7.6 randevular, doktor raporu, takip
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-ana-sayfa
 - **Yapılan:** Ana sayfa yeniden renklendirildi: koyu petrol başlık (`deep` #1F3A40), yeni `butter` tonu, daha açık bej `paper` (#F7F3EE), beyaz alt gezinme, `IconBadge` ile ikonlu renkli kartlar (haftalık içerik açık su, randevu sarı, hazırlık deniz köpüğü + ilerleme çubuğu), beyaz iç kutulu gebelik kartı, beyaz tehlike kartı. M7.4 ve M7.5 `[x]` yapıldı.
 - **Testler:** `flutter test -j 12` → 729/729 geçti (1 dk 38 sn); `flutter analyze` temiz. `theme_test` başlıkların yeni `deep` rengine göre güncellendi (gövde `ink` kuralı aynı). Yerel testleri `-j 12` ile çalıştırmak 7 dk yerine 1,5 dk sürüyor.
