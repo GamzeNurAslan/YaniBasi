@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "content_version": "2026-10-31",
+  "content_version": "2026-11-24",
   "sources": [
     {
       "id": "saglik-bakanligi-dobr-2018",
       "title": "Doğum Öncesi Bakım Yönetim Rehberi",
       "publisher": "T.C. Sağlık Bakanlığı Halk Sağlığı Genel Müdürlüğü",
       "url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/TUR-MN-21-01-GUIDELINE-2018-tur-Antenatal-Care-Management-Guidelines.pdf",
-      "accessed_on": "2026-10-17"
+      "accessed_on": "2026-11-24"
     },
     {
       "id": "who-anc-2016",
       "title": "WHO recommendations on antenatal care for a positive pregnancy experience",
       "publisher": "Dünya Sağlık Örgütü (WHO)",
       "url": "https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience",
-      "accessed_on": "2026-10-17"
+      "accessed_on": "2026-11-24"
     },
     {
       "id": "nhs-week-by-week",
       "title": "Pregnancy week by week",
       "publisher": "NHS (Birleşik Krallık)",
       "url": "https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/",
-      "accessed_on": "2026-10-31"
+      "accessed_on": "2026-11-24"
     }
   ],
   "weeks": [

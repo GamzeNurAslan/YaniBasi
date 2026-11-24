@@ -322,7 +322,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 6 (23–29 Kasım)
 
-- [ ] **BY6.1 — Fonksiyonel testler**
+- [x] **BY6.1 — Fonksiyonel testler**
   - **Dal:** `test/by6-fonksiyonel` · **Bağımlı:** G5.0 · **Süre:** 1,5 gün
   - **Adımlar:**
     1. `docs/test-kayitlari/fonksiyonel-hafta6.md`: her özellik için senaryo tablosu (adım, beklenen, sonuç ✓/✗, not): başlangıç formu, gebelik düzenleme/sonlandırma, haftalık içerik, ölçümler (4 tür), randevu + sorular + not, hazırlık listesi, tehlike işaretleri. Hem yerel hem bulut demo projesinde.
