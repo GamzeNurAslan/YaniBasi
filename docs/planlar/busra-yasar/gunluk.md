@@ -3,7 +3,7 @@
 ## 2026-11-24 · BY6.2 · content/by6-son-gozden-gecirme
 - **Yapılan:** 3 kaynak bağlantısı açıldı (Sağlık Bakanlığı DÖBR PDF, WHO ANC haberi, NHS hafta hafta rehberi): üçü de HTTP 200, kırık bağlantı yok. `accessed_on` üç kaynakta `2026-11-24` yapıldı, `content_version` `2026-11-24`. Hâlâ `draft` olan 28 hafta: 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39. `published`: 8, 12, 16, 20, 24, 28, 32, 36, 40 (9 hafta). Plan: BY6.1 `[x]` yapıldı (main'de #171 ile birleşti).
 - **Testler:** `flutter test` → 729/729 geçti (içerik testleri 12/12); `flutter analyze` temiz; `supabase/` değişmedi.
-- **Sorun / karar:** Bağlantılar yalnızca curl ile (HTTP durumu) denendi; sayfa içeriğinin hâlâ aynı olduğu gözle kontrol edilmedi. Karar notu: draft haftalar ADR-006'daki demo kapsamı gereği (demo haftaları published) yayımlanmadan bırakıldı.
+- **Sorun / karar:** Bağlantılar yalnızca curl ile (HTTP durumu) denendi; sayfa içeriğinin hâlâ aynı olduğu gözle kontrol edilmedi. Karar notu: draft haftalar bu görevin kapsamı dışında (inceleme/yayım G3.R ve içerik sürecinde) olduğu için olduğu gibi bırakıldı, yalnızca listelendi.
 - **Sıradaki:** BY6.K (GC6.2 cihaz testi bekliyor)
 
 ## 2026-11-22 · BY6.1 · test/by6-fonksiyonel
