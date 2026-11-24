@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-24 · M7.6 · feature/m7-arayuz-ana-sayfa
+- **Yapılan:** Ana sayfa yeniden renklendirildi: koyu petrol başlık (`deep` #1F3A40), yeni `butter` tonu, daha açık bej `paper` (#F7F3EE), beyaz alt gezinme, `IconBadge` ile ikonlu renkli kartlar (haftalık içerik açık su, randevu sarı, hazırlık deniz köpüğü + ilerleme çubuğu), beyaz iç kutulu gebelik kartı, beyaz tehlike kartı. M7.4 ve M7.5 `[x]` yapıldı.
+- **Testler:** `flutter test -j 12` → 729/729 geçti (1 dk 38 sn); `flutter analyze` temiz. `theme_test` başlıkların yeni `deep` rengine göre güncellendi (gövde `ink` kuralı aynı). Yerel testleri `-j 12` ile çalıştırmak 7 dk yerine 1,5 dk sürüyor.
+- **Sorun / karar:** Karar notu: renk yönü "renkli kartlar" (Meyrem "sen seç" dedi, ölçüt: göze hitap eden, tatlı, uyumlu). Degrade, mor ve sağlık değeri renklendirmesi yok. Büşra Yaşar'ın tema dosyalarına dokunuldu (proje yöneticisi yetkisi), PR'da bilgilendirilecek.
+- **Sıradaki:** M7.6 haftalık içerik ve gebelik bilgileri ekranları
+
 ## 2026-11-22 · M7.5 · feature/m7-acil-arama
 - **Yapılan:** "112'yi ara" butonu (`EmergencyCallButton`): tehlike işaretleri ekranındaki 112 kutusunda ve ana sayfada yardım kartının altında. `tel:112` telefonun arama ekranını açar; açılamazsa "Arama ekranı açılamadı. 112'yi telefonundan ara." Manifeste `tel` sorgusu eklendi. Ana sayfadaki "Ne zaman hemen yardım almalısın?" kartı hiçbir yere gitmiyordu (`onOpenDangerSigns` bağlı değildi); tehlike işaretleri ekranına bağlandı.
 - **Testler:** `flutter analyze` → sorun yok; `flutter test` → 726/726 geçti; yeni: `emergency_call_button_test` (5), `danger_signs_screen_test` (+1), `home_view_test` (+1), `home_screen_test` (+1).

@@ -58,9 +58,7 @@ class PregnancyProgressCard extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             _mainText,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: textTheme.headlineMedium?.copyWith(fontSize: 34),
           ),
           const SizedBox(height: 16),
           Semantics(
@@ -73,8 +71,8 @@ class PregnancyProgressCard extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: scheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(14),
+              color: scheme.surface,
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

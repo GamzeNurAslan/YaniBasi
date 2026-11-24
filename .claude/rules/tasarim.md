@@ -14,7 +14,7 @@ Tek kaynak: `docs/ui/tasarim-kurallari.md`. Uygulamanın hissi: **sakin, sıcak,
 
 ## Palet (yalnızca bunlar)
 
-`AppColors.primary #407C87` (petrol) · `rose #89687D` (gül kurusu, az kullanılır) · `peach #FCD8CC` · `aqua #A7E0E9` · `seafoam #A5DBDD` · `mist #EEF1F6` · `paper #EDE5DA` (bej kart) · `stone #E1DDD2` (kenarlık) · `pebble #BFBBAF` (devre dışı, **metin değil**) · `ink #555A54` (bütün metin) · `error #9C4A3F` (yalnızca form hatası). `white #FFFFFF`: sayfa zemini ve `primary` / `rose` / `error` dolgu üstündeki metin.
+`AppColors.primary #407C87` (petrol) · `rose #89687D` (gül kurusu, az kullanılır) · `peach #FCD8CC` · `aqua #A7E0E9` · `seafoam #A5DBDD` · `mist #EEF1F6` · `paper #F7F3EE` (açık bej iç kutu) · `butter #FBEBC0` (sıcak kart) · `deep #1F3A40` (başlık) · `stone #E1DDD2` (kenarlık) · `pebble #BFBBAF` (devre dışı, **metin değil**) · `ink #555A54` (bütün metin) · `error #9C4A3F` (yalnızca form hatası). `white #FFFFFF`: sayfa zemini ve `primary` / `rose` / `error` dolgu üstündeki metin.
 
 ## Yasak
 

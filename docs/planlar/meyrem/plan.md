@@ -374,17 +374,23 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Bulut SQL Editor: `select count(*) from auth.users where email not like '%.demo@example.com';` → 0 olmalı. Değilse hesapları ekiple kontrol et; demo dışı hesapları Dashboard'dan sil (cascade). Ölçüm notlarında, randevu notlarında ve sorularda gerçek kişi adı/telefon var mı göz at (`select note from public.health_measurements where note is not null limit 50;` — sonucu **dosyaya kopyalama**, yalnızca "temiz/temizlendi" yaz). Sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
   - **Kabul ölçütleri:** [ ] demo dışı hesap 0 · [ ] kayıt yazıldı
 
-- [ ] **M7.4 — Açık tema: beyaz zemin, bej kart** (2026-11-22, proje yöneticisi kararı)
+- [x] **M7.4 — Açık tema: beyaz zemin, bej kart** (2026-11-22, proje yöneticisi kararı)
   - **Dal:** `feature/m7-acik-tema` · **Bağımlı:** — · **Süre:** 1 saat
   - **Amaç:** Krem zemin uygulamayı karanlık gösteriyordu; sayfa zemini beyaz, kart ve alt gezinme görseldeki bej (`#EDE5DA`) olur.
   - **Adımlar:** `lib/app/theme.dart`: `cream` kaldırılır, `surface`/`scaffoldBackgroundColor` beyaz, `paper` `#EDE5DA`; `docs/ui/tasarim-kurallari.md` palet, kontrast ve `ColorScheme` tabloları; `docs/ui/ekran-akislari.md`, `.claude/rules/tasarim.md`, `docs/open-questions.md`.
   - **Kabul ölçütleri:** [ ] `theme.dart` dışında renk sabiti yok · [ ] kontrast tablosu yeni değerlerle · [ ] `flutter test` geçiyor
 
-- [ ] **M7.5 — Acil arama (112) butonu** (2026-11-22, proje yöneticisi kararı)
+- [x] **M7.5 — Acil arama (112) butonu** (2026-11-22, proje yöneticisi kararı)
   - **Dal:** `feature/m7-acil-arama` · **Bağımlı:** — · **Süre:** 2 saat
   - **Amaç:** Tehlike işaretleri ekranında ve ana sayfada "112'yi ara" butonu; telefonun arama ekranı numara yazılı açılır, aramayı kullanıcı başlatır. ATDD: [atdd/M7.5.md](atdd/M7.5.md)
   - **Adımlar:** `lib/features/content/domain/emergency.dart`, `lib/features/content/presentation/emergency_call_button.dart`; `DangerSignsScreen` 112 kutusu, `HomeView.emergencyAction`; ana sayfadaki yardım kartının tehlike işaretleri ekranına bağlanması; manifest `tel` sorgusu. Yeni paket yok.
   - **Kabul ölçütleri:** [ ] buton iki ekranda · [ ] `tel:112` açılır, `CALL_PHONE` yok · [ ] açılamazsa mesaj · [ ] yardım kartı tehlike ekranını açar
+
+- [ ] **M7.6 — Arayüz güzelleştirme (sayfa sayfa)** (2026-11-24, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-arayuz-<ekran-grubu>` (ilk: `feature/m7-arayuz-ana-sayfa`) · **Bağımlı:** — · **Süre:** ekran grubu başına 2–3 saat
+  - **Amaç:** Ekranlar cansız ve tek tonlu görünüyordu. Her bölüme kendi pastel rengi, ikon rozeti, koyu başlık tonu ve daha çok boşluk verilir; davranış değişmez. Sıra: ana sayfa, haftalık içerik, gebelik bilgileri, randevular, rapor, takip, diğerleri. Devir notu: [devir-frontend.md](devir-frontend.md)
+  - **Adımlar:** `lib/app/theme.dart` (`deep`, `butter`, açık `paper`), `lib/core/widgets/icon_badge.dart`, ekranlar; `docs/ui/tasarim-kurallari.md` palet tabloları.
+  - **Kabul ölçütleri:** [ ] renk yalnızca `AppColors`/`colorScheme` · [ ] yasaklı kalıp yok · [ ] 360×640 ve 1.3 ölçekte taşma yok · [ ] `flutter test` geçiyor
 
 - [ ] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat

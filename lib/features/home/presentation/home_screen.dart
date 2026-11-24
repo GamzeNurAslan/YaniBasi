@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/icon_badge.dart';
+import '../../../app/theme.dart';
 import '../../appointments/domain/appointment.dart';
 import '../../appointments/presentation/appointment_format.dart';
 import '../../appointments/presentation/appointments_providers.dart';
@@ -59,6 +61,7 @@ class HomeScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(nextAppointmentProvider),
         isEmpty: (appointment) => appointment == null,
         empty: AppCard(
+          color: AppColors.butter,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -75,18 +78,28 @@ class HomeScreen extends ConsumerWidget {
           final next = appointment!;
 
           return AppCard(
+            color: AppColors.butter,
             onTap: () => context.go('/randevular/${next.id}'),
-            child: Column(
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Yaklaşan randevun'),
-                const SizedBox(height: 8),
-                Text(
-                  next.title,
-                  style: Theme.of(context).textTheme.titleMedium,
+                const IconBadge(icon: Icons.event_outlined),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Yaklaşan randevun'),
+                      const SizedBox(height: 4),
+                      Text(
+                        next.title,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(formatAppointmentAt(next.scheduledAt)),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 4),
-                Text(formatAppointmentAt(next.scheduledAt)),
               ],
             ),
           );
@@ -96,15 +109,37 @@ class HomeScreen extends ConsumerWidget {
         value: checklistProgress,
         onRetry: () => ref.invalidate(checklistProgressProvider),
         data: (progress) => AppCard(
+          color: Theme.of(context).colorScheme.primaryContainer,
           onTap: () => context.go('/ana-sayfa/hazirlik'),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Hazırlık listesi'),
-              const SizedBox(height: 8),
-              Text(
-                'Hastane çantası: ${progress.done}/${progress.total}',
-                style: Theme.of(context).textTheme.titleMedium,
+              const IconBadge(icon: Icons.checklist_outlined),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('Hazırlık listesi'),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Hastane çantası: ${progress.done}/${progress.total}',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 12),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(100),
+                      child: LinearProgressIndicator(
+                        value: progress.total == 0
+                            ? 0
+                            : progress.done / progress.total,
+                        minHeight: 8,
+                        color: Theme.of(context).colorScheme.primary,
+                        backgroundColor: Theme.of(context).colorScheme.surface,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -114,9 +149,9 @@ class HomeScreen extends ConsumerWidget {
         onTap: () => context.go('/ana-sayfa/rapor'),
         child: Row(
           children: [
-            Icon(
-              Icons.description_outlined,
-              color: Theme.of(context).colorScheme.primary,
+            IconBadge(
+              icon: Icons.description_outlined,
+              color: Theme.of(context).colorScheme.surfaceContainerHigh,
             ),
             const SizedBox(width: 12),
             Expanded(

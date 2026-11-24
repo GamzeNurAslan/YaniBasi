@@ -1,6 +1,6 @@
 # Tasarım Kuralları
 
-- **Durum:** Accepted (2026-10-18; zemin ve kart rengi 2026-11-22'de güncellendi: krem yerine beyaz zemin, bej kart — karar: Meyrem, "uygulama karartıcı duruyor"). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
+- **Durum:** Accepted (2026-10-18; 2026-11-24: renkli kartlar, koyu başlık tonu `deep`, `butter`, ikon rozeti; zemin ve kart rengi 2026-11-22'de güncellendi: krem yerine beyaz zemin, bej kart — karar: Meyrem, "uygulama karartıcı duruyor"). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
 - **Sahibi:** Büşra Yaşar (tema ve bileşenler). Her ekran PR'ında gözden geçirici bu belgeye göre kontrol eder; `/verify` komutu yasaklı kalıpları otomatik arar.
 - **Amaç:** Uygulama, gebelik sürecindeki birine **sakin, sıcak ve güven veren** bir his vermeli. Göz yormayan, yumuşak, düz (flat) renkler; bol boşluk; net ve kısa metin.
 
@@ -20,16 +20,18 @@ Kodda renkler **yalnızca** `lib/app/theme.dart` içindeki `AppColors` sabitleri
 | `white` | `#FFFFFF` | Beyaz | Sayfa zemini (`scaffoldBackgroundColor`, `surface`); `primary`, `rose` ve `error` dolgular üzerindeki metin |
 | `aqua` | `#A7E0E9` | Açık su | Bilgi kutusu zemini, takvimde "bu hafta" zemini |
 | `seafoam` | `#A5DBDD` | Deniz köpüğü | Seçili çip zemini, `primaryContainer` |
+| `butter` | `#FBEBC0` | Tereyağı | Sıcak kart zemini (randevu kartı); `ink` ile kontrast ≈ 5.9 |
 | `mist` | `#EEF1F6` | Sis | Giriş alanı dolgusu, ikincil yüzey |
 
 ### Yumuşak tonlar
 
 | Sabit | Hex | Ad | Kullanım |
 |---|---|---|---|
-| `paper` | `#EDE5DA` | Bej | Kart yüzeyi, alt gezinme çubuğu ve diyalog zemini |
+| `paper` | `#F7F3EE` | Açık bej | İç kutu ve diyalog zemini (2026-11-24: `#EDE5DA` çok koyu ve kremsi göründüğü için açıldı) |
 | `stone` | `#E1DDD2` | Taş | Kenarlık, ayırıcı çizgi |
 | `pebble` | `#BFBBAF` | Çakıl | Devre dışı öğe, pasif ikon, boş ilerleme izi. **Metin rengi olarak kullanılmaz** |
-| `ink` | `#555A54` | Mürekkep | Bütün gövde metni, başlıklar, ikonlar |
+| `ink` | `#555A54` | Mürekkep | Gövde metni, ikonlar |
+| `deep` | `#1F3A40` | Koyu petrol | Başlıklar (`headlineMedium/Small`, `titleLarge/Medium`); beyaz üstünde ≈ 12:1, pastel kartlar üstünde ≥ 9:1 |
 
 ### Tek ek renk: hata
 

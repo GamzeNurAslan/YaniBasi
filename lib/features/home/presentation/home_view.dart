@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({
@@ -47,19 +48,21 @@ class HomeView extends StatelessWidget {
           children: [
             Text(
               name == null || name.isEmpty ? 'Merhaba' : 'Merhaba, $name',
-              style: theme.textTheme.headlineSmall,
+              style: theme.textTheme.headlineMedium,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
             for (final section in sections) ...[
               section,
               const SizedBox(height: 16),
             ],
             AppCard(
-              color: theme.colorScheme.secondaryContainer,
               onTap: onOpenDangerSigns,
               child: Row(
                 children: [
-                  Icon(Icons.info_outline, color: theme.colorScheme.onSurface),
+                  IconBadge(
+                    icon: Icons.info_outline,
+                    color: theme.colorScheme.secondaryContainer,
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
