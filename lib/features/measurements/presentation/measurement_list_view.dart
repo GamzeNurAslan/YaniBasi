@@ -69,25 +69,30 @@ class MeasurementListView extends StatelessWidget {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 96),
                 sliver: items.isEmpty
-                    ? SliverList.list(
-                        children: [
-                          const SizedBox(height: 24),
-                          // Varsayılan filtrede (bütün türler, son 30 gün) kayıt
-                          // yoksa ilk kullanım; aksi hâlde seçim boş.
-                          if (selectedType == null &&
-                              selectedRange == MeasurementRange.last30Days)
-                            EmptyState(
-                              message:
-                                  'Henüz ölçüm eklemedin. İlk ölçümünü eklemek '
-                                  'için + düğmesine dokun.',
-                              actionLabel: 'Ölçüm ekle',
-                              onAction: onAdd,
-                            )
-                          else
-                            const EmptyState(message: 'Bu aralıkta ölçüm yok.'),
-                          const SizedBox(height: 24),
-                          const Text(Disclaimers.measurements),
-                        ],
+                    ? SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const SizedBox(height: 24),
+                            // Varsayılan filtrede (bütün türler, son 30 gün) kayıt
+                            // yoksa ilk kullanım; aksi hâlde seçim boş.
+                            if (selectedType == null &&
+                                selectedRange == MeasurementRange.last30Days)
+                              EmptyState(
+                                message:
+                                    'Henüz ölçüm eklemedin. İlk ölçümünü eklemek '
+                                    'için + düğmesine dokun.',
+                                actionLabel: 'Ölçüm ekle',
+                                onAction: onAdd,
+                              )
+                            else
+                              const EmptyState(
+                                message: 'Bu aralıkta ölçüm yok.',
+                              ),
+                            const SizedBox(height: 24),
+                            const Text(Disclaimers.measurements),
+                          ],
+                        ),
                       )
                     : SliverList.separated(
                         itemCount: items.length + 1,

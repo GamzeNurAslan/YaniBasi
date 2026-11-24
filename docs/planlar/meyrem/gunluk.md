@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-24 · M7.6 · feature/m7-arayuz-randevular
+- **Yapılan:** Randevu listesi: ikon rozetli kartlar, yaklaşanlar sarı, geçmişler beyaz; ayrıntı kartı sarı, büyük başlık; durum rozeti kenarlıklı. `EmptyState` ikonu renkli dairede (bütün boş ekranlara yayıldı), `SectionHeader` biraz büyük.
+- **Testler:** `flutter test -j 12` → 729/729; `flutter analyze` temiz. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
+- **Sorun / karar:** Karar notu: boş durum büyüyünce ölçüm listesinde sorumluluk notu tembel `SliverList` yüzünden kurulmadı; `SliverToBoxAdapter` + `Column` yapıldı, test aynı kaldı.
+- **Sıradaki:** M7.6 doktor raporu, takip (ölçümler)
+
 ## 2026-11-24 · M7.7 · chore/m7-ci-odeme-kurali
 - **Yapılan:** GitHub Actions ödeme sorunu yüzünden işler başlamıyor (3 sn'de kırmızı). Meyrem kararıyla `.claude/CLAUDE.md` kural 1'e istisna eklendi: çakışma yoksa ve yerel doğrulama yeşilse CI'sız squash birleştirme. #175 ve #174 bu şekilde birleşti.
 - **Testler:** Yalnızca belge değişti.
