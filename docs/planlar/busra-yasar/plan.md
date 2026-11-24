@@ -330,7 +330,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Hataları GitHub Issue olarak aç (öncelik + modül etiketi).
   - **Kabul ölçütleri:** [ ] kayıt dosyası dolu · [ ] W3/W5/W6 tamam
 
-- [ ] **BY6.2 — İçeriğin son gözden geçirmesi**
+- [x] **BY6.2 — İçeriğin son gözden geçirmesi**
   - **Dal:** `content/by6-son-gozden-gecirme` · **Bağımlı:** BY3.3 · **En erken:** 2026-11-23 · **Süre:** 4 saat
   - **Adımlar:** Bütün kaynak bağlantılarını aç (kırık bağlantı var mı), `accessed_on` tarihlerini güncelle, `content_version`'ı artır, hâlâ `draft` olan haftaları listele ve günlüğe yaz.
   - **Kabul ölçütleri:** [ ] kırık bağlantı yok · [ ] içerik doğrulama testi geçiyor

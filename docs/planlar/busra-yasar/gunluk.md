@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-24 · BY7.2 · docs/by7-icerik-belgesi
+- **Yapılan:** `docs/content-strategy.md` uygulandığı hâliyle güncellendi: kullanılan kaynaklar (WHO kayıtlı ama hiçbir haftaya bağlı değil; ACOG yalnızca TDT için), yayımlanan hafta sayısı (9 published / 28 draft), inceleme süreci nasıl işledi (G3.R, BY6.2), uyarı metinlerinin son hâli (tablo), acil durum bölümü (tehlike işaretleri ekranı, 112 butonu M7.5), kaynak tablosu tarihleri ve NHS bağlantısı. Plan: BY6.2 `[x]` yapıldı (#172 ile birleşti).
+- **Testler:** Yalnızca belge; `flutter analyze` temiz, `flutter test` 729/729 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: GC6.2 isteğiyle bekletildi, BY6.K ona bağlı olduğu için atlandı; GC7.3/BY7.1 GC7.1'i bekliyor, bu yüzden sıradaki uygun iş BY7.2 oldu. Belgedeki iddialar kodla karşılaştırıldı (disclaimers.dart, weekly_tr.json, home_view, danger_signs_screen).
+- **Sıradaki:** GC7.3 / BY7.1 (GC7.1 bekliyor); BY6.K (GC6.2 bekliyor)
+
 ## 2026-11-24 · BY6.2 · content/by6-son-gozden-gecirme
 - **Yapılan:** 3 kaynak bağlantısı açıldı (Sağlık Bakanlığı DÖBR PDF, WHO ANC haberi, NHS hafta hafta rehberi): üçü de HTTP 200, kırık bağlantı yok. `accessed_on` üç kaynakta `2026-11-24` yapıldı, `content_version` `2026-11-24`. Hâlâ `draft` olan 28 hafta: 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39. `published`: 8, 12, 16, 20, 24, 28, 32, 36, 40 (9 hafta). Plan: BY6.1 `[x]` yapıldı (main'de #171 ile birleşti).
 - **Testler:** `flutter test` → 729/729 geçti (içerik testleri 12/12); `flutter analyze` temiz; `supabase/` değişmedi.
