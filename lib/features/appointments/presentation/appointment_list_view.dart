@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/section_header.dart';
 import '../domain/appointment.dart';
@@ -49,14 +51,15 @@ class AppointmentListView extends StatelessWidget {
                     child: Text('Yaklaşan randevun yok.'),
                   )
                 else
-                  for (final item in upcoming) _tile(item),
+                  for (final item in upcoming)
+                    _tile(context, item, upcoming: true),
                 const SizedBox(height: 12),
                 const SectionHeader(title: 'Geçmiş'),
                 const SizedBox(height: 12),
                 if (past.isEmpty)
                   const Text('Geçmiş randevun yok.')
                 else
-                  for (final item in past) _tile(item),
+                  for (final item in past) _tile(context, item),
               ],
             ),
           Positioned(
@@ -73,7 +76,11 @@ class AppointmentListView extends StatelessWidget {
     );
   }
 
-  Widget _tile(Appointment item) {
+  Widget _tile(
+    BuildContext context,
+    Appointment item, {
+    bool upcoming = false,
+  }) {
     final details = [
       if (item.doctorName != null && item.doctorName!.isNotEmpty)
         item.doctorName!,
@@ -82,19 +89,37 @@ class AppointmentListView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: AppCard(
+        color: upcoming ? AppColors.butter : null,
         onTap: () => onOpen(item),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(item.title),
-            const SizedBox(height: 4),
-            Text(formatAppointmentAt(item.scheduledAt)),
-            if (details.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(details),
-            ],
-            const SizedBox(height: 8),
-            AppointmentStatusBadge(status: item.status),
+            IconBadge(
+              icon: Icons.event_outlined,
+              color: upcoming
+                  ? null
+                  : Theme.of(context).colorScheme.surfaceContainerHigh,
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.title,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(formatAppointmentAt(item.scheduledAt)),
+                  if (details.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(details),
+                  ],
+                  const SizedBox(height: 12),
+                  AppointmentStatusBadge(status: item.status),
+                ],
+              ),
+            ),
           ],
         ),
       ),

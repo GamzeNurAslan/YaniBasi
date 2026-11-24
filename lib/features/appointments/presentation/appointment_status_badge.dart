@@ -13,10 +13,7 @@ class AppointmentStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final (icon, color) = switch (status) {
-      AppointmentStatus.planned => (
-        Icons.event_outlined,
-        scheme.tertiaryContainer,
-      ),
+      AppointmentStatus.planned => (Icons.event_outlined, scheme.surface),
       AppointmentStatus.completed => (
         Icons.check_circle_outline,
         scheme.primaryContainer,
@@ -31,6 +28,7 @@ class AppointmentStatusBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: scheme.outlineVariant),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
