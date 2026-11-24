@@ -5,6 +5,11 @@
 - **Testler:** Yalnızca belge; `flutter analyze` temiz, `flutter test` 729/729 geçti; `supabase/` değişmedi.
 - **Sorun / karar:** Karar notu: GC6.2 isteğiyle bekletildi, BY6.K ona bağlı olduğu için atlandı; GC7.3/BY7.1 GC7.1'i bekliyor, bu yüzden sıradaki uygun iş BY7.2 oldu. Belgedeki iddialar kodla karşılaştırıldı (disclaimers.dart, weekly_tr.json, home_view, danger_signs_screen).
 - **Sıradaki:** GC7.3 / BY7.1 (GC7.1 bekliyor); BY6.K (GC6.2 bekliyor)
+## 2026-11-25 · GC6.2 · test/gc6-cihaz-testleri (devralındı → Büşra Yaşar, 2026-11-01; yarım)
+- **Yapılan:** `docs/test-kayitlari/cihaz-hafta6.md` yazıldı. Release APK (`main` @ `7fabfd4`) yerel Supabase'e bağlı, Pixel 7 emülatöründe (Android 13) çalıştırıldı; testing-strategy §6.1'deki 17 madde elle denendi, C1 için hepsi ✓ (kullanıcı bildirdi). C2 (gerçek cihaz) sütunu ⏳.
+- **Testler:** Yalnızca belge; kodda değişiklik yok. APK `flutter build apk --release` ile derlendi.
+- **Sorun / karar:** GC6.2 **bitmedi**: plan en az iki cihaz istiyor, ikinci cihaz (gerçek telefon, bulut demo projesi gerekir) denenmedi. Kabul ölçütü "liste eksiksiz" karşılanmadı; plan `[x]` yapılmadı, BY6.K bekliyor. Kritik hata bulunmadı, issue açılmadı. Karar notu: C1 yerel Supabase ile denendi (yerel adres gerçek cihazdan erişilemez).
+- **Sıradaki:** GC6.2'nin C2 kısmı (bulut `.env.cloud.json` + gerçek telefon); sonra BY6.K
 
 ## 2026-11-24 · BY6.2 · content/by6-son-gozden-gecirme
 - **Yapılan:** 3 kaynak bağlantısı açıldı (Sağlık Bakanlığı DÖBR PDF, WHO ANC haberi, NHS hafta hafta rehberi): üçü de HTTP 200, kırık bağlantı yok. `accessed_on` üç kaynakta `2026-11-24` yapıldı, `content_version` `2026-11-24`. Hâlâ `draft` olan 28 hafta: 4, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 23, 25, 26, 27, 29, 30, 31, 33, 34, 35, 37, 38, 39. `published`: 8, 12, 16, 20, 24, 28, 32, 36, 40 (9 hafta). Plan: BY6.1 `[x]` yapıldı (main'de #171 ile birleşti).
