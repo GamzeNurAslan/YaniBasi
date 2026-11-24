@@ -190,21 +190,16 @@ class _OnboardingViewState extends State<OnboardingView> {
               ),
               const SizedBox(height: 24),
             ],
-            SegmentedButton<_DateMode>(
-              showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(
-                  value: _DateMode.lmp,
-                  label: Text('Son adet tarihimi biliyorum'),
-                ),
-                ButtonSegment(
-                  value: _DateMode.doctorDue,
-                  label: Text('Doktorumun verdiği tahmini doğum tarihi'),
-                ),
-              ],
-              selected: {_mode},
-              onSelectionChanged: (selection) =>
-                  _change(() => _mode = selection.first),
+            _ModeCard(
+              label: 'Son adet tarihimi biliyorum',
+              selected: isLmp,
+              onTap: () => _change(() => _mode = _DateMode.lmp),
+            ),
+            const SizedBox(height: 12),
+            _ModeCard(
+              label: 'Doktorumun verdiği tahmini doğum tarihi',
+              selected: !isLmp,
+              onTap: () => _change(() => _mode = _DateMode.doctorDue),
             ),
             const SizedBox(height: 16),
             _DateField(
@@ -226,12 +221,73 @@ class _OnboardingViewState extends State<OnboardingView> {
               isLoading: widget.isSubmitting,
             ),
             const SizedBox(height: 16),
-            Text(Disclaimers.estimate, style: theme.textTheme.bodySmall),
+            InfoBanner(text: Disclaimers.estimate, icon: Icons.info_outline),
           ],
         ),
       ),
     );
     return UnsavedChangesScope(hasChanges: _changed, child: content);
+  }
+}
+
+/// Tarih türü seçim kartı (radyo davranışı).
+class _ModeCard extends StatelessWidget {
+  const _ModeCard({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected ? scheme.secondaryContainer : scheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? scheme.primary : scheme.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(16),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(
+                    selected
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                    color: selected ? scheme.primary : scheme.outline,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

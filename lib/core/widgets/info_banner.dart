@@ -7,10 +7,14 @@ class InfoBanner extends StatelessWidget {
     super.key,
     required this.text,
     this.tone = InfoBannerTone.info,
+    this.icon,
   });
 
   final String text;
   final InfoBannerTone tone;
+
+  /// Verilmezse tona göre varsayılan ikon.
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class InfoBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            warning ? Icons.info_outline : Icons.lightbulb_outline,
+            icon ?? (warning ? Icons.info_outline : Icons.lightbulb_outline),
             color: scheme.onSurface,
           ),
           const SizedBox(width: 12),
