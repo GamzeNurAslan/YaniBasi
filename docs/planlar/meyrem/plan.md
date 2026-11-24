@@ -392,6 +392,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `lib/app/theme.dart` (`deep`, `butter`, açık `paper`), `lib/core/widgets/icon_badge.dart`, ekranlar; `docs/ui/tasarim-kurallari.md` palet tabloları.
   - **Kabul ölçütleri:** [ ] renk yalnızca `AppColors`/`colorScheme` · [ ] yasaklı kalıp yok · [ ] 360×640 ve 1.3 ölçekte taşma yok · [ ] `flutter test` geçiyor
 
+- [x] **M7.7 — CI'sız birleştirme kuralı** (2026-11-24, proje yöneticisi kararı)
+  - **Dal:** `chore/m7-ci-odeme-kurali` · **Bağımlı:** — · **Süre:** 15 dk
+  - **Amaç:** GitHub Actions ödeme sorunu yüzünden hiç başlamıyor; çakışmasız PR'lar yerel doğrulamayla birleşebilsin.
+  - **Adımlar:** `.claude/CLAUDE.md` kural 1 ve Ortam bölümü.
+  - **Kabul ölçütleri:** [x] kural yazıldı
+
 - [ ] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-24 · M7.7 · chore/m7-ci-odeme-kurali
+- **Yapılan:** GitHub Actions ödeme sorunu yüzünden işler başlamıyor (3 sn'de kırmızı). Meyrem kararıyla `.claude/CLAUDE.md` kural 1'e istisna eklendi: çakışma yoksa ve yerel doğrulama yeşilse CI'sız squash birleştirme. #175 ve #174 bu şekilde birleşti.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: istisna yalnızca CI'ın billing nedeniyle hiç başlamadığı durumda geçerli; gerçek test hatasında geçerli değil.
+- **Sıradaki:** M7.6 randevular, doktor raporu, takip
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-hafta-gebelik
 - **Yapılan:** Beyaz kartların kremsi görünümü giderildi (kart zemini artık beyaz, ince kenarlık). Haftalık içerik ekranı: şeftali hafta başlığı, ikonlu renkli bölüm kartları (Bebeğin açık su, Sen deniz köpüğü, Öneriler sarı, onay ikonlu maddeler). Gebelik bilgileri: sıkışık düğme yerine iki radyo kartı, tahmin uyarısı `InfoBanner`, "Gebelik takibini sonlandır" kenarlıklı buton (onay diyaloğu aynı). `InfoBanner`a isteğe bağlı `icon`.
 - **Testler:** `flutter test -j 12` → 729/729 geçti; `flutter analyze` temiz.
