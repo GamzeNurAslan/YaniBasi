@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · BY6.F1 · test/by6f1-elle-sutunlar
+- **Yapılan:** `fonksiyonel-hafta6.md` içindeki 18 senaryonun elle sütunları dolduruldu. Bulut: Samsung SM-A245F (Android 16) gerçek telefon + bulut demo projesi, release APK, 18/18 ✓. Yerel: Pixel 7 emülatörü (Android 13) + yerel Supabase (`supabase db reset` sonrası temiz veritabanı), release APK, 18/18 ✓. Sonuçlar elle denenip kullanıcı tarafından bildirildi; deneme hesapları sentetik, bulutta işten sonra silinecek.
+- **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: yerel 18/18, bulut 18/18. Senaryolarda hata bulunmadı, yeni issue yok.
+- **Sorun / karar:** Karar notu: senaryo 17'nin "ağ hatasında geri alma" kısmı elle denenmedi, yalnızca otomatik testle kapsanıyor (kayıtta belirtildi). Ağ yokken açılış hatası #178 ayrı kayıtlı.
+- **Sıradaki:** GC7.3 (GC7.1'i bekliyor), BY7.1
+
 ## 2026-11-25 · BY6.K · chore/by6k-kontrol
 - **Yapılan:** Hafta 6 kontrolü `main` (`947ed35`) üzerinde yapıldı.
   - BY6.1: `fonksiyonel-hafta6.md` var, 18 senaryonun otomatik sütunu ✓; elle yerel/bulut sütunları ⏳ (eksik).
