@@ -5,6 +5,17 @@
 - **Testler:** Yalnızca belge; `flutter analyze` temiz, `flutter test` 729/729 geçti; `supabase/` değişmedi.
 - **Sorun / karar:** Karar notu: GC6.2 isteğiyle bekletildi, BY6.K ona bağlı olduğu için atlandı; GC7.3/BY7.1 GC7.1'i bekliyor, bu yüzden sıradaki uygun iş BY7.2 oldu. Belgedeki iddialar kodla karşılaştırıldı (disclaimers.dart, weekly_tr.json, home_view, danger_signs_screen).
 - **Sıradaki:** GC7.3 / BY7.1 (GC7.1 bekliyor); BY6.K (GC6.2 bekliyor)
+## 2026-11-25 · GC6.2 · test/gc6-cihaz-testleri (devralındı → Büşra Yaşar, 2026-11-01)
+- **Yapılan:** `docs/test-kayitlari/cihaz-hafta6.md` tamamlandı. Release APK bulut demo projesine bağlı olarak iki cihazda denendi: C1 Pixel 7 emülatörü (Android 13, yerel Supabase) 17/17 ✓; C2 Samsung SM-A245F (gerçek telefon, Android 16, bulut) 16/17 ✓. Sonuçlar elle denenip kullanıcı tarafından bildirildi. Test hesapları denemeden sonra Dashboard'dan silindi.
+- **Testler:** Yalnızca belge; kodda değişiklik yok. APK `flutter build apk --release` ile derlendi.
+- **Sorun / karar:** Madde 10 (ağ yokken açılış) C2'de ✗: uçak modunda açılış ekranı sürekli dönüyor, hata mesajı yok; ağ gelince kendiliğinden açılıyor, çökme yok. Issue #178 (orta öncelik, kritik değil). Karar notu: madde 17'de saat dilimi değişince randevu saati aynı an olarak gösteriliyor (Almanya'da 2 saat erken, Türkiye'ye dönünce ilk saat); randevu zamanı tek bir an olarak saklandığı için beklenen davranış sayıldı. Madde 13'te C2'de yalnızca büyük yazı tipi denendi; ≤ 360 dp C1'de ✓. C1 yerel Supabase ile denendi (yerel adres gerçek cihazdan erişilemez).
+- **Sıradaki:** BY6.K (kritik/yüksek issue yok); GC7.1'e bağlı GC7.3
+
+## 2026-11-24 · BY7.2 · docs/by7-icerik-belgesi
+- **Yapılan:** `docs/content-strategy.md` uygulandığı hâliyle güncellendi: kullanılan kaynaklar (WHO kayıtlı ama hiçbir haftaya bağlı değil; ACOG yalnızca TDT için), yayımlanan hafta sayısı (9 published / 28 draft), inceleme süreci nasıl işledi (G3.R, BY6.2), uyarı metinlerinin son hâli (tablo), acil durum bölümü (tehlike işaretleri ekranı, 112 butonu M7.5), kaynak tablosu tarihleri ve NHS bağlantısı. Plan: BY6.2 `[x]` yapıldı (#172 ile birleşti).
+- **Testler:** Yalnızca belge; `flutter analyze` temiz, `flutter test` 729/729 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Karar notu: GC6.2 isteğiyle bekletildi, BY6.K ona bağlı olduğu için atlandı; GC7.3/BY7.1 GC7.1'i bekliyor, bu yüzden sıradaki uygun iş BY7.2 oldu. Belgedeki iddialar kodla karşılaştırıldı (disclaimers.dart, weekly_tr.json, home_view, danger_signs_screen).
+- **Sıradaki:** GC7.3 / BY7.1 (GC7.1 bekliyor); BY6.K (GC6.2 bekliyor)
 ## 2026-11-25 · GC6.2 · test/gc6-cihaz-testleri (devralındı → Büşra Yaşar, 2026-11-01; yarım)
 - **Yapılan:** `docs/test-kayitlari/cihaz-hafta6.md` yazıldı. Release APK (`main` @ `7fabfd4`) yerel Supabase'e bağlı, Pixel 7 emülatöründe (Android 13) çalıştırıldı; testing-strategy §6.1'deki 17 madde elle denendi, C1 için hepsi ✓ (kullanıcı bildirdi). C2 (gerçek cihaz) sütunu ⏳.
 - **Testler:** Yalnızca belge; kodda değişiklik yok. APK `flutter build apk --release` ile derlendi.
