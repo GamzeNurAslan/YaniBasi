@@ -1,5 +1,15 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · BY6.K · chore/by6k-kontrol
+- **Yapılan:** Hafta 6 kontrolü `main` (`947ed35`) üzerinde yapıldı.
+  - BY6.1: `fonksiyonel-hafta6.md` var, 18 senaryonun otomatik sütunu ✓; elle yerel/bulut sütunları ⏳ (eksik).
+  - BY6.2: `weekly_tr.json` içinde `content_version` ve üç `accessed_on` 2026-11-24; birleşmiş (#172).
+  - GC6.2: `cihaz-hafta6.md` dolu; C1 17/17, C2 16/17; madde 10 için #178 (orta). Birleşmiş (#179).
+  - G6.F1: birleşmiş (#164).
+- **Testler:** `flutter test -j 12` → 729/729 geçti; `supabase/` değişmedi.
+- **Sorun / karar:** Eksik için plana **BY6.F1** eklendi (fonksiyonel kaydın elle sütunları). Karar notu: kritik/yüksek hata bilinmiyor; #178 orta öncelikli ve açık. Bu makinede `gh` olmadığı için açık issue listesi GitHub arayüzünden kontrol edildi (Issues sekmesinde 2 açık issue göründü; biri #178, diğerinin önceliği bu kontrolde incelenmedi). Planda GC6.2 ve BY7.2 `[x]` yapıldı (main'de birleşmişti). CI faturalandırma nedeniyle çalışmıyor; yerel doğrulama esas.
+- **Sıradaki:** BY6.F1; sonra GC7.3 (GC7.1'e bağlı, bekliyor) ve BY7.1
+
 ## 2026-11-24 · BY7.2 · docs/by7-icerik-belgesi
 - **Yapılan:** `docs/content-strategy.md` uygulandığı hâliyle güncellendi: kullanılan kaynaklar (WHO kayıtlı ama hiçbir haftaya bağlı değil; ACOG yalnızca TDT için), yayımlanan hafta sayısı (9 published / 28 draft), inceleme süreci nasıl işledi (G3.R, BY6.2), uyarı metinlerinin son hâli (tablo), acil durum bölümü (tehlike işaretleri ekranı, 112 butonu M7.5), kaynak tablosu tarihleri ve NHS bağlantısı. Plan: BY6.2 `[x]` yapıldı (#172 ile birleşti).
 - **Testler:** Yalnızca belge; `flutter analyze` temiz, `flutter test` 729/729 geçti; `supabase/` değişmedi.
