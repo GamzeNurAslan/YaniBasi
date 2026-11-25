@@ -353,7 +353,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Senaryoları bulut demo projesinde (APK veya `flutter run`) elle dene. [cihaz-hafta6.md](../../test-kayitlari/cihaz-hafta6.md) içinde aynı akışı kapsayan maddeler varsa (E1–E8) oraya atıf yazılabilir; kapsanmayanları (örn. ölçüm türleri, hazırlık listesi, tehlike işaretleri) denemeden ✓ yazma. Hata bulunursa GitHub Issue aç ve numarasını "Not" sütununa yaz.
   - **Kabul ölçütleri:** [ ] hiçbir satırda ⏳ kalmadı · [ ] hata varsa issue numarası yazılı
 
-- [ ] **BY6.K — Hafta 6 kontrolü**
+- [x] **BY6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2, GC6.2 · **Süre:** 1 saat
   - **Adımlar:** Açtığın issue'ların durumu; kritik/yüksek kaldı mı.
   - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
