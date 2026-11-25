@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · BY7.1 · docs/by7-kullanici-rehberi
+- **Yapılan:** `docs/kullanici-rehberi.md` yazıldı: öğrenci projesi uyarısı, tıbbi sınır notu ve 11 bölüm (APK kurma, kayıt/giriş/şifre sıfırlama, rıza, başlangıç formu, ana sayfa, ölçümler ve belirti günlüğü, randevular ve sorular, hazırlık listesi, rapor, tehlike işaretleri/112, profil ve çıkış). 14 ekran görüntüsü GC7.3'ten (`docs/sunum/ekranlar/`) bağlandı; bütün bağlantılar dosya olarak mevcut. Anlatılan davranışlar koddan doğrulandı: hatırlatma seçenekleri (Yok, 1 saat, 1 gün, 2 gün önce), ölçüm aralıkları (`measurement_limits.dart`), randevu durumları, rapor seçenekleri, çıkışta bildirimlerin iptali.
+- **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: görüntü bağlantıları betikle denetlendi (14/14 var).
+- **Sorun / karar:** Karar notu: APK'nın nasıl dağıtılacağı (GC7.2, Gamze) henüz belli olmadığı için kurma bölümü "ekip sana APK dosyası verir" diye genel yazıldı; dağıtım netleşince güncellenmeli. Karar notu: bulut projede e-posta doğrulaması açık olduğu için kayıt bölümüne "doğrulama e-postası gelirse bağlantıya dokun" notu ve "demo için hazır hesap" önerisi eklendi. Rehberde `ayse.demo` şifresi yazılmadı.
+- **Sıradaki:** BY7.3 (persona), sonra BY7.K
+
 ## 2026-11-25 · GC7.3 · docs/gc7-sunum
 - **Yapılan:** `docs/sunum/ekranlar/` altına 24 ekran görüntüsü (`01-giris` … `24-sifre-sifirla`): giriş, kayıt, rıza, başlangıç formu, ana sayfa (2), haftalık içerik, takvim, hazırlık, tehlike işaretleri, rapor (seçim, önizleme), takip, ölçüm ekle, belirti (2), randevu (liste, ayrıntı, sorular, ekle), profil, gebelik düzenle, çıkış onayı, şifre sıfırlama. Yerel Supabase + `supabase db reset` sonrası seed'deki `ayse.demo@example.com` (24. hafta) ile, Pixel 7 emülatöründe, release APK. Durum/gezinme çubuğu kırpıldı, 720 px genişlik; en büyük dosya 261 KB. `docs/sunum/mimari-diyagram.png` ve `akis-diyagram.png` (Pillow ile, uygulama paletiyle; kaynak `architecture.md`). `docs/sunum/README.md` ekran listesi (BY7.1 için).
 - **Testler:** Yalnızca belge ve görsel; kodda değişiklik yok (`flutter test` bu dalda çalıştırılmadı, `main` ile aynı kod). Elle: ekranlar emülatörde gezilerek alındı, her görüntü gözle kontrol edildi.
