@@ -360,7 +360,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
-- [ ] **GC7.3 — Sunum görselleri** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC7.3 — Sunum görselleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `docs/gc7-sunum` · **Bağımlı:** GC7.1 · **Süre:** 4 saat
   - **Adımlar:** Demo hesabıyla (yalnızca sentetik veri) her ana ekranın ekran görüntüsü → `docs/sunum/ekranlar/<sıra>-<ekran>.png` (≤ 500 KB, gerekirse küçült); mimari diyagram ve akış görselleri `docs/sunum/`. BY7.1 kullanıcı rehberi bu görüntüleri kullanır.
   - **Kabul ölçütleri:** [ ] görüntülerde gerçek kişi verisi yok · [ ] her MVP ekranı var
