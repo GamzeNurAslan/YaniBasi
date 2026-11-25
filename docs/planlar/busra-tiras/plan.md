@@ -520,14 +520,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)  (devralındı → Büşra Yaşar, 2026-11-25)
   - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
   - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
-  - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
+  - **Kabul ölçütleri:** [x] telefonda ikon ve ad doğru (Büşra Yaşar, Samsung SM-A245F, 2026-11-25)
 
-- [~] **M7.1 — RLS son kontrolü** (Meyrem'den devralındı, 2026-11-19)
+- [x] **M7.1 — RLS son kontrolü** (Meyrem'den devralındı, 2026-11-19)
   - **Dal:** `chore/m7-rls-son-kontrol` · **Bağımlı:** M6.K · **Süre:** 3 saat
   - **Adımlar:** `supabase link` (kendi erişiminle) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye ("M7.1" başlığıyla; tarih, komut, sonuç). Politikalar yerelden farklıysa `docs/guvenlik/guvenlik-raporu.md` §6 (Bekleyenler) tablosuna da not düş; Meyrem raporu kapatır.
   - **Kabul ölçütleri:** [x] fark yok (2026-11-25) · [x] `anon` için hiçbir tabloda yetki yok (7 tablo × 7 yetki = 49 kontrol)
 
-- [ ] **BT7.K — Final kontrolü**
+- [~] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
   - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); planında `[ ]` kalmadı; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [ ] bulut ve yerel aynı · [ ] plan kapandı
+  - **Kabul ölçütleri:** [x] bulut ve yerel aynı (16/16, "No schema changes found"; 2026-11-25) · [ ] plan kapandı (yalnızca BT7.1'in "bir başkası rehberle kurulumu tamamladı" ölçütü açık)
