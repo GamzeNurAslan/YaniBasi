@@ -471,10 +471,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] seçim → önizleme akışı çalışıyor (router testi: ana sayfa → seçim → önizleme; seçim değişince farklı seçenekler) · [x] boş veri durumunda "Bu aralıkta kayıt yok" ("Paylaş" devre dışı)
   - **Testler:** widget testi: seçim değişince önizleme farklı seçeneklerle açılıyor.
 
-- [ ] **BT5.K — Hafta 5 kontrolü**
+- [~] **BT5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/bt5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
   - **Adımlar:** BT1.K adımları, hafta 5 için. P ertelendiyse BT5.1/BT5.2'yi `[-]` yap ve hafta 5'i G5.0'da açılan düzeltme görevlerine ayır.
-  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
+  - **Kabul ölçütleri:** [x] Hafta 5 maddeleri `[x]`/`[-]` (BT5.1 #129, BT5.2 #141; F görevi gerekmedi)
 
 ## Hafta 6 (23–29 Kasım): Regresyon
 
