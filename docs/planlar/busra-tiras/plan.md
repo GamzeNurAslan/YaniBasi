@@ -517,7 +517,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Bulut demo hesapları için `supabase/README.md` → "Demo hesapları" bölümü: hesaplar uygulamadan kayıt olunarak oluşturulur, veriler elle girilir (bulutta seed çalıştırılmaz); hesap listesi ve şifreler özel kanalda.
   - **Kabul ölçütleri:** [x] `db reset` sonrası demo hesaplarıyla giriş · [x] seed'de gerçek veri yok (Meyrem onaylayıp birleştirdi, #88)
 
-- [ ] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)  (devralındı → Büşra Yaşar, 2026-11-25)
+- [x] **GC7.1 — Son düzenlemeler ve uygulama ikonu** (Gülbahar'dan devralındı, 2026-11-01)  (devralındı → Büşra Yaşar, 2026-11-25)
   - **Dal:** `feature/gc7-son-duzenlemeler` · **Bağımlı:** BT6.K, BY6.K · **Süre:** 1 gün
   - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
   - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
