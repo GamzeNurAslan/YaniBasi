@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-25 · M7.1 · chore/m7-rls-son-kontrol
+- **Yapılan:** Bulut ile yerelin RLS son karşılaştırması (salt okunur; buluta yazılmadı). Sonuç `docs/guvenlik/test-sonuclari.md` "M7.1". BT5.K (#188) `[x]`.
+- **Testler:** `supabase db diff --linked --schema public` → "No schema changes found"; katalog karşılaştırması 102/102 satır aynı; `anon` etkin tablo yetkisi 49 kontrolün hepsinde yok; migration 16/16; `supabase test db` 224/224.
+- **Sorun / karar:** Fark yok, bu yüzden `guvenlik-raporu.md` §6'ya dokunulmadı; maddeyi Meyrem kapatır. Gözlem: `public` şemasının varsayılan yetkileri yeni tabloda `anon`'a yetki veriyor (Supabase varsayılanı, yerelde de aynı); yeni tablo migration'ında `revoke all` şart.
+- **Sıradaki:** BT7.K (M7.1 birleşince)
+
 ## 2026-11-25 · BT5.K · chore/bt5k-kontrol
 - **Yapılan:** Hafta 5 kontrolü: BT5.1 (#129) ve BT5.2 (#141) `[x]`; PDF ve paylaşım Meyrem'de bağlandı (GC5.2 #151). Eksik yok, F görevi gerekmedi.
 - **Testler (`main` @ `14d5a9e`):** `flutter analyze` temiz, `flutter test -j 12` → 729/729; `supabase db reset` hatasız, `supabase test db` → 224/224; `supabase migration list --linked` 16/16 aynı.

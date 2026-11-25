@@ -58,3 +58,41 @@ Ek kanıt: `supabase test db` → 6 dosya, 97 test, `Result: PASS` (`040-health-
 ### Yapılmayanlar
 - Plandaki yerel Supabase'de iki hesapla elle deneme yapılmadı (okul projesi; Docker kapalıydı). Satır düzeyi güvenlik pgTAP'ta (`040`, `060`, `070`) sınanıyor; bu test yalnızca arayüzün kullanıcı değişince eski veriyi tutmadığını gösterir.
 - Depolar kullanıcıya göre sahte; testin kendisi RLS'i kanıtlamaz.
+
+## M7.1 — RLS son kontrolü: bulut ve yerel
+
+- **Tarih:** 2026-11-25
+- **Yapan:** Büşra Tıraş (Claude Code ile)
+- **Kod:** `main` @ `14d5a9e`, 16 migration
+- **Ortam:** yerel Supabase (`supabase db reset` sonrası) ve bulut projesi; ikisi de PostgreSQL 17.11. Buluta yalnızca okuma yapıldı.
+
+| Kontrol | Komut / yöntem | Sonuç |
+|---|---|---|
+| Şema farkı | `supabase db diff --linked --schema public` | "No schema changes found" |
+| Migration listesi | `supabase migration list --linked` | 16/16 aynı |
+| Katalog | Aynı sorgu `supabase db query --local` ve `--linked` ile; satırlar karşılaştırıldı | 102/102 aynı, fark 0 |
+| RLS | `pg_class.relrowsecurity` | 7/7 tabloda açık |
+| Politikalar | `pg_policies` (ad, işlem, rol, `qual`, `with_check`) | 24 politika, hepsi `authenticated`; yerelle aynı |
+| `anon` tablo yetkisi | `has_table_privilege('anon', …)`: 7 tablo × 7 yetki | 49/49 `false` |
+| `anon` / `PUBLIC` kolon yetkisi | `information_schema.column_privileges` | 0 satır |
+| Fonksiyonlar | `handle_new_user`, `set_updated_at` | `search_path` boş; `anon` ve `authenticated` çalıştıramıyor |
+
+`authenticated` tablo yetkileri (bulut = yerel):
+
+| Tablo | Yetki |
+|---|---|
+| `profiles` | SELECT (UPDATE kolon düzeyinde; kolon yetkileri yerelle aynı) |
+| `pregnancies` | SELECT, INSERT, UPDATE |
+| `health_measurements`, `symptom_logs`, `appointments`, `appointment_questions` | SELECT, INSERT, UPDATE, DELETE |
+| `checklist_progress` | SELECT, INSERT, DELETE |
+
+Sorgunun gerçekten buluta gittiği, iki veritabanının `pg_control_system()` kimlikleri farklı çıkarak doğrulandı.
+
+### Gözlem
+
+`public` şemasının varsayılan yetkileri (`pg_default_acl`) yeni tabloda `anon` ve `authenticated`'a yetki veriyor. Bu Supabase varsayılanıdır, yerelde de aynıdır ve mevcut 7 tabloyu etkilemiyor, çünkü migration'lar `revoke all … from anon, authenticated` ile başlıyor. İleride eklenecek her tabloda bu satır zorunludur.
+
+### Yapılmayanlar
+
+- M7.3 (bulutta demo dışı hesap olmadığı) bu görevin kapsamında değil, denenmedi.
+- Bulutta iki hesapla gerçek istek denemesi yapılmadı; kanıt katalog eşitliği ve yerel pgTAP'tır (224/224).

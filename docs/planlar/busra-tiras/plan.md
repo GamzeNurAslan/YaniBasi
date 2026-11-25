@@ -471,7 +471,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kabul ölçütleri:** [x] seçim → önizleme akışı çalışıyor (router testi: ana sayfa → seçim → önizleme; seçim değişince farklı seçenekler) · [x] boş veri durumunda "Bu aralıkta kayıt yok" ("Paylaş" devre dışı)
   - **Testler:** widget testi: seçim değişince önizleme farklı seçeneklerle açılıyor.
 
-- [~] **BT5.K — Hafta 5 kontrolü**
+- [x] **BT5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/bt5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
   - **Adımlar:** BT1.K adımları, hafta 5 için. P ertelendiyse BT5.1/BT5.2'yi `[-]` yap ve hafta 5'i G5.0'da açılan düzeltme görevlerine ayır.
   - **Kabul ölçütleri:** [x] Hafta 5 maddeleri `[x]`/`[-]` (BT5.1 #129, BT5.2 #141; F görevi gerekmedi)
@@ -522,10 +522,10 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Kalan küçük arayüz düzeltmeleri. Zaman kalırsa uygulama ikonu: 1024×1024 PNG tasarla; `android/app/src/main/res/mipmap-*` ikonlarını Android Studio "Image Asset" aracıyla üret (ek paket yok). Splash rengi `AppColors.background`.
   - **Kabul ölçütleri:** [ ] telefonda ikon ve ad doğru
 
-- [ ] **M7.1 — RLS son kontrolü** (Meyrem'den devralındı, 2026-11-19)
+- [~] **M7.1 — RLS son kontrolü** (Meyrem'den devralındı, 2026-11-19)
   - **Dal:** `chore/m7-rls-son-kontrol` · **Bağımlı:** M6.K · **Süre:** 3 saat
   - **Adımlar:** `supabase link` (kendi erişiminle) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye ("M7.1" başlığıyla; tarih, komut, sonuç). Politikalar yerelden farklıysa `docs/guvenlik/guvenlik-raporu.md` §6 (Bekleyenler) tablosuna da not düş; Meyrem raporu kapatır.
-  - **Kabul ölçütleri:** [ ] fark yok · [ ] `anon` için hiçbir tabloda yetki yok
+  - **Kabul ölçütleri:** [x] fark yok (2026-11-25) · [x] `anon` için hiçbir tabloda yetki yok (7 tablo × 7 yetki = 49 kontrol)
 
 - [ ] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
