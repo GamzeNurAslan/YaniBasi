@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-25 · BT5.K · chore/bt5k-kontrol
+- **Yapılan:** Hafta 5 kontrolü: BT5.1 (#129) ve BT5.2 (#141) `[x]`; PDF ve paylaşım Meyrem'de bağlandı (GC5.2 #151). Eksik yok, F görevi gerekmedi.
+- **Testler (`main` @ `14d5a9e`):** `flutter analyze` temiz, `flutter test -j 12` → 729/729; `supabase db reset` hatasız, `supabase test db` → 224/224; `supabase migration list --linked` 16/16 aynı.
+- **Sorun / karar:** GitHub Actions ödeme sorunu yüzünden başlamıyor; CLAUDE.md kural 1 istisnası (M7.7).
+- **Sıradaki:** M7.1
+
 ## 2026-11-18 · BT7.1 (taslak) · docs/bt7-kurulum
 - **Yapılan:** `docs/kurulum.md`: Windows ve macOS için sıfırdan kurulum (Git, Flutter 3.47.7 + FVM seçeneği, Android Studio/emülatör, Docker Desktop, Supabase CLI), klonlama, kanca, `.env.local.json` (yalnızca publishable key), `supabase start`/`db reset`/`test db`, `flutter run` (emülatör, USB'li telefon `adb reverse`, `baslat.bat`), testler, kontrol listesi. "Sık hatalar" tablosu bu projede gerçekten yaşananlardan: SDK sürümü, emülatörde `127.0.0.1`, Docker kapalı, bulut projesi `INACTIVE`, emülatör RAM çökmesi, kendiliğinden değişen `pubspec.lock`, push kancası, #130.
 - **Testler:** Yalnızca belge; komutlar ve iddialar repo dosyalarıyla (`.gitignore`, `pre-push`, `baslat.bat`, `seed.sql`, CI) karşılaştırıldı.
