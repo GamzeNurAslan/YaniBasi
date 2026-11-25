@@ -10,6 +10,23 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-25 · BT7.K · chore/bt7k-kontrol
+- **Yapılan:** Final kontrolü `main` (`c7e00c1`) üzerinde. M7.1 (#189) `[x]`; GC7.1 ölçütü Büşra Yaşar'ın cihaz kanıtıyla işaretlendi. BT7.K `[~]`.
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 729/729; `supabase db reset` hatasız, `supabase test db` → 224/224; `supabase migration list --linked` 16/16 aynı, `supabase db diff --linked --schema public` → "No schema changes found".
+- **Sorun / karar:** "Plan kapandı" ölçütü işaretlenmedi: BT7.1'in "bir başkası rehberle kurulumu tamamladı" ölçütü için deneme bekleniyor. GitHub Actions ödeme sorunu sürüyor (kural 1 istisnası).
+- **Sıradaki:** Kurulum denemesi → BT7.1 ölçütü → BT7.K `[x]`
+
+### Proje özeti (Büşra Tıraş)
+- **Görevler:** 33 görev `[x]`, 2 görev `[-]` (BT3.M, BT4.3), BT7.K `[~]`. Devralınanlar: GC6.1, M7.1; GC7.1 Büşra Yaşar'a geçti.
+- **Veritabanı:** 7 tablo, 16 migration; bulut ve yerel aynı, 7 tabloda RLS açık, `anon` yetkisi yok (M7.1).
+- **Uygulama:** auth ve profil, gebelik, ölçümler, belirti günlüğü, randevular ve sorular, rapor seçimi ve önizlemesi; arayüz cilası (GC6.1).
+- **Belgeler:** `docs/kurulum.md`, `docs/test-kayitlari/veri-hafta6.md`, `docs/guvenlik/test-sonuclari.md` (M7.1).
+- **Açık / sonraya kalan:**
+  - #130 (ağ yokken ~15 sn bekleme) ve #178 (ağ yokken açılışta sonsuz yükleme): orta öncelik, düzeltilmedi.
+  - BT6.1'de bulutta CRUD ve emülatörde uçak modu yapılmadı (neden: kayıt dosyası).
+  - `feat/health-connect-prototype` dalı yalnızca denemedir, `main`'e birleşmedi; kapsam kararı gerekir.
+  - #143 yanlışlıkla `pubspec.lock` satırlarını silmişti, #144 ile geri alındı.
+
 ## 2026-11-25 · BT7.1 (son kontrol) · docs/bt7-kurulum-son-kontrol
 - **Yapılan:** `docs/kurulum.md` gerçek komut çıktılarıyla karşılaştırıldı. Eklenen/düzeltilen: özel repo erişimi (`gh auth login`), Flutter 3.47.7'yi etiketle klonlama, FVM'in dosya yan etkileri, Android Command-line Tools, JDK notu, `sb_publishable_` anahtarı, USB telefon komutları, `.env.demo.json` açıklaması, PowerShell `&&` sorunu, `flutter test -j 12`, eskimiş pgTAP sayısı, 8 yeni hata satırı.
 - **Testler:** Yalnızca belge. Etiket klonlama komutu denendi; PowerShell 5.1'de `&&` hatası ve bu makinede `cmdline-tools` eksikliği doğrulandı. macOS ve FVM adımları denenmedi.
