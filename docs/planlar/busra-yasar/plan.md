@@ -365,7 +365,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Demo hesabıyla (yalnızca sentetik veri) her ana ekranın ekran görüntüsü → `docs/sunum/ekranlar/<sıra>-<ekran>.png` (≤ 500 KB, gerekirse küçült); mimari diyagram ve akış görselleri `docs/sunum/`. BY7.1 kullanıcı rehberi bu görüntüleri kullanır.
   - **Kabul ölçütleri:** [ ] görüntülerde gerçek kişi verisi yok · [ ] her MVP ekranı var
 
-- [ ] **BY7.1 — Kullanıcı rehberi**
+- [x] **BY7.1 — Kullanıcı rehberi**
   - **Dal:** `docs/by7-kullanici-rehberi` · **Bağımlı:** BY6.1, GC7.3 · **Süre:** 4 saat
   - **Adımlar:** `docs/kullanici-rehberi.md`: uygulamayı kurma (APK), kayıt, rıza, başlangıç formu, ana sayfa, ölçümler, randevular ve sorular, hazırlık listesi, (P) rapor, çıkış; her bölümde 1 ekran görüntüsü (GC7.3'ten) ve kısa açıklama; "Bu bir öğrenci projesidir" uyarısı.
   - **Kabul ölçütleri:** [ ] her MVP özelliği anlatılmış
