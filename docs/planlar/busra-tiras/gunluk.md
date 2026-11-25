@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-25 · BT7.1 (son kontrol) · docs/bt7-kurulum-son-kontrol
+- **Yapılan:** `docs/kurulum.md` gerçek komut çıktılarıyla karşılaştırıldı. Eklenen/düzeltilen: özel repo erişimi (`gh auth login`), Flutter 3.47.7'yi etiketle klonlama, FVM'in dosya yan etkileri, Android Command-line Tools, JDK notu, `sb_publishable_` anahtarı, USB telefon komutları, `.env.demo.json` açıklaması, PowerShell `&&` sorunu, `flutter test -j 12`, eskimiş pgTAP sayısı, 8 yeni hata satırı.
+- **Testler:** Yalnızca belge. Etiket klonlama komutu denendi; PowerShell 5.1'de `&&` hatası ve bu makinede `cmdline-tools` eksikliği doğrulandı. macOS ve FVM adımları denenmedi.
+- **Sorun / karar:** "Bir başkası rehberle kurulumu tamamladı" ölçütü açık; ekip arkadaşı deneyecek.
+- **Sıradaki:** Deneme sonucu → BT7.K
+
 ## 2026-11-25 · M7.1 · chore/m7-rls-son-kontrol
 - **Yapılan:** Bulut ile yerelin RLS son karşılaştırması (salt okunur; buluta yazılmadı). Sonuç `docs/guvenlik/test-sonuclari.md` "M7.1". BT5.K (#188) `[x]`.
 - **Testler:** `supabase db diff --linked --schema public` → "No schema changes found"; katalog karşılaştırması 102/102 satır aynı; `anon` etkin tablo yetkisi 49 kontrolün hepsinde yok; migration 16/16; `supabase test db` 224/224.
