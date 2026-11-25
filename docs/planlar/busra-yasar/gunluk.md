@@ -1,5 +1,23 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · BY7.K · chore/by7k-kontrol
+- **Yapılan:** Final kontrolü `main` (`f57930e`) üzerinde. Planda BY7.1, BY7.2 (başkası yaptı, #174), BY7.3, GC7.3 ve BY6.F1 `main`'de birleşmiş ve `[x]`; BY7.3 bu PR'da `[x]` yapıldı. Planda yalnızca BY7.K `[ ]` kalıyor (görev PR'ı birleşince `git log`'dan anlaşılır; satırı sonraki küçük plan PR'ında `[x]` yapılır). `[-]` yok.
+- **Testler:** `flutter test -j 12` → 729/729 geçti; kodda değişiklik yok.
+- **Sorun / karar:** Karar notu: BY7.K kendi PR'ında kendini `[x]` yapmadı (CLAUDE.md §8 ve plan kuralı). Proje özeti aşağıda.
+- **Sıradaki:** Planımda iş kalmadı. Yalnızca BY7.K satırının `[x]` işareti.
+
+### Proje özeti (Büşra Yaşar)
+- **Görevler:** 36 görev `[x]`, 1 görev (BY7.K) birleşme bekliyor, iptal yok. Bunların kendi görevlerim dışında devraldıklarım: BT4.M, GC4.1, BT4.3, GC4.3, G6.F1, GC6.2, GC7.3.
+- **İçerik:** `assets/content/weekly_tr.json` 37 hafta (4–40); 9 hafta `published` (8, 12, 16, 20, 24, 28, 32, 36, 40), 28 hafta `draft` (yayım ve inceleme G3.R ve içerik sürecinde). 3 kaynak bağlantısı 2026-11-24'te denendi, `accessed_on` ve `content_version` güncel.
+- **Belgeler:** `docs/kullanici-rehberi.md` (11 bölüm, 14 ekran görüntüsü), `docs/icerik/persona-ayse.md` (12 adımlı demo sırası), `docs/sunum/` (24 ekran görüntüsü, 2 diyagram, README), `docs/icerik/rapor-incelemesi.md`, `docs/icerik/esik-teyidi.md`, `docs/ui/uygulama-ikonu-1024.png`; uygulama ikonu (GC7.1, devralındı).
+- **Test kayıtları:** `docs/test-kayitlari/fonksiyonel-hafta6.md` (18 senaryo, otomatik + yerel + bulut elle: hepsi ✓), `cihaz-hafta6.md` (Pixel 7 emülatörü 17/17, Samsung SM-A245F 16/17), `veri-hafta6.md`. `flutter test` 729/729.
+- **Açık / sonraya kalan:**
+  - #178: ağ yokken açılışta sonsuz yükleme (orta öncelik, kritik değil); düzeltme sahibi belli değil (Gamze'ye soruldu, cevap bekleniyor).
+  - Kullanıcı rehberinin APK kurma bölümü GC7.2 (APK dağıtımı) sonrası güncellenmeli.
+  - Seed'de belirti kaydı yok; demoda belirti günlüğü boş durumda.
+  - Elle: hazırlık listesinde ağ hatasında geri alma yalnızca otomatik testle kapsanıyor.
+  - GitHub Actions faturalandırma nedeniyle çalışmadı; son PR'lar CLAUDE.md'deki istisna gereği yerel doğrulamayla (format, analyze, test) birleştirildi.
+
 ## 2026-11-25 · BY7.3 · docs/by7-persona
 - **Yapılan:** `docs/icerik/persona-ayse.md` yazıldı: uydurma Ayşe (24. hafta) hikâyesi, hesaplar (yerel `ayse.demo@example.com`, bulut için ekibin demo hesabı), seed verisinin tablosu (`supabase/seed.sql` ile satır satır karşılaştırıldı), bulutta elle girilecek veri listesi, 12 adımlı demo sırası (her adım için söylenecek cümle ve GC7.3 ekran görüntüsü), "yorum yapılmaz" notu. Demoda girilecek yeni veriler: tansiyon 113/72, kan şekeri 92 (açlık), yeni soru, "Havlu" işareti; seed'deki değerlerle çelişmiyor.
 - **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: seed ile karşılaştırma (tarihler göreli, ölçüm sayıları ve değerleri, randevu metinleri, 5 hazırlık anahtarı) tutuyor. Planda BY7.1 `[x]` yapıldı (#184).

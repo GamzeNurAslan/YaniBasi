@@ -375,7 +375,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `docs/content-strategy.md`'yi uygulandığı hâliyle güncelle: kullanılan kaynakların son listesi, yayımlanan hafta sayısı, inceleme süreci nasıl işledi, uygulamadaki uyarı metinlerinin son hâli.
   - **Kabul ölçütleri:** [ ] belge uygulamayla tutarlı
 
-- [ ] **BY7.3 — Demo persona senaryosu**
+- [x] **BY7.3 — Demo persona senaryosu**
   - **Dal:** `docs/by7-persona` · **Bağımlı:** BY7.1 · **Süre:** 2 saat
   - **Adımlar:** "Ayşe, 24. hafta" sentetik personası: kısa hikâye, demo hesabı (`ayse.demo@example.com`), demo sırasında girilecek veriler (tarih, ölçümler, randevu, sorular) ve sıra. Gamze bunu G7.2'de demo senaryosuna dönüştürür. Metni `docs/demo-senaryosu.md` taslağı olarak değil, `docs/icerik/persona-ayse.md` olarak yaz.
   - **Kabul ölçütleri:** [ ] gerçek kişi bilgisi yok · [ ] veriler seed (BT7.2) ile uyumlu
