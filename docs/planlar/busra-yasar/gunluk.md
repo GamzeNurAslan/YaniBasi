@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · BY7.3 · docs/by7-persona
+- **Yapılan:** `docs/icerik/persona-ayse.md` yazıldı: uydurma Ayşe (24. hafta) hikâyesi, hesaplar (yerel `ayse.demo@example.com`, bulut için ekibin demo hesabı), seed verisinin tablosu (`supabase/seed.sql` ile satır satır karşılaştırıldı), bulutta elle girilecek veri listesi, 12 adımlı demo sırası (her adım için söylenecek cümle ve GC7.3 ekran görüntüsü), "yorum yapılmaz" notu. Demoda girilecek yeni veriler: tansiyon 113/72, kan şekeri 92 (açlık), yeni soru, "Havlu" işareti; seed'deki değerlerle çelişmiyor.
+- **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: seed ile karşılaştırma (tarihler göreli, ölçüm sayıları ve değerleri, randevu metinleri, 5 hazırlık anahtarı) tutuyor. Planda BY7.1 `[x]` yapıldı (#184).
+- **Sorun / karar:** Karar notu: demo şifresi persona belgesine yazılmadı, [kurulum.md §9](../../kurulum.md)'a bağlandı. Karar notu: seed'de nabız, kan şekeri ve belirti kaydı yok; demoda yalnızca kan şekeri girilmesi önerildi, belirti günlüğü demoya konmadı (boş durum). Seed'e belirti eklenirse persona güncellenmeli. Grafiğin kaç kayıtla çizildiği doğrulanmadı, demo öncesi denenmeli.
+- **Sıradaki:** BY7.K (final kontrolü)
+
 ## 2026-11-25 · BY7.1 · docs/by7-kullanici-rehberi
 - **Yapılan:** `docs/kullanici-rehberi.md` yazıldı: öğrenci projesi uyarısı, tıbbi sınır notu ve 11 bölüm (APK kurma, kayıt/giriş/şifre sıfırlama, rıza, başlangıç formu, ana sayfa, ölçümler ve belirti günlüğü, randevular ve sorular, hazırlık listesi, rapor, tehlike işaretleri/112, profil ve çıkış). 14 ekran görüntüsü GC7.3'ten (`docs/sunum/ekranlar/`) bağlandı; bütün bağlantılar dosya olarak mevcut. Anlatılan davranışlar koddan doğrulandı: hatırlatma seçenekleri (Yok, 1 saat, 1 gün, 2 gün önce), ölçüm aralıkları (`measurement_limits.dart`), randevu durumları, rapor seçenekleri, çıkışta bildirimlerin iptali.
 - **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: görüntü bağlantıları betikle denetlendi (14/14 var).
