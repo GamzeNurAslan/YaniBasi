@@ -143,6 +143,42 @@ void main() {
     });
   });
 
+  group('yükleme hatası (#178)', () {
+    test('rıza okunamadıysa rıza ekranına değil açılışa gider', () {
+      for (final location in ['/ana-sayfa', '/riza', '/baslangic']) {
+        expect(
+          r(location, SessionStatus.signedIn, ConsentGate.error),
+          '/acilis',
+          reason: location,
+        );
+      }
+      expect(r('/acilis', SessionStatus.signedIn, ConsentGate.error), isNull);
+      expect(
+        r('/sifre-sifirla', SessionStatus.signedIn, ConsentGate.error),
+        isNull,
+      );
+    });
+
+    test('gebelik okunamadıysa başlangıca değil açılışa gider', () {
+      String? p(String location) => r(
+        location,
+        SessionStatus.signedIn,
+        ConsentGate.given,
+        PregnancyGate.error,
+      );
+      expect(p('/ana-sayfa'), '/acilis');
+      expect(p('/baslangic'), '/acilis');
+      expect(p('/acilis'), isNull);
+    });
+
+    test('oturum yokken hata önemsenmez', () {
+      expect(
+        r('/acilis', SessionStatus.signedOut, ConsentGate.error),
+        '/giris',
+      );
+    });
+  });
+
   group('gebelik kontrolü', () {
     String? p(String location, PregnancyGate gate) =>
         r(location, SessionStatus.signedIn, ConsentGate.given, gate);

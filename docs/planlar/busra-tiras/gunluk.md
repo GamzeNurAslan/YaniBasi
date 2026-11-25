@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-25 · BT7.F1 (#178) · fix/bt7-acilis-ag-hatasi
+- **Yapılan:** Kök neden: Riverpod hatalı sağlayıcıyı 10 kez yeniden deniyor, bu sırada `isLoading && !hasValue` doğru kaldığı için kapı `loading`; denemeler bitince kapı `missing`/`none` olup rıza vermiş kullanıcıyı rıza ekranına (gebelikte başlangıca) düşürüyordu. Kapılara `error` eklendi; `SplashScreen` hata gelince ya da 20 sn dolunca mesaj ve "Tekrar dene" gösteriyor, otomatik denemeler sürüyor.
+- **Testler:** `flutter analyze` temiz, `flutter test -j 12` → 741/741 (12 yeni). Düzeltme geri alınınca 6 yeni test kırılıyor. Gerçek Supabase istemcisiyle çevrimdışı: kapı geçerli oturumda 15,3 sn, süresi dolmuş oturumda 50,9 sn'de `error`. Deneme dosyaları silindi.
+- **Sorun / karar:** Karar notu: G2'deki "ilk yüklemede hata `none` sayılır" kararı değişti; gebeliği olan kullanıcıya başlangıç formu göstermek yanıltıcıydı. `pregnancy_flow_test` "gönderim ... hatada form açık kalır" testi hatayı ilk yüklemede de açıyordu; hata gönderime taşındı. ~15 sn bekleme #130 (ayrı). Gerçek telefonda denenmedi.
+- **Sıradaki:** Cihazda uçak modu denemesi → #178 kapanışı; BT7.K
+
 ## 2026-11-25 · BT7.K · chore/bt7k-kontrol
 - **Yapılan:** Final kontrolü `main` (`c7e00c1`) üzerinde. M7.1 (#189) `[x]`; GC7.1 ölçütü Büşra Yaşar'ın cihaz kanıtıyla işaretlendi. BT7.K `[~]`.
 - **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 729/729; `supabase db reset` hatasız, `supabase test db` → 224/224; `supabase migration list --linked` 16/16 aynı, `supabase db diff --linked --schema public` → "No schema changes found".

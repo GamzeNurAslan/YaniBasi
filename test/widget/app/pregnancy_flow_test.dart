@@ -91,9 +91,10 @@ void main() {
   );
 
   testWidgets('gönderim sürerken ve hatada form açık kalır', (tester) async {
-    final fake = FakePregnancyRepository()
-      ..errorToThrow = const NetworkFailure();
+    // Hata yalnızca gönderimde: ilk yükleme hatası açılışta kalır (#178).
+    final fake = FakePregnancyRepository();
     await pumpFlow(tester, fake);
+    fake.errorToThrow = const NetworkFailure();
 
     await tester.tap(find.text('Son adet tarihi'));
     await tester.pumpAndSettle();

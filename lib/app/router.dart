@@ -31,6 +31,7 @@ import '../features/symptoms/presentation/symptom_form_screen.dart';
 import '../features/symptoms/presentation/symptoms_screen.dart';
 import 'app_shell.dart';
 import 'redirect.dart';
+import 'splash_screen.dart';
 
 final initialLocationProvider = Provider<String>((ref) {
   return '/ana-sayfa';
@@ -39,8 +40,10 @@ final initialLocationProvider = Provider<String>((ref) {
 final consentGateProvider = Provider<ConsentGate>((ref) {
   final profile = ref.watch(profileControllerProvider);
 
-  if (profile.isLoading && !profile.hasValue) {
-    return ConsentGate.loading;
+  // Riverpod hatadan sonra kendiliğinden yeniden dener; bu sırada `isLoading`
+  // ve `hasError` birlikte doğrudur. Hata önceliklidir (#178).
+  if (!profile.hasValue) {
+    return profile.hasError ? ConsentGate.error : ConsentGate.loading;
   }
 
   return profile.value?.hasConsentFor(currentConsentVersion) ?? false
@@ -49,8 +52,8 @@ final consentGateProvider = Provider<ConsentGate>((ref) {
 });
 
 /// Gebelik sorgusu yalnızca oturum açık ve rıza tamamken çalışır.
-/// Önceki değer varsa (yenileme sırasında) ekran açılışa dönmez; ilk yüklemede
-/// hata olursa kullanıcı başlangıç formunda takılmaz, `none` sayılır.
+/// Önceki değer varsa (yenileme sırasında) ekran açılışa dönmez. İlk yüklemede
+/// hata olursa `error`: gebeliği olan kullanıcı başlangıç formuna düşmez.
 final pregnancyGateProvider = Provider<PregnancyGate>((ref) {
   if (ref.watch(sessionStatusProvider) != SessionStatus.signedIn ||
       ref.watch(consentGateProvider) != ConsentGate.given) {
@@ -63,7 +66,7 @@ final pregnancyGateProvider = Provider<PregnancyGate>((ref) {
     return pregnancy.value == null ? PregnancyGate.none : PregnancyGate.active;
   }
 
-  return pregnancy.isLoading ? PregnancyGate.loading : PregnancyGate.none;
+  return pregnancy.hasError ? PregnancyGate.error : PregnancyGate.loading;
 });
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -97,20 +100,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: '/acilis',
-        builder: (context, state) {
-          return const Scaffold(
-            body: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Yanıbaşı'),
-                  SizedBox(height: 16),
-                  CircularProgressIndicator(),
-                ],
-              ),
-            ),
-          );
-        },
+        builder: (context, state) => const SplashScreen(),
       ),
       GoRoute(
         path: '/giris',
