@@ -347,7 +347,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan kaydı gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini `G6.F1: macOS eklenti kaydı` başlıklı PR ile gönder.
   - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
 
-- [ ] **BY6.F1 — Fonksiyonel kaydın elle sütunları**
+- [x] **BY6.F1 — Fonksiyonel kaydın elle sütunları**
   - **Dal:** `test/by6f1-elle-sutunlar` · **Bağımlı:** BY6.1, GC6.2 · **Süre:** 1 saat
   - **Amaç:** `docs/test-kayitlari/fonksiyonel-hafta6.md` içindeki 18 senaryonun "yerel" ve "bulut" elle sütunlarındaki ⏳ işaretlerinin kapatılması (BY6.K kontrolünde bulundu).
   - **Adımlar:** Senaryoları bulut demo projesinde (APK veya `flutter run`) elle dene. [cihaz-hafta6.md](../../test-kayitlari/cihaz-hafta6.md) içinde aynı akışı kapsayan maddeler varsa (E1–E8) oraya atıf yazılabilir; kapsanmayanları (örn. ölçüm türleri, hazırlık listesi, tehlike işaretleri) denemeden ✓ yazma. Hata bulunursa GitHub Issue aç ve numarasını "Not" sütununa yaz.
