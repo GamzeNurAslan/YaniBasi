@@ -13,8 +13,9 @@ En yeni girdi en üstte. Biçim:
 ## 2026-11-25 · BT7.F1 (#178) · fix/bt7-acilis-ag-hatasi
 - **Yapılan:** Kök neden: Riverpod hatalı sağlayıcıyı 10 kez yeniden deniyor, bu sırada `isLoading && !hasValue` doğru kaldığı için kapı `loading`; denemeler bitince kapı `missing`/`none` olup rıza vermiş kullanıcıyı rıza ekranına (gebelikte başlangıca) düşürüyordu. Kapılara `error` eklendi; `SplashScreen` hata gelince ya da 20 sn dolunca mesaj ve "Tekrar dene" gösteriyor, otomatik denemeler sürüyor.
 - **Testler:** `flutter analyze` temiz, `flutter test -j 12` → 741/741 (12 yeni). Düzeltme geri alınınca 6 yeni test kırılıyor. Gerçek Supabase istemcisiyle çevrimdışı: kapı geçerli oturumda 15,3 sn, süresi dolmuş oturumda 50,9 sn'de `error`. Deneme dosyaları silindi.
-- **Sorun / karar:** Karar notu: G2'deki "ilk yüklemede hata `none` sayılır" kararı değişti; gebeliği olan kullanıcıya başlangıç formu göstermek yanıltıcıydı. `pregnancy_flow_test` "gönderim ... hatada form açık kalır" testi hatayı ilk yüklemede de açıyordu; hata gönderime taşındı. ~15 sn bekleme #130 (ayrı). Gerçek telefonda denenmedi.
-- **Sıradaki:** Cihazda uçak modu denemesi → #178 kapanışı; BT7.K
+- **Sorun / karar:** Karar notu: G2'deki "ilk yüklemede hata `none` sayılır" kararı değişti; gebeliği olan kullanıcıya başlangıç formu göstermek yanıltıcıydı. `pregnancy_flow_test` "gönderim ... hatada form açık kalır" testi hatayı ilk yüklemede de açıyordu; hata gönderime taşındı. ~15 sn bekleme #130 (ayrı).
+- **Cihaz denemesi (Büşra Tıraş, release APK, Wi-Fi üzerinden yerel Supabase):** giriş ve ana sayfa ✓; uçak modunda açılışta mesaj 6 sn'de ✓; "Tekrar dene" sonrası mesaj 5 sn'de geri geldi ✓; ağ gelince dokunmadan ana sayfa ✓. Yapılmadı: 3–4 dk bekleme (kısa beklendi, mesaj kaldı), ağ geldikten sonra "Tekrar dene"ye basma, süresi dolmuş oturum, bulut yapılandırması; ilk üçünün karşılığı otomatik testlerde ya da gerçek istemci denemesinde var. Telefon modeli kaydedilmedi.
+- **Sıradaki:** BT7.F1 `[x]` (birleşince); BT7.K
 
 ## 2026-11-25 · BT7.K · chore/bt7k-kontrol
 - **Yapılan:** Final kontrolü `main` (`c7e00c1`) üzerinde. M7.1 (#189) `[x]`; GC7.1 ölçütü Büşra Yaşar'ın cihaz kanıtıyla işaretlendi. BT7.K `[~]`.
