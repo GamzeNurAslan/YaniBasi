@@ -335,7 +335,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** Bütün kaynak bağlantılarını aç (kırık bağlantı var mı), `accessed_on` tarihlerini güncelle, `content_version`'ı artır, hâlâ `draft` olan haftaları listele ve günlüğe yaz.
   - **Kabul ölçütleri:** [ ] kırık bağlantı yok · [ ] içerik doğrulama testi geçiyor
 
-- [ ] **GC6.2 — Cihaz testleri** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC6.2 — Cihaz testleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `test/gc6-cihaz-testleri` · **Bağımlı:** GC6.1 · **Süre:** 1 gün
   - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
   - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
@@ -346,6 +346,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Başlangıç durumu:** Gamze, `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` dosyasına `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kayıtlarını ekledi. Hedefli paylaşım/bildirim testleri 8/8 geçti.
   - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan kaydı gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini `G6.F1: macOS eklenti kaydı` başlıklı PR ile gönder.
   - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
+
+- [ ] **BY6.F1 — Fonksiyonel kaydın elle sütunları**
+  - **Dal:** `test/by6f1-elle-sutunlar` · **Bağımlı:** BY6.1, GC6.2 · **Süre:** 1 saat
+  - **Amaç:** `docs/test-kayitlari/fonksiyonel-hafta6.md` içindeki 18 senaryonun "yerel" ve "bulut" elle sütunlarındaki ⏳ işaretlerinin kapatılması (BY6.K kontrolünde bulundu).
+  - **Adımlar:** Senaryoları bulut demo projesinde (APK veya `flutter run`) elle dene. [cihaz-hafta6.md](../../test-kayitlari/cihaz-hafta6.md) içinde aynı akışı kapsayan maddeler varsa (E1–E8) oraya atıf yazılabilir; kapsanmayanları (örn. ölçüm türleri, hazırlık listesi, tehlike işaretleri) denemeden ✓ yazma. Hata bulunursa GitHub Issue aç ve numarasını "Not" sütununa yaz.
+  - **Kabul ölçütleri:** [ ] hiçbir satırda ⏳ kalmadı · [ ] hata varsa issue numarası yazılı
 
 - [ ] **BY6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2, GC6.2 · **Süre:** 1 saat
@@ -364,7 +370,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `docs/kullanici-rehberi.md`: uygulamayı kurma (APK), kayıt, rıza, başlangıç formu, ana sayfa, ölçümler, randevular ve sorular, hazırlık listesi, (P) rapor, çıkış; her bölümde 1 ekran görüntüsü (GC7.3'ten) ve kısa açıklama; "Bu bir öğrenci projesidir" uyarısı.
   - **Kabul ölçütleri:** [ ] her MVP özelliği anlatılmış
 
-- [ ] **BY7.2 — Kaynaklar ve tıbbi sınırlar belgesi**
+- [x] **BY7.2 — Kaynaklar ve tıbbi sınırlar belgesi**
   - **Dal:** `docs/by7-icerik-belgesi` · **Bağımlı:** BY6.2 · **Süre:** 2 saat
   - **Adımlar:** `docs/content-strategy.md`'yi uygulandığı hâliyle güncelle: kullanılan kaynakların son listesi, yayımlanan hafta sayısı, inceleme süreci nasıl işledi, uygulamadaki uyarı metinlerinin son hâli.
   - **Kabul ölçütleri:** [ ] belge uygulamayla tutarlı
