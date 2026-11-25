@@ -1,5 +1,11 @@
 # Büşra Yaşar — Günlük
 
+## 2026-11-25 · GC7.1 · feature/gc7-son-duzenlemeler (devralındı → Büşra Yaşar, 2026-11-25)
+- **Yapılan:** Uygulama ikonu: petrol (`#407C87`) zeminde beyaz büyük daire ve yanında şeftali (`#FCD8CC`) küçük daire ("yan yana"). 1024×1024 kaynak `docs/ui/uygulama-ikonu-1024.png` (31 KB). Eski ikonlar `mipmap-{mdpi…xxxhdpi}/ic_launcher.png` (48–192 px, yuvarlak köşeli), adaptive ikon (Android 8+): `mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_foreground.png` (108–432 px) ve `values/ic_launcher_background.xml`. Pillow ile üretildi; ek paket yok. Uygulama adı "Yanıbaşı" zaten doğruydu.
+- **Testler:** `dart format` 0 değişiklik; `flutter analyze` temiz; `flutter test -j 12` → 729/729 geçti; `flutter build apk --release` derlendi. Elle: Samsung SM-A245F'e kuruldu, ikon ve ad doğru görünüyor (kullanıcı onayladı).
+- **Sorun / karar:** Karar notu: planın "kalan küçük arayüz düzeltmeleri" adımı için somut bir liste yoktu; kapsama yalnızca ikon alındı, arayüz düzeltmesi yapılmadı. Ağ yokken açılışta sonsuz yükleme (#178) bu görevde yapılmadı, ayrı karar bekliyor. Karar notu: splash rengi zaten beyaz (`launch_background.xml`), bu da `AppColors.white` (sayfa zemini); planda geçen `AppColors.background` diye bir sabit yok, değiştirilmedi.
+- **Sıradaki:** GC7.3 (GC7.1 birleşince), sonra BY7.1
+
 ## 2026-11-25 · BY6.F1 · test/by6f1-elle-sutunlar
 - **Yapılan:** `fonksiyonel-hafta6.md` içindeki 18 senaryonun elle sütunları dolduruldu. Bulut: Samsung SM-A245F (Android 16) gerçek telefon + bulut demo projesi, release APK, 18/18 ✓. Yerel: Pixel 7 emülatörü (Android 13) + yerel Supabase (`supabase db reset` sonrası temiz veritabanı), release APK, 18/18 ✓. Sonuçlar elle denenip kullanıcı tarafından bildirildi; deneme hesapları sentetik, bulutta işten sonra silinecek.
 - **Testler:** Yalnızca belge; kodda değişiklik yok. Elle: yerel 18/18, bulut 18/18. Senaryolarda hata bulunmadı, yeni issue yok.
