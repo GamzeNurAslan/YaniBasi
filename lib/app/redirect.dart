@@ -1,8 +1,10 @@
 import '../core/supabase/supabase_providers.dart';
 
-enum ConsentGate { loading, missing, given }
+/// `error`: hiç yüklenemedi (ör. ağ yok). "Rıza yok" / "gebelik yok" ile
+/// karıştırılmaz; kullanıcı açılışta kalır ve tekrar deneyebilir (#178).
+enum ConsentGate { loading, error, missing, given }
 
-enum PregnancyGate { loading, none, active }
+enum PregnancyGate { loading, error, none, active }
 
 const _authLocations = {'/giris', '/kayit', '/sifre-sifirla'};
 const _signedInLandingFrom = {'/acilis', '/giris', '/kayit', '/riza'};
@@ -26,7 +28,7 @@ String? redirectFor({
       }
 
       switch (consent) {
-        case ConsentGate.loading:
+        case ConsentGate.loading || ConsentGate.error:
           return location == '/acilis' ? null : '/acilis';
 
         case ConsentGate.missing:
@@ -34,7 +36,7 @@ String? redirectFor({
 
         case ConsentGate.given:
           switch (pregnancy) {
-            case PregnancyGate.loading:
+            case PregnancyGate.loading || PregnancyGate.error:
               return location == '/acilis' ? null : '/acilis';
 
             case PregnancyGate.none:

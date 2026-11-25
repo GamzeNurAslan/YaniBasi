@@ -527,6 +527,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `supabase link` (kendi erişiminle) → `supabase db diff --linked --schema public` → fark yok. Bulut Dashboard'da her tablonun politikalarını ve `anon`/`authenticated` yetkilerini [data-model §2.2](../../data-model.md#22-salt-okunur-katalog-sorguları-sql-editor) sorgularıyla listele; yerel migration'larla karşılaştır. Sonuç `docs/guvenlik/test-sonuclari.md`'ye ("M7.1" başlığıyla; tarih, komut, sonuç). Politikalar yerelden farklıysa `docs/guvenlik/guvenlik-raporu.md` §6 (Bekleyenler) tablosuna da not düş; Meyrem raporu kapatır.
   - **Kabul ölçütleri:** [x] fark yok (2026-11-25) · [x] `anon` için hiçbir tabloda yetki yok (7 tablo × 7 yetki = 49 kontrol)
 
+- [~] **BT7.F1 — Ağ yokken açılışta sonsuz yükleme (#178)** (Büşra Tıraş üstlendi, 2026-11-25)
+  - **Dal:** `fix/bt7-acilis-ag-hatasi` · **Bağımlı:** GC6.2 · **Süre:** 3 saat
+  - **Adımlar:** `redirect.dart` ve `router.dart` kapılarına `error`; `lib/app/splash_screen.dart` (hata veya 20 sn sonra mesaj ve "Tekrar dene"; otomatik denemeler sürer). ATDD: [atdd/BT7.F1.md](atdd/BT7.F1.md)
+  - **Kabul ölçütleri:** [x] ağ yokken açılışta mesaj ve "Tekrar dene" (otomatik test) · [x] hata rıza ya da başlangıç ekranına düşürmüyor · [x] ağ gelince kendiliğinden açılıyor · [x] gerçek telefonda uçak moduyla denendi (Büşra Tıraş, 2026-11-25; mesaj 6 sn)
+
 - [~] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
   - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); planında `[ ]` kalmadı; günlüğe proje özeti.

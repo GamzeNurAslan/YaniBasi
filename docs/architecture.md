@@ -515,8 +515,8 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
 1. Oturum durumu yükleniyorsa → `/acilis`.
 2. Oturum yoksa ve konum `/giris`, `/kayit`, `/sifre-sifirla` dışındaysa → `/giris`.
 3. Oturum varsa ve konum `/sifre-sifirla` ise → olduğu yerde kalır (kod doğrulandıktan sonra oturum açılır, ama yeni şifre henüz kaydedilmemiştir).
-4. Oturum var, profil yükleniyorsa → `/acilis`; geçerli rıza yoksa → `/riza`.
-5. Rıza var, aktif gebelik yükleniyorsa → `/acilis`; aktif gebelik yoksa → `/baslangic`.
+4. Oturum var, profil yükleniyorsa ya da yüklenemediyse → `/acilis` (hata "rıza yok" sayılmaz; mesaj ve "Tekrar dene"); geçerli rıza yoksa → `/riza`.
+5. Rıza var, aktif gebelik yükleniyorsa ya da yüklenemediyse → `/acilis` (hata "gebelik yok" sayılmaz); aktif gebelik yoksa → `/baslangic`.
 6. Hepsi tamamsa ve konum `/acilis`, `/giris`, `/kayit`, `/riza`, `/baslangic` ise → `/ana-sayfa`.
 
 Kurallar G1.4 (1–3, 6), M1.3 (4) ve G2.2 (5) görevlerinde eklenir.
