@@ -597,10 +597,18 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `docs/demo-senaryosu.md`: Büşra Yaşar'ın persona metniyle (BY7.3) adım adım sunum akışı, her adımda kim konuşuyor, hangi ekran, hangi demo hesabı; yedek plan ([ANA-PLAN §9.7](../ANA-PLAN.md#97-demo-öncesi-kontrol-listesi-her-haftalık-demodan-önceki-gün)).
   - **Kabul ölçütleri:** [ ] senaryo bir prova ile denendi
 
-- [ ] **GC7.2 — Release APK** (Gülbahar'dan devralındı, 2026-11-01)
+- [x] **GC7.2 — Release APK** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `chore/gc7-release-apk` · **Bağımlı:** GC7.1 · **Süre:** 3 saat
   - **Adımlar:** `git switch main && git pull` → `flutter clean` → `flutter build apk --release --dart-define-from-file=.env.demo.json` → `build/app/outputs/flutter-apk/app-release.apk`. Gerçek cihaza kur ([ANA-PLAN §9.6](../ANA-PLAN.md#96-release-apk-final-teslimi-ve-hocanın-kendi-telefonu)), demo hesabıyla E1–E8 adımlarını elle dene, sonuçları `docs/test-kayitlari/final-apk.md` dosyasına yaz (cihaz, Android sürümü, APK'nın SHA-256 özeti: `certutil -hashfile app-release.apk SHA256` veya `shasum -a 256`). Bu kayıt dosyası ve günlük girdisiyle PR aç (`GC7.2: Release APK denemesi`). APK'yı G7.3'te Release'e eklemek için sakla. **APK'yı repoya commit'leme.**
-  - **Kabul ölçütleri:** [ ] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [ ] E1–E8 elle geçti
+  - **İlerleme (2026-11-28):**
+    - [x] Güncel `origin/main` (`d860381`) temelinden izole `chore/gc7-release-apk` çalışma alanı oluşturuldu.
+    - [x] `flutter clean` çalıştırıldı.
+    - [x] Bulut demo yapılandırmasıyla `flutter build apk --release --dart-define-from-file=.env.demo.json` başarılı; APK üretildi.
+    - [x] APK SHA-256 özeti çıkarıldı; `docs/test-kayitlari/final-apk.md` ve günlük kaydı eklendi.
+    - [x] APK Git dışında saklandı; repoya eklenmedi.
+    - [x] Redmi Note 13 Pro 5G (Android 14, UKQ1.231003.002) üzerinde kurulum, bulut demo bağlantısı ve E1–E8 manuel akışı geçti.
+    - [ ] Son kayıtla commit, push ve `GC7.2: Release APK denemesi` PR'ı.
+  - **Kabul ölçütleri:** [x] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [x] E1–E8 elle geçti
 
 - [ ] **G7.3 — Sürüm `v1.0.0`**
   - **Dal:** yok (etiket ve Release, `main` üzerinden) · **Bağımlı:** GC7.2, G7.1, G7.2 · **Süre:** 1 saat
