@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.H0 (nabız kararı) · docs/bt7-health-connect-kapsam
+- **Yapılan:** Nabız yöntemi ADR-007, Q17 ve BT7.H4'e işlendi; `READ_RESTING_HEART_RATE` kesinleşti. Güncel `main` (#199, #200) birleştirildi.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: nabızda dinlenme nabzı ve tek örnekli `HeartRateRecord`'lar aktarılır, çok örnekli seriler aktarılmaz, ekranda tek cümlelik not (Büşra Tıraş onayı, 2026-11-28). #198, `main`'e eklenen zorunlu CI kuralı ve CI ödeme sorunu yüzünden birleşemedi; çözüm Gamze'de. Dallar H0 → H1 → H2 → H3 sırasıyla üst üste kuruluyor, toplu birleştirilecek.
+- **Sıradaki:** BT7.H1
+
 ## 2026-11-28 · BT7.H0 (kapsam düzeltmesi) · docs/bt7-health-connect-kapsam
 - **Yapılan:** Kapsam kilo dışında tansiyon, kan şekeri ve nabzı da kapsayacak şekilde güncellendi: mvp-scope, ADR-007 (izinler ve yeni "Health Connect davranışı" eşleme tablosu), Q17, README, planda BT7.H0–BT7.HK. `health` 13.3.2 Android kodu okundu: dört tür destekleniyor; tansiyon tek kayıttan iki noktaya bölünüyor (ortak kimlik), kan şekeri mg/dL'ye çevriliyor ama öğün ilişkisi verilmiyor, `HeartRateRecord` çok örnekli.
 - **Testler:** Yalnızca belge değişti.
