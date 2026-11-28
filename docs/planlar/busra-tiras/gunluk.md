@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.H2 · feature/bt7-riza-v2
+- **Yapılan:** Rıza sürümü `2026-12-v2`; metne Health Connect paragrafı (dört tür, yalnızca kullanıcı başlatınca ve seçtikleri, adım/uyku okunmaz, iznin geri alınma yolu). `supabase/seed.sql` v2 (yerel demo hesapları rıza ekranına düşmesin; `demo_seed_sync_test` bunu denetliyor). Sürüm geçen belgeler: `.claude/rules/guvenlik.md`, `docs/data-model.md`, `docs/architecture.md` (Gamze), `docs/guvenlik/guvenlik-raporu.md` (Meyrem; yetki 2026-11-28). `docs/demo-senaryosu.md` (Gamze, G7.2): demo öncesi yeniden onay maddesi. ATDD `atdd/BT7.H2.md`. Dal H1'in üstünde (H0 → H1 → H2).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 760/760 (5 yeni); `supabase db reset` (seed v2) hatasız, `supabase test db` PASS.
+- **Sorun / karar:** Karar notu: rıza v2 kabul edildi (Büşra Tıraş, 2026-11-28); bulut demo hesapları (Ayşe, Elif) sunumdan önce bir kez yeniden onay verecek. Profil testlerindeki `2026-10-v1` değerleri olduğu gibi kaldı: onlar sürüme bağlı değil, kaydetme ve geri alma mekanizmasını sınıyor.
+- **Sıradaki:** BT7.H3
+
 ## 2026-11-28 · BT7.H1 · feature/bt7-olcum-kaynagi
 - **Yapılan:** Yeni migration `20261128120000_alter_health_measurements_source.sql`: `source` (`manual`/`health_connect`, varsayılan `manual`), `external_id` (1–200 karakter), kaynak/kimlik tutarlılık kısıtı, `unique (user_id, source, external_id)`. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `23505` → `false`); `update` kaynağı değiştirmez. `docs/data-model.md` §5.3, ATDD `atdd/BT7.H1.md`. BT7.F2 `[x]` (#197). Dal H0'ın üstüne kuruldu (H0 → H1).
 - **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 755/755 (4 yeni); `supabase db reset` hatasız, `supabase test db` → 245/245 (21 yeni, `045-health-measurements-source.test.sql`; dört türün her biri için ekleme ve tekrar reddi, bağlamsız kan şekeri reddi). Gerçek yerel Supabase (Ayşe demo hesabı): ilk aktarma `true`, ikincisi `false`, tabloda tek satır; seed'deki 13 ölçüm `manual`. Deneme dosyası ve satırı silindi.

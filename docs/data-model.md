@@ -212,7 +212,7 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 | `id` | `uuid` | Evet | **PK**, `references auth.users(id) on delete cascade` |
 | `display_name` | `text` | Hayır | `char_length(btrim(display_name)) between 1 and 50` |
 | `health_data_consent_at` | `timestamptz` | Hayır | Sağlık verisi işleme açık rızasının verildiği an ([security-and-privacy.md §10](security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular)); `null` = rıza yok |
-| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü: `2026-10-v1` (M1.3). `char_length <= 20`; `health_data_consent_at` ile birlikte dolu ya da birlikte boş |
+| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü: `2026-12-v2` (BT7.H2, Health Connect paragrafı; önceki `2026-10-v1`, M1.3). `char_length <= 20`; `health_data_consent_at` ile birlikte dolu ya da birlikte boş |
 | `created_at`, `updated_at` | `timestamptz` | Evet | |
 
 - **Oluşturma:** `auth.users` üzerinde `after insert` trigger'ı (`handle_new_user`, `security definer`, `set search_path = ''`) bir profil satırı ekler. `display_name` değeri kullanıcı kontrolündeki `raw_user_meta_data`'dan gelir ve `left(btrim(...), 50)` ile kırpılır. Uzun değer trigger'ı düşürüp kaydı engellememelidir. Trigger fonksiyonu için `revoke execute ... from public, anon, authenticated` uygulanır. E-posta doğrulama açıkken kayıt anında istemcide oturum oluşmadığı için istemci tarafında profil eklemek güvenilir değildir; trigger bu yüzden seçildi.

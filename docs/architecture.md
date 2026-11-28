@@ -431,7 +431,7 @@ lib/
     home/
       presentation/home_view.dart, home_screen.dart   # gebelik + içerik + yaklaşan randevu birleşimi
     consent/
-      domain/consent_texts.dart                       # rıza metni ve sürümü (2026-10-v1)
+      domain/consent_texts.dart                       # rıza metni ve sürümü (2026-12-v2)
       presentation/consent_view.dart, consent_screen.dart
     symptoms/                                         # (paket S) belirti günlüğü
     report/                                           # (paket P) rapor verisi, önizleme, PDF

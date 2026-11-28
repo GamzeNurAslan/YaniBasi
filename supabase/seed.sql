@@ -37,7 +37,7 @@ insert into auth.identities (
 
 -- Rıza: sürüm uygulamadaki `currentConsentVersion` ile aynı olmalı (demo_seed_sync_test).
 update public.profiles
-set health_data_consent_at = now() - interval '20 days', consent_version = '2026-10-v1'
+set health_data_consent_at = now() - interval '20 days', consent_version = '2026-12-v2'
 where id in ('a11ce000-0000-4000-8000-000000000001', 'e11f0000-0000-4000-8000-000000000002');
 
 -- Gebelikler: Ayşe 24+0 hafta, Elif 10+0 hafta (SAT'tan).

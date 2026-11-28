@@ -1,4 +1,6 @@
-const currentConsentVersion = '2026-10-v1';
+/// Metin değişince sürüm de değişir; her hesap yeni metni bir kez onaylar.
+/// v2 (2026-11-28, BT7.H2): Health Connect paragrafı eklendi.
+const currentConsentVersion = '2026-12-v2';
 
 const consentTitle = 'Sağlık verilerinin işlenmesi';
 
@@ -9,6 +11,11 @@ const consentBody =
     'bölgesindeki (ap-northeast-1) sunucuda saklanır. Verilerini yalnızca '
     'sen görürsün; proje ekibi verilerine erişmez. Üçüncü taraflarla '
     'paylaşılmaz ve analitik aracı kullanılmaz.\n\n'
+    'İstersen Takip ekranından Health Connect\'teki kilo, tansiyon, kan şekeri '
+    've nabız kayıtlarını aktarabilirsin. Bu kayıtlar yalnızca sen '
+    'başlattığında okunur ve yalnızca seçtiklerin kaydedilir; adım, uyku gibi '
+    'başka veriler okunmaz. Health Connect iznini istediğin zaman telefonun '
+    'Ayarlar → Health Connect bölümünden geri alabilirsin.\n\n'
     'Rızanı istediğin zaman Profil ekranından geri alabilirsin.\n\n'
     'Bu bir öğrenci projesidir; gerçek sağlık bilgilerini girme. Bu ekran, '
     'gerçek bir uygulamada açık rızanın nasıl alınacağını göstermek içindir.';

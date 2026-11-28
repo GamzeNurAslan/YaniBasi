@@ -25,7 +25,7 @@ Bu dosyalarda bağlamı kısma; gerekirse `docs/security-and-privacy.md` ilgili 
 - Bildirim metni nötr: "Yaklaşan randevun var: 14:00". Başlık, doktor, yer, not yok.
 - PDF: cihazda üretilir, sunucuya yüklenmez; dosya adı `yanibasi-rapor-YYYYMMDD.pdf`; paylaşımdan önce bilgilendirme; geçici dosya silinir.
 - Loglanmaz: ölçüm değeri, not, soru, tarih, e-posta, token, oturum nesnesi. Kullanıcıya `e.toString()` gösterilmez.
-- Rıza: onay kutusu işaretsiz başlar; sürüm `2026-10-v1`; geri alınabilir. Kayıt ve rıza ekranında "öğrenci projesi" uyarısı.
+- Rıza: onay kutusu işaretsiz başlar; sürüm `2026-12-v2` (Health Connect paragrafı; v1 `2026-10-v1`); geri alınabilir. Kayıt ve rıza ekranında "öğrenci projesi" uyarısı.
 - Yalnızca sentetik veri: demo e-postaları `<ad>.demo@example.com`, test e-postaları `@test.com`.
 
 ## Doğrulama

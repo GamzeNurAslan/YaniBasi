@@ -51,7 +51,7 @@ Alt kayıtlar `(üst_id, user_id)` çiftiyle üst kayda bağlanır; A, kendi kay
 - `--dart-define` değerleri gizli sayılmaz; koruma RLS'tedir ([§2](../security-and-privacy.md#2-anahtarlar-ve-istemci-yapılandırması)).
 
 ### 3.5 Rıza ve log kuralları
-- Rıza kutusu işaretsiz başlar, sürüm `2026-10-v1` (`lib/features/consent/domain/consent_texts.dart`), geri alınabilir; kayıt ve rıza ekranlarında "öğrenci projesi" uyarısı vardır.
+- Rıza kutusu işaretsiz başlar, sürüm `2026-12-v2` (`lib/features/consent/domain/consent_texts.dart`; v2 Health Connect'ten okunan dört türü, okumanın yalnızca kullanıcı başlatınca yapıldığını ve iznin nasıl geri alınacağını ekledi, BT7.H2), geri alınabilir; kayıt ve rıza ekranlarında "öğrenci projesi" uyarısı vardır.
 - `lib/` log denetimi yapıldı: [log-denetimi.md](log-denetimi.md). Bulunan 2 bulgudan B1 (`Supabase.initialize` varsayılan `debug`) `debug: false` ile kapatıldı, B2 (yalnızca debug'da hata türü ve SQLSTATE kodu) düşük riskli olduğu için kabul edildi; `test/unit/security/log_rules_test.dart` regresyon testidir. Sağlık verisi `print`/`debugPrint`/`log` ile yazılmaz; kullanıcıya `e.toString()` gösterilmez (`userMessageOf`).
 
 ### 3.6 Bildirim ve rapor gizliliği
