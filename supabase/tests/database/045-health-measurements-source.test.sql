@@ -1,6 +1,6 @@
 -- BT7.H1: ölçüm kaynağı (source) ve Health Connect tekrar kısıtı.
 begin;
-select plan(14);
+select plan(21);
 
 select tests.create_supabase_user('a');
 select tests.create_supabase_user('b');
@@ -64,6 +64,36 @@ select throws_ok(
   $$insert into public.health_measurements (pregnancy_id, type, measured_at, weight_kg, source, external_id)
     values ('00000000-0000-4000-8000-0000000000a0', 'weight', now(), 71, 'health_connect', '')$$,
   '23514', null, 'kısıt: boş external_id reddedilir');
+
+-- Dört türün hepsi Health Connect kaydı olarak eklenir ve tekrarı reddedilir
+select lives_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, systolic_mmhg, diastolic_mmhg, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'blood_pressure', now(), 118, 76, 'health_connect', 'bp:1')$$,
+  'dört tür: tansiyon eklenir (nabızsız)');
+select throws_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, systolic_mmhg, diastolic_mmhg, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'blood_pressure', now(), 118, 76, 'health_connect', 'bp:1')$$,
+  '23505', null, 'dört tür: tansiyon tekrarı reddedilir');
+select lives_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, glucose_mg_dl, glucose_context, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'blood_glucose', now(), 92, 'fasting', 'health_connect', 'bg:1')$$,
+  'dört tür: kan şekeri eklenir');
+select throws_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, glucose_mg_dl, glucose_context, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'blood_glucose', now(), 92, 'fasting', 'health_connect', 'bg:1')$$,
+  '23505', null, 'dört tür: kan şekeri tekrarı reddedilir');
+select lives_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, pulse_bpm, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'pulse', now(), 72, 'health_connect', 'hr:1')$$,
+  'dört tür: nabız eklenir');
+select throws_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, pulse_bpm, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'pulse', now(), 72, 'health_connect', 'hr:1')$$,
+  '23505', null, 'dört tür: nabız tekrarı reddedilir');
+select throws_ok(
+  $$insert into public.health_measurements (pregnancy_id, type, measured_at, glucose_mg_dl, source, external_id)
+    values ('00000000-0000-4000-8000-0000000000a0', 'blood_glucose', now(), 92, 'health_connect', 'bg:2')$$,
+  '23514', null, 'dört tür: Health Connect kan şekeri de bağlamsız eklenemez (tür-şekil kısıtı geçerli)');
 
 -- Kullanıcılar arası: tekrar kısıtı kullanıcı başına, A'nın kaydı B'ye sızmaz
 select tests.authenticate_as('b');
