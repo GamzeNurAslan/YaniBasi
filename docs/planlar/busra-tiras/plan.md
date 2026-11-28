@@ -535,7 +535,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [~] **BT7.F2 — Ağ yokken ekranlar uzun süre yükleniyor (#130)** (Büşra Tıraş üstlendi, 2026-11-28)
   - **Dal:** `fix/130-ag-yok-bekleme` · **Bağımlı:** BT7.F1 · **Süre:** 4 saat
   - **Adımlar:** `bootstrap.dart`: `postgrestOptions` (yeniden deneme kapalı, deneme başına 10 sn); repository'lerde `_client.from` → `_client.rest.from` (supabase 2.16.5'te `from` bu ayarı yok sayıyor); `AsyncValueView`: Riverpod arka planda yeniden denerken hata hemen, "Tekrar dene"de gösterge.
-  - **Kabul ölçütleri:** [x] ağ yokken okuma hatası birkaç saniyede (yerel ölçüm 15 sn → 2 sn) · [x] ekranlarda mesaj ve "Tekrar dene" beklemeden (önce ~39 sn + istek süreleri) · [x] gerçek veritabanında CRUD bozulmadı (7/7) · [ ] gerçek telefonda denendi
+  - **Kabul ölçütleri:** [x] ağ yokken okuma hatası birkaç saniyede (yerel ölçüm 15 sn → 2 sn) · [x] ekranlarda mesaj ve "Tekrar dene" beklemeden (önce ~39 sn + istek süreleri) · [x] gerçek veritabanında CRUD bozulmadı (7/7) · [x] gerçek telefonda denendi (Samsung SM-A245F, 2026-11-28: uçak modunda başka ekrana geçince mesaj hemen çıktı)
 
 - [~] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
