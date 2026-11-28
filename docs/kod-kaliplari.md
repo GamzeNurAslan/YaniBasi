@@ -145,6 +145,7 @@ class PregnancyRepository {
 
   Future<Pregnancy?> fetchActive() => guardSupabase(() async {
         final row = await _client
+            .rest
             .from(_table)
             .select(_columns)
             .eq('status', 'active')
@@ -154,7 +155,7 @@ class PregnancyRepository {
 
   Future<void> create({DateTime? lmpDate, DateTime? doctorDueDate}) =>
       guardSupabase(() async {
-        await _client.from(_table).insert({
+        await _client.rest.from(_table).insert({
           'lmp_date': CalendarDate.formatOrNull(lmpDate),
           'doctor_due_date': CalendarDate.formatOrNull(doctorDueDate),
         });
@@ -166,6 +167,7 @@ final pregnancyRepositoryProvider = Provider<PregnancyRepository>(
 );
 ```
 
+- Tablolara `_client.rest.from(...)` ile erişilir. supabase 2.16.5'te `_client.from(...)` `bootstrap.dart`'taki yeniden deneme ve zaman aşımı ayarını yok sayıyor (#130); `test/unit/app/postgrest_options_test.dart` bunu denetler.
 - `user_id` **gönderilmez**. DB varsayılanı `auth.uid()` doldurur, RLS doğrular.
 - `select('*')` kullanılmaz; kolonlar açıkça yazılır.
 - Liste sorgularında `.order(...)` ve `.limit(...)` bulunur (ör. son 100 kayıt).

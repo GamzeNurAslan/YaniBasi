@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.F2 (#130) · fix/130-ag-yok-bekleme
+- **Yapılan:** Bekleme iki katmandan geliyordu. (1) postgrest okuma isteklerini 3 kez daha deniyor (1 + 2 + 4 sn); `Supabase.initialize(postgrestOptions: …)` eklendi ama supabase 2.16.5'te `client.from()` bu ayarı sorguya aktarmıyor (ölçüldü: `retryEnabled: false` iken de 4 istek). Bu yüzden 7 repository'de 28 çağrı `_client.rest.from(...)` yapıldı; `kod-kaliplari.md` örneği güncellendi, `postgrest_options_test.dart` eski kullanımı yakalıyor. (2) Riverpod hatalı sağlayıcıyı 10 kez daha deniyor ve bu sırada `AsyncValueView` gösterge gösteriyordu (ölçüm: anında başarısız olan istekte bile mesaj 39. saniyede). `AsyncValueView` artık hatayı hemen gösteriyor; "Tekrar dene"ye basınca yeni sonuç gelene kadar gösterge (elle yenilemede Riverpod durumu değişmediği ölçüldü).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 751/751 (10 yeni). Eski kodla yeni testlerin 4'ü kırılıyor, ayar testi derlenmiyor. Gerçek soketle: bağlantı reddinde 15,2 sn → 2,0 sn (Windows'ta tek red ~2 sn); yanıt vermeyen sunucuda 10 sn'de `NetworkFailure`. Yerel Supabase'de gerçek CRUD 7/7. Deneme dosyaları silindi.
+- **Sorun / karar:** Karar notu: `requestTimeout` kaydetme isteklerini de kapsar; çok yavaş ağda kayıt sunucuda oluşup uygulama hata gösterebilir (yinelenen kayıt riski, 10 sn ile düşük). Bilinen sınırlama: oturumun süresi dolmuşken ağ yoksa gotrue oturum yenilemesini ~50 sn deniyor; kapsam dışı. `bootstrap.dart` (Gamze) ve `async_value_view.dart` (Büşra Yaşar) başkalarının dosyası. Gerçek telefonda denenmedi.
+- **Sıradaki:** Büşra Tıraş push ve PR; cihaz denemesi
+
 ## 2026-11-25 · BT7.F1 (#178) · fix/bt7-acilis-ag-hatasi
 - **Yapılan:** Kök neden: Riverpod hatalı sağlayıcıyı 10 kez yeniden deniyor, bu sırada `isLoading && !hasValue` doğru kaldığı için kapı `loading`; denemeler bitince kapı `missing`/`none` olup rıza vermiş kullanıcıyı rıza ekranına (gebelikte başlangıca) düşürüyordu. Kapılara `error` eklendi; `SplashScreen` hata gelince ya da 20 sn dolunca mesaj ve "Tekrar dene" gösteriyor, otomatik denemeler sürüyor.
 - **Testler:** `flutter analyze` temiz, `flutter test -j 12` → 741/741 (12 yeni). Düzeltme geri alınınca 6 yeni test kırılıyor. Gerçek Supabase istemcisiyle çevrimdışı: kapı geçerli oturumda 15,3 sn, süresi dolmuş oturumda 50,9 sn'de `error`. Deneme dosyaları silindi.

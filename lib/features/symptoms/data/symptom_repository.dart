@@ -17,7 +17,7 @@ class SymptomRepository {
 
   /// En yeni kayıt önce; en fazla [limit] kayıt.
   Future<List<SymptomLog>> list({int limit = 100}) => guardSupabase(() async {
-    final rows = await _client
+    final rows = await _client.rest
         .from(_table)
         .select(_columns)
         .order('logged_at', ascending: false)
@@ -30,14 +30,18 @@ class SymptomRepository {
     required String pregnancyId,
     required SymptomInput input,
   }) => guardSupabase(() async {
-    await _client.from(_table).insert({
+    await _client.rest.from(_table).insert({
       ...toWriteJson(input),
       'pregnancy_id': pregnancyId,
     });
   });
 
   Future<void> delete(String id) => guardSupabase(() async {
-    final rows = await _client.from(_table).delete().eq('id', id).select('id');
+    final rows = await _client.rest
+        .from(_table)
+        .delete()
+        .eq('id', id)
+        .select('id');
     // RLS yüzünden hiçbir satır silinmediyse sessizce başarı dönmez.
     if (rows.isEmpty) throw const UnauthorizedFailure();
   });
