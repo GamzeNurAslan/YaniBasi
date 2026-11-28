@@ -1,5 +1,7 @@
 name: CI
 
+# Public GitHub-hosted runner üzerinde doğrulama için bu dosya değişikliği CI'ı tetikler.
+
 on:
   push:
     # PR dalındaki push ile pull_request olayının aynı testleri iki kez
