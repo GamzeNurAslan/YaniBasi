@@ -552,10 +552,10 @@ Ders hocası, uygulamada elle girilen dört değerin (kilo, tansiyon, kan şeker
   - **Adımlar:** `docs/mvp-scope.md` (MVP satırı; adım/uyku kapsam dışı), `docs/adr/ADR-007-external-integrations.md` (Health Connect satırı, izinler, "Health Connect davranışı" eşleme tablosu, paket notu, "Sonuç"), `docs/open-questions.md` Q17, README "MVP özellikleri".
   - **Kabul ölçütleri:** [x] mvp-scope, ADR-007 ve Q17 aynı dört türü ve izinleri söylüyor · [x] kararın kaynağı "hoca isteği" olarak yazılı (mvp-scope, ADR-007, Q17) · [x] adım/uyku okumanın kapsam dışı kaldığı yazılı (mvp-scope "Kapsam dışı", ADR-007, Q17)
 
-- [ ] **BT7.H1 — Ölçümlerde kaynak ve tekrar kısıtı**
+- [~] **BT7.H1 — Ölçümlerde kaynak ve tekrar kısıtı**
   - **Dal:** `feature/bt7-olcum-kaynagi` · **Bağımlı:** BT7.H0, #197 · **Süre:** 3 saat
   - **Adımlar:** Yeni migration `20261128120000_alter_health_measurements_source.sql` (uygulanmış migration değişmez): `source text not null default 'manual' check (source in ('manual','health_connect'))`, `external_id text check (char_length(external_id) between 1 and 200)`, `check ((source = 'manual') = (external_id is null))`, `unique (user_id, source, external_id)`. Kısıtlar ölçüm türünden bağımsız; tür-şekil kısıtı aynen geçerli. Yetki tablo düzeyinde, yeni RLS gerekmez. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `false`) ve `docs/data-model.md` §5.3. pgTAP: kısıtlar, dört türde Health Connect kaydı ve tekrarı; A ile B aynı `external_id`'yi ayrı ayrı ekleyebilir.
-  - **Kabul ölçütleri:** [ ] `supabase db reset && supabase test db` yeşil · [ ] aynı Health Connect kaydı iki kez eklenemiyor, dört türde (pgTAP) · [ ] eski ölçümler `manual` · [ ] `/supabase-check` ve `/authz-test health_measurements` geçti · [ ] bulutta uygulandı (Büşra Tıraş, `supabase db push`)
+  - **Kabul ölçütleri:** [x] `supabase db reset && supabase test db` yeşil (245/245) · [x] aynı Health Connect kaydı iki kez eklenemiyor, dört türde (`045-health-measurements-source.test.sql`) · [x] eski ölçümler `manual` (pgTAP; gerçek istekte seed'in 13 ölçümü) · [x] `/supabase-check` ve `/authz-test health_measurements` adımları elle: migration baştan kuruluyor, kolon adları migration ile aynı, gerçek istekte ilk aktarma `true` / ikinci `false`; politika ve yetki değişmedi, R1–R16 (`040`) ve kullanıcılar arası tekrar (`045`) geçti · [ ] bulutta uygulandı (Büşra Tıraş, `supabase db push`, birleşince)
 
 - [ ] **BT7.H2 — Rıza metni v2**
   - **Dal:** `feature/bt7-riza-v2` · **Bağımlı:** BT7.H0 · **Süre:** 1,5 saat

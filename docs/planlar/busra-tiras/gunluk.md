@@ -11,10 +11,11 @@ En yeni girdi en üstte. Biçim:
 ```
 
 ## 2026-11-28 · BT7.H1 · feature/bt7-olcum-kaynagi
-- **Yapılan:** Yeni migration `20261128120000_alter_health_measurements_source.sql`: `source` (`manual`/`health_connect`, varsayılan `manual`), `external_id` (1–200 karakter), kaynak/kimlik tutarlılık kısıtı, `unique (user_id, source, external_id)`. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `23505` → `false`); `update` kaynağı değiştirmez. `docs/data-model.md` §5.3, ATDD `atdd/BT7.H1.md`. BT7.F2 `[x]` (#197).
+- **Yapılan:** Yeni migration `20261128120000_alter_health_measurements_source.sql`: `source` (`manual`/`health_connect`, varsayılan `manual`), `external_id` (1–200 karakter), kaynak/kimlik tutarlılık kısıtı, `unique (user_id, source, external_id)`. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `23505` → `false`); `update` kaynağı değiştirmez. `docs/data-model.md` §5.3, ATDD `atdd/BT7.H1.md`. BT7.F2 `[x]` (#197). Dal H0'ın üstüne kuruldu (H0 → H1).
 - **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 755/755 (4 yeni); `supabase db reset` hatasız, `supabase test db` → 245/245 (21 yeni, `045-health-measurements-source.test.sql`; dört türün her biri için ekleme ve tekrar reddi, bağlamsız kan şekeri reddi). Gerçek yerel Supabase (Ayşe demo hesabı): ilk aktarma `true`, ikincisi `false`, tabloda tek satır; seed'deki 13 ölçüm `manual`. Deneme dosyası ve satırı silindi.
 - **Sorun / karar:** Karar notu: migration adı `*_alter_*` (kural 9 yalnızca `create`/`rls` adlarını tanımlıyor); tablo değişikliği olduğu için Büşra Tıraş'ın. `supabase/tests/` Meyrem'in; yetki Meyrem'den (2026-11-28). Karar notu: modele `source` alanı eklenmedi, şu an okuyan ekran yok; plan adımındaki "Model" bu yüzden yalnızca repository oldu. Yeni RLS gerekmedi: yetki tablo düzeyinde, politikalar `user_id` üzerinden. Bulut: birleşince `supabase db push` (Büşra Tıraş).
-- **Sıradaki:** BT7.H0 birleşince plan ölçütleri; `supabase db push`; BT7.H2
+- **Sıradaki:** `supabase db push` (birleşince); BT7.H2
+
 ## 2026-11-28 · BT7.H0 (nabız kararı) · docs/bt7-health-connect-kapsam
 - **Yapılan:** Nabız yöntemi ADR-007, Q17 ve BT7.H4'e işlendi; `READ_RESTING_HEART_RATE` kesinleşti. Güncel `main` (#199, #200) birleştirildi.
 - **Testler:** Yalnızca belge değişti.
