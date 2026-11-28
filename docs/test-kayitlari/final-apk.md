@@ -26,8 +26,7 @@
 
 ## Fiziksel cihaz ve bulut demo doğrulaması
 
-- Cihaz / Android sürümü: **Redmi Note 13 Pro 5G · Android 14
-  (UKQ1.231003.002)**.
+- Cihaz / Android sürümü: **Redmi Note 13 Pro 5G · Android 14**.
 - APK kurulumu: **Geçti** — temiz telefonda dosya üzerinden kuruldu ve açıldı.
 - Bulut demo projesine bağlantı: **Geçti** — kayıt ve giriş işlemleri başarılı.
 

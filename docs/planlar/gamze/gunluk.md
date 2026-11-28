@@ -323,7 +323,7 @@
 - **APK:** `origin/main`deki `d860381` commitinden `flutter clean` sonrasında `flutter build apk --release --dart-define-from-file=.env.demo.json` ile APK üretildi. Dosya `build/app/outputs/flutter-apk/app-release.apk` yolunda; boyutu 66,4 MB, SHA-256 özeti `41eb007e1167fdc3e6ec06df8b1acc9efadc9084eb4b747571c769be9c01409e`.
 - **Kalite kontrolleri:** `flutter analyze` sorunsuz tamamlandı; `flutter test` 741/741 geçti.
 - **İmza notu:** Release varyantı, mevcut Gradle yapılandırmasının açıkça belirttiği üzere Android debug sertifikasıyla imzalanıyor. APK Signature Scheme v2 doğrulandı; kalıcı dağıtımdan önce ekipçe saklanacak üretim keystore'u ayrıca tanımlanmalı.
-- **Fiziksel cihaz doğrulaması:** Redmi Note 13 Pro 5G, Android 14 (UKQ1.231003.002) üzerinde APK dosya üzerinden kuruldu. Bulut demo projesinde kayıt ve giriş çalıştı; E1–E8 akışı geçti: gebelik özeti `30 hafta 1 gün` gösterdi, iki ölçüm ve iki sorulu randevu korundu, yeniden açılışta oturum sürdü, çıkış giriş ekranına döndü; ikinci kullanıcıda A'nın verileri görünmedi.
+- **Fiziksel cihaz doğrulaması:** Redmi Note 13 Pro 5G, Android 14 üzerinde APK dosya üzerinden kuruldu. Bulut demo projesinde kayıt ve giriş çalıştı; E1–E8 akışı geçti: gebelik özeti `30 hafta 1 gün` gösterdi, iki ölçüm ve iki sorulu randevu korundu, yeniden açılışta oturum sürdü, çıkış giriş ekranına döndü; ikinci kullanıcıda A'nın verileri görünmedi.
 - **Dağıtım notu:** Mevcut Gradle ayarı release varyantını Android debug sertifikasıyla imzalıyor. Bu APK cihaz kabulünü geçti; G7.3'te kalıcı GitHub Release'e eklemeden önce üretim keystore'u tanımlanmalı.
 
 

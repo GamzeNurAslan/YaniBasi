@@ -606,7 +606,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - [x] Bulut demo yapılandırmasıyla `flutter build apk --release --dart-define-from-file=.env.demo.json` başarılı; APK üretildi.
     - [x] APK SHA-256 özeti çıkarıldı; `docs/test-kayitlari/final-apk.md` ve günlük kaydı eklendi.
     - [x] APK Git dışında saklandı; repoya eklenmedi.
-    - [x] Redmi Note 13 Pro 5G (Android 14, UKQ1.231003.002) üzerinde kurulum, bulut demo bağlantısı ve E1–E8 manuel akışı geçti.
+    - [x] Redmi Note 13 Pro 5G (Android 14) üzerinde kurulum, bulut demo bağlantısı ve E1–E8 manuel akışı geçti.
     - [ ] Son kayıtla commit, push ve `GC7.2: Release APK denemesi` PR'ı.
   - **Kabul ölçütleri:** [x] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [x] E1–E8 elle geçti
 
