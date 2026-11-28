@@ -335,6 +335,14 @@
 
 ---
 
+## 2026-11-28 · G7.K · chore/g7k-kontrol
+
+- **Final doğrulama:** `flutter analyze` sorunsuz tamamlandı; `flutter test` 741/741 geçti. Yerel `supabase db reset && supabase test db` 16 migration sonrası 11 dosya ve 224 pgTAP testiyle `PASS` verdi.
+- **Bulut demo verisi:** SQL Editor'da demo dışı hesap sayısı 0 doğrulandı. Ölçüm notları, randevu notları ve sorular gerçek kişi bilgisi açısından elle gözden geçirildi; sonuç temiz. Kullanıcı veya sağlık verisi dokümana yazılmadı.
+- **Plan ve sürüm:** M7.2/M7.3 kapatıldı; M7.6, v1.0.0 sonrası görsel iyileştirme olarak ertelendi. ANA-PLAN Hafta 7'nin dört kilometre taşı işaretlendi. Release APK, `v1.0.0` etiketi ve GitHub Release kanıtları hazır. Planlarda kalan `[ ]` ifadeleri yalnızca işaret açıklamaları ile tekrar kullanılabilir demo öncesi kontrol listesinde yer alıyor; açık görev veya kabul ölçütü kalmadı.
+
+---
+
 ## 2026-11-19 · G5.K · chore/g5k-kapanis
 
 - **Sonuç:** Hafta 5 rapor paketi kontrolü kapatıldı; bağlı Hafta 5 maddeleri tamamlandı ve ANA-PLAN kilometre taşları işaretlendi.

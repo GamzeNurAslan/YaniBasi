@@ -82,6 +82,11 @@
 - **Karar:** Android `applicationId` ve `namespace` = **`com.yanibasi.app`**, iOS bundle id = `com.yanibasi.app`, uygulama adı **"Yanıbaşı"**.
 - **Uygulayan:** G1.2
 
+### Q17: Health Connect'ten veri alma (2026-11-28)
+- **Soru:** "Sağlık platformlarından otomatik veri alma" kapsam dışıydı ([mvp-scope.md](mvp-scope.md)). Ders hocası Health Connect özelliğini projeye istedi; kapsam değişir mi?
+- **Karar:** **Evet, sınırlı.** Health Connect'ten uygulamada elle girilebilen dört tür okunur: **kilo, tansiyon, kan şekeri, nabız**. İzinler yalnızca okuma: `READ_WEIGHT`, `READ_BLOOD_PRESSURE`, `READ_BLOOD_GLUCOSE`, `READ_HEART_RATE`, `READ_RESTING_HEART_RATE`. Nabızda dinlenme nabzı ve tek örnekli ölçümler aktarılır, sürekli takip serileri aktarılmaz. Okuma yalnızca kullanıcı başlatınca; kaydedilenler yalnızca kullanıcının seçtikleri; elle girişteki doğrulama aralıkları geçerli. Adım, uyku ve diğer türler kapsam dışı kalır. Kararın kaynağı: ders hocası isteği (ilk hâli yalnızca kiloydu, aynı gün dört türe genişletildi). Migration, RLS, rıza ve gizlilik yetkisi: Meyrem → Büşra Tıraş (2026-11-28). Paket (`health` 13.3.2): Gamze (2026-11-28). Ayrıntı: [ADR-007](adr/ADR-007-external-integrations.md).
+- **Uygulayan:** BT7.H0–BT7.HK
+
 ## 2. Ek kararlar (2026-10-18)
 
 | Konu | Karar |

@@ -15,6 +15,23 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 755/755 (4 yeni); `supabase db reset` hatasız, `supabase test db` → 245/245 (21 yeni, `045-health-measurements-source.test.sql`; dört türün her biri için ekleme ve tekrar reddi, bağlamsız kan şekeri reddi). Gerçek yerel Supabase (Ayşe demo hesabı): ilk aktarma `true`, ikincisi `false`, tabloda tek satır; seed'deki 13 ölçüm `manual`. Deneme dosyası ve satırı silindi.
 - **Sorun / karar:** Karar notu: migration adı `*_alter_*` (kural 9 yalnızca `create`/`rls` adlarını tanımlıyor); tablo değişikliği olduğu için Büşra Tıraş'ın. `supabase/tests/` Meyrem'in; yetki Meyrem'den (2026-11-28). Karar notu: modele `source` alanı eklenmedi, şu an okuyan ekran yok; plan adımındaki "Model" bu yüzden yalnızca repository oldu. Yeni RLS gerekmedi: yetki tablo düzeyinde, politikalar `user_id` üzerinden. Bulut: birleşince `supabase db push` (Büşra Tıraş).
 - **Sıradaki:** BT7.H0 birleşince plan ölçütleri; `supabase db push`; BT7.H2
+## 2026-11-28 · BT7.H0 (nabız kararı) · docs/bt7-health-connect-kapsam
+- **Yapılan:** Nabız yöntemi ADR-007, Q17 ve BT7.H4'e işlendi; `READ_RESTING_HEART_RATE` kesinleşti. Güncel `main` (#199, #200) birleştirildi.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: nabızda dinlenme nabzı ve tek örnekli `HeartRateRecord`'lar aktarılır, çok örnekli seriler aktarılmaz, ekranda tek cümlelik not (Büşra Tıraş onayı, 2026-11-28). #198, `main`'e eklenen zorunlu CI kuralı ve CI ödeme sorunu yüzünden birleşemedi; çözüm Gamze'de. Dallar H0 → H1 → H2 → H3 sırasıyla üst üste kuruluyor, toplu birleştirilecek.
+- **Sıradaki:** BT7.H1
+
+## 2026-11-28 · BT7.H0 (kapsam düzeltmesi) · docs/bt7-health-connect-kapsam
+- **Yapılan:** Kapsam kilo dışında tansiyon, kan şekeri ve nabzı da kapsayacak şekilde güncellendi: mvp-scope, ADR-007 (izinler ve yeni "Health Connect davranışı" eşleme tablosu), Q17, README, planda BT7.H0–BT7.HK. `health` 13.3.2 Android kodu okundu: dört tür destekleniyor; tansiyon tek kayıttan iki noktaya bölünüyor (ortak kimlik), kan şekeri mg/dL'ye çevriliyor ama öğün ilişkisi verilmiyor, `HeartRateRecord` çok örnekli.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: ders hocası yalnızca kiloyu değil, uygulamada elle girilen dört değeri (kilo, tansiyon, kan şekeri, nabız) istedi (Büşra Tıraş, 2026-11-28); adım ve uyku kapsam dışı. Karar notu: kan şekerinde ölçüm bağlamını kullanıcı seçer (paket vermiyor). Nabız yöntemi BT7.H4'te Büşra Tıraş'ın onayıyla. Plandaki hedef tarih düzeltildi: pazar 2026-11-29.
+- **Sıradaki:** BT7.H0 birleşmesi; BT7.H1 plan ölçütleri
+
+## 2026-11-28 · BT7.H0 · docs/bt7-health-connect-kapsam
+- **Yapılan:** Health Connect işi plana alındı (BT7.H0–BT7.HK, planın sonunda). Kapsam kararı belgelere işlendi: `mvp-scope.md` (MVP'ye "Health Connect'ten kilo aktarma"; adım/uyku kapsam dışı), ADR-007 (Health Connect satırı, `health` paket notu, "Sonuç (2026-11-28)"), `open-questions.md` Q17, README "MVP özellikleri".
+- **Testler:** Yalnızca belge değişti. `flutter test -j 12` ve gizli bilgi taraması aşağıda (PR açıklamasında).
+- **Sorun / karar:** Karar notu: ders hocası Health Connect özelliğini projeye istedi; "sağlık platformlarından otomatik veri alma" kararı yalnızca kilo okuma için değişti (Q17). Karar notu: Meyrem, bu iş için migration, RLS, rıza ve gizlilik konularında Büşra Tıraş'a yetki verdi (2026-11-28); ayrı onay beklenmiyor. Karar notu: `health` 13.3.2 paket kararı Gamze, 2026-11-28 (WhatsApp). Karar notu: rıza v2 kabul (Büşra Tıraş, 2026-11-28); bulut demo hesapları bir kez yeniden onay verecek, not demo senaryosuna BT7.H2'de eklenecek. Karar notu: görevler BT7.K'den sonra eklendi; PR #197 BT7.F2'yi BT7.K'nin önüne eklediği için çakışma olmasın diye. BT7.H1 ve sonrası #197 birleşince başlar.
+- **Sıradaki:** #197 → BT7.H1
 
 ## 2026-11-28 · BT7.F2 (#130) · fix/130-ag-yok-bekleme
 - **Yapılan:** Bekleme iki katmandan geliyordu. (1) postgrest okuma isteklerini 3 kez daha deniyor (1 + 2 + 4 sn); `Supabase.initialize(postgrestOptions: …)` eklendi ama supabase 2.16.5'te `client.from()` bu ayarı sorguya aktarmıyor (ölçüldü: `retryEnabled: false` iken de 4 istek). Bu yüzden 7 repository'de 28 çağrı `_client.rest.from(...)` yapıldı; `kod-kaliplari.md` örneği güncellendi, `postgrest_options_test.dart` eski kullanımı yakalıyor. (2) Riverpod hatalı sağlayıcıyı 10 kez daha deniyor ve bu sırada `AsyncValueView` gösterge gösteriyordu (ölçüm: anında başarısız olan istekte bile mesaj 39. saniyede). `AsyncValueView` artık hatayı hemen gösteriyor; "Tekrar dene"ye basınca yeni sonuç gelene kadar gösterge (elle yenilemede Riverpod durumu değişmediği ölçüldü).

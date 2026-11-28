@@ -507,7 +507,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BT7.1 — Kurulum rehberi**
   - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
   - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
-  - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı (taslak `docs/kurulum.md` hazır, 2026-11-18; ekipten biri uygulayacak)
+  - **Kabul ölçütleri:** [-] bağımsız bir bilgisayarda yeniden kurulum, v1.0.0 teslim süresinde yapılamadı; rehber hazır, sonraki bakım sürümünde ayrıca doğrulanacak
 
 - [x] **BT7.2 — Sentetik demo verisi**
   - **Dal:** `feature/bt7-demo-verisi` · **Bağımlı:** BT6.1 · **Süre:** 4 saat
@@ -537,7 +537,48 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `bootstrap.dart`: `postgrestOptions` (yeniden deneme kapalı, deneme başına 10 sn); repository'lerde `_client.from` → `_client.rest.from` (supabase 2.16.5'te `from` bu ayarı yok sayıyor); `AsyncValueView`: Riverpod arka planda yeniden denerken hata hemen, "Tekrar dene"de gösterge.
   - **Kabul ölçütleri:** [x] ağ yokken okuma hatası birkaç saniyede (yerel ölçüm 15 sn → 2 sn) · [x] ekranlarda mesaj ve "Tekrar dene" beklemeden (önce ~39 sn + istek süreleri) · [x] gerçek veritabanında CRUD bozulmadı (7/7) · [x] gerçek telefonda denendi (Samsung SM-A245F, 2026-11-28: uçak modunda başka ekrana geçince mesaj hemen çıktı)
 
-- [~] **BT7.K — Final kontrolü**
+- [x] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
-  - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); planında `[ ]` kalmadı; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [x] bulut ve yerel aynı (16/16, "No schema changes found"; 2026-11-25) · [ ] plan kapandı (yalnızca BT7.1'in "bir başkası rehberle kurulumu tamamladı" ölçütü açık)
+  - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); açık görev başlığı kalmadı; günlüğe proje özeti.
+  - **Kabul ölçütleri:** [x] bulut ve yerel aynı (16/16, "No schema changes found"; 2026-11-25) · [x] plan kapandı (BT7.1'in bağımsız kurulum denemesi gerekçeli olarak sonraki bakım sürümüne ertelendi)
+
+### Health Connect (hoca isteği, 2026-11-28)
+
+Ders hocası, uygulamada elle girilen dört değerin (kilo, tansiyon, kan şekeri, nabız) Health Connect'ten alınmasını istedi; adım ve uyku kapsam dışı. Kapsam bu nedenle değişti (BT7.H0). Prototip (yalnızca kilo): `feat/health-connect-prototype` (`d59992c`). Meyrem, bu iş için migration, RLS, rıza ve gizlilik konularında Büşra Tıraş'a yetki verdi (2026-11-28). Hedef: 2026-11-29 pazar akşamı (sunum 2026-12-01 salı).
+
+- [~] **BT7.H0 — Health Connect kapsam kararı (hoca isteği)** (2026-11-28)
+  - **Dal:** `docs/bt7-health-connect-kapsam` · **Bağımlı:** — · **Süre:** 1,5 saat
+  - **Neden:** Ders hocası, elle girilen dört değerin Health Connect'ten alınmasını istedi; "sağlık platformlarından otomatik veri alma" bu dört tür için kapsam dışından çıkar.
+  - **Adımlar:** `docs/mvp-scope.md` (MVP satırı; adım/uyku kapsam dışı), `docs/adr/ADR-007-external-integrations.md` (Health Connect satırı, izinler, "Health Connect davranışı" eşleme tablosu, paket notu, "Sonuç"), `docs/open-questions.md` Q17, README "MVP özellikleri".
+  - **Kabul ölçütleri:** [x] mvp-scope, ADR-007 ve Q17 aynı dört türü ve izinleri söylüyor · [x] kararın kaynağı "hoca isteği" olarak yazılı (mvp-scope, ADR-007, Q17) · [x] adım/uyku okumanın kapsam dışı kaldığı yazılı (mvp-scope "Kapsam dışı", ADR-007, Q17)
+
+- [ ] **BT7.H1 — Ölçümlerde kaynak ve tekrar kısıtı**
+  - **Dal:** `feature/bt7-olcum-kaynagi` · **Bağımlı:** BT7.H0, #197 · **Süre:** 3 saat
+  - **Adımlar:** Yeni migration `20261128120000_alter_health_measurements_source.sql` (uygulanmış migration değişmez): `source text not null default 'manual' check (source in ('manual','health_connect'))`, `external_id text check (char_length(external_id) between 1 and 200)`, `check ((source = 'manual') = (external_id is null))`, `unique (user_id, source, external_id)`. Kısıtlar ölçüm türünden bağımsız; tür-şekil kısıtı aynen geçerli. Yetki tablo düzeyinde, yeni RLS gerekmez. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `false`) ve `docs/data-model.md` §5.3. pgTAP: kısıtlar, dört türde Health Connect kaydı ve tekrarı; A ile B aynı `external_id`'yi ayrı ayrı ekleyebilir.
+  - **Kabul ölçütleri:** [ ] `supabase db reset && supabase test db` yeşil · [ ] aynı Health Connect kaydı iki kez eklenemiyor, dört türde (pgTAP) · [ ] eski ölçümler `manual` · [ ] `/supabase-check` ve `/authz-test health_measurements` geçti · [ ] bulutta uygulandı (Büşra Tıraş, `supabase db push`)
+
+- [ ] **BT7.H2 — Rıza metni v2**
+  - **Dal:** `feature/bt7-riza-v2` · **Bağımlı:** BT7.H0 · **Süre:** 1,5 saat
+  - **Adımlar:** `lib/features/consent/domain/consent_texts.dart`: `currentConsentVersion = '2026-12-v2'`; metne Health Connect paragrafı: okunan dört tür (kilo, tansiyon, kan şekeri, nabız), yalnızca kullanıcı başlattığında ve seçtiği kayıtlar, izni geri alma yolu. Rıza sürümü değişince her hesap (bulut demo hesapları dahil) bir kez yeniden onaylar; `docs/demo-senaryosu.md`'ye bununla ilgili not (kullanıcı onayı, 2026-11-28).
+  - **Kabul ölçütleri:** [ ] eski sürümle giriş yapan kullanıcı rıza ekranını görüyor (test) · [ ] metin dört türü, amacı ve geri alma yolunu söylüyor · [ ] tıbbi yorum ve yasaklı ifade yok · [ ] demo senaryosunda yeniden onay notu var
+
+- [ ] **BT7.H3 — Health Connect gizlilik ekranı**
+  - **Dal:** `feature/bt7-hc-gizlilik` · **Bağımlı:** BT7.H0 · **Süre:** 2,5 saat
+  - **Adımlar:** Ekran `/takip/aktar/gizlilik` (view/screen ayrımı): ne okunur (kilo, tansiyon, kan şekeri, nabız; başka tür okunmaz), ne zaman (yalnızca düğmeyle), nereye yazılır, izin nasıl geri alınır (Telefon Ayarları → Health Connect). Android'in izin gerekçesi açılışlarında (`ACTION_SHOW_PERMISSIONS_RATIONALE`, `VIEW_PERMISSION_USAGE`) bu ekran açılır (`MainActivity.getInitialRoute`).
+  - **Kabul ölçütleri:** [ ] ekran dört türü sayıyor (test) · [ ] Health Connect'teki "gizlilik politikası" bağlantısı bu ekranı açıyor (telefonda) · [ ] 360×640 ve 1.3 ölçekte taşma yok
+
+- [ ] **BT7.H4 — Health Connect'ten ölçüm aktarma (dört tür)**
+  - **Dal:** `feature/bt7-health-connect` · **Bağımlı:** BT7.H1, BT7.H2, BT7.H3 · **Süre:** 7 saat
+  - **Paket:** `health` **13.3.2** (`flutter pub add health:13.3.2`; `pubspec.lock` bu görevde bilerek commit'lenir). 14.0.0 `compileSdk 37` istiyor, Flutter 3.47.7'nin varsayılanı 36. **Paket kararı: Gamze, 2026-11-28 (WhatsApp).**
+  - **Adımlar:** Prototip (`d59992c`) `git cherry-pick` ile taşınır ve dört türe genişletilir; `docs/prototip-health-connect.md` yeni karara göre yeniden yazılır. `minSdk 26`, `FlutterFragmentActivity`, yalnızca okuma izinleri (ADR-007). Eşleme (ADR-007 "Health Connect davranışı"): tansiyonda sistolik/diyastolik aynı kayıt kimliğiyle eşleşir, biri eksikse alınmaz; kan şekeri mg/dL, tam sayıya yuvarlanır, ölçüm bağlamını kullanıcı seçer; nabız: dinlenme nabzı + tek örnekli kayıtlar, seriler aktarılmaz, ekranda tek cümlelik not (Büşra Tıraş onayı, 2026-11-28). Elle girişin doğrulama aralıkları geçerli; aralık dışı kayıt seçilemez. Kayıtlar `importFromHealthConnect` ile `external_id = <tür>:<kayıt kimliği>`. Gerçek kaynak varsayılan; `HEALTH_SOURCE=fake` yalnızca emülatör ve demo için. ATDD + `/threat-model`.
+  - **Kabul ölçütleri:** [ ] dört tür listeleniyor, kullanıcı seçmeden kayıt yok · [ ] tansiyon çifti doğru eşleşiyor, eksik çift alınmıyor · [ ] kan şekeri bağlam seçilmeden eklenemiyor · [ ] nabızda çok örnekli seri listelenmiyor · [ ] aralık dışı değer seçilemiyor · [ ] izin reddinde ve Health Connect yoksa mesaj, çökme yok · [ ] ikinci aktarımda tekrar yok · [ ] yalnızca ADR-007'deki okuma izinleri isteniyor · [ ] `flutter test` yeşil
+
+- [ ] **BT7.H5 — Gerçek telefonda Health Connect denemesi**
+  - **Dal:** `test/bt7-health-connect-cihaz` · **Bağımlı:** BT7.H4 · **Süre:** 2,5 saat
+  - **Adımlar:** Samsung SM-A245F'te (Android 16) dört türün her biri için uydurma değerle deneme (veri Samsung Health ya da Health Connect'e yazabilen bir uygulama üzerinden); `FlutterFragmentActivity` değişikliği yüzünden bildirim, PDF paylaşımı ve 112 butonu yeniden denenir. Sonuç `docs/test-kayitlari/health-connect.md`.
+  - **Kabul ölçütleri:** [ ] kilo, tansiyon, kan şekeri ve nabız kaydı listeye geldi ve doğru değerle kaydedildi · [ ] izin geri alınınca uygulama doğru mesaj veriyor · [ ] bildirim, PDF paylaşımı ve 112 butonu çalışıyor
+
+- [ ] **BT7.HK — Health Connect kontrolü**
+  - **Dal:** `chore/bt7hk-kontrol` · **Bağımlı:** BT7.H5 · **Süre:** 1 saat
+  - **Adımlar:** `/verify`; `supabase migration list --linked` 17/17. Belge sahiplerine haber: kullanıcı rehberi (Büşra Yaşar), mimari (Gamze), güvenlik raporu (Meyrem). Yeni APK ve sürüm kararı Gamze'de (G7.3).
+  - **Kabul ölçütleri:** [ ] bulut ve yerel aynı · [ ] ilgili belgeler güncel
