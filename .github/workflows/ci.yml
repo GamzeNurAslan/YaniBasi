@@ -2,9 +2,16 @@ name: CI
 
 on:
   push:
-    branches: ['**']
+    # PR dalındaki push ile pull_request olayının aynı testleri iki kez
+    # çalıştırmasını önler; ana dalda birleşme sonrası yine doğrulama yapılır.
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
   pull_request:
     branches: [main]
+    # Yalnızca dokümantasyon değişikliği kod veya veritabanı CI'ını gerektirmez.
+    paths-ignore:
+      - 'docs/**'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
