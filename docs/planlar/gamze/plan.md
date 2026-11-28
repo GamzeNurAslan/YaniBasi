@@ -420,7 +420,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. `({DateTime from, DateTime to}) rangeBounds(MeasurementRange range, {required DateTime now, required DateTime pregnancyStart})`: `to = now`; `last7Days` → yerel takvimde bugünün 6 gün öncesinin gece yarısı (`CalendarDate.addDays(CalendarDate.dateOnly(now), -6)`); `last30Days` → 29 gün öncesi; `sincePregnancyStart` → `pregnancyStart` (yerel gece yarısı).
     3. `List<Measurement> filterByRange(List<Measurement> items, ({DateTime from, DateTime to}) bounds)`: `measuredAt` sınırlar dahil.
     4. `class WeightPoint { const WeightPoint(this.at, this.kg); final DateTime at; final double kg; }` ve `List<WeightPoint> weightSeries(List<Measurement> items)`: yalnızca `weight` türü, `measuredAt` **artan** sırada.
-  - **Kabul ölçütleri:** [x] fonksiyonlar saf · [ ] `pregnancyStart` olarak `GestationalAge.pregnancyStart` kullanılıyor (çağıran tarafta)
+  - **Kabul ölçütleri:** [x] fonksiyonlar saf · [-] çağıran taraf eşdeğer `CalendarDate.addDays(age.edd, -280)` hesabını kullanıyor; `GestationalAge.pregnancyStart`'a yöneltme davranış değiştirmeyen sonraki bakım düzenlemesine ertelendi
   - **Testler:** `test/unit/measurements/measurement_series_test.dart`: her aralığın sınırları (sınırdaki ölçüm dahil, bir dakika önceki hariç); boş liste; karışık türlerden yalnızca kilo; sıralama.
   - **Referans:** [mvp-scope](../../mvp-scope.md) (tek aralık seçimi)
 
@@ -575,7 +575,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
   - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan `macos/Flutter/GeneratedPluginRegistrant.swift` farkını gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini ayrı PR ile ekle.
   - **Kanıt (2026-11-19):** Windows'ta `flutter pub get`, bildirim, saat dilimi ve paylaşım eklentilerini `GeneratedPluginRegistrant.swift` dosyasına ekledi. `flutter build macos` Windows'ta desteklenmediği için macOS derlemesi bekliyor.
-  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [x] üretilmiş eklenti kaydı gözden geçirildi
+  - **Kabul ölçütleri:** [-] macOS derlemesi Windows ortamında doğrulanamadı; görev devredildi ve sonraki bakım sürümünde macOS gerekir · [x] üretilmiş eklenti kaydı gözden geçirildi
   - **Devir:** macOS derlemesi ve son doğrulama Büşra Yaşar (`yasarbusra`) tarafından kendi planındaki G6.F1 kapsamında sürdürülecek.
 
 - [x] **G6.K — Hafta 6 kontrolü**
@@ -608,7 +608,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - [x] APK SHA-256 özeti çıkarıldı; `docs/test-kayitlari/final-apk.md` ve günlük kaydı eklendi.
     - [x] APK Git dışında saklandı; repoya eklenmedi.
     - [x] Redmi Note 13 Pro 5G (Android 14) üzerinde kurulum, bulut demo bağlantısı ve E1–E8 manuel akışı geçti.
-    - [ ] Son kayıtla commit, push ve `GC7.2: Release APK denemesi` PR'ı.
+    - [x] Son kayıtla commit, push ve `GC7.2: Release APK denemesi` PR'ı (#194).
   - **Kabul ölçütleri:** [x] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [x] E1–E8 elle geçti
 
 - [x] **G7.3 — Sürüm `v1.0.0`**
@@ -617,7 +617,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kanıt (2026-11-28):** `v1.0.0` açıklamalı etiketi `7974807` commitini işaretliyor. [Yanıbaşı v1.0.0 Release](https://github.com/GamzeNurAslan/YaniBasi/releases/tag/v1.0.0) yayımlandı; `yanibasi-release-d860381-20261128.apk` (66,4 MB) indirilebilir. SHA-256: `41eb007e1167fdc3e6ec06df8b1acc9efadc9084eb4b747571c769be9c01409e`.
   - **Kabul ölçütleri:** [x] Release sayfasında APK indirilebiliyor
 
-- [ ] **G7.K — Final kontrolü**
+- [x] **G7.K — Final kontrolü**
   - **Dal:** `chore/g7k-kontrol` · **Bağımlı:** G7.3, M7.3, BT7.2 · **Süre:** 2 saat
-  - **Adımlar:** G1.K adımları, son kez: bütün planlarda `[ ]` kalmadı (kalan varsa `[-]` ve nedeni); ANA-PLAN hafta 7 kilometre taşlarını işaretle; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [ ] ANA-PLAN'daki bütün kilometre taşları işaretli
+  - **Adımlar:** G1.K adımları, son kez: bütün planlarda açık görev başlığı kalmadı (ertelenen M7.6 `[-]` ve nedeni yazıldı); ANA-PLAN hafta 7 kilometre taşlarını işaretle; günlüğe proje özeti.
+  - **Kanıt (2026-11-28):** `flutter analyze` sorunsuz; `flutter test` 741/741; yerel `supabase db reset && supabase test db` 11 dosya/224 test PASS. M7.3 bulut kontrolünde demo dışı hesap 0 ve içerik denetimi temiz çıktı. ANA-PLAN Hafta 7'nin dört kilometre taşı işaretlendi. Plan taramasında kalan `[ ]` satırları yalnızca işaret açıklamaları ve ANA-PLAN §9.7'nin tekrar kullanılabilir demo öncesi kontrol listesi.
+  - **Kabul ölçütleri:** [x] ANA-PLAN'daki bütün kilometre taşları işaretli

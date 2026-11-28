@@ -100,7 +100,7 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 ### Hafta 0
 - [x] Herkes Flutter 3.47.7 kurdu, `flutter test` yerelde geçiyor
 - [x] Herkesin ilk PR'ı (günlük başlangıcı) birleşti
-- [ ] GitHub: `main` dal koruması açık (PR zorunlu, 1 onay, CI `flutter` işi zorunlu) (Grup kararıyla etkinleştirilmedi; PR’lar bireysel kontrol edilerek birleştirildi.)
+- [-] GitHub: `main` dal koruması açık (PR zorunlu, 1 onay, CI `flutter` işi zorunlu) (Grup kararıyla etkinleştirilmedi; PR’lar bireysel kontrol edilerek birleştirildi. GitHub Actions kotası bittiği için yerel doğrulama ve inceleme kuralı uygulandı.)
 - [x] Mevcut Supabase şeması dökümlendi, temizlik kararı verildi (G0.4)
 
 ### Hafta 1: Çalışan temel uygulama
@@ -122,7 +122,7 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
   - **Karar (2026-11-01, Meyrem):** **yapılacak.** Koşul sağlandı (BY3.1, BT3.2, M3.1 birleşti); 4 Kasım beklenmedi. Görevler: BT3.4 → M3.3 → BT3.5 ← BY3.2. Kutu, özellik `main`'de çalışınca `[x]` olur.
 
 ### Hafta 4: Randevular
-- [ ] Demo: randevu + sorular + not; hatırlatma gerçek Android cihazda geliyor; izin reddinde uygulama çalışıyor
+- [x] Demo: randevu + sorular + not; hatırlatma gerçek Android cihazda geliyor; izin reddinde uygulama çalışıyor
 - [x] Demo: hastane çantası listesi işaretleniyor; uygulama yeniden açılınca veriler yerinde
 - [x] Kanıt: `appointments`, `appointment_questions`, `checklist_progress` pgTAP yeşil
 
@@ -137,10 +137,10 @@ Flutter 3.50 Kasım 2026'da çıkacak. Proje boyunca **Flutter 3.47.7**'de kalı
 - [x] Bilinen kritik/yüksek hata yok (GitHub Issues; G6.2 triyajı)
 
 ### Hafta 7: Final
-- [ ] Kurulum rehberi, kullanıcı rehberi, güvenlik raporu, mimari belgesi güncel
-- [ ] Demo veritabanında yalnızca sentetik veri var
-- [ ] Release APK gerçek cihazda kuruldu ve E1–E8 elle denendi
-- [ ] `v1.0.0` etiketi ve GitHub Release
+- [x] Kurulum rehberi, kullanıcı rehberi, güvenlik raporu, mimari belgesi güncel
+- [x] Demo veritabanında yalnızca sentetik veri var
+- [x] Release APK gerçek cihazda kuruldu ve E1–E8 elle denendi
+- [x] `v1.0.0` etiketi ve GitHub Release
 
 ## 5. Haftalık iş sırası ve bağımlılıklar
 

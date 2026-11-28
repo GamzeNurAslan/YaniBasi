@@ -307,7 +307,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BY5.3 (P) — Rapor seçim görünümü**
   - **Dal:** `feature/by5-rapor-secimi` · **Bağımlı:** G5.1 · **Süre:** 4 saat
   - **Adımlar:** `lib/features/report/presentation/report_options_view.dart`: tarih aralığı (başlangıç–bitiş seçicileri, ön ayarlar "Son 30 gün", "Gebelik başından beri"), ölçüm türü onay kutuları, "Randevuları ekle", "Soruları ve notları ekle" anahtarları; `onPreview(ReportOptions)`. Hiç tür seçilmeden ve randevu kapalıyken "Önizle" devre dışı. Altta: "Rapor yalnızca bu telefonda oluşturulur. Paylaşıp paylaşmamaya sen karar verirsin."
-  - **Kabul ölçütleri:** [ ] seçimler `ReportOptions`'a doğru dönüşüyor
+  - **Kabul ölçütleri:** [x] seçimler `ReportOptions`'a doğru dönüşüyor
   - **Testler:** widget testi.
 
 - [x] **BY5.2 (P) — Rapor metin incelemesi**
@@ -318,7 +318,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BY5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/by5k-kontrol` · **Bağımlı:** BY5.1, G5.0 · **Süre:** 1 saat
   - **Adımlar:** BY1.K adımları, hafta 5 için. P ertelendiyse BY5.2, BY5.3 `[-]`.
-  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
+  - **Kabul ölçütleri:** [x] Hafta 5 maddeleri `[x]`/`[-]`
 
 ## Hafta 6 (23–29 Kasım)
 
@@ -328,59 +328,59 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. `docs/test-kayitlari/fonksiyonel-hafta6.md`: her özellik için senaryo tablosu (adım, beklenen, sonuç ✓/✗, not): başlangıç formu, gebelik düzenleme/sonlandırma, haftalık içerik, ölçümler (4 tür), randevu + sorular + not, hazırlık listesi, tehlike işaretleri. Hem yerel hem bulut demo projesinde.
     2. W3, W5, W6 widget testlerinde eksik kalan senaryoları tamamla ([testing-strategy §5](../../testing-strategy.md#5-widget-testleri-testwidget)).
     3. Hataları GitHub Issue olarak aç (öncelik + modül etiketi).
-  - **Kabul ölçütleri:** [ ] kayıt dosyası dolu · [ ] W3/W5/W6 tamam
+  - **Kabul ölçütleri:** [x] kayıt dosyası dolu · [x] W3/W5/W6 tamam
 
 - [x] **BY6.2 — İçeriğin son gözden geçirmesi**
   - **Dal:** `content/by6-son-gozden-gecirme` · **Bağımlı:** BY3.3 · **En erken:** 2026-11-23 · **Süre:** 4 saat
   - **Adımlar:** Bütün kaynak bağlantılarını aç (kırık bağlantı var mı), `accessed_on` tarihlerini güncelle, `content_version`'ı artır, hâlâ `draft` olan haftaları listele ve günlüğe yaz.
-  - **Kabul ölçütleri:** [ ] kırık bağlantı yok · [ ] içerik doğrulama testi geçiyor
+  - **Kabul ölçütleri:** [x] kırık bağlantı yok · [x] içerik doğrulama testi geçiyor
 
 - [x] **GC6.2 — Cihaz testleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `test/gc6-cihaz-testleri` · **Bağımlı:** GC6.1 · **Süre:** 1 gün
   - **Adımlar:** En az iki farklı Android cihazda (veya bir cihaz + bir emülatör) **release APK** ile [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) listesinin tamamı; sonuçlar `docs/test-kayitlari/cihaz-hafta6.md` (cihaz, Android sürümü, madde, sonuç, not); hatalar GitHub Issue.
-  - **Kabul ölçütleri:** [ ] liste eksiksiz · [ ] kritik hata yok veya issue açıldı
+  - **Kabul ölçütleri:** [x] liste eksiksiz · [x] kritik hata yok veya issue açıldı
 
-- [x] **G6.F1 — macOS eklenti kaydı** (Gamze'den devralındı, 2026-11-19)
+- [-] **G6.F1 — macOS eklenti kaydı** (Gamze'den devralındı, 2026-11-19)
   - **Dal:** `fix/g6f1-macos-eklenti-kaydi` · **Bağımlı:** GC4.2, GC5.2 · **Süre:** 30 dk
   - **Amaç:** macOS'ta bildirim ve PDF paylaşım eklentilerinin kayıtlarının güncel olduğunun doğrulanması.
   - **Başlangıç durumu:** Gamze, `flutter pub get` ile `macos/Flutter/GeneratedPluginRegistrant.swift` dosyasına `flutter_local_notifications`, `flutter_timezone` ve `share_plus` kayıtlarını ekledi. Hedefli paylaşım/bildirim testleri 8/8 geçti.
   - **Adımlar:** macOS'ta `flutter pub get` çalıştır; oluşan kaydı gözden geçir; `flutter build macos` ile derlemeyi doğrula. Doğrulanmış kayıt değişikliğini `G6.F1: macOS eklenti kaydı` başlıklı PR ile gönder.
-  - **Kabul ölçütleri:** [ ] macOS derlemesi geçiyor · [ ] üretilmiş eklenti kaydı gözden geçirildi
+  - **Kabul ölçütleri:** [-] macOS derlemesi Windows ortamında doğrulanamadı; sonraki bakım sürümünde macOS ortamı gerekir · [x] üretilmiş eklenti kaydı gözden geçirildi
 
 - [x] **BY6.F1 — Fonksiyonel kaydın elle sütunları**
   - **Dal:** `test/by6f1-elle-sutunlar` · **Bağımlı:** BY6.1, GC6.2 · **Süre:** 1 saat
   - **Amaç:** `docs/test-kayitlari/fonksiyonel-hafta6.md` içindeki 18 senaryonun "yerel" ve "bulut" elle sütunlarındaki ⏳ işaretlerinin kapatılması (BY6.K kontrolünde bulundu).
   - **Adımlar:** Senaryoları bulut demo projesinde (APK veya `flutter run`) elle dene. [cihaz-hafta6.md](../../test-kayitlari/cihaz-hafta6.md) içinde aynı akışı kapsayan maddeler varsa (E1–E8) oraya atıf yazılabilir; kapsanmayanları (örn. ölçüm türleri, hazırlık listesi, tehlike işaretleri) denemeden ✓ yazma. Hata bulunursa GitHub Issue aç ve numarasını "Not" sütununa yaz.
-  - **Kabul ölçütleri:** [ ] hiçbir satırda ⏳ kalmadı · [ ] hata varsa issue numarası yazılı
+  - **Kabul ölçütleri:** [x] hiçbir satırda ⏳ kalmadı · [x] hata varsa issue numarası yazılı
 
 - [x] **BY6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/by6k-kontrol` · **Bağımlı:** BY6.1, BY6.2, GC6.2 · **Süre:** 1 saat
   - **Adımlar:** Açtığın issue'ların durumu; kritik/yüksek kaldı mı.
-  - **Kabul ölçütleri:** [ ] kritik/yüksek issue yok
+  - **Kabul ölçütleri:** [x] kritik/yüksek issue yok
 
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
 - [x] **GC7.3 — Sunum görselleri** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `docs/gc7-sunum` · **Bağımlı:** GC7.1 · **Süre:** 4 saat
   - **Adımlar:** Demo hesabıyla (yalnızca sentetik veri) her ana ekranın ekran görüntüsü → `docs/sunum/ekranlar/<sıra>-<ekran>.png` (≤ 500 KB, gerekirse küçült); mimari diyagram ve akış görselleri `docs/sunum/`. BY7.1 kullanıcı rehberi bu görüntüleri kullanır.
-  - **Kabul ölçütleri:** [ ] görüntülerde gerçek kişi verisi yok · [ ] her MVP ekranı var
+  - **Kabul ölçütleri:** [x] görüntülerde gerçek kişi verisi yok · [x] her MVP ekranı var
 
 - [x] **BY7.1 — Kullanıcı rehberi**
   - **Dal:** `docs/by7-kullanici-rehberi` · **Bağımlı:** BY6.1, GC7.3 · **Süre:** 4 saat
   - **Adımlar:** `docs/kullanici-rehberi.md`: uygulamayı kurma (APK), kayıt, rıza, başlangıç formu, ana sayfa, ölçümler, randevular ve sorular, hazırlık listesi, (P) rapor, çıkış; her bölümde 1 ekran görüntüsü (GC7.3'ten) ve kısa açıklama; "Bu bir öğrenci projesidir" uyarısı.
-  - **Kabul ölçütleri:** [ ] her MVP özelliği anlatılmış
+  - **Kabul ölçütleri:** [x] her MVP özelliği anlatılmış
 
 - [x] **BY7.2 — Kaynaklar ve tıbbi sınırlar belgesi**
   - **Dal:** `docs/by7-icerik-belgesi` · **Bağımlı:** BY6.2 · **Süre:** 2 saat
   - **Adımlar:** `docs/content-strategy.md`'yi uygulandığı hâliyle güncelle: kullanılan kaynakların son listesi, yayımlanan hafta sayısı, inceleme süreci nasıl işledi, uygulamadaki uyarı metinlerinin son hâli.
-  - **Kabul ölçütleri:** [ ] belge uygulamayla tutarlı
+  - **Kabul ölçütleri:** [x] belge uygulamayla tutarlı
 
 - [x] **BY7.3 — Demo persona senaryosu**
   - **Dal:** `docs/by7-persona` · **Bağımlı:** BY7.1 · **Süre:** 2 saat
   - **Adımlar:** "Ayşe, 24. hafta" sentetik personası: kısa hikâye, demo hesabı (`ayse.demo@example.com`), demo sırasında girilecek veriler (tarih, ölçümler, randevu, sorular) ve sıra. Gamze bunu G7.2'de demo senaryosuna dönüştürür. Metni `docs/demo-senaryosu.md` taslağı olarak değil, `docs/icerik/persona-ayse.md` olarak yaz.
-  - **Kabul ölçütleri:** [ ] gerçek kişi bilgisi yok · [ ] veriler seed (BT7.2) ile uyumlu
+  - **Kabul ölçütleri:** [x] gerçek kişi bilgisi yok · [x] veriler seed (BT7.2) ile uyumlu
 
 - [x] **BY7.K — Final kontrolü**
   - **Dal:** `chore/by7k-kontrol` · **Bağımlı:** BY7.1, BY7.2, BY7.3 · **Süre:** 1 saat
-  - **Adımlar:** Planında `[ ]` kalmadı (kalanlar `[-]` + neden); günlüğe proje özeti.
-  - **Kabul ölçütleri:** [ ] plan kapandı
+  - **Adımlar:** Planında açık görev başlığı kalmadı; macOS doğrulaması gerekçeli olarak sonraki bakım sürümüne ertelendi; günlüğe proje özeti.
+  - **Kabul ölçütleri:** [x] plan kapandı
