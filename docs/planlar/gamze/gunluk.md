@@ -317,6 +317,15 @@
 
 ---
 
+## 2026-11-28 · G7.2 · docs/g7-demo-senaryosu-v2
+
+- **Prova:** Bulut demo projesine bağlı release APK, Redmi Note 13 Pro 5G (Android 14) üzerinde sentetik Ayşe hesabıyla baştan sona denendi. Son adet tarihi 13 Haziran 2026 girildiğinde ana sayfada 24 hafta 0 gün göründü.
+- **Akış:** Kilo ve tansiyon ölçümleri eklendi; “24. hafta kontrolü” randevusu ve iki soru kaydedildi. Haftalık içerik ile takvimdeki hafta tutarlıydı, hazırlık listesinde Havlu işaretlendi; rapor önizlemesi ve tehlike işaretleri ekranı açıldı, 112 aranmadı.
+- **Kalıcılık ve ayrım:** Uygulama yeniden açıldığında Ayşe oturumu ve verileri korundu. Çıkış sonrası sentetik Elif hesabı boş başlangıç formunu gördü; Ayşe'nin gebelik, ölçüm, randevu ve hazırlık verileri görünmedi.
+- **Sonuç:** G7.2 kabul ölçütü geçti; plan maddesi `[x]` olarak işaretlendi.
+
+---
+
 ## 2026-11-19 · G5.K · chore/g5k-kapanis
 
 - **Sonuç:** Hafta 5 rapor paketi kontrolü kapatıldı; bağlı Hafta 5 maddeleri tamamlandı ve ANA-PLAN kilometre taşları işaretlendi.

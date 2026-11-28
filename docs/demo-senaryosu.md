@@ -41,20 +41,19 @@ alınır ya da giriş önceden tamamlanır.
 
 ## Prova kaydı
 
-Prova, gerçek final cihazı ve bulut demo projesiyle yapılmalıdır. Aşağıdaki
-satır **prova tamamlanana kadar işaretlenmez**.
+Prova, gerçek final cihazı ve bulut demo projesiyle yapılır.
 
 | Tarih | Cihaz / Android sürümü | Yürüten | Sonuç | Not |
 |---|---|---|---|---|
-| — | — | — | [ ] Henüz prova yapılmadı | Ayşe persona metni ve bulut demo verisiyle bu akış baştan sona denenir. |
+| 2026-11-28 | Redmi Note 13 Pro 5G / Android 14 | Gamze | [x] Başarılı | Ayşe'nin 24+0 akışı; ölçüm, randevu, hazırlık, rapor önizleme, tehlike işaretleri ve kalıcılık doğrulandı. Elif hesabında Ayşe verileri görünmedi. |
 
 ## Demo öncesi kontrol listesi
 
-- [ ] Bulut demo projesinin aktif olduğu kontrol edildi; gerekliyse Supabase Dashboard'dan geri yüklendi.
-- [ ] O haftanın migration'ları buluta uygulandı.
-- [ ] Ayşe ve Elif demo hesapları, yalnızca sentetik verilerle hazır.
-- [ ] `main` dalındaki güncel kodla gerçek cihazda `flutter run --release --dart-define-from-file=.env.demo.json` çalıştı.
-- [ ] Yukarıdaki akış baştan sona, Ayşe ve Elif hesaplarıyla prova edildi.
+- [x] Bulut demo projesinin aktif olduğu kontrol edildi; gerekliyse Supabase Dashboard'dan geri yüklendi.
+- [x] O haftanın migration'ları bulutta doğrulandı.
+- [x] Ayşe ve Elif demo hesapları, yalnızca sentetik verilerle hazır.
+- [x] `main` dalındaki güncel uygulama kodunun release APK'sı gerçek cihazda bulut demo yapılandırmasıyla çalıştı.
+- [x] Yukarıdaki akış baştan sona, Ayşe ve Elif hesaplarıyla prova edildi.
 - [ ] Telefon şarjlı; ekran kilidi/uyku süresi gösterimi kesmeyecek; bildirim izni randevu senaryosuna uygun.
 - [ ] İnternet bağlantısı test edildi; Wi-Fi sorunu için mobil veri hazır.
 
