@@ -84,6 +84,25 @@ class FakeMeasurementRepository implements MeasurementRepository {
     items.add(_fromInput('m${_nextId++}', pregnancyId, input));
   }
 
+  /// Aktarılmış Health Connect kimlikleri; gerçek kısıt gibi tekrarı reddeder.
+  final Set<String> importedExternalIds = {};
+  int importCalls = 0;
+
+  @override
+  Future<bool> importFromHealthConnect({
+    required String pregnancyId,
+    required MeasurementInput input,
+    required String externalId,
+  }) async {
+    importCalls++;
+    lastPregnancyId = pregnancyId;
+    lastInput = input;
+    await _run();
+    if (!importedExternalIds.add(externalId)) return false;
+    items.add(_fromInput('m${_nextId++}', pregnancyId, input));
+    return true;
+  }
+
   @override
   Future<void> update({
     required String id,

@@ -262,7 +262,10 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 | `glucose_mg_dl` | `smallint` | Türe göre | `between 20 and 600` |
 | `glucose_context` | `text` | Türe göre | `check (glucose_context in ('fasting','after_meal','random'))` |
 | `note` | `text` | Hayır | `char_length(note) <= 500` |
+| `source` | `text` | Evet | `default 'manual'`, `check (source in ('manual','health_connect'))` (BT7.H1, 2026-11-28) |
+| `external_id` | `text` | Kaynağa göre | Health Connect kaydının kimliği; `char_length between 1 and 200`; `check ((source = 'manual') = (external_id is null))` |
 
+- **Kaynak ve tekrar (BT7.H1):** `unique (user_id, source, external_id)`. Aynı Health Connect kaydı aynı kullanıcıya ikinci kez eklenemez (`23505`; uygulama "zaten aktarılmış" sayar). Kısıt kullanıcı başınadır: başka kullanıcıda aynı kimliğin olması çakışma üretmez, varlığı sızmaz. Düzenleme `source`/`external_id` göndermez. Migration: `20261128120000_alter_health_measurements_source.sql`.
 - **Tür-şekil kısıtı** (tek `CHECK`):
   - `weight`: `weight_kg` dolu, diğer değer kolonları boş
   - `blood_pressure`: `systolic_mmhg`, `diastolic_mmhg` dolu, `systolic_mmhg > diastolic_mmhg`; `pulse_bpm` isteğe bağlı; diğerleri boş
