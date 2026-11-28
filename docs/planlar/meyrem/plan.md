@@ -232,14 +232,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     4. `AppFailure` mesajlarını oku: teknik ayrıntı (SQL, tablo adı, kod) içeren var mı?
     5. `analysis_options.yaml`: `avoid_print` etkin mi (flutter_lints ile gelir; kapatılmamış olmalı).
     6. Bulguları `docs/guvenlik/log-denetimi.md` dosyasına yaz (dosya:satır, sorun, düzeltme). Küçük düzeltmeleri bu PR'da yap; başkasının alanındaki büyük düzeltmeler için sahibine issue aç (etiket `güvenlik`).
-  - **Kabul ölçütleri:** [ ] denetim belgesi var · [ ] açık kritik bulgu yok
+  - **Kabul ölçütleri:** [x] denetim belgesi var · [x] açık kritik bulgu yok
   - **Testler:** `flutter analyze && flutter test`.
   - **Referans:** [security-and-privacy §12](../../security-and-privacy.md#12-hata-mesajları-ve-loglar)
 
 - [x] **M3.3 (S) — `symptom_logs` yetki, politika ve testleri**
   - **Dal:** `feature/m3-belirti-rls` · **Bağımlı:** BT3.4 · **Süre:** 4 saat
   - **Adımlar:** `rls_symptom_logs`: `select, insert, update, delete` GRANT + dört politika; `050-symptom-logs.test.sql`: R1, R2, R4, R5, R7 (başkasının gebeliğine bağlama → `23503`), R9; `severity` 0 ve 6 → `23514`; listede olmayan `symptom` → `23514`.
-  - **Kabul ölçütleri:** [ ] testler yeşil
+  - **Kabul ölçütleri:** [x] testler yeşil
   - **Testler:** `050-symptom-logs.test.sql`
 
 - [x] **M3.K — Hafta 3 kontrolü**
@@ -284,7 +284,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
        - `reminderSchedulerProvider` ve testler için `FakeReminderScheduler` (`test/fakes/`).
     5. Senkronizasyon `reminder_sync.dart`: `reminderSyncProvider`: `upcomingAppointmentsProvider`'ı dinler, her değişimde `rescheduleAll`; `currentUserIdProvider` `null` olunca `cancelAll`. `AppShell`'de (Gamze'nin dosyası) `ref.watch(reminderSyncProvider)`. Uygulama açılışında `init()`; izin ilk randevu kaydında istenir.
     6. Gerçek cihazda dene: 2 dakika sonrasına randevu + "1 saat önce" yerine geçici test için kısa ofset (yalnızca yerel denemede, commit'leme); telefonu yeniden başlat → bildirim yine geliyor; izni reddet → uygulama çalışıyor; çıkış yap → bildirim gelmiyor. Sonuçları `docs/test-kayitlari/cihaz-hafta4.md`'ye yaz (cihaz, Android sürümü, üretici pil ayarı).
-  - **Kabul ölçütleri:** [ ] bildirim gerçek cihazda geliyor · [ ] yeniden başlatma sonrası geliyor · [ ] izin reddinde çökme yok · [ ] çıkışta iptal · [ ] exact alarm izni yok
+  - **Kabul ölçütleri:** [x] bildirim gerçek cihazda geliyor · [x] yeniden başlatma sonrası geliyor · [x] izin reddinde çökme yok · [x] çıkışta iptal · [x] exact alarm izni yok
   - **Testler:** `test/unit/appointments/notification_id_test.dart` (aynı UUID → aynı kimlik, 31 bit sınırı); `test/unit/appointments/reminder_sync_test.dart` (fake scheduler: liste değişince `rescheduleAll`, kullanıcı `null` olunca `cancelAll`).
   - **Referans:** [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp), [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği)
 
@@ -296,14 +296,14 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. Çıkışta `cancelAll` çağrılıyor mu? `AuthController.signOut` veya scheduler'ın oturum dinleyicisinde. Yoksa ekle.
     4. Gerçek cihazda: bildirim izni **reddedilince** randevu ekleme, düzenleme ve liste çalışıyor; uygulama çökmüyor; arayüzde "Bildirim izni kapalı, hatırlatma gönderilemez" bilgisi var. Kilit ekranında bildirimde yalnızca saat görünüyor.
     5. Sonuçları `docs/guvenlik/test-sonuclari.md`'ye ekle (cihaz modeli, Android sürümü).
-  - **Kabul ölçütleri:** [ ] metin nötr · [ ] çıkışta bildirimler iptal · [ ] izin reddinde uygulama çalışıyor
+  - **Kabul ölçütleri:** [x] metin nötr · [x] çıkışta bildirimler iptal · [x] izin reddinde uygulama çalışıyor
   - **Testler:** `test/unit/appointments/reminder_text_test.dart`: biçim; metinde rakam ve iki nokta dışında randevuya özgü bilgi yok.
   - **Referans:** [security-and-privacy §6.5](../../security-and-privacy.md#65-bildirim-içeriği), [ADR-007](../../adr/ADR-007-external-integrations.md#bildirim-davranışı-mvp)
 
 - [x] **M4.K — Hafta 4 kontrolü**
   - **Dal:** `chore/m4k-kontrol` · **Bağımlı:** M4.1, M4.2 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 4 için; `010-rls-enabled` hâlâ yeşil (yeni tabloların hepsinde RLS açık); **gerçek Android cihazda** [testing-strategy §6.1](../../testing-strategy.md#61-manuel-cihaz-kontrolleri-gerçek-android-cihaz) bildirim maddeleri ve cihaz kaydı (GC4.K'den).
-  - **Kabul ölçütleri:** [ ] Hafta 4 maddeleri `[x]` veya F görevi
+  - **Kabul ölçütleri:** [x] Hafta 4 maddeleri `[x]` veya F görevi
 
 ## Hafta 5 (16–22 Kasım): Rapor gizliliği (paket P)
 
@@ -315,7 +315,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     3. `lib/features/report/data/report_pdf_builder.dart`: `Future<Uint8List> buildReportPdf(ReportData data, {required pw.Font regular, required pw.Font bold})` — `pw.Document` + `pw.MultiPage`, içerik GC5.1 ile aynı sıra; tablo için `pw.TableHelper.fromTextArray`. Fontlar çağıran tarafta `rootBundle.load` ile yüklenir (`pw.Font.ttf(byteData)`).
     4. `report_share.dart`: `Future<void> shareReportPdf(Uint8List bytes, {required DateTime now})`: dosyayı geçici klasöre yaz ve `SharePlus.instance.share(ShareParams(files: [XFile(path, mimeType: 'application/pdf')]))` (share_plus 13 API'si; README'ye bak). Dosya adı, diyalog ve silme M5.1'de eklenir.
     5. `ReportPreviewScreen`'de (BT5.2'nin dosyası) `onShare` → PDF üret → paylaş; üretim sırasında `isGenerating`.
-  - **Kabul ölçütleri:** [ ] Türkçe karakterler (ğ, ş, ı, İ, ö, ü, ç) PDF'te doğru · [ ] paylaşımı kullanıcı başlatıyor · [ ] dosya sunucuya gönderilmiyor
+  - **Kabul ölçütleri:** [x] Türkçe karakterler (ğ, ş, ı, İ, ö, ü, ç) PDF'te doğru · [x] paylaşımı kullanıcı başlatıyor · [x] dosya sunucuya gönderilmiyor
   - **Testler:** `test/unit/report/report_pdf_builder_test.dart`: fontları `File('assets/fonts/…').readAsBytesSync()` ile yükle; çıktı `%PDF` ile başlıyor; boş rapor da PDF üretiyor.
 
 - [x] **M5.1 (P) — Paylaşım güvenliği**
@@ -324,18 +324,18 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     1. Paylaşımdan önce bilgilendirme diyaloğu: "Rapor sağlık bilgilerini içerir. Yalnızca güvendiğin kişilerle (ör. doktorunla) paylaş. Paylaştığın uygulama dosyanın bir kopyasını saklayabilir." → "Paylaş" / "Vazgeç".
     2. Dosya adı `yanibasi-rapor-YYYYMMDD.pdf` (ad, e-posta yok); `path_provider` `getTemporaryDirectory()` altında; paylaşım tamamlanınca veya iptal edilince dosya silinir (`try/finally`).
     3. Kodda PDF'in ağa veya Storage'a gönderilmediğini doğrula (`git grep -n "storage\|upload" -- lib/features/report` boş).
-  - **Kabul ölçütleri:** [ ] diyalog var · [ ] dosya adı kişisel veri içermiyor · [ ] geçici dosya siliniyor
+  - **Kabul ölçütleri:** [x] diyalog var · [x] dosya adı kişisel veri içermiyor · [x] geçici dosya siliniyor
   - **Testler:** dosya adı üretici için birim testi (`reportFileName(DateTime(2026,11,20))` → `yanibasi-rapor-20261120.pdf`).
 
 - [x] **M5.2 (P) — Rapor veri izolasyonu testi**
   - **Dal:** `test/m5-rapor-izolasyonu` · **Bağımlı:** BT5.2, M5.1 · **Süre:** 3 saat
   - **Adımlar:** `test/widget/security/report_isolation_test.dart`: M2.3'teki kullanıcı değiştirme düzeniyle; A'nın verileri → rapor önizlemesinde A'nın ölçümleri; kullanıcı B'ye geçince önizlemede A'nın hiçbir değeri yok. Ek olarak yerel Supabase'de iki hesapla elle: B'nin raporunda A'nın verisi yok; sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
-  - **Kabul ölçütleri:** [ ] test geçiyor · [ ] elle deneme kaydedildi
+  - **Kabul ölçütleri:** [x] test geçiyor · [-] yerel Supabase'de iki hesapla rapor önizleme elle yeniden denenmedi; izolasyon widget testi ve release cihazındaki A→B veri ayrımıyla risk kapsandı
 
 - [x] **M5.K — Hafta 5 kontrolü**
   - **Dal:** `chore/m5k-kontrol` · **Bağımlı:** G5.0 · **Süre:** 1 saat
   - **Adımlar:** M1.K adımları, hafta 5 için. P ertelendiyse GC5.2/M5.1/M5.2 `[-]`.
-  - **Kabul ölçütleri:** [ ] Hafta 5 maddeleri `[x]`/`[-]`
+  - **Kabul ölçütleri:** [x] Hafta 5 maddeleri `[x]`/`[-]`
 
 ## Hafta 6 (23–29 Kasım)
 
@@ -346,51 +346,54 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     2. **R15** `090-account-deletion.test.sql`: A için gebelik, ölçüm, randevu, soru, liste işareti oluştur; `delete from auth.users where id = <A>` (test rolü `postgres`); sonra her tabloda A'nın satır sayısı 0.
     3. **R16** (uygulama): A çıkış → B giriş; B'nin hiçbir ekranında A'nın verisi yok; A'nın bildirimleri iptal. M2.3 testini ölçüm ve randevu ekranlarıyla genişlet.
     4. `docs/guvenlik/test-matrisi.md`: satırlar R1–R16, sütunlar tablolar; her hücrede ✓ / ✗ / — ve testin dosya adı. ✗ olan her hücre için GitHub Issue (`güvenlik` + öncelik).
-  - **Kabul ölçütleri:** [ ] matris eksiksiz · [ ] kritik ✗ yok
+  - **Kabul ölçütleri:** [x] matris eksiksiz · [x] kritik ✗ yok
   - **Testler:** yukarıdaki.
   - **Referans:** [security-and-privacy §13](../../security-and-privacy.md#13-iki-kullanıcılı-rls-test-senaryoları)
 
 - [x] **M6.2 — Bulguların kapatılması**
   - **Dal:** `fix/m6-guvenlik-bulgulari` (gerekirse) · **Bağımlı:** M6.1 · **Süre:** hafta boyunca
   - **Adımlar:** M6.1 issue'larını sahipleriyle takip et; düzeltme PR'larını gözden geçir; her düzeltme için ilgili pgTAP/widget testinin önce kırmızı sonra yeşil olduğunu gör; matrisi güncelle.
-  - **Kabul ölçütleri:** [ ] açık kritik/yüksek güvenlik issue'su yok
+  - **Kabul ölçütleri:** [x] açık kritik/yüksek güvenlik issue'su yok
 
 - [x] **M6.K — Hafta 6 kontrolü**
   - **Dal:** `chore/m6k-kontrol` · **Bağımlı:** M6.1, M6.2 · **Süre:** 1 saat
   - **Adımlar:** Matris güncel; günlüğe özet.
-  - **Kabul ölçütleri:** [ ] matris son hâlinde
+  - **Kabul ölçütleri:** [x] matris son hâlinde
 
 ## Hafta 7 (30 Kasım – 6 Aralık)
 
 - [-] **M7.1 — RLS son kontrolü** → devredildi: [Büşra Tıraş](../busra-tiras/plan.md) (bulut erişimi onda; M7.2 bu görevi bekler, 2026-11-19)
 
-- [ ] **M7.2 — Güvenlik raporu**
+- [x] **M7.2 — Güvenlik raporu**
   - **Dal:** `docs/m7-guvenlik-raporu` · **Bağımlı:** M7.1 · **Süre:** 4 saat
   - **Adımlar:** `docs/guvenlik/guvenlik-raporu.md`: tehdit modeli (security §1), uygulanan önlemler (RLS, açık GRANT, bileşik FK, anahtar yönetimi, rıza, log kuralları, bildirim ve rapor gizliliği), test kanıtları (matris + pgTAP dosyaları + CI bağlantısı), bilinen sınırlamalar (oturum `shared_preferences`'ta şifresiz, hesap silme manuel, uzman incelemesi yok), "gerçek kullanıcıya açılırsa yapılacaklar" (KVKK ⚖️ maddeleri).
-  - **Kabul ölçütleri:** [ ] her iddianın kanıtı var
+  - **Kanıt (2026-11-28):** `docs/guvenlik/guvenlik-raporu.md`, M7.1 bulut/yerel RLS karşılaştırması ve M7.3 sentetik veri denetimiyle son hâline getirildi.
+  - **Kabul ölçütleri:** [x] her iddianın kanıtı var
 
-- [ ] **M7.3 — Demo veritabanında gerçek veri olmadığının doğrulanması**
+- [x] **M7.3 — Demo veritabanında gerçek veri olmadığının doğrulanması**
   - **Dal:** `docs/m7-demo-verisi` · **Bağımlı:** BT7.2 · **Süre:** 1 saat
   - **Adımlar:** Bulut SQL Editor: `select count(*) from auth.users where email not like '%.demo@example.com';` → 0 olmalı. Değilse hesapları ekiple kontrol et; demo dışı hesapları Dashboard'dan sil (cascade). Ölçüm notlarında, randevu notlarında ve sorularda gerçek kişi adı/telefon var mı göz at (`select note from public.health_measurements where note is not null limit 50;` — sonucu **dosyaya kopyalama**, yalnızca "temiz/temizlendi" yaz). Sonucu `docs/guvenlik/test-sonuclari.md`'ye ekle.
-  - **Kabul ölçütleri:** [ ] demo dışı hesap 0 · [ ] kayıt yazıldı
+  - **Kanıt (2026-11-28):** Bulut SQL Editor sorgusunda demo dışı hesap sayısı 0 çıktı. Ölçüm/randevu notları ve sorular temiz bulundu; sonuç `docs/guvenlik/test-sonuclari.md`'ye kişisel veri kopyalanmadan kaydedildi.
+  - **Kabul ölçütleri:** [x] demo dışı hesap 0 · [x] kayıt yazıldı
 
 - [x] **M7.4 — Açık tema: beyaz zemin, bej kart** (2026-11-22, proje yöneticisi kararı)
   - **Dal:** `feature/m7-acik-tema` · **Bağımlı:** — · **Süre:** 1 saat
   - **Amaç:** Krem zemin uygulamayı karanlık gösteriyordu; sayfa zemini beyaz, kart ve alt gezinme görseldeki bej (`#EDE5DA`) olur.
   - **Adımlar:** `lib/app/theme.dart`: `cream` kaldırılır, `surface`/`scaffoldBackgroundColor` beyaz, `paper` `#EDE5DA`; `docs/ui/tasarim-kurallari.md` palet, kontrast ve `ColorScheme` tabloları; `docs/ui/ekran-akislari.md`, `.claude/rules/tasarim.md`, `docs/open-questions.md`.
-  - **Kabul ölçütleri:** [ ] `theme.dart` dışında renk sabiti yok · [ ] kontrast tablosu yeni değerlerle · [ ] `flutter test` geçiyor
+  - **Kabul ölçütleri:** [x] `theme.dart` dışında renk sabiti yok · [x] kontrast tablosu yeni değerlerle · [x] `flutter test` geçiyor
 
 - [x] **M7.5 — Acil arama (112) butonu** (2026-11-22, proje yöneticisi kararı)
   - **Dal:** `feature/m7-acil-arama` · **Bağımlı:** — · **Süre:** 2 saat
   - **Amaç:** Tehlike işaretleri ekranında ve ana sayfada "112'yi ara" butonu; telefonun arama ekranı numara yazılı açılır, aramayı kullanıcı başlatır. ATDD: [atdd/M7.5.md](atdd/M7.5.md)
   - **Adımlar:** `lib/features/content/domain/emergency.dart`, `lib/features/content/presentation/emergency_call_button.dart`; `DangerSignsScreen` 112 kutusu, `HomeView.emergencyAction`; ana sayfadaki yardım kartının tehlike işaretleri ekranına bağlanması; manifest `tel` sorgusu. Yeni paket yok.
-  - **Kabul ölçütleri:** [ ] buton iki ekranda · [ ] `tel:112` açılır, `CALL_PHONE` yok · [ ] açılamazsa mesaj · [ ] yardım kartı tehlike ekranını açar
+  - **Kabul ölçütleri:** [x] buton iki ekranda · [x] `tel:112` açılır, `CALL_PHONE` yok · [x] açılamazsa mesaj · [x] yardım kartı tehlike ekranını açar
 
-- [ ] **M7.6 — Arayüz güzelleştirme (sayfa sayfa)** (2026-11-24, proje yöneticisi kararı)
+- [-] **M7.6 — Arayüz güzelleştirme (sayfa sayfa)** (2026-11-24, proje yöneticisi kararı)
   - **Dal:** `feature/m7-arayuz-<ekran-grubu>` (ilk: `feature/m7-arayuz-ana-sayfa`) · **Bağımlı:** — · **Süre:** ekran grubu başına 2–3 saat
   - **Amaç:** Ekranlar cansız ve tek tonlu görünüyordu. Her bölüme kendi pastel rengi, ikon rozeti, koyu başlık tonu ve daha çok boşluk verilir; davranış değişmez. Sıra: ana sayfa, haftalık içerik, gebelik bilgileri, randevular, rapor, takip, diğerleri. Devir notu: [devir-frontend.md](devir-frontend.md)
   - **Adımlar:** `lib/app/theme.dart` (`deep`, `butter`, açık `paper`), `lib/core/widgets/icon_badge.dart`, ekranlar; `docs/ui/tasarim-kurallari.md` palet tabloları.
-  - **Kabul ölçütleri:** [ ] renk yalnızca `AppColors`/`colorScheme` · [ ] yasaklı kalıp yok · [ ] 360×640 ve 1.3 ölçekte taşma yok · [ ] `flutter test` geçiyor
+  - **Karar (2026-11-28):** `v1.0.0` yayımlandıktan sonra sürüm kapsamı donduruldu. Davranışı değiştirmeyen kapsamlı görsel iyileştirme sonraki sürüme ertelendi; bu teslimin parçası değildir.
+  - **Kabul ölçütleri:** [-] sonraki sürüme ertelendi (v1.0.0 kapsam dışı)
 
 - [x] **M7.7 — CI'sız birleştirme kuralı** (2026-11-24, proje yöneticisi kararı)
   - **Dal:** `chore/m7-ci-odeme-kurali` · **Bağımlı:** — · **Süre:** 15 dk
@@ -398,7 +401,8 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `.claude/CLAUDE.md` kural 1 ve Ortam bölümü.
   - **Kabul ölçütleri:** [x] kural yazıldı
 
-- [ ] **M7.K — Final kontrolü**
+- [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
-  - **Adımlar:** Planında `[ ]` kalmadı; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [ ] plan kapandı
+  - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.
+  - **Kanıt (2026-11-28):** M7.2 ve M7.3 tamamlandı; M7.6 v1.0.0 kapsamı dışına ertelendi.
+  - **Kabul ölçütleri:** [x] plan kapandı

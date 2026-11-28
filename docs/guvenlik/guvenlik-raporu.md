@@ -1,7 +1,7 @@
 # Yanıbaşı güvenlik raporu
 
-- **Tarih:** 2026-11-19 · **Sürüm:** `main` (M6.1 sonrası) · **Hazırlayan:** Meyrem Şenge
-- **Durum:** Taslak. Bulut veritabanıyla karşılaştırma (M7.1) ve demo verisi doğrulaması (M7.3) yapılmadığı için aşağıdaki "Bekleyenler" bölümü kapanınca son hâline gelir.
+- **Tarih:** 2026-11-28 · **Sürüm:** `main` (M7.3 sonrası) · **Hazırlayan:** Meyrem Şenge
+- **Durum:** Son hâl. Bulut şema/RLS karşılaştırması (M7.1) ve demo verisi doğrulaması (M7.3) tamamlandı.
 - **Kapsam:** Bu belge teknik bir değerlendirmedir, **hukuki görüş değildir**. Uygulama bir okul projesidir, gerçek kullanıcıya açılmaz ve yalnızca sentetik veri kullanır ([security-and-privacy.md §10, Q5](../security-and-privacy.md)).
 
 Her iddianın yanında kanıtı (dosya, test veya CI) yazılıdır. Kanıtı olmayan bir şey iddia edilmez; olmayanlar "Sınırlamalar" ve "Bekleyenler" bölümündedir.
@@ -86,11 +86,11 @@ Aşağıdakiler yapılmadan uygulama gerçek gebelere dağıtılmamalıdır ([se
 9. Gerçek cihazlarda bildirim, kilit ekranı ve paylaşım denemeleri.
 10. Anahtar döndürme ve olay müdahale planı.
 
-## 6. Bekleyenler (M7.1 ve M7.3)
+## 6. Bulut doğrulaması (M7.1 ve M7.3)
 
-| Madde | Neden bekliyor | Kapanış |
+| Madde | Kanıt | Sonuç |
 |---|---|---|
-| Buluttaki politikaların yerel migration'larla aynı olduğu | Bulut erişimi Büşra Tıraş'ta olduğu için M7.1 ona devredildi (2026-11-19) | `supabase db diff --linked --schema public` farksız çıkınca ve `anon` için hiçbir tabloda yetki olmadığı görülünce |
-| Demo veritabanında demo dışı hesap olmadığı | Bulut SQL Editor'da elle sorgu gerekiyor (M7.3) | `select count(*) from auth.users where email not like '%.demo@example.com'` → 0 |
+| Buluttaki politikaların yerel migration'larla aynı olduğu | M7.1 (2026-11-25): `supabase db diff --linked --schema public` farksız; 16/16 migration, 7/7 RLS ve `anon` için 49/49 tablo yetkisi kapalı | geçti |
+| Demo veritabanında demo dışı hesap olmadığı | M7.3 (2026-11-28): SQL Editor'da `auth.users` için demo dışı kullanıcı sayısı 0; ölçüm notları, randevu notları ve sorular gerçek kişi bilgisi açısından elle gözden geçirildi | temiz |
 
-Bu iki madde kapanana kadar "bulut yerelle aynı" ve "demo verisi temiz" cümleleri **iddia edilmez**.
+Bu iki kontrol tamamlandığı için bulut şemasının yerelle uyumlu olduğu ve demo verisinin sentetik olduğu kanıtlanmıştır. Sorgu sonuçlarındaki kullanıcı veya sağlık verileri bu belgeye kopyalanmamıştır.
