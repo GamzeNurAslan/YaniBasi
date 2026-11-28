@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.H0 (kapsam düzeltmesi) · docs/bt7-health-connect-kapsam
+- **Yapılan:** Kapsam kilo dışında tansiyon, kan şekeri ve nabzı da kapsayacak şekilde güncellendi: mvp-scope, ADR-007 (izinler ve yeni "Health Connect davranışı" eşleme tablosu), Q17, README, planda BT7.H0–BT7.HK. `health` 13.3.2 Android kodu okundu: dört tür destekleniyor; tansiyon tek kayıttan iki noktaya bölünüyor (ortak kimlik), kan şekeri mg/dL'ye çevriliyor ama öğün ilişkisi verilmiyor, `HeartRateRecord` çok örnekli.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: ders hocası yalnızca kiloyu değil, uygulamada elle girilen dört değeri (kilo, tansiyon, kan şekeri, nabız) istedi (Büşra Tıraş, 2026-11-28); adım ve uyku kapsam dışı. Karar notu: kan şekerinde ölçüm bağlamını kullanıcı seçer (paket vermiyor). Nabız yöntemi BT7.H4'te Büşra Tıraş'ın onayıyla. Plandaki hedef tarih düzeltildi: pazar 2026-11-29.
+- **Sıradaki:** BT7.H0 birleşmesi; BT7.H1 plan ölçütleri
+
 ## 2026-11-28 · BT7.H0 · docs/bt7-health-connect-kapsam
 - **Yapılan:** Health Connect işi plana alındı (BT7.H0–BT7.HK, planın sonunda). Kapsam kararı belgelere işlendi: `mvp-scope.md` (MVP'ye "Health Connect'ten kilo aktarma"; adım/uyku kapsam dışı), ADR-007 (Health Connect satırı, `health` paket notu, "Sonuç (2026-11-28)"), `open-questions.md` Q17, README "MVP özellikleri".
 - **Testler:** Yalnızca belge değişti. `flutter test -j 12` ve gizli bilgi taraması aşağıda (PR açıklamasında).
