@@ -562,10 +562,10 @@ Ders hocası, uygulamada elle girilen dört değerin (kilo, tansiyon, kan şeker
   - **Adımlar:** `lib/features/consent/domain/consent_texts.dart`: `currentConsentVersion = '2026-12-v2'`; metne Health Connect paragrafı: okunan dört tür (kilo, tansiyon, kan şekeri, nabız), yalnızca kullanıcı başlattığında ve seçtiği kayıtlar, izni geri alma yolu. Rıza sürümü değişince her hesap (bulut demo hesapları dahil) bir kez yeniden onaylar; `docs/demo-senaryosu.md`'ye bununla ilgili not (kullanıcı onayı, 2026-11-28).
   - **Kabul ölçütleri:** [x] eski sürümle giriş yapan kullanıcı rıza ekranını görüyor (`test/unit/consent/consent_v2_test.dart`: v1 → `missing`, v2 → `given`) · [x] metin dört türü, amacı ve geri alma yolunu söylüyor (aynı test) · [x] tıbbi yorum ve yasaklı ifade yok (aynı test) · [x] demo senaryosunda yeniden onay notu var (`docs/demo-senaryosu.md`, demo öncesi kontrol listesi)
 
-- [ ] **BT7.H3 — Health Connect gizlilik ekranı**
+- [~] **BT7.H3 — Health Connect gizlilik ekranı**
   - **Dal:** `feature/bt7-hc-gizlilik` · **Bağımlı:** BT7.H0 · **Süre:** 2,5 saat
-  - **Adımlar:** Ekran `/takip/aktar/gizlilik` (view/screen ayrımı): ne okunur (kilo, tansiyon, kan şekeri, nabız; başka tür okunmaz), ne zaman (yalnızca düğmeyle), nereye yazılır, izin nasıl geri alınır (Telefon Ayarları → Health Connect). Android'in izin gerekçesi açılışlarında (`ACTION_SHOW_PERMISSIONS_RATIONALE`, `VIEW_PERMISSION_USAGE`) bu ekran açılır (`MainActivity.getInitialRoute`).
-  - **Kabul ölçütleri:** [ ] ekran dört türü sayıyor (test) · [ ] Health Connect'teki "gizlilik politikası" bağlantısı bu ekranı açıyor (telefonda) · [ ] 360×640 ve 1.3 ölçekte taşma yok
+  - **Adımlar:** Ekran `/gizlilik/health-connect` (oturumsuz da açılır; `redirect.dart` `_publicLocations`; view/screen ayrımı): ne okunur (kilo, tansiyon, kan şekeri, nabız; başka tür okunmaz), ne zaman (yalnızca düğmeyle), nereye yazılır, izin nasıl geri alınır (Telefon Ayarları → Health Connect). Android'in izin gerekçesi açılışlarında (`ACTION_SHOW_PERMISSIONS_RATIONALE`, `VIEW_PERMISSION_USAGE`) bu ekran açılır (`MainActivity.getInitialRoute`; uygulama açıksa `onNewIntent`).
+  - **Kabul ölçütleri:** [x] ekran dört türü sayıyor (`test/widget/health_import/health_connect_privacy_test.dart`) · [ ] Health Connect'teki "gizlilik politikası" bağlantısı bu ekranı açıyor (telefonda; izinler BT7.H4'te gelince BT7.H5'te denenir) · [x] 360×640 ve 1.3 ölçekte taşma yok (aynı test)
 
 - [ ] **BT7.H4 — Health Connect'ten ölçüm aktarma (dört tür)**
   - **Dal:** `feature/bt7-health-connect` · **Bağımlı:** BT7.H1, BT7.H2, BT7.H3 · **Süre:** 7 saat

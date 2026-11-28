@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.H3 · feature/bt7-hc-gizlilik
+- **Yapılan:** Gizlilik ekranı `/gizlilik/health-connect` (`health_import/domain/health_connect_privacy.dart` metin, `presentation/health_connect_privacy_view.dart` + `_screen.dart`): ne okunur (dört tür; adım/uyku yok; nabızda tek ölçüm ve dinlenme nabzı, sürekli takip yok), ne zaman, nereye, izin nasıl geri alınır. Oturum, rıza ve gebelik durumundan bağımsız açılır (`redirect.dart` `_publicLocations`); Health Connect doğrudan açtığında "Kapat" ana sayfaya (oturum yoksa girişe) götürür. Android: `MainActivity.getInitialRoute` ve `onNewIntent` (`ACTION_SHOW_PERMISSIONS_RATIONALE`, `VIEW_PERMISSION_USAGE`), manifestte intent-filter ve `ViewPermissionUsageActivity` takma adı (yalnızca sistem açabilir: `START_VIEW_PERMISSION_USAGE`). `go_router` 18.1.1 kaynağında doğrulandı: platform başlangıç adresi `/` değilse `initialLocation`'ın yerine geçer. Dal H2'nin üstünde (H0 → H1 → H2 → H3).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 764/764 (4 yeni); `flutter build apk --debug` başarılı (Kotlin ve manifest derleniyor). Tasarım ve log taraması temiz.
+- **Sorun / karar:** Karar notu: adres `/takip/aktar/gizlilik` yerine `/gizlilik/health-connect`: Takip altı oturum ister, Health Connect ise bağlantıyı uygulama kapalıyken ve oturumsuz da açabilir. Ekran kişisel veri göstermediği için herkese açık olması güvenli. `router.dart` Gamze'nin (rota eklemek serbest). Telefondaki bağlantı denemesi BT7.H5'te (izinler BT7.H4'te gelince).
+- **Sıradaki:** BT7.H4
+
 ## 2026-11-28 · BT7.H2 · feature/bt7-riza-v2
 - **Yapılan:** Rıza sürümü `2026-12-v2`; metne Health Connect paragrafı (dört tür, yalnızca kullanıcı başlatınca ve seçtikleri, adım/uyku okunmaz, iznin geri alınma yolu). `supabase/seed.sql` v2 (yerel demo hesapları rıza ekranına düşmesin; `demo_seed_sync_test` bunu denetliyor). Sürüm geçen belgeler: `.claude/rules/guvenlik.md`, `docs/data-model.md`, `docs/architecture.md` (Gamze), `docs/guvenlik/guvenlik-raporu.md` (Meyrem; yetki 2026-11-28). `docs/demo-senaryosu.md` (Gamze, G7.2): demo öncesi yeniden onay maddesi. ATDD `atdd/BT7.H2.md`. Dal H1'in üstünde (H0 → H1 → H2).
 - **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 760/760 (5 yeni); `supabase db reset` (seed v2) hatasız, `supabase test db` PASS.

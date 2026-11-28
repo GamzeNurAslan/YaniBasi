@@ -17,6 +17,8 @@ import '../features/content/presentation/week_detail_view.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/checklist/presentation/checklist_screen.dart';
 import '../features/measurements/presentation/measurement_form_screen.dart';
+import '../features/health_import/domain/health_connect_privacy.dart';
+import '../features/health_import/presentation/health_connect_privacy_screen.dart';
 import '../features/measurements/presentation/measurement_list_screen.dart';
 import '../features/pregnancy/presentation/active_pregnancy_controller.dart';
 import '../features/pregnancy/presentation/onboarding_screen.dart';
@@ -121,6 +123,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/baslangic',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      // BT7.H3: oturumsuz da açılır (redirect.dart `_publicLocations`).
+      GoRoute(
+        path: HealthConnectPrivacy.route,
+        builder: (context, state) => const HealthConnectPrivacyScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

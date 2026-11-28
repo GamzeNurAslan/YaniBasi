@@ -9,12 +9,19 @@ enum PregnancyGate { loading, error, none, active }
 const _authLocations = {'/giris', '/kayit', '/sifre-sifirla'};
 const _signedInLandingFrom = {'/acilis', '/giris', '/kayit', '/riza'};
 
+/// Oturum, rıza ve gebelik durumundan bağımsız açılan bilgi ekranları. Health
+/// Connect gizlilik ekranını uygulama kapalıyken de açabilir (BT7.H3); ekran
+/// kişisel veri göstermez.
+const _publicLocations = {'/gizlilik/health-connect'};
+
 String? redirectFor({
   required String location,
   required SessionStatus session,
   required ConsentGate consent,
   PregnancyGate pregnancy = PregnancyGate.active,
 }) {
+  if (_publicLocations.contains(location)) return null;
+
   switch (session) {
     case SessionStatus.loading:
       return location == '/acilis' ? null : '/acilis';
