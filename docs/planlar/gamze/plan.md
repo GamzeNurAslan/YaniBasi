@@ -592,10 +592,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Kanıt (2026-11-19):** `lib/` altındaki güncel Dart dosyaları, `router.dart` rota tablosu ve `gestational_age.dart` hesap kuralı mimari belgesine işlendi. ADR-001–ADR-007'ye uygulama sonuç notları eklendi.
   - **Kabul ölçütleri:** [x] belgedeki dizin ağacı koddakiyle aynı
 
-- [ ] **G7.2 — Demo senaryosu**
-  - **Dal:** `docs/g7-demo-senaryosu` · **Bağımlı:** BY7.3 · **Süre:** 2 saat
+- [x] **G7.2 — Demo senaryosu**
+  - **Dal:** `docs/g7-demo-senaryosu-v2` · **Bağımlı:** BY7.3 · **Süre:** 2 saat
   - **Adımlar:** `docs/demo-senaryosu.md`: Büşra Yaşar'ın persona metniyle (BY7.3) adım adım sunum akışı, her adımda kim konuşuyor, hangi ekran, hangi demo hesabı; yedek plan ([ANA-PLAN §9.7](../ANA-PLAN.md#97-demo-öncesi-kontrol-listesi-her-haftalık-demodan-önceki-gün)).
-  - **Kabul ölçütleri:** [ ] senaryo bir prova ile denendi
+  - **Kabul ölçütleri:** [x] senaryo bir prova ile denendi
+  - **Kanıt (2026-11-28):** Bulut demo projesine bağlı release APK, Redmi Note 13 Pro 5G (Android 14) üzerinde Ayşe'nin 24+0 senaryosuyla baştan sona denendi. Ölçüm, randevu ve sorular, hazırlık, rapor önizleme, tehlike işaretleri ve yeniden açılışta kalıcılık geçti; Elif hesabında Ayşe verileri görünmedi.
 
 - [x] **GC7.2 — Release APK** (Gülbahar'dan devralındı, 2026-11-01)
   - **Dal:** `chore/gc7-release-apk` · **Bağımlı:** GC7.1 · **Süre:** 3 saat

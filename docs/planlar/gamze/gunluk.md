@@ -307,6 +307,25 @@
 
 ---
 
+## 2026-11-25 · G7.2 · docs/g7-demo-senaryosu-v2
+
+- **Yapılan:** `docs/demo-senaryosu.md` oluşturuldu. Senaryo; konuşmacıları, Ayşe ve Elif sentetik demo hesaplarını, ekran bazlı akışı, her adımın başarı sinyalini, demo öncesi kontrol listesini ve yedek planı içeriyor.
+- **Persona bağımlılığı:** BY7.3 kapsamında Ayşe'nin 24+0 hafta personası ve seed ile uyumlu verileri `docs/by7-persona` dalında `docs/icerik/persona-ayse.md` olarak hazırlandı. G7.2 senaryosu bu belgeye bağlandı.
+- **Kontrol:** İki dokümantasyon dalında `git diff --check` hatasız geçti. Gerçek kişi verisi, parola ve bulut erişim anahtarı dokümanlara eklenmedi.
+- **Kalan:** Bulut demo projesinde, gerçek cihazdaki release sürümüyle en az bir baştan sona prova yapılacak; tarih, cihaz ve sonuç `docs/demo-senaryosu.md` içindeki prova kaydına yazılacak.
+- **Durum:** G7.2, bu prova tamamlanana kadar `[~]` olarak açık kalacak.
+
+---
+
+## 2026-11-28 · G7.2 · docs/g7-demo-senaryosu-v2
+
+- **Prova:** Bulut demo projesine bağlı release APK, Redmi Note 13 Pro 5G (Android 14) üzerinde sentetik Ayşe hesabıyla baştan sona denendi. Son adet tarihi 13 Haziran 2026 girildiğinde ana sayfada 24 hafta 0 gün göründü.
+- **Akış:** Kilo ve tansiyon ölçümleri eklendi; “24. hafta kontrolü” randevusu ve iki soru kaydedildi. Haftalık içerik ile takvimdeki hafta tutarlıydı, hazırlık listesinde Havlu işaretlendi; rapor önizlemesi ve tehlike işaretleri ekranı açıldı, 112 aranmadı.
+- **Kalıcılık ve ayrım:** Uygulama yeniden açıldığında Ayşe oturumu ve verileri korundu. Çıkış sonrası sentetik Elif hesabı boş başlangıç formunu gördü; Ayşe'nin gebelik, ölçüm, randevu ve hazırlık verileri görünmedi.
+- **Sonuç:** G7.2 kabul ölçütü geçti; plan maddesi `[x]` olarak işaretlendi.
+
+---
+
 ## 2026-11-19 · G5.K · chore/g5k-kapanis
 
 - **Sonuç:** Hafta 5 rapor paketi kontrolü kapatıldı; bağlı Hafta 5 maddeleri tamamlandı ve ANA-PLAN kilometre taşları işaretlendi.
