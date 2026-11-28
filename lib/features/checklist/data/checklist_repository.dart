@@ -25,7 +25,7 @@ class ChecklistRepository {
 
   Future<Set<String>> fetchCompletedKeys(String pregnancyId) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .select('item_key')
             .eq('pregnancy_id', pregnancyId)
@@ -42,7 +42,7 @@ class ChecklistRepository {
   }) async {
     try {
       await guardSupabase(() async {
-        await _client.from(_table).insert({
+        await _client.rest.from(_table).insert({
           'pregnancy_id': pregnancyId,
           'list_key': _listKey,
           'item_key': itemKey,
@@ -56,7 +56,7 @@ class ChecklistRepository {
   /// Tekrarlanabilir: satır yoksa madde zaten işaretsizdir (ATDD BT4.3 satır 7).
   Future<void> unmark({required String pregnancyId, required String itemKey}) =>
       guardSupabase(() async {
-        await _client
+        await _client.rest
             .from(_table)
             .delete()
             .eq('pregnancy_id', pregnancyId)

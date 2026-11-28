@@ -20,7 +20,7 @@ class AppointmentRepository {
     required DateTime now,
     int limit = 100,
   }) => guardSupabase(() async {
-    final rows = await _client
+    final rows = await _client.rest
         .from(_table)
         .select(_columns)
         .gte('scheduled_at', now.toUtc().toIso8601String())
@@ -32,7 +32,7 @@ class AppointmentRepository {
   /// `scheduled_at < now`, en yeni önce; en fazla [limit] kayıt.
   Future<List<Appointment>> listPast({required DateTime now, int limit = 50}) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .select(_columns)
             .lt('scheduled_at', now.toUtc().toIso8601String())
@@ -47,7 +47,7 @@ class AppointmentRepository {
     required DateTime to,
     int limit = 100,
   }) => guardSupabase(() async {
-    final rows = await _client
+    final rows = await _client.rest
         .from(_table)
         .select(_columns)
         .gte('scheduled_at', from.toUtc().toIso8601String())
@@ -59,7 +59,7 @@ class AppointmentRepository {
 
   /// Tek kayıt; yoksa veya RLS gizliyorsa `null`.
   Future<Appointment?> fetch(String id) => guardSupabase(() async {
-    final row = await _client
+    final row = await _client.rest
         .from(_table)
         .select(_columns)
         .eq('id', id)
@@ -70,7 +70,7 @@ class AppointmentRepository {
   /// Yeni randevunun `id`'sini döndürür. `user_id` gönderilmez: DB
   /// varsayılanı `auth.uid()` doldurur. Gebelik `input.pregnancyId`'dir.
   Future<String> create(AppointmentInput input) => guardSupabase(() async {
-    final row = await _client
+    final row = await _client.rest
         .from(_table)
         .insert(input.toWriteJson())
         .select('id')
@@ -87,13 +87,17 @@ class AppointmentRepository {
   }) => _updateOwn(id, {'status': status.name});
 
   Future<void> delete(String id) => guardSupabase(() async {
-    final rows = await _client.from(_table).delete().eq('id', id).select('id');
+    final rows = await _client.rest
+        .from(_table)
+        .delete()
+        .eq('id', id)
+        .select('id');
     if (rows.isEmpty) throw const UnauthorizedFailure();
   });
 
   Future<void> _updateOwn(String id, Map<String, dynamic> values) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .update(values)
             .eq('id', id)

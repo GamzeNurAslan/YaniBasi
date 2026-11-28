@@ -15,7 +15,7 @@ class PregnancyRepository {
   static const _columns = 'id, status, lmp_date, doctor_due_date, ended_on';
 
   Future<Pregnancy?> fetchActive() => guardSupabase(() async {
-    final row = await _client
+    final row = await _client.rest
         .from(_table)
         .select(_columns)
         .eq('status', 'active')
@@ -27,7 +27,7 @@ class PregnancyRepository {
   Future<void> create({DateTime? lmpDate, DateTime? doctorDueDate}) async {
     try {
       await guardSupabase(() async {
-        await _client.from(_table).insert({
+        await _client.rest.from(_table).insert({
           'lmp_date': CalendarDate.formatOrNull(lmpDate),
           'doctor_due_date': CalendarDate.formatOrNull(doctorDueDate),
         });
@@ -67,7 +67,7 @@ class PregnancyRepository {
   /// RLS yüzünden hiçbir satır güncellenmediyse sessizce başarı dönmez.
   Future<void> _update(String id, Map<String, dynamic> values) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .update(values)
             .eq('id', id)
