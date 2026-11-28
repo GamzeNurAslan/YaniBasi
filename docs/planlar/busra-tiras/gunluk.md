@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-28 · BT7.H0 · docs/bt7-health-connect-kapsam
+- **Yapılan:** Health Connect işi plana alındı (BT7.H0–BT7.HK, planın sonunda). Kapsam kararı belgelere işlendi: `mvp-scope.md` (MVP'ye "Health Connect'ten kilo aktarma"; adım/uyku kapsam dışı), ADR-007 (Health Connect satırı, `health` paket notu, "Sonuç (2026-11-28)"), `open-questions.md` Q17, README "MVP özellikleri".
+- **Testler:** Yalnızca belge değişti. `flutter test -j 12` ve gizli bilgi taraması aşağıda (PR açıklamasında).
+- **Sorun / karar:** Karar notu: ders hocası Health Connect özelliğini projeye istedi; "sağlık platformlarından otomatik veri alma" kararı yalnızca kilo okuma için değişti (Q17). Karar notu: Meyrem, bu iş için migration, RLS, rıza ve gizlilik konularında Büşra Tıraş'a yetki verdi (2026-11-28); ayrı onay beklenmiyor. Karar notu: `health` 13.3.2 paket kararı Gamze, 2026-11-28 (WhatsApp). Karar notu: rıza v2 kabul (Büşra Tıraş, 2026-11-28); bulut demo hesapları bir kez yeniden onay verecek, not demo senaryosuna BT7.H2'de eklenecek. Karar notu: görevler BT7.K'den sonra eklendi; PR #197 BT7.F2'yi BT7.K'nin önüne eklediği için çakışma olmasın diye. BT7.H1 ve sonrası #197 birleşince başlar.
+- **Sıradaki:** #197 → BT7.H1
+
 ## 2026-11-25 · BT7.F1 (#178) · fix/bt7-acilis-ag-hatasi
 - **Yapılan:** Kök neden: Riverpod hatalı sağlayıcıyı 10 kez yeniden deniyor, bu sırada `isLoading && !hasValue` doğru kaldığı için kapı `loading`; denemeler bitince kapı `missing`/`none` olup rıza vermiş kullanıcıyı rıza ekranına (gebelikte başlangıca) düşürüyordu. Kapılara `error` eklendi; `SplashScreen` hata gelince ya da 20 sn dolunca mesaj ve "Tekrar dene" gösteriyor, otomatik denemeler sürüyor.
 - **Testler:** `flutter analyze` temiz, `flutter test -j 12` → 741/741 (12 yeni). Düzeltme geri alınınca 6 yeni test kırılıyor. Gerçek Supabase istemcisiyle çevrimdışı: kapı geçerli oturumda 15,3 sn, süresi dolmuş oturumda 50,9 sn'de `error`. Deneme dosyaları silindi.

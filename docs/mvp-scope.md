@@ -33,6 +33,7 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 | Yükleniyor / boş / hata durumları | Görev dağılımı ve brif | Ortak `AsyncValueView` |
 | Çekirdek akış testleri (U, W, R, E1–E8) | [testing-strategy.md](testing-strategy.md) | |
 | Uygulama içi tıbbi sınır ve uyarı metinleri | [content-strategy.md §5](content-strategy.md#5-tıbbi-sınırlar) | |
+| **Health Connect'ten kilo aktarma** (2026-11-28, ders hocası isteği; Q17) | Hoca isteği; telefondaki kilo kayıtlarını elle yeniden girmeyi önler | Yalnızca `READ_WEIGHT`; yalnızca kullanıcı başlatınca ve seçtiği kayıtlar; arka plan okuması yok. Adım/uyku kapsam dışı ([ADR-007](adr/ADR-007-external-integrations.md)) |
 
 ### MVP (koşullu)
 
@@ -66,7 +67,7 @@ Kapı geçilmezse ilgili maddeler planlarda `[-]` yapılır ve özellik "Sonraki
 | Partner hesabı ve ortak veri | RLS modelinin bütünüyle yeniden yazılması gerekir |
 | AI tabanlı sağlık danışmanlığı, uzman soru-cevap | Tıbbi sorumluluk ve denetim |
 | Firebase Cloud Messaging (push) | Sunucudan bildirim gerektiren bir senaryo yok |
-| Sağlık platformlarından otomatik veri alma | Ek izinler ve platform entegrasyonu |
+| Sağlık platformlarından adım, uyku ve diğer verileri otomatik alma | Ek izinler ve platform entegrasyonu. Yalnızca Health Connect'ten kullanıcı onaylı **kilo okuma** MVP'ye alındı (Q17) |
 | Fotoğraf/anı albümü | Storage, büyük dosya ve gizlilik |
 | iOS, web, masaüstü için tam test | Hedef Android; diğer platformlar yalnızca derlenir |
 
