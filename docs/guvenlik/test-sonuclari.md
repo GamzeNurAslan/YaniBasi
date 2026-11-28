@@ -96,3 +96,12 @@ Sorgunun gerçekten buluta gittiği, iki veritabanının `pg_control_system()` k
 
 - M7.3 (bulutta demo dışı hesap olmadığı) bu görevin kapsamında değil, denenmedi.
 - Bulutta iki hesapla gerçek istek denemesi yapılmadı; kanıt katalog eşitliği ve yerel pgTAP'tır (224/224).
+
+## M7.3 — Demo veritabanında gerçek veri olmadığının doğrulanması
+
+- **Tarih:** 2026-11-28
+- **Ortam:** Bulut demo projesi, Supabase SQL Editor.
+- **Hesaplar:** Yalnızca `%.demo@example.com` adres kalıbı kabul edildi; kullanıcı e-posta adresleri bu belgeye yazılmadı.
+- **Kontrol:** `select count(*) as non_demo_users from auth.users where coalesce(email, '') not like '%.demo@example.com';` sorgusu çalıştırıldı.
+- **Sonuç:** `non_demo_users = 0`.
+- **İçerik denetimi:** Ölçüm notları, randevu notları ve sorular elle gözden geçirildi; gerçek kişi adı, telefon veya başka kişisel veri görülmedi (**temiz**). İçerik ve sorgu satırları bu belgeye kopyalanmadı.

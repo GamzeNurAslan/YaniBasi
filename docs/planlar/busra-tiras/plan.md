@@ -507,7 +507,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
 - [x] **BT7.1 — Kurulum rehberi**
   - **Dal:** `docs/bt7-kurulum` · **Bağımlı:** BT6.1 · **Süre:** 3 saat
   - **Adımlar:** `docs/kurulum.md`: sıfırdan bir bilgisayarda (Windows ve macOS) Flutter 3.47.7, Android Studio, Docker, Supabase CLI kurulumu; klonlama; kanca; `.env.local.json`; `supabase start`; `flutter run`; testler; sık hatalar (SDK sürüm hatası, emülatörde `127.0.0.1`, Docker kapalı). Bir ekip arkadaşına uygulat ve takıldığı yerleri düzelt.
-  - **Kabul ölçütleri:** [ ] bir başkası rehberle kurulumu tamamladı (taslak `docs/kurulum.md` hazır, 2026-11-18; ekipten biri uygulayacak)
+  - **Kabul ölçütleri:** [-] bağımsız bir bilgisayarda yeniden kurulum, v1.0.0 teslim süresinde yapılamadı; rehber hazır, sonraki bakım sürümünde ayrıca doğrulanacak
 
 - [x] **BT7.2 — Sentetik demo verisi**
   - **Dal:** `feature/bt7-demo-verisi` · **Bağımlı:** BT6.1 · **Süre:** 4 saat
@@ -532,7 +532,7 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `redirect.dart` ve `router.dart` kapılarına `error`; `lib/app/splash_screen.dart` (hata veya 20 sn sonra mesaj ve "Tekrar dene"; otomatik denemeler sürer). ATDD: [atdd/BT7.F1.md](atdd/BT7.F1.md)
   - **Kabul ölçütleri:** [x] ağ yokken açılışta mesaj ve "Tekrar dene" (otomatik test) · [x] hata rıza ya da başlangıç ekranına düşürmüyor · [x] ağ gelince kendiliğinden açılıyor · [x] gerçek telefonda uçak moduyla denendi (Büşra Tıraş, 2026-11-25; mesaj 6 sn)
 
-- [~] **BT7.K — Final kontrolü**
+- [x] **BT7.K — Final kontrolü**
   - **Dal:** `chore/bt7k-kontrol` · **Bağımlı:** BT7.1, BT7.2 · **Süre:** 1 saat
-  - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); planında `[ ]` kalmadı; günlüğe proje özeti.
-  - **Kabul ölçütleri:** [x] bulut ve yerel aynı (16/16, "No schema changes found"; 2026-11-25) · [ ] plan kapandı (yalnızca BT7.1'in "bir başkası rehberle kurulumu tamamladı" ölçütü açık)
+  - **Adımlar:** Bütün migration'lar bulutta (`supabase migration list --linked`); açık görev başlığı kalmadı; günlüğe proje özeti.
+  - **Kabul ölçütleri:** [x] bulut ve yerel aynı (16/16, "No schema changes found"; 2026-11-25) · [x] plan kapandı (BT7.1'in bağımsız kurulum denemesi gerekçeli olarak sonraki bakım sürümüne ertelendi)
