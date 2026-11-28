@@ -18,7 +18,7 @@ class ProfileRepository {
   }
 
   Future<Profile?> fetchMine() => guardSupabase(() async {
-    final row = await _client
+    final row = await _client.rest
         .from('profiles')
         .select(_columns)
         .eq('id', _uid())
@@ -40,7 +40,7 @@ class ProfileRepository {
 
   /// RLS yüzünden hiçbir satır güncellenmediyse sessizce başarı dönmez.
   Future<void> _update(Map<String, dynamic> values) => guardSupabase(() async {
-    final rows = await _client
+    final rows = await _client.rest
         .from('profiles')
         .update(values)
         .eq('id', _uid())

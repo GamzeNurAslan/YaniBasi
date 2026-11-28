@@ -8,6 +8,15 @@ import '../core/config/app_config.dart';
 import 'app.dart';
 import 'config_error_app.dart';
 
+/// Veri istekleri (#130). Varsayılan ayarda okuma istekleri 3 kez daha
+/// denenir (1 + 2 + 4 sn bekleme) ve tek denemenin üst süresi yoktur; ağ
+/// yokken hata en az 7 sn sonra gelir, takılan bağlantı ise hiç bitmez.
+/// Yeniden denemeyi Riverpod ve "Tekrar dene" zaten yapıyor.
+const postgrestOptions = PostgrestClientOptions(
+  retryEnabled: false,
+  requestTimeout: Duration(seconds: 10),
+);
+
 // Aynı işlem içinde uygulama yeniden pump edildiğinde Supabase yeniden
 // başlatılmaz. Bu, entegrasyon testindeki E6 yeniden başlatma adımı içindir.
 var _supabaseInitialized = false;
@@ -31,6 +40,7 @@ Future<void> bootstrap({List<Override> overrides = const []}) async {
       publishableKey: config.supabasePublishableKey,
       // Varsayılan kDebugMode'dur; istek/oturum ayrıntısı konsola yazılmasın.
       debug: false,
+      postgrestOptions: postgrestOptions,
     );
     _supabaseInitialized = true;
   }
