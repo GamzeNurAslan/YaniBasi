@@ -25,7 +25,7 @@ class MeasurementRepository {
     DateTime? to,
     int limit = 100,
   }) => guardSupabase(() async {
-    var query = _client.from(_table).select(_columns);
+    var query = _client.rest.from(_table).select(_columns);
     if (type != null) query = query.eq('type', type.dbValue);
     if (from != null) {
       query = query.gte('measured_at', from.toUtc().toIso8601String());
@@ -41,7 +41,7 @@ class MeasurementRepository {
 
   /// Tek kayıt; yoksa veya RLS gizliyorsa `null`.
   Future<Measurement?> fetch(String id) => guardSupabase(() async {
-    final row = await _client
+    final row = await _client.rest
         .from(_table)
         .select(_columns)
         .eq('id', id)
@@ -54,7 +54,7 @@ class MeasurementRepository {
     required String pregnancyId,
     required MeasurementInput input,
   }) => guardSupabase(() async {
-    await _client.from(_table).insert({
+    await _client.rest.from(_table).insert({
       ...toWriteJson(input),
       'pregnancy_id': pregnancyId,
     });
@@ -62,7 +62,7 @@ class MeasurementRepository {
 
   Future<void> update({required String id, required MeasurementInput input}) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .update(toWriteJson(input))
             .eq('id', id)
@@ -72,7 +72,11 @@ class MeasurementRepository {
       });
 
   Future<void> delete(String id) => guardSupabase(() async {
-    final rows = await _client.from(_table).delete().eq('id', id).select('id');
+    final rows = await _client.rest
+        .from(_table)
+        .delete()
+        .eq('id', id)
+        .select('id');
     if (rows.isEmpty) throw const UnauthorizedFailure();
   });
 

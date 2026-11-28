@@ -17,7 +17,7 @@ class AppointmentQuestionRepository {
   /// Bir randevunun soruları, `position` artan.
   Future<List<AppointmentQuestion>> list(String appointmentId) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .select(_columns)
             .eq('appointment_id', appointmentId)
@@ -32,7 +32,7 @@ class AppointmentQuestionRepository {
   /// reddedilir.
   Future<void> add({required String appointmentId, required String question}) =>
       guardSupabase(() async {
-        final last = await _client
+        final last = await _client.rest
             .from(_table)
             .select('position')
             .eq('appointment_id', appointmentId)
@@ -40,7 +40,7 @@ class AppointmentQuestionRepository {
             .limit(1)
             .maybeSingle();
         final position = last == null ? 0 : (last['position'] as int) + 1;
-        await _client.from(_table).insert({
+        await _client.rest.from(_table).insert({
           'appointment_id': appointmentId,
           'question': question,
           'position': position,
@@ -68,13 +68,17 @@ class AppointmentQuestionRepository {
   }
 
   Future<void> delete(String id) => guardSupabase(() async {
-    final rows = await _client.from(_table).delete().eq('id', id).select('id');
+    final rows = await _client.rest
+        .from(_table)
+        .delete()
+        .eq('id', id)
+        .select('id');
     if (rows.isEmpty) throw const UnauthorizedFailure();
   });
 
   Future<void> _updateOwn(String id, Map<String, dynamic> values) =>
       guardSupabase(() async {
-        final rows = await _client
+        final rows = await _client.rest
             .from(_table)
             .update(values)
             .eq('id', id)
