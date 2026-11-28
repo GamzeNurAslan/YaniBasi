@@ -326,6 +326,15 @@
 
 ---
 
+## 2026-11-28 · G7.3 · v1.0.0 Release
+
+- **Etiket:** `v1.0.0` açıklamalı etiketi, G7.2'nin birleştiği `7974807` commitinde oluşturuldu ve GitHub'a gönderildi.
+- **Release:** [Yanıbaşı v1.0.0](https://github.com/GamzeNurAslan/YaniBasi/releases/tag/v1.0.0) Latest olarak yayımlandı. Release sayfasında `yanibasi-release-d860381-20261128.apk` (66,4 MB) indirilebilir.
+- **Bütünlük:** APK'nın SHA-256 özeti `41eb007e1167fdc3e6ec06df8b1acc9efadc9084eb4b747571c769be9c01409e` ile doğrulandı.
+- **Sınırlama:** APK Android debug sertifikasıyla imzalıdır; bu durum Release notlarında açıkça belirtildi.
+
+---
+
 ## 2026-11-19 · G5.K · chore/g5k-kapanis
 
 - **Sonuç:** Hafta 5 rapor paketi kontrolü kapatıldı; bağlı Hafta 5 maddeleri tamamlandı ve ANA-PLAN kilometre taşları işaretlendi.
