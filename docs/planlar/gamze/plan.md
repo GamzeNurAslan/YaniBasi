@@ -611,10 +611,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
     - [ ] Son kayıtla commit, push ve `GC7.2: Release APK denemesi` PR'ı.
   - **Kabul ölçütleri:** [x] APK temiz bir telefonda kuruluyor ve bulut demo projesine bağlanıyor · [x] E1–E8 elle geçti
 
-- [ ] **G7.3 — Sürüm `v1.0.0`**
+- [x] **G7.3 — Sürüm `v1.0.0`**
   - **Dal:** yok (etiket ve Release, `main` üzerinden) · **Bağımlı:** GC7.2, G7.1, G7.2 · **Süre:** 1 saat
   - **Adımlar:** `git switch main && git pull && git tag -a v1.0.0 -m "Yanıbaşı v1.0.0" && git push origin v1.0.0` (etiket push'u kanca tarafından engellenmez). GitHub → Releases → `v1.0.0`: sürüm notları (özellikler, bilinen sınırlamalar, kurulum bağlantısı), GC7.2'nin APK'sını ekle.
-  - **Kabul ölçütleri:** [ ] Release sayfasında APK indirilebiliyor
+  - **Kanıt (2026-11-28):** `v1.0.0` açıklamalı etiketi `7974807` commitini işaretliyor. [Yanıbaşı v1.0.0 Release](https://github.com/GamzeNurAslan/YaniBasi/releases/tag/v1.0.0) yayımlandı; `yanibasi-release-d860381-20261128.apk` (66,4 MB) indirilebilir. SHA-256: `41eb007e1167fdc3e6ec06df8b1acc9efadc9084eb4b747571c769be9c01409e`.
+  - **Kabul ölçütleri:** [x] Release sayfasında APK indirilebiliyor
 
 - [ ] **G7.K — Final kontrolü**
   - **Dal:** `chore/g7k-kontrol` · **Bağımlı:** G7.3, M7.3, BT7.2 · **Süre:** 2 saat
