@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/icon_badge.dart';
+import '../../../core/widgets/eyebrow.dart';
 import '../domain/weekly_content.dart';
 
-/// Ana sayfadaki haftalık içerik kartı. Yalnızca yayımlanmış içerik gösterilir;
-/// taslak veya olmayan içerikte "hazırlanıyor" metni görünür.
+/// Ana sayfadaki "Bu hafta okuyabileceğin" kartı. Yalnızca yayımlanmış içerik
+/// gösterilir; taslak veya olmayan içerikte "hazırlanıyor" metni görünür.
 class WeeklyContentCard extends StatelessWidget {
   const WeeklyContentCard({
     super.key,
@@ -18,18 +19,6 @@ class WeeklyContentCard extends StatelessWidget {
   final WeekContent? content;
   final VoidCallback onOpen;
 
-  static const excerptLength = 120;
-
-  /// [text]'in ilk [excerptLength] karakteri; kelime ortasında kesmez.
-  static String excerpt(String text) {
-    final trimmed = text.trim();
-    if (trimmed.length <= excerptLength) return trimmed;
-    var cut = trimmed.substring(0, excerptLength);
-    final lastSpace = cut.lastIndexOf(' ');
-    if (lastSpace > 0) cut = cut.substring(0, lastSpace);
-    return '${cut.trimRight()}…';
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -38,42 +27,44 @@ class WeeklyContentCard extends StatelessWidget {
         : null;
 
     return AppCard(
-      color: theme.colorScheme.tertiaryContainer,
       onTap: onOpen,
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const IconBadge(icon: Icons.menu_book_outlined),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (published == null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Text(
-                      '$week. hafta için içerik hazırlanıyor.',
-                      style: theme.textTheme.bodyLarge,
-                    ),
-                  )
-                else ...[
-                  Text(published.title, style: theme.textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(excerpt(published.baby)),
-                  const SizedBox(height: 4),
-                  TextButton(
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                      alignment: Alignment.centerLeft,
-                    ),
-                    onPressed: onOpen,
-                    child: const Text('Devamını oku'),
-                  ),
-                ],
-              ],
+          const Eyebrow('Bu hafta okuyabileceğin'),
+          const SizedBox(height: 8),
+          if (published == null)
+            Text(
+              '$week. hafta için içerik hazırlanıyor.',
+              style: theme.textTheme.bodyLarge,
+            )
+          else ...[
+            Text(published.title, style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 8),
+            Text(
+              published.baby.trim(),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyLarge,
             ),
-          ),
+            const SizedBox(height: 8),
+            TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                alignment: Alignment.centerLeft,
+                foregroundColor: AppColors.deep,
+              ),
+              onPressed: onOpen,
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Devamını oku'),
+                  SizedBox(width: 6),
+                  Icon(Icons.arrow_forward, size: 18),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

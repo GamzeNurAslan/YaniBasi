@@ -222,10 +222,10 @@ class _AkisState extends State<_Akis> {
         },
       ),
       _Sayfa.ana => HomeView(
+        now: const SystemClock().now(),
         displayName: _ad,
         pregnancySection: PregnancyProgressCard(
           age: _yas,
-          onOpenWeek: () => _haftayiAc(_yas.weeks),
           onOpenCalendar: _takvimiAc,
         ),
         weeklyContentSection: WeeklyContentCard(
@@ -234,7 +234,6 @@ class _AkisState extends State<_Akis> {
           content: _demoHafta(_yas.weeks),
         ),
         appointmentSection: const _Yer('Randevular', 'Hafta 4’te gelecek.'),
-        onOpenDangerSigns: () {},
       ),
       _Sayfa.profil => ProfileView(
         displayName: _ad,

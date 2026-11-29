@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/errors/app_failure.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/core/time/clock.dart';
@@ -11,8 +12,6 @@ import 'package:yanibasi_app/features/appointments/presentation/appointments_pro
 import 'package:yanibasi_app/features/checklist/presentation/checklist_providers.dart';
 import 'package:yanibasi_app/features/content/data/weekly_content_source.dart';
 import 'package:yanibasi_app/features/content/domain/weekly_content.dart';
-import 'package:yanibasi_app/features/content/domain/disclaimers.dart';
-import 'package:yanibasi_app/features/content/presentation/emergency_call_button.dart';
 import 'package:yanibasi_app/features/home/presentation/home_screen.dart';
 import 'package:yanibasi_app/features/pregnancy/data/pregnancy_repository.dart';
 import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
@@ -138,7 +137,7 @@ void main() {
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('24 hafta'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
   });
 
   testWidgets('veri: SAT 2026-05-17 → 24 hafta 0 gün, 2. trimester', (
@@ -154,12 +153,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('hafta · 0 gün'), findsOneWidget);
     expect(find.text('2. trimester'), findsOneWidget);
     // Haftalık içerik kartı zaten o haftaya gider; aynı yere ikinci düğme yok.
     expect(find.text('Bu haftayı oku'), findsNothing);
     expect(find.text('Takvim'), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    // Saat 00:00: "İyi akşamlar" (selamlama saate göre).
+    expect(find.text('İyi akşamlar, Ayşe'), findsOneWidget);
+    expect(find.text('PAZAR, 1 KASIM'), findsOneWidget);
   });
 
   testWidgets('değer tarihten hesaplanır: başka SAT başka hafta', (
@@ -169,9 +171,9 @@ void main() {
     await pumpHome(tester, fake);
     await tester.pumpAndSettle();
 
-    expect(find.text('13 hafta 0 gün'), findsOneWidget);
+    expect(find.text('13'), findsOneWidget);
     expect(find.text('1. trimester'), findsOneWidget);
-    expect(find.text('24 hafta 0 gün'), findsNothing);
+    expect(find.text('24'), findsNothing);
   });
 
   testWidgets('haftalık içerik kartı gebelik haftasının içeriğini gösterir', (
@@ -181,7 +183,7 @@ void main() {
     await pumpHome(tester, fake);
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
     expect(find.text('Hafta 24 başlığı'), findsOneWidget);
     expect(find.text('Hafta 24 bebek metni.'), findsOneWidget);
     expect(find.text('Hafta 13 başlığı'), findsNothing);
@@ -208,7 +210,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Tekrar dene'), findsOneWidget);
-      expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
+      expect(find.text('24'), findsOneWidget);
     },
   );
 
@@ -234,7 +236,7 @@ void main() {
     expect(find.textContaining('24'), findsWidgets);
   });
 
-  testWidgets('yaklaşan randevu ve checklist ilerlemesi gösterilir', (
+  testWidgets('sıradaki randevu: tarih kutusu, kalan gün, başlık, saat', (
     tester,
   ) async {
     final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
@@ -247,9 +249,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Yaklaşan randevun'), findsOneWidget);
+    expect(find.text(' · 11 gün sonra'), findsOneWidget);
     expect(find.text('Doktor kontrolü'), findsOneWidget);
-    expect(find.text('12 Kasım 2026 · 14:00'), findsOneWidget);
-    expect(find.text('Hastane çantası: 12/30'), findsOneWidget);
+    expect(find.text('14:00'), findsOneWidget);
+    expect(find.text('KAS'), findsOneWidget);
+    expect(find.text('12'), findsOneWidget);
+    // Hazırlık listesi ilerlemesi ana sayfada değil (Araçlar'a taşındı).
+    expect(find.text('Hastane çantası: 12/30'), findsNothing);
   });
 
   testWidgets('randevu yoksa ekleme çağrısı görünür', (tester) async {
@@ -272,27 +278,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Tekrar dene'), findsOneWidget);
-    expect(find.textContaining('24 hafta 0 gün'), findsOneWidget);
-    expect(find.text('Hastane çantası: 12/30'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
   });
 
-  testWidgets(
-    'yardım kartı tehlike işaretleri ekranını açar; 112 butonu var (M7.5)',
-    (tester) async {
-      final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
-      await tester.pumpRouterApp(overrides: homeOverrides(fake));
-      await tester.pumpAndSettle();
+  testWidgets('kayıt ekle düğmeleri görünür', (tester) async {
+    final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+    await pumpHome(tester, fake);
+    await tester.pumpAndSettle();
 
-      await tester.ensureVisible(find.text(EmergencyCallButton.label));
-      await tester.pumpAndSettle();
-      expect(find.text(EmergencyCallButton.label), findsOneWidget);
+    for (final label in ['Kilo', 'Tansiyon', 'Belirti', 'Soru']) {
+      await tester.ensureVisible(find.text(label));
+      expect(find.text(label), findsOneWidget);
+    }
+  });
 
-      await tester.ensureVisible(find.text('Ne zaman hemen yardım almalısın?'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Ne zaman hemen yardım almalısın?'));
-      await tester.pumpAndSettle();
+  testWidgets('ana sayfada yalnızca iki renkli kart: gebelik ve randevu', (
+    tester,
+  ) async {
+    final fake = FakePregnancyRepository(active: lmp(DateTime(2026, 5, 17)));
+    await pumpHome(tester, fake, appointment: testAppointment());
+    await tester.pumpAndSettle();
 
-      expect(find.text(Disclaimers.emergencyCall), findsOneWidget);
-    },
-  );
+    final colored = tester
+        .widgetList<Card>(find.byType(Card))
+        .where((c) => c.color != AppColors.white)
+        .length;
+    expect(colored, 2);
+  });
 }

@@ -5,6 +5,7 @@ import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
 import 'package:yanibasi_app/showcase/gorunum_galerisi.dart';
 
 import '../helpers/calendar.dart';
+import '../helpers/finders.dart';
 
 Future<void> girisYap(WidgetTester tester, String e, String p) async {
   await tester.enterText(find.byType(EditableText).at(0), e);
@@ -72,7 +73,7 @@ void main() {
     await girisYap(tester, demoEposta, demoSifre);
 
     expect(find.text(consentTitle), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsNothing);
+    expect(greetingText('Ayşe'), findsNothing);
     expect(tester.widget<Checkbox>(find.byType(Checkbox)).value, isFalse);
     expect(onaylaAcik(tester), isFalse);
 
@@ -84,10 +85,10 @@ void main() {
 
     await onaylaDokun(tester);
     expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsNothing);
+    expect(greetingText('Ayşe'), findsNothing);
 
     await baslangicDoldur(tester);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
 
     await profileGit(tester);
     expect(find.text('Ayşe'), findsOneWidget);
@@ -150,7 +151,7 @@ void main() {
     expect(find.text(consentTitle), findsOneWidget);
     expect(onaylaAcik(tester), isFalse);
     await rizaVer(tester);
-    expect(find.text('Merhaba, Zeynep'), findsOneWidget);
+    expect(greetingText('Zeynep'), findsOneWidget);
   });
 
   testWidgets('rıza geri alınırken vazgeçilirse profilde kalınır', (
@@ -193,7 +194,7 @@ void main() {
     expect(onaylaAcik(tester), isFalse);
 
     await rizaVer(tester);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('profilde çıkış giriş ekranına döner, rıza bellekte kalır', (
@@ -212,7 +213,7 @@ void main() {
 
     await girisYap(tester, demoEposta, demoSifre);
     expect(find.text(consentTitle), findsNothing);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('yanlış bilgide yönlenmez, hata görünür', (tester) async {
@@ -220,6 +221,6 @@ void main() {
     await girisYap(tester, 'baska@test.com', 'yanlis1234');
     expect(find.text('E-posta veya şifre hatalı.'), findsOneWidget);
     expect(find.text(consentTitle), findsNothing);
-    expect(find.text('Merhaba, Ayşe'), findsNothing);
+    expect(greetingText('Ayşe'), findsNothing);
   });
 }

@@ -16,6 +16,7 @@ import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/calendar.dart';
+import '../../helpers/finders.dart';
 
 Future<void> pumpFlow(
   WidgetTester tester,
@@ -83,8 +84,8 @@ void main() {
 
       expect(fake.createCalls, 1);
       expect(find.text('Hoş geldin, birlikte başlayalım'), findsNothing);
-      expect(find.text('Merhaba, Ayşe'), findsOneWidget);
-      expect(find.text('0 hafta 0 gün'), findsOneWidget);
+      expect(greetingText('Ayşe'), findsOneWidget);
+      expect(find.text('hafta · 0 gün'), findsOneWidget);
     },
   );
 

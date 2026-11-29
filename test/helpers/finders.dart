@@ -37,3 +37,11 @@ Finder labeledField(String label) => find.byElementPredicate((element) {
   element.visitChildren(visit);
   return found;
 }, description: 'metin alanı "$label"');
+
+/// Ana sayfa selamlaması (saate göre değişir): "Günaydın" / "İyi günler" /
+/// "İyi akşamlar", ad varsa ", <ad>" ile.
+Finder greetingText([String? name]) => find.byWidgetPredicate((widget) {
+  if (widget is! Text || widget.data == null) return false;
+  const greetings = ['Günaydın', 'İyi günler', 'İyi akşamlar'];
+  return greetings.any((g) => widget.data == (name == null ? g : '$g, $name'));
+}, description: 'selamlama ${name ?? ''}');

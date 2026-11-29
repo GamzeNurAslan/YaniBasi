@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.1 · feature/yt5-ana-sayfa
+- **Yapılan:** Ana sayfa yeni tasarım: tarih + selamlama + profil kısayolu, halkalı gebelik kartı, sıradaki randevu kartı, haftalık içerik kartı, "Kayıt ekle". Hazırlık/rapor/tehlike/112 ana sayfadan çıktı (Araçlar'a, YT6.1).
+- **Testler:** Kullanıcı isteğiyle koşulmadı; ana sayfa, gebelik kartı, haftalık içerik kartı, oturum değişimi, açılış ve galeri testleri güncellendi; selamlama için birim testi eklendi.
+- **Sorun / karar:** Karar notları ATDD dosyasında. **YT6.1'den önce tek başına birleştirme** (112 girişi geçici kaybolur).
+- **Sıradaki:** YT6.1
+
 ## 2026-11-29 · YT4 · feature/yt4-giris-akisi
 - **Yapılan:** Açılış, giriş (marka paneli), kayıt (adım çubuğu, alt çubuk), şifre sıfırlama iskeleti, rıza (4 soru-cevap, tam metin açılır panel), başlangıç (radyo kartları, gömülü takvim, sonuç kartı); `BrandMark`.
 - **Testler:** Kullanıcı isteğiyle koşulmadı; yeni test dosyası yazıldı, tarih seçici testleri takvime uyarlandı.
