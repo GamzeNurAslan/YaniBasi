@@ -20,7 +20,8 @@ android {
         applicationId = "com.yanibasi.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Prototip: health paketi (Health Connect) en az 26 ister.
+        minSdk = 26
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml.
         versionCode = flutter.versionCode

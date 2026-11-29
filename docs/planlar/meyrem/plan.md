@@ -401,6 +401,29 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `.claude/CLAUDE.md` kural 1 ve Ortam bölümü.
   - **Kabul ölçütleri:** [x] kural yazıldı
 
+- [x] **M7.8 — Arayüz güzelleştirme devamı** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-arayuz-<ekran-grubu>` · **Bağımlı:** — · **Süre:** ekran grubu başına 1–2 saat
+  - **Amaç:** M7.6'nın kalan ekranları: rapor, takip, belirti, hastane çantası, tehlike işaretleri, takvim, profil, giriş/kayıt/rıza (hepsi bitti). Davranış ve metin değişmez.
+  - **Kabul ölçütleri:** [x] rapor · [x] takip · [x] belirti · [x] çanta · [x] tehlike · [x] takvim · [x] profil · [x] giriş
+
+- [x] **M7.9 — Araçlar: kasılma zamanlayıcı, tekme sayacı, nefes egzersizi** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-yeni-ozellikler` · **Bağımlı:** — · **Süre:** 3 saat
+  - **Amaç:** Uygulamayı zenginleştiren üç yerel araç; veri kaydedilmez, yorumlanmaz. ATDD: [atdd/M7.9.md](atdd/M7.9.md)
+  - **Adımlar:** `lib/features/tools/` (domain, view, screen), rotalar `/ana-sayfa/araclar[/kasilma|tekme|nefes]`, ana sayfada "Araçlar" kartı. Yeni paket, tablo ve migration yok.
+  - **Kabul ölçütleri:** [x] araçlar listesi · [x] kasılma · [x] tekme · [x] nefes · [x] uyarı notları · [x] 1.3 ölçekte taşma yok
+
+- [x] **M7.10 — Yerel araçlar: yakınımı ara, doğum planı, su, rutin, bebek isimleri** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-yerel-ozellikler` · **Bağımlı:** M7.9 · **Süre:** 4 saat
+  - **Amaç:** Supabase'e dokunmadan, cihazda tutulan beş araç. ATDD: [atdd/M7.10.md](atdd/M7.10.md)
+  - **Adımlar:** `lib/core/storage/local_store.dart` (dosya deposu, `path_provider` ile; **yeni paket yok**), `lib/features/tools/` altında modeller, sağlayıcılar, beş ekran; ana sayfada yakın kişiyi arama butonu; `docs/security-and-privacy.md §9.1`.
+  - **Kabul ölçütleri:** [x] yakın kişi kaydı ve arama · [x] doğum planı · [x] su · [x] rutin · [x] isimler · [x] kullanıcıya özel anahtar · [x] depo yazılamazsa çökmez
+
+- [x] **M7.11 — Kasılma ve tekme geçmişi saklama; Health Connect prototipinin alınması** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-health-connect` · **Bağımlı:** M7.10 · **Süre:** 2 saat
+  - **Amaç:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanır. Büşra Tıraş'ın `feat/health-connect-prototype` dalı (kilo okuma, varsayılan sahte kaynak) birleştirme için alınır; **BT7.H1–H5 hâlâ Büşra Tıraş'ın**, gerçek telefonda deneme yapılmadı.
+  - **Adımlar:** `contraction_timer.dart` ve `kick_counter.dart` JSON, `tools_providers.dart`, ekranlar; prototip dalı merge edildi (`health` 13.3.2 paketi, Android izin ve `minSdk` 26).
+  - **Kabul ölçütleri:** [x] kasılma geçmişi kalır · [x] tekme sayısı ertesi gün sıfırlanır · [x] prototip derleniyor ve testleri geçiyor · [ ] gerçek telefonda Health Connect (BT7.H5)
+
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.

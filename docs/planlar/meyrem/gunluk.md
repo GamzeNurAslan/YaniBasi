@@ -10,6 +10,29 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.11 · feature/m7-health-connect
+- **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.
+- **Testler:** `flutter analyze` temiz; araç ve prototip testleri geçti; tam `flutter test -j 12` sonucu PR'da.
+- **Sorun / karar:** Karar notu: prototip belgesi "main'e birleştirilmez" diyordu; Meyrem "Büşra'nınkini çekebilirsin" dedi, kapsam kararı PR #198'de. BT7.H1–H5 (kaynak/tekrar kısıtı, rıza v2, gizlilik ekranı, gerçek telefon) yapılmadı; rıza metni güncellenmeden gerçek kaynak açılmamalı. Kasılma için ilk PR'da veri saklanmamıştı (veri sakınımı); yerel depo gelince eklendi.
+- **Sıradaki:** BT7.H1–H5 (Büşra Tıraş), hocaya gösterim
+
+## 2026-11-29 · M7.10 · feature/m7-yerel-ozellikler
+- **Yapılan:** Beş yerel araç: yakınımı ara (kayıt + tek dokunuşla arama, ana sayfada 112'nin altında), doğum planım (5 soru + not), su takibi (günlük sayaç ve kendi hedefin), günlük rutin (kendi maddelerin, her gün işaretleme), bebek isimleri (favori). Hepsi araçlar listesinde.
+- **Testler:** `flutter analyze` temiz; araç testleri geçti; tam `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: Meyrem "Supabase'i boşver" dedi; veri cihazda tutulur. `shared_preferences` eklemek kural 10 gereği engellendi, bu yüzden projede olan `path_provider` ile tek JSON dosyası (`FileLocalStore`); dosya yazılamazsa (web) belleğe düşer. Çıkışta silme yapılmadı, güvenlik belgesi §9.1'e sonraki iş olarak yazıldı. Hocaya gösterdikten sonra: Supabase'e taşıma ve çıkışta silme.
+- **Sıradaki:** Hocaya gösterim; sunum
+
+## 2026-11-29 · M7.9 · feature/m7-yeni-ozellikler
+- **Yapılan:** "Araçlar" bölümü: kasılma zamanlayıcı (süre, aralık, ortalamalar), bebek tekmesi sayacı (geri al, süre), nefes egzersizi (4-4-6, animasyonlu daire). Ana sayfada Araçlar kartı. Hiçbir veri kaydedilmez, hiçbir değer yorumlanmaz; her araçta doktora/112 notu.
+- **Testler:** `flutter analyze` temiz; `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: kalıcı veri gerektiren öneriler (yakını ara, doğum planı, eşle paylaşım) tablo ve RLS gerektirdiği için bu göreve alınmadı; Health Connect Büşra Tıraş'ın BT7.H görevlerinde. Kasılma için "5-1-1" gibi eşik verilmedi (kaynaksız tıbbi sınır).
+- **Sıradaki:** Meyrem'in kararı: doğum planı, yakını ara
+## 2026-11-29 · M7.8 · feature/m7-arayuz-rapor
+- **Yapılan:** Rapor seçenekleri: tarih, ölçümler ve randevular ayrı renkli kartlarda (sarı, su, şeftali), ikon rozetli başlıklar. Rapor önizleme: üstte şeftali özet kartı. Ölçüm ve belirti satırlarında ikon rozeti. Hastane çantası: sarı ilerleme kartı (animasyonlu çubuk), gruplar kartta. Tehlike işaretleri: sarı liste kartı, ikonlu 112 ve kaynak kartları. Takvim: trimester rozetleri renkli, bu hafta petrol dolgu. Profil: şeftali hesap, sarı rıza kartı. Giriş, kayıt, şifre, başlangıç ve rıza: üstte renkli başlık kartı.
+- **Testler:** `flutter analyze` temiz; `flutter test -j 12` → 751/751 geçti. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
+- **Sorun / karar:** Karar notu: M7.6 v1.0.0 için ertelenmişti (2026-11-28); Meyrem 2026-11-29'da devam etmemi istedi, devamı M7.8 olarak açıldı. Metinler ve widget türleri değişmedi.
+- **Sıradaki:** Meyrem'in görsel kontrolü; sunum (devir-sunum.md)
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-randevular
 - **Yapılan:** Randevu listesi: ikon rozetli kartlar, yaklaşanlar sarı, geçmişler beyaz; ayrıntı kartı sarı, büyük başlık; durum rozeti kenarlıklı. `EmptyState` ikonu renkli dairede (bütün boş ekranlara yayıldı), `SectionHeader` biraz büyük.
 - **Testler:** `flutter test -j 12` → 729/729; `flutter analyze` temiz. CI billing nedeniyle çalışmıyor (M7.7 kuralı).

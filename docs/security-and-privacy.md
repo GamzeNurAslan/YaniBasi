@@ -196,6 +196,15 @@ MVP'de dosya yükleme yok, bu yüzden bucket da oluşturulmaz. İleride fotoğra
 
 ---
 
+## 9.1 Cihazda tutulan araç verileri (M7.9, M7.10, M7.11)
+
+Araçlar bölümündeki veriler (yakın kişi adı ve telefonu, doğum planı, su sayacı, günlük rutin maddeleri, bebek isimleri) **Supabase'e gitmez**; uygulama belgeleri klasöründeki `yanibasi_local.json` dosyasında, anahtarı `<kullanıcı kimliği>/<ad>` olan kayıtlar olarak tutulur (`lib/core/storage/local_store.dart`).
+
+- Başka bir hesapla girişte başka anahtar okunur; ama çıkış yapmak dosyayı **silmez**. Paylaşılan cihaz için sonraki iş: çıkışta ve rıza geri alınınca bu kayıtları silmek.
+- Dosya şifrelenmez; Android'in uygulama özel klasöründedir, uygulama verisini silince kaybolur.
+- Değerler loglanmaz; yakın kişinin telefonu yalnızca `tel:` bağlantısıyla arama ekranına gider.
+- Kasılma geçmişi (başlangıç ve süre) ve bugünkü tekme sayısı da aynı dosyada tutulur (M7.11); "Sıfırla" siler, tekme sayısı ertesi gün geçersizdir.
+
 ## 10. KVKK ve hukuki değerlendirme gerektiren konular
 
 Aşağıdaki maddeler 6698 sayılı Kanun'un 7499 sayılı Kanunla değiştirilmiş güncel metnine dayanır. Metin mevzuat.gov.tr'den indirildi; 7499 sayılı Kanun'un KVKK değişiklikleri 01.06.2024'te yürürlüğe girdi.

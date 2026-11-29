@@ -19,6 +19,7 @@ import '../../pregnancy/presentation/active_pregnancy_controller.dart';
 import '../../pregnancy/presentation/pregnancy_progress_card.dart';
 import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 import '../../profile/presentation/profile_controller.dart';
+import '../../tools/presentation/contact_call_button.dart';
 import 'home_view.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -41,7 +42,6 @@ class HomeScreen extends ConsumerWidget {
         empty: const AppCard(child: Text('Gebelik bilgilerini ekle')),
         data: (age) => PregnancyProgressCard(
           age: age!,
-          onOpenWeek: () => context.go('/ana-sayfa/hafta/${age.weeks}'),
           onOpenCalendar: () => context.go('/ana-sayfa/takvim'),
         ),
       ),
@@ -164,8 +164,34 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
+      toolsSection: AppCard(
+        color: Theme.of(context).colorScheme.tertiaryContainer,
+        onTap: () => context.go('/ana-sayfa/araclar'),
+        child: Row(
+          children: [
+            const IconBadge(icon: Icons.handyman_outlined),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Araçlar',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const Text('Kasılma, tekme, nefes'),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+      ),
       onOpenDangerSigns: () => context.go('/ana-sayfa/tehlike-isaretleri'),
-      emergencyAction: const EmergencyCallButton(),
+      emergencyAction: const Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [EmergencyCallButton(), ContactCallButton()],
+      ),
     );
   }
 }
