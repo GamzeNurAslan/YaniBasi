@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/big_circle_button.dart';
@@ -66,6 +67,11 @@ class _KickCounterViewState extends State<KickCounterView> {
     });
   }
 
+  Duration _since(DateTime at) {
+    final d = widget.now().difference(at);
+    return d.isNegative ? Duration.zero : d;
+  }
+
   void _stopTicker() {
     _ticker?.cancel();
     _ticker = null;
@@ -76,9 +82,8 @@ class _KickCounterViewState extends State<KickCounterView> {
     final theme = Theme.of(context);
     final elapsed = _state.elapsed(widget.now());
 
-    // Yeni tasarım (PNG 31): sayı ekranın kahramanı, altında süre kartı,
-    // büyük "Tekme" düğmesi. Zaman şeridi çizilmez: model tekme zamanlarını
-    // tutmuyor (yalnızca sayı ve ilk tekme anı; plan YT6.1).
+    // Yeni tasarım (PNG 31): sayı ekranın kahramanı, altında süre kartı ve
+    // zaman şeridi, büyük "Tekme" düğmesi.
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.all(20),
@@ -108,14 +113,34 @@ class _KickCounterViewState extends State<KickCounterView> {
           ),
           const SizedBox(height: 16),
           AppCard(
-            child: Text(
-              elapsed == null
-                  ? 'İlk tekmede süre başlar'
-                  : 'Süre: ${formatClock(elapsed)}',
-              key: const Key('kick-elapsed'),
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  elapsed == null
+                      ? 'İlk tekmede süre başlar'
+                      : 'Süre: ${formatClock(elapsed)}',
+                  key: const Key('kick-elapsed'),
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                // Zaman şeridi (PNG 31): tekmeler ne zaman geldi; yorum yok.
+                if (_state.startedAt case final start?
+                    when _state.kicks.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  KickTimeline(
+                    start: start,
+                    now: widget.now(),
+                    kicks: _state.kicks,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Son tekme ${formatClock(_since(_state.kicks.last))} önce',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ],
             ),
           ),
           const SizedBox(height: 24),
@@ -157,6 +182,73 @@ class _KickCounterViewState extends State<KickCounterView> {
           const SizedBox(height: 16),
           const DisclaimerText(KickCounterView.note),
         ],
+      ),
+    );
+  }
+}
+
+/// Tekme zaman şeridi: ilk tekmeden şimdiye yatay çizgi; her tekme bir nokta,
+/// kil dikey çizgi "şimdi". Görsel; ekran okuyucuya tekme sayısını söyler.
+class KickTimeline extends StatelessWidget {
+  const KickTimeline({
+    super.key,
+    required this.start,
+    required this.now,
+    required this.kicks,
+  });
+
+  final DateTime start;
+  final DateTime now;
+  final List<DateTime> kicks;
+
+  @override
+  Widget build(BuildContext context) {
+    final span = now.difference(start).inMilliseconds;
+    double at(DateTime t) {
+      if (span <= 0) return 1;
+      return (t.difference(start).inMilliseconds / span).clamp(0.0, 1.0);
+    }
+
+    return Semantics(
+      container: true,
+      label: 'Zaman şeridi, ${kicks.length} tekme',
+      excludeSemantics: true,
+      child: SizedBox(
+        height: 20,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            const dot = 10.0;
+            final width = constraints.maxWidth - dot;
+            return Stack(
+              alignment: Alignment.centerLeft,
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  child: Container(height: 1, color: AppColors.stone),
+                ),
+                for (final k in kicks)
+                  Positioned(
+                    left: width * at(k),
+                    child: Container(
+                      width: dot,
+                      height: dot,
+                      decoration: const BoxDecoration(
+                        color: AppColors.deep,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                Positioned(
+                  left: width + dot / 2 - 1,
+                  top: 0,
+                  bottom: 0,
+                  child: Container(width: 2, color: AppColors.clay),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

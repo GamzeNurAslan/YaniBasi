@@ -12,6 +12,8 @@ import '../../measurements/domain/measurement.dart';
 import '../../pregnancy/domain/gestational_age.dart';
 import '../../pregnancy/presentation/active_pregnancy_controller.dart';
 import '../../profile/presentation/profile_controller.dart';
+import '../../tools/domain/local_models.dart';
+import '../../tools/presentation/tools_providers.dart';
 import '../domain/report_data.dart';
 
 /// Rapor verisi: seçeneklere göre oturumdaki kullanıcının (RLS) ölçümleri,
@@ -28,6 +30,11 @@ final reportDataProvider = FutureProvider.autoDispose
       // `ref.watch` her zaman ilk `await`'ten önce çağrılır.
       final profileFuture = ref.watch(profileControllerProvider.future);
       final pregnancyFuture = ref.watch(activePregnancyProvider.future);
+      // YT6.3: doğum planı yerel depodan (yalnızca seçenek açıksa).
+      final birthPlanFuture = options.includeBirthPlan
+          ? ref.watch(birthPlanProvider.future)
+          : null;
+      birthPlanFuture?.ignore();
       // Profil hata verirse gebelik hatası yakalanmamış kalmasın.
       pregnancyFuture.ignore();
       final profile = await profileFuture;
@@ -65,6 +72,8 @@ final reportDataProvider = FutureProvider.autoDispose
         }
       }
 
+      final plan = await birthPlanFuture;
+
       return buildReportData(
         options: options,
         now: now,
@@ -79,5 +88,12 @@ final reportDataProvider = FutureProvider.autoDispose
         measurements: measurements,
         appointments: appointments,
         questionsByAppointment: questionsByAppointment,
+        birthPlan: [
+          if (plan != null)
+            for (final q in BirthPlan.questions)
+              if (plan.choices[q.key] case final answer?)
+                (question: q.title, answer: answer),
+        ],
+        birthPlanNote: plan?.note,
       );
     });

@@ -27,6 +27,8 @@ Widget host(Widget child, {List<Override> overrides = const []}) =>
     );
 
 void main() {
+  group('rapor anahtarı', raporAnahtariTestleri);
+  group('yakınlık', yakinlikWidgetTestleri);
   testWidgets('yakın kişi: kaydet, ara, kaldır', (tester) async {
     EmergencyContact? saved;
     EmergencyContact? called;
@@ -50,10 +52,14 @@ void main() {
 
     await tester.enterText(labeledField('Adı'), 'Eşim');
     await tester.enterText(labeledField('Telefon'), '0532 123 45 67');
+    // YT6.2: önizleme eklendi, Kaydet aşağıda.
+    await tester.ensureVisible(find.text('Kaydet'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kaydet'));
     await tester.pump();
     expect(saved?.name, 'Eşim');
     expect(saved?.dialNumber, '05321234567');
+    expect(saved?.relation, isNull);
 
     await tester.pumpWidget(
       host(
@@ -356,5 +362,69 @@ void main() {
     await tester.pumpWidget(app());
     await tester.pumpAndSettle();
     expect(find.text('0'), findsOneWidget);
+  });
+}
+
+void yakinlikWidgetTestleri() {
+  testWidgets('YT6.2: yakınlık seçilir, kaydedilir, önizlemede görünür', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    EmergencyContact? saved;
+    await tester.pumpWidget(
+      host(
+        EmergencyContactView(
+          contact: null,
+          onSave: (c) async => saved = c,
+          onClear: () async {},
+          onCall: (_) {},
+        ),
+      ),
+    );
+    await tester.enterText(labeledField('Adı'), 'Mehmet');
+    await tester.enterText(labeledField('Telefon'), '0532 123 45 67');
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Eşim'));
+    await tester.pump();
+    expect(find.text('Mehmet kişisini ara · eşim'), findsOneWidget);
+    await tester.ensureVisible(find.text('Kaydet'));
+    await tester.tap(find.text('Kaydet'));
+    await tester.pump();
+    expect(saved?.relation, 'Eşim');
+  });
+}
+
+void raporAnahtariTestleri() {
+  testWidgets('YT6.3: "Doktor raporuna ekle" anahtarı çağrılır', (
+    tester,
+  ) async {
+    bool? value;
+    await tester.pumpWidget(
+      host(
+        BirthPlanView(
+          plan: const BirthPlan(),
+          onChoose: (_, _) {},
+          onSaveNote: (_) {},
+          onIncludeInReport: (v) => value = v,
+        ),
+      ),
+    );
+    expect(find.text('Tercihlerin, tek sayfada'), findsOneWidget);
+    await tester.tap(find.text('Doktor raporuna ekle'));
+    expect(value, isTrue);
+  });
+
+  testWidgets('anahtar callback verilmezse görünmez', (tester) async {
+    await tester.pumpWidget(
+      host(
+        BirthPlanView(
+          plan: const BirthPlan(),
+          onChoose: (_, _) {},
+          onSaveNote: (_) {},
+        ),
+      ),
+    );
+    expect(find.text('Doktor raporuna ekle'), findsNothing);
   });
 }

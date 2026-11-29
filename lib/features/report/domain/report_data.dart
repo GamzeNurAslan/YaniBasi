@@ -11,6 +11,7 @@ class ReportOptions {
     required Set<MeasurementType> types,
     required this.includeAppointments,
     required this.includeQuestions,
+    this.includeBirthPlan = false,
   }) : types = Set.unmodifiable(types);
 
   final DateTime from;
@@ -19,6 +20,9 @@ class ReportOptions {
   final bool includeAppointments;
   final bool includeQuestions;
 
+  /// YT6.3: "Doğum planı" bölümü (yerel veri; varsayılan kapalı).
+  final bool includeBirthPlan;
+
   @override
   bool operator ==(Object other) {
     return other is ReportOptions &&
@@ -26,6 +30,7 @@ class ReportOptions {
         other.to == to &&
         other.includeAppointments == includeAppointments &&
         other.includeQuestions == includeQuestions &&
+        other.includeBirthPlan == includeBirthPlan &&
         other.types.length == types.length &&
         other.types.containsAll(types);
   }
@@ -37,6 +42,7 @@ class ReportOptions {
     Object.hashAllUnordered(types),
     includeAppointments,
     includeQuestions,
+    includeBirthPlan,
   );
 }
 
@@ -48,6 +54,8 @@ class ReportData {
     required this.measurements,
     required this.appointments,
     required this.options,
+    this.birthPlan = const [],
+    this.birthPlanNote,
   });
 
   final String? displayName;
@@ -58,7 +66,16 @@ class ReportData {
   appointments;
   final ReportOptions options;
 
-  bool get isEmpty => measurements.isEmpty && appointments.isEmpty;
+  /// Doğum planının cevaplanan soruları (soru, seçenek); seçenek kapalıysa boş.
+  final List<({String question, String answer})> birthPlan;
+
+  /// Doğum planı notu; yoksa ya da seçenek kapalıysa `null`.
+  final String? birthPlanNote;
+
+  bool get hasBirthPlan => birthPlan.isNotEmpty || birthPlanNote != null;
+
+  bool get isEmpty =>
+      measurements.isEmpty && appointments.isEmpty && !hasBirthPlan;
 }
 
 ReportData buildReportData({
@@ -69,6 +86,8 @@ ReportData buildReportData({
   required List<Measurement> measurements,
   required List<Appointment> appointments,
   required Map<String, List<AppointmentQuestion>> questionsByAppointment,
+  List<({String question, String answer})> birthPlan = const [],
+  String? birthPlanNote,
 }) {
   final filteredMeasurements =
       measurements
@@ -112,6 +131,13 @@ ReportData buildReportData({
     measurements: List.unmodifiable(filteredMeasurements),
     appointments: List.unmodifiable(filteredAppointments),
     options: options,
+    birthPlan: options.includeBirthPlan
+        ? List.unmodifiable(birthPlan)
+        : const [],
+    birthPlanNote:
+        options.includeBirthPlan && (birthPlanNote?.trim().isNotEmpty ?? false)
+        ? birthPlanNote!.trim()
+        : null,
   );
 }
 

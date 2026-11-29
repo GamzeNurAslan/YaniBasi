@@ -199,6 +199,11 @@ class _ReportContent extends StatelessWidget {
               ),
             ),
         ],
+        if (data.hasBirthPlan) ...[
+          section('Doğum planı'),
+          for (final l in reportBirthPlanLines(data))
+            Padding(padding: const EdgeInsets.only(bottom: 4), child: Text(l)),
+        ],
         const SizedBox(height: 20),
         Text(
           'Bu rapor kişisel kayıtlardan oluşturulmuştur, '

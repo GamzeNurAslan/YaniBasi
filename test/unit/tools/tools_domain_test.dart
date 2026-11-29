@@ -2,8 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/features/tools/domain/breathing_pattern.dart';
 import 'package:yanibasi_app/features/tools/domain/contraction_timer.dart';
 import 'package:yanibasi_app/features/tools/domain/kick_counter.dart';
+import 'package:yanibasi_app/features/tools/domain/local_models.dart';
 
 void main() {
+  group('acil kişi yakınlığı', yakinlikTestleri);
+  group('tekme saatleri', tekmeSaatleriTestleri);
   final t0 = DateTime(2026, 11, 29, 10);
 
   group('ContractionTimerState', () {
@@ -141,4 +144,103 @@ void main() {
       expect(KickCounterState.fromJsonString(null, now: t0).count, 0);
     });
   });
+}
+
+/// YT6.1 tekme zaman şeridi (onay: Büşra Tıraş, 2026-11-29).
+void tekmeSaatleriTestleri() {
+  final now = DateTime(2026, 11, 29, 18);
+
+  test(
+    'eski kayıt (tekme saatsiz) sorunsuz açılır: sayı korunur, saat boş',
+    () {
+      const old = '{"count":5,"startedAt":"2026-11-29T17:30:00.000"}';
+      final s = KickCounterState.fromJsonString(old, now: now);
+      expect(s.count, 5);
+      expect(s.startedAt, DateTime(2026, 11, 29, 17, 30));
+      expect(s.kicks, isEmpty);
+      // Eski kayıtla devam edilir: yeni tekmenin saati tutulur.
+      final next = s.add(now);
+      expect(next.count, 6);
+      expect(next.kicks, [now]);
+    },
+  );
+
+  test('yeni kayıt gidip gelir; saatler sırayla', () {
+    final t1 = DateTime(2026, 11, 29, 17, 30);
+    final t2 = DateTime(2026, 11, 29, 17, 45);
+    final s = const KickCounterState().add(t1).add(t2);
+    final back = KickCounterState.fromJsonString(s.toJsonString(), now: now);
+    expect(back.count, 2);
+    expect(back.kicks, [t1, t2]);
+  });
+
+  test('bozuk ya da başka güne ait saatler atılır, sayı korunur', () {
+    const raw =
+        '{"count":3,"startedAt":"2026-11-29T09:00:00.000",'
+        '"kicks":["x",5,"2026-11-28T23:00:00.000","2026-11-29T09:00:00.000"]}';
+    final s = KickCounterState.fromJsonString(raw, now: now);
+    expect(s.count, 3);
+    expect(s.kicks, [DateTime(2026, 11, 29, 9)]);
+    const notList =
+        '{"count":2,"startedAt":"2026-11-29T09:00:00.000","kicks":"a"}';
+    expect(KickCounterState.fromJsonString(notList, now: now).kicks, isEmpty);
+  });
+
+  test('geri al son saati siler; saatsiz tekmeler varken liste değişmez', () {
+    final t1 = DateTime(2026, 11, 29, 17);
+    final full = const KickCounterState().add(t1).add(now);
+    expect(full.undo().kicks, [t1]);
+    final mixed = KickCounterState(count: 3, startedAt: t1, kicks: [now]);
+    expect(mixed.undo().count, 2);
+    expect(mixed.undo().kicks, [now]);
+    expect(full.reset().kicks, isEmpty);
+  });
+}
+
+/// YT6.2 acil kişi yakınlığı (eski kayıt uyumu, plan §5.6-1).
+void yakinlikTestleri() {
+  test('eski JSON (relation yok) okunur, kayıt kaybolmaz', () {
+    final c = EmergencyContact.tryFromJson(
+      '{"name":"Mehmet","phone":"0532 123 45 67"}',
+    );
+    expect(c?.name, 'Mehmet');
+    expect(c?.relation, isNull);
+    expect(c?.callLabel, 'Mehmet kişisini ara');
+  });
+
+  test('yeni JSON gidip gelir', () {
+    const c = EmergencyContact(
+      name: 'Mehmet',
+      phone: '05321234567',
+      relation: 'Eşim',
+    );
+    final back = EmergencyContact.tryFromJson(c.toJsonString());
+    expect(back?.relation, 'Eşim');
+    expect(back?.callLabel, 'Mehmet kişisini ara · eşim');
+  });
+
+  test(
+    'boş ya da bilinmeyen yakınlık yok sayılır; "Diğer" etikete eklenmez',
+    () {
+      expect(
+        EmergencyContact.tryFromJson(
+          '{"name":"A","phone":"1234567","relation":""}',
+        )?.relation,
+        isNull,
+      );
+      expect(
+        EmergencyContact.tryFromJson(
+          '{"name":"A","phone":"1234567","relation":"Komşum"}',
+        )?.relation,
+        isNull,
+      );
+      const other = EmergencyContact(name: 'A', phone: '1', relation: 'Diğer');
+      expect(other.callLabel, 'A kişisini ara');
+      // Relation'sız kayıt JSON'a anahtar yazmaz (eski sürümle aynı biçim).
+      expect(
+        const EmergencyContact(name: 'A', phone: '1').toJsonString(),
+        '{"name":"A","phone":"1"}',
+      );
+    },
+  );
 }

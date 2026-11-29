@@ -27,6 +27,7 @@ Widget host(List<ReportOptions> calls, {DateTime? pregnancyStart}) {
 Finder preview() => find.widgetWithText(FilledButton, 'Önizle');
 
 void main() {
+  group('doğum planı', dogumPlaniTestleri);
   setUp(() {
     final b = TestWidgetsFlutterBinding.ensureInitialized();
     b.platformDispatcher.views.first.physicalSize = const Size(360, 3000);
@@ -127,5 +128,49 @@ void main() {
       find.textContaining('Paylaşıp paylaşmamaya sen karar verirsin.'),
       findsOneWidget,
     );
+  });
+}
+
+void dogumPlaniTestleri() {
+  Widget hostWith(List<ReportOptions> calls, {int? count, bool def = false}) =>
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: ReportOptionsView(
+          today: today,
+          onPreview: calls.add,
+          birthPlanCount: count,
+          birthPlanDefault: def,
+        ),
+      );
+
+  testWidgets('YT6.3: plan yüklenmediyse anahtar yok', (tester) async {
+    await tester.pumpWidget(hostWith([]));
+    expect(find.text('Doğum planı'), findsNothing);
+  });
+
+  testWidgets('YT6.3: plan boşken anahtar pasif ve "Henüz tercih yok"', (
+    tester,
+  ) async {
+    await tester.pumpWidget(hostWith([], count: 0, def: true));
+    expect(find.text('Henüz tercih yok'), findsOneWidget);
+    final tile = tester.widget<SwitchListTile>(
+      find.widgetWithText(SwitchListTile, 'Doğum planı'),
+    );
+    expect(tile.onChanged, isNull);
+    expect(tile.value, isFalse);
+  });
+
+  testWidgets('YT6.3: "Doktor raporuna ekle" açıksa varsayılan açık, '
+      'seçenek önizlemeye gider', (tester) async {
+    final calls = <ReportOptions>[];
+    await tester.pumpWidget(hostWith(calls, count: 3, def: true));
+    expect(find.text('3 tercih'), findsOneWidget);
+    await tester.tap(preview());
+    expect(calls.single.includeBirthPlan, isTrue);
+
+    await tester.tap(find.text('Doğum planı'));
+    await tester.pump();
+    await tester.tap(preview());
+    expect(calls.last.includeBirthPlan, isFalse);
   });
 }

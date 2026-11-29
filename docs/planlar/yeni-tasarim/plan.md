@@ -594,7 +594,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Hata (27):** `ErrorState` (YT2.1) liste yerine; başlık ve bölümlü kontrol yerinde kalır.
   - **Kabul ölçütleri:** [ ] 5 ekran PNG ile uyumlu · [ ] grafik tek renk, degrade yok · [ ] şiddet ≥ 4 notu çıkıyor, ≤ 3 çıkmıyor (widget testi) · [ ] mevcut ölçüm/belirti testleri yeşil · [ ] `/verify` PASS
 
-- [ ] **YT8 — Randevular**
+- [x] **YT8 — Randevular** (#217)
   - **Dal:** `feature/yt8-randevular` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 17, 18, 19, 26
   - **Adımlar:**
@@ -604,7 +604,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Form (19):** başlık alanı + altında hazır başlık çipleri (Rutin kontrol, Ultrason, Kan tahlili: dokununca alana yazar; **yeni, basit**); tarih + saat yan yana; doktor ve yer (isteğe bağlı etiketi); hatırlatma çipleri (`reminderOffsetOptions`) + altında "Bildirim: 2 Aralık Çarşamba, 10:30" (hesap `reminder_time.dart`'taki fonksiyonla); not; `BottomActionBar('Randevuyu kaydet')` (mevcut etiket neyse).
   - **Kabul ölçütleri:** [ ] 4 ekran PNG ile uyumlu · [ ] durum rozetinde ikon + kelime · [ ] hatırlatma yardım metni doğru zamanı gösteriyor (widget testi, sabit saatle) · [ ] mevcut randevu testleri yeşil · [ ] `/verify` PASS
 
-- [ ] **YT9 — Profil, gebelik bilgileri, rapor**
+- [x] **YT9 — Profil, gebelik bilgileri, rapor** (#217)
   - **Dal:** `feature/yt9-profil-rapor` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 20, 21, 22, 23, 24, 25
   - **Adımlar:**

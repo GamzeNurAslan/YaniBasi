@@ -59,6 +59,9 @@ class BirthPlanController extends AsyncNotifier<BirthPlan> {
 
   Future<void> setNote(String note) async =>
       _set((state.value ?? const BirthPlan()).withNote(note));
+
+  Future<void> setIncludeInReport(bool value) async =>
+      _set((state.value ?? const BirthPlan()).withIncludeInReport(value));
 }
 
 final birthPlanProvider = AsyncNotifierProvider<BirthPlanController, BirthPlan>(

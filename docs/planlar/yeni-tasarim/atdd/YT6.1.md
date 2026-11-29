@@ -28,6 +28,19 @@ AC-1…AC-6: `test/widget/tools/tools_views_test.dart`, `local_tools_test.dart`,
 
 ## Grup 2
 - **AC-7 Nefes ekranı açık kalır:** Nefes ekranı açıkken ekran kararmaz, çıkınca normale döner. Yeni paket ve izin yok: `MainActivity` `yanibasi/screen` kanalında `FLAG_KEEP_SCREEN_ON` koyar/kaldırır (`lib/core/platform/screen_awake.dart`). Kanal yoksa (test) sessizce geçer.
-- Tekme zaman şeridi: `KickCounterState` tekme zamanlarını tutmuyor; model değişikliği (veri katmanı) gerektirdiği için kullanıcıya soruldu, yapılmadı.
+- Tekme zaman şeridi: grup 4'te yapıldı (aşağıda; onay Büşra Tıraş, 2026-11-29).
 
 Test eşlemesi: AC-7 `flutter build apk --debug` + nefes ekranı testleri (kanal yokken hata yok). Gerçek cihazda elle denenecek.
+
+## Grup 4 — Tekme zaman şeridi (onay: Büşra Tıraş, 2026-11-29)
+- **AC-8:** Her tekmenin saati `KickCounterState.kicks` içinde, yalnızca telefonda (yerel depo) tutulur; sunucu, migration, RLS yok. Süre kartında yatay şerit: her tekme bir nokta, kil dikey çizgi "şimdi"; altta "Son tekme mm:ss önce". Ekran okuyucu "Zaman şeridi, N tekme".
+- **AC-9 Eski kayıt:** `kicks` anahtarı olmayan kayıt sorunsuz açılır (sayı ve başlangıç korunur, saat listesi boş); devam edilen tekmelerin saati tutulur.
+
+| Durum | Sonuç |
+|---|---|
+| `kicks` yok / liste değil | boş liste |
+| Bozuk ya da başka güne ait saat | atılır, sayı korunur |
+| Saatli tekme sayısı < sayı (eski kayıt) | geri al listeyi değiştirmez |
+| 200'den fazla tekme | son 200 saat tutulur |
+
+Test eşlemesi: `test/unit/tools/tools_domain_test.dart` ("tekme saatleri" grubu: eski kayıt, gidip gelme, bozuk/başka gün, geri al); `tools_views_test.dart` ("Zaman şeridi, 2 tekme").
