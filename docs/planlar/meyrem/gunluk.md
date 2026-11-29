@@ -15,6 +15,17 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.
 - **Sorun / karar:** Karar notu: `bodySmall` `muted` oldu (plan §4.3), test güncellendi. Testlerde fontlar `test/flutter_test_config.dart` ile yükleniyor. Emülatör ekran görüntüsü alınmadı (kabul ölçütü açık).
 - **Sıradaki:** YT2.1
+## 2026-11-29 · M7.12 · docs/m7-sunum-final
+- **Yapılan:** Final sunumu güncellendi: 14 slayt (4–7. hafta, kim ne yaptı başta, Araçlar iki slayt, Health Connect kilo aktarma, renkli yeni arayüz). Rakamlar: 200 birleşen PR, 818 test, 224 güvenlik testi. Okuma metni notlardan yeniden üretildi. PPTX (16:9, düzenlenebilir, notlu), PDF ve HTML; üretici `docs/sunum/final/kaynak/pptx-uret.js`.
+- **Testler:** `flutter test -j 12` main'de 818/818 geçti (temiz kopya). PPTX doğrulaması geçti, 14 slayt PowerPoint ile görüntüye çevrilip kontrol edildi.
+- **Sorun / karar:** Karar notu: "yeni renkli arayüz" = birleşmiş renkli kartlar (M7.6, M7.8); çam yeşili v1.3 tasarımı (YT) main'de olmadığı için anlatılmadı. Karar notu: Health Connect yalnızca kilo, ilk sürüm olarak anlatıldı. Yazı tipleri PPTX'te Cambria ve Calibri (HTML'de Fraunces, DM Sans). Ekip iş sayıları (11/12/18/17 = 58) birleşen PR başlıklarından sayıldı, K işleri hariç.
+- **Sıradaki:** Meyrem'in sunum incelemesi; YT1
+
+## 2026-11-29 · M7.12 · docs/m7-sunum-devir
+- **Yapılan:** Takipsiz 34 dosya incelendi: kod değil, belge. Önceki oturumun kod işleri (ana sayfa çift bağlantı, grafik ipucu) zaten main'de. Sunum (final, arşiv) ve devir notları depoya alındı; devir notundaki demo şifresi silindi; `.vscode/` alınmadı.
+- **Testler:** Yalnızca belge değişti, kod testi gerekmedi.
+- **Sorun / karar:** PR #198 (BT7.H0) artık CLEAN ve CI yeşil; sahibi (Büşra Tıraş) birleştirir.
+- **Sıradaki:** Yeni tasarım (YT1)
 
 ## 2026-11-29 · M7.11 · feature/m7-health-connect
 - **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.

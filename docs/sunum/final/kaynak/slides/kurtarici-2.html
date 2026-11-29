@@ -1,0 +1,34 @@
+<section id="kurtarici-2" class="dark">
+<p class="eyebrow rise" style="--i:0">GÖRÜNMEYEN KURTARICILAR · 4–6</p>
+<h2 class="title rise" style="--i:1">Oturum, internet ve mağaza.</h2>
+<div class="saves">
+<div class="sv rise" style="--i:2">
+<p class="sv-no">04</p>
+<h3 class="sv-t">Ekranda kalan önceki kullanıcı</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">A çıkış yapıp B girince önbellekteki veriler bir an için B’nin ekranında A’nın haftasını ve ölçümlerini gösterebilirdi.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">Kullanıcıya ait her veri kaynağı oturumu izliyor; oturum değişince sıfırlanıyor.</p>
+<p class="sv-proof">R16 · 4 test dosyası</p>
+</div>
+<div class="sv rise" style="--i:3">
+<p class="sv-no">05</p>
+<h3 class="sv-t">İnternetsiz çıkan APK</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">Flutter internet iznini yalnızca geliştirme sürümüne ekler. Release APK telefonda açılır ama sunucuya hiç bağlanamazdı.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">İzin ana manifeste eklendi; release APK’nın Supabase’e bağlandığı ilk hafta doğrulandı.</p>
+<p class="sv-proof">AndroidManifest.xml</p>
+</div>
+<div class="sv rise" style="--i:4">
+<p class="sv-no">06</p>
+<h3 class="sv-t">Mağazanın reddedeceği izin</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">“Tam zamanında alarm” izni Google Play’de yalnızca alarm ve takvim uygulamalarına veriliyor; istenseydi uygulama reddedilebilirdi.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">Hatırlatmalar bu izin olmadan, pil dostu modda kuruluyor.</p>
+<p class="sv-proof">inexactAllowWhileIdle</p>
+</div>
+</div>
+<aside>04: Riverpod sağlayıcıları veriyi önbellekte tutar. Kullanıcı değişince eski verinin bir an bile görünmesi sağlık uygulamasında veri sızıntısıdır. Kullanıcıya ait her sağlayıcı oturumdaki kullanıcı kimliğini izliyor; ana sayfa, ölçüm, randevu ve rapor önizlemesi için ayrı testler var. 05: Flutter şablonu INTERNET iznini yalnızca debug ve profile manifestlerine koyar; geliştirirken her şey çalışır, release APK’da ağ yoktur. Bunu hafta 1’de yakaladık. 06: SCHEDULE_EXACT_ALARM Play politikasında kısıtlı. Hatırlatmalar birkaç dakika esneklikle geliyor; randevu hatırlatması için bu yeterli. Ek olarak: bildirim metni nötr, PDF cihazdan çıkmıyor, Supabase istemcisinin hata ayıklama günlüğü kapatıldı.</aside>
+</section>

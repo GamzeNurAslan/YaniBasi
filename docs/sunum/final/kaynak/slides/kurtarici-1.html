@@ -1,0 +1,34 @@
+<section id="kurtarici-1" class="dark">
+<p class="eyebrow rise" style="--i:0">GÖRÜNMEYEN KURTARICILAR · 1–3</p>
+<h2 class="title rise" style="--i:1">Tarih, yetki ve bağlantı.</h2>
+<div class="saves">
+<div class="sv rise" style="--i:2">
+<p class="sv-no">01</p>
+<h3 class="sv-t">Gece yarısı kayan gün</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">Türkiye UTC+3. Tarih UTC’ye çevrilerek kaydedilseydi son adet tarihi bir gün geri kayar, gebelik haftası ve doğum tarihi yanlış çıkardı.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">Tarihler saatsiz “takvim günü” olarak tutuluyor; saat dilimi hiç karışmıyor.</p>
+<p class="sv-proof">CalendarDate · clockProvider</p>
+</div>
+<div class="sv rise" style="--i:3">
+<p class="sv-no">02</p>
+<h3 class="sv-t">Supabase’in 30 Ekim değişikliği</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">Platform yetki kurallarını değiştirdi. Eski tablolar herkese açık anahtarla okunabilir kalabilir, yeni tablolar ise uygulamaya hiç görünmezdi.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">Eski tablolar silindi; her tablo kilitli açılıp yetki tek tek verildi. Oturumsuz kullanıcıya sıfır yetki.</p>
+<p class="sv-proof">pgTAP R9 · R14</p>
+</div>
+<div class="sv rise" style="--i:4">
+<p class="sv-no">03</p>
+<h3 class="sv-t">Başkasının gebeliğine bağlanan kayıt</h3>
+<p class="sv-k risk">FARK EDİLMESEYDİ</p>
+<p class="sv-s">Satır güvenliği yalnızca kaydın sahibine bakar. A, kendi ölçümünü B’nin gebelik numarasına bağlayabilirdi.</p>
+<p class="sv-k fix">NE YAPTIK</p>
+<p class="sv-s">Bileşik yabancı anahtar: kayıt yalnızca aynı kullanıcının gebeliğine bağlanabilir.</p>
+<p class="sv-proof">pgTAP R7 · R8</p>
+</div>
+</div>
+<aside>01: Türkiye UTC+3’te. Gece yarısı girilen bir tarih UTC’ye çevrilince önceki güne düşer; hafta hesabı bir gün kayar. Tarih kolonları saat taşımayan takvim günü olarak yazılıyor, “bugün” de tek bir saat kaynağından geliyor; bu sayede testler de saatten bağımsız. 02: Supabase, 30 Ekim 2026’dan itibaren mevcut projelerde yeni tablolara otomatik yetki vermeyi bıraktı; eski tablolarda ise herkese açık anahtarla erişim açık kalabiliyordu. Eski şemayı temizledik, her tabloyu önce kilitli oluşturup yetkiyi ayrı migration ile verdik. 03: RLS “bu satır senin mi” diye bakar; “bağladığın gebelik senin mi” diye bakmaz. Bunu veritabanı seviyesinde bileşik anahtarla kapattık.</aside>
+</section>

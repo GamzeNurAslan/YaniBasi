@@ -1,0 +1,22 @@
+<section id="kalite">
+<p class="eyebrow rise" style="--i:0">SÜREÇ · KALİTE KAPILARI</p>
+<h2 class="title rise" style="--i:1">Her değişiklik aynı kapılardan geçti.</h2>
+<div class="flow">
+<div class="fl rise" style="--i:2"><p class="fl-t">Kabul ölçütleri</p><p class="fl-s">Her görev koddan önce “ne olursa ne döner” sözleşmesiyle başladı</p></div>
+<x-shape kind="arrow-right" class="arrow fade" style="--i:3"></x-shape>
+<div class="fl rise" style="--i:3"><p class="fl-t">Önce test</p><p class="fl-s">Testler önce kırmızı görüldü, sonra kod yazıldı</p></div>
+<x-shape kind="arrow-right" class="arrow fade" style="--i:4"></x-shape>
+<div class="fl rise" style="--i:4"><p class="fl-t">Yerel doğrulama</p><p class="fl-s">11 kapı: biçim, analiz, test, gizli bilgi, log, tasarım…</p></div>
+<x-shape kind="arrow-right" class="arrow fade" style="--i:5"></x-shape>
+<div class="fl rise" style="--i:5"><p class="fl-t">CI</p><p class="fl-s">Flutter ve veritabanı işleri yeşil olmadan birleşme yok</p></div>
+<x-shape kind="arrow-right" class="arrow fade" style="--i:6"></x-shape>
+<div class="fl end pop" style="--i:6"><p class="fl-t">main</p><p class="fl-s">Her görev tek commit, görev kimliğiyle</p></div>
+</div>
+<div class="cards3">
+<div class="card rise" style="--i:7"><h3 class="c-t">Sağlık verisi loglanmaz</h3><p class="c-s">Ölçüm, not, tarih ve e-posta hiçbir loga yazılmaz; log denetimi ve regresyon testi var.</p></div>
+<div class="card rise" style="--i:8"><h3 class="c-t">Anahtarlar güvende</h3><p class="c-s">Uygulamada yalnızca herkese açık anahtar var; yönetici anahtarı hiçbir dosyada yok.</p></div>
+<div class="card rise" style="--i:9"><h3 class="c-t">Tasarım tek kaynaktan</h3><p class="c-s">Renkler tek dosyadan gelir; yasak renk ve efektler otomatik reddedilir.</p></div>
+</div>
+<p class="foot">Süreç · .github/workflows/ci.yml, /verify</p>
+<aside>Süreç anlatısı. Her görev önce kabul ölçütlerine çevrildi (ATDD), testler koddan önce yazıldı. Push’tan önce 11 kalite kapısı yerelde çalıştı; GitHub’da CI iki iş çalıştırır: Flutter (biçim, analiz, tasarım yasakları, testler) ve veritabanı (pgTAP). CI yeşil olmadan hiçbir PR birleşmedi; main’e doğrudan push yapılmadı. Sağlık verisinin log’a düşmemesi ayrıca denetlendi.</aside>
+</section>
