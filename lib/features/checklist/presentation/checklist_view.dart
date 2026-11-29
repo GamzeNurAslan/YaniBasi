@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/app_segmented.dart';
 import '../../../core/widgets/icon_badge.dart';
 import '../domain/checklist.dart';
 
@@ -33,6 +34,9 @@ class _ChecklistViewState extends State<ChecklistView> {
   /// Sunucu verisi gelene kadar gösterilen yerel işaretler.
   final Map<String, bool> _local = {};
   final Set<String> _pending = {};
+
+  /// Bölümlü kontrolde seçili kategori; `null` iken ilk kategori.
+  String? _selectedGroup;
 
   @override
   void didUpdateWidget(ChecklistView oldWidget) {
@@ -77,6 +81,13 @@ class _ChecklistViewState extends State<ChecklistView> {
       byGroup.putIfAbsent(group, () => []).add(entry);
     }
     final titles = {...widget.groupTitles, _otherGroup: 'Diğer'};
+    final groups = [
+      for (final g in titles.keys)
+        if (byGroup.containsKey(g)) g,
+    ];
+    final selected = groups.contains(_selectedGroup)
+        ? _selectedGroup
+        : (groups.isEmpty ? null : groups.first);
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -117,40 +128,54 @@ class _ChecklistViewState extends State<ChecklistView> {
             ],
           ),
         ),
-        for (final group in titles.keys)
-          if (byGroup.containsKey(group)) ...[
-            const SizedBox(height: 16),
-            AppCard(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    titles[group]!,
-                    style: Theme.of(context).textTheme.titleMedium,
+        if (groups.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          // YT5.F1 (PNG 11): kategoriler bölümlü kontrolde, her biri kendi
+          // sayacıyla; altta yalnızca seçili kategorinin maddeleri.
+          ...[
+            AppSegmented<String>(
+              segments: [
+                for (final g in groups)
+                  AppSegment(
+                    value: g,
+                    label: titles[g]!,
+                    count:
+                        '${byGroup[g]!.where(_isDone).length}/'
+                        '${byGroup[g]!.length}',
                   ),
-                  const SizedBox(height: 8),
-                  for (final entry in byGroup[group]!)
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(
-                        entry.title,
-                        style: _isDone(entry)
-                            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                color: AppColors.muted,
-                                decoration: TextDecoration.lineThrough,
-                                decorationColor: AppColors.pebble,
-                              )
-                            : null,
-                      ),
-                      value: _isDone(entry),
-                      onChanged: (value) => _toggle(entry, value ?? false),
-                    ),
-                ],
-              ),
+              ],
+              selected: selected!,
+              onChanged: (g) => setState(() => _selectedGroup = g),
             ),
+            const SizedBox(height: 16),
           ],
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final (i, entry) in byGroup[selected]!.indexed) ...[
+                  if (i > 0) const Divider(),
+                  CheckboxListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(
+                      entry.title,
+                      style: _isDone(entry)
+                          ? Theme.of(context).textTheme.bodyLarge?.copyWith(
+                              color: AppColors.muted,
+                              decoration: TextDecoration.lineThrough,
+                              decorationColor: AppColors.pebble,
+                            )
+                          : Theme.of(context).textTheme.titleMedium,
+                    ),
+                    value: _isDone(entry),
+                    onChanged: (value) => _toggle(entry, value ?? false),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

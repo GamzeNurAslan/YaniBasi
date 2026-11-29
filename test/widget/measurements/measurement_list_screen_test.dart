@@ -136,7 +136,8 @@ void main() {
     final repo = FakeMeasurementRepository(items: [weight(), pressure()]);
     await pumpList(tester, repo);
 
-    await tester.tap(find.text('Tansiyon'));
+    // YT7: satırlarda tür adı da yazıyor; çipe ChoiceChip üzerinden dokun.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Tansiyon'));
     await tester.pumpAndSettle();
 
     expect(repo.lastType, MeasurementType.bloodPressure);

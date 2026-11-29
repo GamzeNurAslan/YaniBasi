@@ -52,10 +52,14 @@ void main() {
   testWidgets('grup başlıkları ve ilerleme görünür', (tester) async {
     await bigScreen(tester);
     await tester.pumpWidget(host((_, _) async {}));
-    expect(find.text('Senin için'), findsOneWidget);
-    expect(find.text('Bebek için'), findsOneWidget);
-    expect(find.text('Belgeler'), findsOneWidget);
+    // YT5.F1: kategoriler bölümlü kontrolde, kendi sayaçlarıyla.
+    expect(find.text('Senin için 0/1'), findsOneWidget);
+    expect(find.text('Bebek için 0/1'), findsOneWidget);
+    expect(find.text('Belgeler 1/1'), findsOneWidget);
     expect(find.text('1/3 hazır'), findsOneWidget);
+    // Yalnızca seçili (ilk) kategorinin maddeleri görünür.
+    expect(find.text('Sabahlık'), findsOneWidget);
+    expect(find.text('Battaniye'), findsNothing);
     expect(
       tester
           .widget<LinearProgressIndicator>(find.byType(LinearProgressIndicator))
@@ -87,6 +91,8 @@ void main() {
     await bigScreen(tester);
     final calls = <(String, bool)>[];
     await tester.pumpWidget(host((k, v) async => calls.add((k, v))));
+    await tester.tap(find.text('Belgeler 1/1'));
+    await tester.pump();
     await tester.tap(find.text('Kimlik kartı'));
     await tester.pump();
     expect(calls, [('kimlik', false)]);
@@ -137,8 +143,23 @@ void main() {
     await tester.pumpWidget(
       host((_, _) async {}, list: [e('x', 'Tuhaf madde', 'bilinmeyen')]),
     );
-    expect(find.text('Diğer'), findsOneWidget);
+    expect(find.text('Diğer 0/1'), findsOneWidget);
     expect(find.text('Tuhaf madde'), findsOneWidget);
+  });
+
+  testWidgets('kategori değişince sayaç ve liste o kategorinin', (
+    tester,
+  ) async {
+    await bigScreen(tester);
+    await tester.pumpWidget(host((_, _) async {}));
+    await tester.tap(find.text('Bebek için 0/1'));
+    await tester.pump();
+    expect(find.text('Battaniye'), findsOneWidget);
+    expect(find.text('Sabahlık'), findsNothing);
+    await tester.tap(find.text('Battaniye'));
+    await tester.pump();
+    expect(find.text('Bebek için 1/1'), findsOneWidget);
+    expect(find.text('2/3 hazır'), findsOneWidget);
   });
 
   testWidgets('1.3 yazı ölçeğinde taşma yok', (tester) async {

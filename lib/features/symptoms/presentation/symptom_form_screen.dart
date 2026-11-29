@@ -9,10 +9,13 @@ import 'symptoms_controller.dart';
 
 /// `/takip/belirti/yeni`.
 class SymptomFormScreen extends ConsumerStatefulWidget {
-  const SymptomFormScreen({super.key, this.onSaved});
+  const SymptomFormScreen({super.key, this.onSaved, this.onOpenDangerSigns});
 
   /// Kayıt başarılı olunca çağrılır (router listeye döner).
   final VoidCallback? onSaved;
+
+  /// Şiddet 4–5'teki uyarı kutusundaki bağlantı (YT7).
+  final VoidCallback? onOpenDangerSigns;
 
   @override
   ConsumerState<SymptomFormScreen> createState() => _SymptomFormScreenState();
@@ -43,6 +46,7 @@ class _SymptomFormScreenState extends ConsumerState<SymptomFormScreen> {
             ? userMessageOf(state.error!)
             : null,
         onSubmit: _save,
+        onOpenDangerSigns: widget.onOpenDangerSigns,
       ),
     );
   }

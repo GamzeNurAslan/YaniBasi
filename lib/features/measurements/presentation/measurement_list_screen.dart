@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 import '../domain/measurement.dart';
 import '../domain/measurement_series.dart';
 import '../domain/measurement_type.dart';
@@ -10,6 +12,7 @@ import 'measurement_filter.dart';
 import 'measurement_form_controller.dart';
 import 'measurement_list_view.dart';
 import 'measurements_controller.dart';
+import 'tracking_header.dart';
 import 'weight_chart.dart';
 
 /// `/takip`: ölçüm listesi. Yönlendirmeyi router callback'lerle yapar.
@@ -20,6 +23,7 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
     this.onEdit,
     this.onOpenSymptoms,
     this.onImportWeight,
+    this.onOpenReport,
   });
 
   final VoidCallback? onAdd;
@@ -30,6 +34,9 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
 
   /// Health Connect aktarımı (`/takip/aktar`, BT7.H4); `null` iken giriş yok.
   final VoidCallback? onImportWeight;
+
+  /// Başlıktaki rapor kısayolu (YT7, PNG 13); `null` iken görünmez.
+  final VoidCallback? onOpenReport;
 
   @override
   ConsumerState<MeasurementListScreen> createState() =>
@@ -67,47 +74,55 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
   @override
   Widget build(BuildContext context) {
     final items = ref.watch(measurementsProvider(_filter));
+    final weeks = ref.watch(pregnancySummaryProvider).value?.weeks;
+    final header = TrackingHeader(
+      tab: TrackingTab.measurements,
+      onTab: (_) => widget.onOpenSymptoms?.call(),
+      weekLabel: weeks == null ? null : '$weeks. hafta',
+      onOpenReport: widget.onOpenReport,
+      onImport: widget.onImportWeight,
+    );
 
+    // Sekme kökü: AppBar yok (plan §5.2-11). Veri yokken (yükleniyor, hata;
+    // PNG 27) başlık ve bölümlü kontrol yerinde kalır.
     return Scaffold(
-      appBar: AppBar(
-        // Sağda "Belirti günlüğü" ile yan yana 360 dp / 1,3 ölçekte sığmıyor.
-        leading: widget.onImportWeight == null
-            ? null
-            : IconButton(
-                tooltip: 'Health Connect\'ten aktar',
-                onPressed: widget.onImportWeight,
-                icon: const Icon(Icons.download_outlined),
+      body: SafeArea(
+        child: Column(
+          children: [
+            if (!items.hasValue)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                child: header,
               ),
-        title: const Text('Takip'),
-        actions: [
-          TextButton.icon(
-            onPressed: widget.onOpenSymptoms,
-            icon: const Icon(Icons.note_alt_outlined),
-            label: const Text('Belirti günlüğü'),
-          ),
-        ],
-      ),
-      body: AsyncValueView<List<Measurement>>(
-        value: items,
-        onRetry: () => ref.invalidate(measurementsProvider(_filter)),
-        data: (list) {
-          final chart =
-              _filter.type == null || _filter.type == MeasurementType.weight
-              ? WeightChart(points: weightSeries(list))
-              : null;
+            Expanded(
+              child: AsyncValueView<List<Measurement>>(
+                value: items,
+                onRetry: () => ref.invalidate(measurementsProvider(_filter)),
+                data: (list) {
+                  final chart =
+                      _filter.type == null ||
+                          _filter.type == MeasurementType.weight
+                      ? WeightChart(points: weightSeries(list))
+                      : null;
 
-          return MeasurementListView(
-            items: list,
-            selectedType: _filter.type,
-            selectedRange: _filter.range,
-            onTypeChanged: _setType,
-            onRangeChanged: _setRange,
-            onAdd: () => widget.onAdd?.call(),
-            onEdit: (measurement) => widget.onEdit?.call(measurement),
-            onDelete: _delete,
-            chart: chart,
-          );
-        },
+                  return MeasurementListView(
+                    items: list,
+                    selectedType: _filter.type,
+                    selectedRange: _filter.range,
+                    onTypeChanged: _setType,
+                    onRangeChanged: _setRange,
+                    onAdd: () => widget.onAdd?.call(),
+                    onEdit: (measurement) => widget.onEdit?.call(measurement),
+                    onDelete: _delete,
+                    chart: chart,
+                    header: header,
+                    now: ref.watch(clockProvider).now(),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

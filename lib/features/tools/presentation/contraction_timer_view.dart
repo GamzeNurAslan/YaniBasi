@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/icon_badge.dart';
-import '../../../core/widgets/info_banner.dart';
+import '../../../core/widgets/big_circle_button.dart';
+import '../../../core/widgets/disclaimer_text.dart';
+import '../../../core/widgets/eyebrow.dart';
 import '../domain/contraction_timer.dart';
 
 /// Kasılma zamanlayıcısı. Süreleri ve aralıkları gösterir, yorumlamaz.
@@ -80,52 +81,60 @@ class _ContractionTimerViewState extends State<ContractionTimerView> {
     final avgDuration = _state.averageDuration;
     final avgInterval = _state.averageInterval;
 
+    // Yeni tasarım (PNG 30): üstte üç istatistik, ortada büyük düğme, altta
+    // kasılma listesi. Sayılar renksiz (`deep`), yorum yok.
+    Widget row({
+      required String title,
+      required String subtitle,
+      required bool live,
+    }) => Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: live ? AppColors.clay : AppColors.pebble,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: theme.textTheme.titleMedium),
+                Text(subtitle, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           AppCard(
-            color: running ? AppColors.peach : AppColors.butter,
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Text(
-                  running ? 'Kasılma sürüyor' : 'Hazır',
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  formatShortDuration(live),
-                  key: const Key('contraction-live'),
-                  style: theme.textTheme.headlineMedium?.copyWith(fontSize: 48),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: AppButton(
-                    label: running ? 'Kasılma bitti' : 'Kasılma başladı',
-                    onPressed: _toggle,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          if (records.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            AppCard(
-              color: AppColors.aqua,
-              padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+            child: IntrinsicHeight(
               child: Row(
                 children: [
                   Expanded(
                     child: _Stat(label: 'Kasılma', value: '${records.length}'),
                   ),
+                  const VerticalDivider(),
                   Expanded(
                     child: _Stat(
                       label: 'Ort. süre',
-                      value: formatShortDuration(avgDuration!),
+                      value: avgDuration == null
+                          ? '-'
+                          : formatShortDuration(avgDuration),
                     ),
                   ),
+                  const VerticalDivider(),
                   Expanded(
                     child: _Stat(
                       label: 'Ort. aralık',
@@ -137,44 +146,55 @@ class _ContractionTimerViewState extends State<ContractionTimerView> {
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            for (var i = records.length - 1; i >= 0; i--)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: AppCard(
-                  child: Row(
-                    children: [
-                      const IconBadge(icon: Icons.timer_outlined),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              '${i + 1}. kasılma · '
-                              '${formatShortDuration(records[i].duration)}',
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            Text(
-                              _intervalText(_state.intervalBefore(i)),
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            const SizedBox(height: 8),
-            AppButton(
-              label: 'Sıfırla',
-              variant: AppButtonVariant.secondary,
-              onPressed: _reset,
+          ),
+          const SizedBox(height: 24),
+          Center(
+            child: BigCircleButton(
+              key: const Key('contraction-live'),
+              label: running ? 'Kasılma bitti' : 'Kasılma başladı',
+              timeText: running ? formatShortDuration(live) : null,
+              running: running,
+              onPressed: _toggle,
             ),
+          ),
+          const SizedBox(height: 28),
+          if (running || records.isNotEmpty) ...[
+            const Eyebrow('Kasılmalar'),
+            const SizedBox(height: 12),
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  if (running)
+                    row(
+                      title: 'Kasılma sürüyor',
+                      subtitle: formatShortDuration(live),
+                      live: true,
+                    ),
+                  for (var i = records.length - 1; i >= 0; i--) ...[
+                    if (running || i < records.length - 1) const Divider(),
+                    row(
+                      title:
+                          '${i + 1}. kasılma · '
+                          '${formatShortDuration(records[i].duration)}',
+                      subtitle: _intervalText(_state.intervalBefore(i)),
+                      live: false,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (records.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              AppButton(
+                label: 'Sıfırla',
+                variant: AppButtonVariant.secondary,
+                onPressed: _reset,
+              ),
+            ],
+            const SizedBox(height: 16),
           ],
-          const SizedBox(height: 16),
-          const InfoBanner(text: ContractionTimerView.note),
+          const DisclaimerText(ContractionTimerView.note),
         ],
       ),
     );
@@ -194,12 +214,22 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Column(
-      children: [
-        Text(value, style: theme.textTheme.headlineSmall),
-        const SizedBox(height: 4),
-        Text(label, style: theme.textTheme.bodySmall),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontSize: 28,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
