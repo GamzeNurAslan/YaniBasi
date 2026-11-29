@@ -202,4 +202,38 @@ void main() {
 
     expect(deleted, isEmpty);
   });
+
+  testWidgets('YT7: kayıtlar güne göre gruplu (Bugün, Dün, tarih)', (
+    tester,
+  ) async {
+    Measurement at(String id, DateTime t) => Measurement(
+      id: id,
+      pregnancyId: 'p',
+      type: MeasurementType.pulse,
+      measuredAt: t,
+      pulseBpm: 70,
+    );
+    await tester.pumpWidget(
+      host(
+        MeasurementListView(
+          items: [
+            at('a', DateTime(2026, 11, 29, 9)),
+            at('b', DateTime(2026, 11, 28, 21)),
+            at('c', DateTime(2026, 11, 26, 19)),
+          ],
+          selectedType: null,
+          selectedRange: MeasurementRange.last30Days,
+          onTypeChanged: (_) {},
+          onRangeChanged: (_) {},
+          onAdd: () {},
+          onEdit: (_) {},
+          onDelete: (_) async {},
+          now: DateTime(2026, 11, 29, 10),
+        ),
+      ),
+    );
+    expect(find.text('BUGÜN'), findsOneWidget);
+    expect(find.text('DÜN · 28 KASIM'), findsOneWidget);
+    expect(find.text('26 KASIM PERŞEMBE'), findsOneWidget);
+  });
 }

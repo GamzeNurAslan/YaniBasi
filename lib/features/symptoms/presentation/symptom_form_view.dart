@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/disclaimer_text.dart';
+import '../../../core/widgets/severity_bars.dart';
 import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/info_banner.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/symptom_input.dart';
 import '../domain/symptom_type.dart';
@@ -20,7 +24,11 @@ class SymptomFormView extends StatefulWidget {
     this.initialLoggedAt,
     this.isSubmitting = false,
     this.errorMessage,
+    this.onOpenDangerSigns,
   });
+
+  /// Şiddet 4–5'teki uyarı kutusunun "Tehlike işaretlerine bak" bağlantısı.
+  final VoidCallback? onOpenDangerSigns;
 
   final DateTime now;
   final DateTime? initialLoggedAt;
@@ -139,17 +147,16 @@ class _SymptomFormViewState extends State<SymptomFormView> {
     final severityError = _severityError;
     final severity = _severity;
 
+    // Uyarı metni her durumda görünür (BY3.2 AC-2). Şiddet 4–5'te ten rengi
+    // uyarı kutusunda ve tehlike işaretleri bağlantısıyla (YT7, PNG 16);
+    // kayıt engellenmez.
+    final strong = severity != null && severity >= 4;
     final content = SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const InfoBanner(
-              text: Disclaimers.symptoms,
-              tone: InfoBannerTone.warning,
-            ),
-            const SizedBox(height: 16),
             if (widget.errorMessage != null) ...[
               Semantics(
                 liveRegion: true,
@@ -187,28 +194,98 @@ class _SymptomFormViewState extends State<SymptomFormView> {
             const SizedBox(height: 24),
             Text('Şiddet', style: theme.textTheme.titleMedium),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            // Beş kare: her biri kendi basamağı + rakam; seçili mürekkep
+            // dolgulu (PNG 16).
+            Row(
               children: [
                 for (
                   var value = SymptomLimits.severityMin;
                   value <= SymptomLimits.severityMax;
                   value++
-                )
-                  ChoiceChip(
-                    label: Text('$value'),
-                    selected: _severity == value,
-                    onSelected: (_) => _change(() => _severity = value),
+                ) ...[
+                  if (value > SymptomLimits.severityMin)
+                    const SizedBox(width: 6),
+                  Expanded(
+                    child: ChoiceChip(
+                      showCheckmark: false,
+                      selectedColor: AppColors.deep,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(
+                          color: _severity == value
+                              ? AppColors.deep
+                              : AppColors.pebble,
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      labelPadding: EdgeInsets.zero,
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: Column(
+                          children: [
+                            SeverityBars(
+                              level: value,
+                              onDark: _severity == value,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '$value',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: _severity == value
+                                    ? AppColors.white
+                                    : AppColors.deep,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      selected: _severity == value,
+                      onSelected: (_) => _change(() => _severity = value),
+                    ),
                   ),
+                ],
               ],
             ),
             if (severity != null)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Text(severityLabel(severity)),
+                child: Text(
+                  severityLabel(severity),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleSmall,
+                ),
               ),
             if (severityError != null) _errorText(theme, severityError),
+            if (strong) ...[
+              const SizedBox(height: 16),
+              AppCard(
+                tone: AppCardTone.peach,
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.warning_amber_outlined, size: 20),
+                        const SizedBox(width: 12),
+                        Expanded(child: Text(Disclaimers.symptoms)),
+                      ],
+                    ),
+                    if (widget.onOpenDangerSigns case final open?)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 24),
+                        child: TextButton.icon(
+                          onPressed: open,
+                          iconAlignment: IconAlignment.end,
+                          icon: const Icon(Icons.chevron_right, size: 18),
+                          label: const Text('Tehlike işaretlerine bak'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 24),
             Form(
               key: _formKey,
@@ -216,19 +293,31 @@ class _SymptomFormViewState extends State<SymptomFormView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _PickerField(
-                    label: 'Tarih',
-                    value: DateFormat('d MMMM y', 'tr_TR').format(_loggedAt),
-                    icon: Icons.calendar_today_outlined,
-                    onTap: _pickDate,
-                  ),
-                  const SizedBox(height: 16),
-                  _PickerField(
-                    label: 'Saat',
-                    value: DateFormat('HH:mm').format(_loggedAt),
-                    icon: Icons.schedule_outlined,
-                    errorText: _loggedAtError,
-                    onTap: _pickTime,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _PickerField(
+                          label: 'Tarih',
+                          value: DateFormat(
+                            'd MMMM y',
+                            'tr_TR',
+                          ).format(_loggedAt),
+                          icon: Icons.calendar_today_outlined,
+                          onTap: _pickDate,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _PickerField(
+                          label: 'Saat',
+                          value: DateFormat('HH:mm').format(_loggedAt),
+                          icon: Icons.schedule_outlined,
+                          errorText: _loggedAtError,
+                          onTap: _pickTime,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   AppTextField(
@@ -241,17 +330,30 @@ class _SymptomFormViewState extends State<SymptomFormView> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            AppButton(
-              label: 'Kaydet',
-              onPressed: _submit,
-              isLoading: widget.isSubmitting,
-            ),
+            if (!strong) ...[
+              const SizedBox(height: 8),
+              const DisclaimerText(Disclaimers.symptoms),
+            ],
           ],
         ),
       ),
     );
-    return UnsavedChangesScope(hasChanges: _changed, child: content);
+    // Kaydet alt çubukta (plan §5.5-7).
+    return UnsavedChangesScope(
+      hasChanges: _changed,
+      child: Column(
+        children: [
+          Expanded(child: content),
+          BottomActionBar(
+            child: AppButton(
+              label: 'Kaydet',
+              onPressed: _submit,
+              isLoading: widget.isSubmitting,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

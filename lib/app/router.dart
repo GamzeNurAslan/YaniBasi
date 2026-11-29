@@ -213,6 +213,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   onEdit: (m) => context.go('/takip/${m.id}'),
                   onOpenSymptoms: () => context.go('/takip/belirti'),
                   onImportWeight: () => context.go('/takip/aktar'),
+                  onOpenReport: () => context.go('/ana-sayfa/rapor'),
                 ),
                 routes: [
                   // `yeni` ve `belirti`, `:id`'den önce: aksi hâlde id olarak
@@ -227,12 +228,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'belirti',
                     builder: (context, state) => SymptomsScreen(
                       onAdd: () => context.go('/takip/belirti/yeni'),
+                      onOpenMeasurements: () => context.go('/takip'),
+                      onOpenReport: () => context.go('/ana-sayfa/rapor'),
                     ),
                     routes: [
                       GoRoute(
                         path: 'yeni',
                         builder: (context, state) => SymptomFormScreen(
                           onSaved: () => context.go('/takip/belirti'),
+                          onOpenDangerSigns: () =>
+                              context.go('/ana-sayfa/tehlike-isaretleri'),
                         ),
                       ),
                     ],

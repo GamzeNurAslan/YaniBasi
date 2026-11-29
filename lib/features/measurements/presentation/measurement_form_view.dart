@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/disclaimer_text.dart';
 import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../content/domain/disclaimers.dart';
@@ -175,23 +178,33 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
         ];
       case MeasurementType.bloodPressure:
         return [
-          AppTextField(
-            label: 'Büyük tansiyon (mmHg)',
-            controller: _systolic,
-            validator: (v) => systolicError(v ?? ''),
-            keyboardType: number,
-          ),
-          gap,
-          AppTextField(
-            label: 'Küçük tansiyon (mmHg)',
-            controller: _diastolic,
-            validator: (v) =>
-                diastolicError(v ?? '') ??
-                bloodPressurePairError(
-                  parseInteger(_systolic.text),
-                  parseInteger(v ?? ''),
+          // Büyük ve küçük tansiyon yan yana (PNG 14).
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: AppTextField(
+                  label: 'Büyük tansiyon (mmHg)',
+                  controller: _systolic,
+                  validator: (v) => systolicError(v ?? ''),
+                  keyboardType: number,
                 ),
-            keyboardType: number,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: AppTextField(
+                  label: 'Küçük tansiyon (mmHg)',
+                  controller: _diastolic,
+                  validator: (v) =>
+                      diastolicError(v ?? '') ??
+                      bloodPressurePairError(
+                        parseInteger(_systolic.text),
+                        parseInteger(v ?? ''),
+                      ),
+                  keyboardType: number,
+                ),
+              ),
+            ],
           ),
           gap,
           AppTextField(
@@ -277,16 +290,22 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
               ),
               const SizedBox(height: 16),
             ],
-            SegmentedButton<MeasurementType>(
-              showSelectedIcon: false,
-              segments: [
-                for (final type in MeasurementType.values)
-                  ButtonSegment(value: type, label: Text(type.label)),
+            // Tür seçimi dört kare kutu (PNG 14); düzenlemede kilitli.
+            Row(
+              children: [
+                for (final (i, type) in MeasurementType.values.indexed) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  Expanded(
+                    child: _TypeTile(
+                      type: type,
+                      selected: _type == type,
+                      onTap: locked || _type == type
+                          ? null
+                          : () => _change(() => _type = type),
+                    ),
+                  ),
+                ],
               ],
-              selected: {_type},
-              onSelectionChanged: locked
-                  ? null
-                  : (selection) => _change(() => _type = selection.first),
             ),
             const SizedBox(height: 24),
             Form(
@@ -296,20 +315,35 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   ..._typeFields(),
+                  const SizedBox(height: 8),
+                  // Aralık bilgisi hata olmadan önce, yardım metni olarak.
+                  Text(_rangeHelp(_type), style: theme.textTheme.bodySmall),
                   const SizedBox(height: 16),
-                  _PickerField(
-                    label: 'Tarih',
-                    value: DateFormat('d MMMM y', 'tr_TR').format(_measuredAt),
-                    icon: Icons.calendar_today_outlined,
-                    onTap: _pickDate,
-                  ),
-                  const SizedBox(height: 16),
-                  _PickerField(
-                    label: 'Saat',
-                    value: DateFormat('HH:mm').format(_measuredAt),
-                    icon: Icons.schedule_outlined,
-                    errorText: dateError,
-                    onTap: _pickTime,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _PickerField(
+                          label: 'Tarih',
+                          value: DateFormat(
+                            'd MMMM y',
+                            'tr_TR',
+                          ).format(_measuredAt),
+                          icon: Icons.calendar_today_outlined,
+                          onTap: _pickDate,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _PickerField(
+                          label: 'Saat',
+                          value: DateFormat('HH:mm').format(_measuredAt),
+                          icon: Icons.schedule_outlined,
+                          errorText: dateError,
+                          onTap: _pickTime,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   AppTextField(
@@ -322,19 +356,111 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            AppButton(
-              label: 'Kaydet',
-              onPressed: _submit,
-              isLoading: widget.isSubmitting,
-            ),
-            const SizedBox(height: 16),
-            Text(Disclaimers.measurements, style: theme.textTheme.bodySmall),
+            const SizedBox(height: 8),
+            DisclaimerText(Disclaimers.measurements),
           ],
         ),
       ),
     );
-    return UnsavedChangesScope(hasChanges: _changed, child: content);
+    // Kaydet alt çubukta; klavye açılınca üstüne çıkar (plan §5.5-7).
+    return UnsavedChangesScope(
+      hasChanges: _changed,
+      child: Column(
+        children: [
+          Expanded(child: content),
+          BottomActionBar(
+            child: AppButton(
+              label: 'Kaydet',
+              onPressed: _submit,
+              isLoading: widget.isSubmitting,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Kabul edilen aralık (`measurement_limits.dart`).
+  static String _rangeHelp(MeasurementType type) => switch (type) {
+    MeasurementType.weight =>
+      'Kabul edilen aralık: '
+          '${MeasurementLimits.weightKgMin.round()}–'
+          '${MeasurementLimits.weightKgMax.round()} kg.',
+    MeasurementType.bloodPressure =>
+      'Kabul edilen aralık: büyük ${MeasurementLimits.systolicMin}–'
+          '${MeasurementLimits.systolicMax}, küçük '
+          '${MeasurementLimits.diastolicMin}–'
+          '${MeasurementLimits.diastolicMax} mmHg.',
+    MeasurementType.pulse =>
+      'Kabul edilen aralık: ${MeasurementLimits.pulseMin}–'
+          '${MeasurementLimits.pulseMax} atım/dk.',
+    MeasurementType.bloodGlucose =>
+      'Kabul edilen aralık: ${MeasurementLimits.glucoseMin}–'
+          '${MeasurementLimits.glucoseMax} mg/dl.',
+  };
+}
+
+/// Tür seçim kutusu: ikon + ad; seçili `seafoam` zemin + `primary` kenarlık.
+class _TypeTile extends StatelessWidget {
+  const _TypeTile({
+    required this.type,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final MeasurementType type;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  static IconData _icon(MeasurementType type) => switch (type) {
+    MeasurementType.weight => Icons.monitor_weight_outlined,
+    MeasurementType.bloodPressure => Icons.speed_outlined,
+    MeasurementType.pulse => Icons.favorite_outline,
+    MeasurementType.bloodGlucose => Icons.water_drop_outlined,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: selected ? AppColors.seafoam : AppColors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: BorderSide(
+            color: selected ? AppColors.primary : AppColors.stone,
+            width: selected ? 1.5 : 1,
+          ),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 72),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(_icon(type), color: AppColors.deep, size: 22),
+                  const SizedBox(height: 6),
+                  Text(
+                    type.label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: AppColors.deep,
+                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
