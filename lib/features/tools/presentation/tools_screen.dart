@@ -311,7 +311,7 @@ class ToolsEmergencyCard extends ConsumerWidget {
       foregroundColor: AppColors.white,
       side: BorderSide(color: AppColors.white.withValues(alpha: 0.4)),
     );
-    final label = contact == null ? addContact : '${contact.name} kişisini ara';
+    final label = contact == null ? addContact : contact.callLabel;
     return AppCard(
       tone: AppCardTone.dark,
       padding: const EdgeInsets.all(16),
@@ -555,6 +555,7 @@ class BirthPlanScreen extends ConsumerWidget {
         data: (plan) => BirthPlanView(
           plan: plan,
           onChoose: notifier.choose,
+          onIncludeInReport: notifier.setIncludeInReport,
           onSaveNote: (note) async {
             await notifier.setNote(note);
             if (!context.mounted) return;

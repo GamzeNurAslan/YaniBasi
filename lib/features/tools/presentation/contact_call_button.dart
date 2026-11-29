@@ -18,7 +18,7 @@ class ContactCallButton extends ConsumerWidget {
       child: OutlinedButton.icon(
         onPressed: () => callContact(context, contact),
         icon: const Icon(Icons.contact_phone_outlined),
-        label: Text('${contact.name} kişisini ara'),
+        label: Text(contact.callLabel),
       ),
     );
   }

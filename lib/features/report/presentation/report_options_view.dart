@@ -16,11 +16,20 @@ class ReportOptionsView extends StatefulWidget {
     required this.today,
     required this.onPreview,
     this.pregnancyStart,
+    this.birthPlanCount,
+    this.birthPlanDefault = false,
   });
 
   final DateTime today;
   final DateTime? pregnancyStart;
   final ValueChanged<ReportOptions> onPreview;
+
+  /// Doğum planında cevaplanan tercih sayısı (YT6.3). `null` iken anahtar
+  /// yok; 0 iken pasif ve "Henüz tercih yok".
+  final int? birthPlanCount;
+
+  /// Doğum planı ekranındaki "Doktor raporuna ekle" (varsayılan).
+  final bool birthPlanDefault;
 
   @override
   State<ReportOptionsView> createState() => _ReportOptionsViewState();
@@ -33,8 +42,19 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
   final Set<MeasurementType> _types = {...MeasurementType.values};
   bool _appointments = true;
   bool _questions = true;
+  late bool _birthPlan =
+      widget.birthPlanDefault && (widget.birthPlanCount ?? 0) > 0;
 
   DateTime get _today => CalendarDate.dateOnly(widget.today);
+
+  // Doğum planı yerelden geç gelirse varsayılanı o an uygula.
+  @override
+  void didUpdateWidget(ReportOptionsView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.birthPlanCount == null && widget.birthPlanCount != null) {
+      _birthPlan = widget.birthPlanDefault && widget.birthPlanCount! > 0;
+    }
+  }
 
   @override
   void initState() {
@@ -70,7 +90,7 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
     });
   }
 
-  bool get _canPreview => _types.isNotEmpty || _appointments;
+  bool get _canPreview => _types.isNotEmpty || _appointments || _birthPlan;
 
   void _submit() {
     widget.onPreview(
@@ -80,6 +100,7 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
         types: _types,
         includeAppointments: _appointments,
         includeQuestions: _appointments && _questions,
+        includeBirthPlan: _birthPlan,
       ),
     );
   }
@@ -237,6 +258,19 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
                               ? (v) => setState(() => _questions = v)
                               : null,
                         ),
+                        if (widget.birthPlanCount case final count?) ...[
+                          const Divider(height: 1),
+                          SwitchListTile(
+                            title: const Text('Doğum planı'),
+                            subtitle: Text(
+                              count == 0 ? 'Henüz tercih yok' : '$count tercih',
+                            ),
+                            value: _birthPlan,
+                            onChanged: count == 0
+                                ? null
+                                : (v) => setState(() => _birthPlan = v),
+                          ),
+                        ],
                       ],
                     ),
                   ),

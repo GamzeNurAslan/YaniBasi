@@ -2,17 +2,42 @@ import 'dart:convert';
 
 /// Acil durumda aranacak yakın kişi. Yalnızca cihazda tutulur.
 class EmergencyContact {
-  const EmergencyContact({required this.name, required this.phone});
+  const EmergencyContact({
+    required this.name,
+    required this.phone,
+    this.relation,
+  });
 
   final String name;
   final String phone;
+
+  /// Yakınlık (YT6.2, PNG 36): [relations]'tan biri ya da `null`. Eski kayıtta
+  /// yoktur; o zaman `null` okunur.
+  final String? relation;
+
+  /// Yakınlık çipleri.
+  static const relations = ['Eşim', 'Annem', 'Kardeşim', 'Arkadaşım', 'Diğer'];
+
+  /// Arama düğmesi etiketi. Türkçe ek (Mehmet'i / Ayşe'yi) yazılmaz; mevcut
+  /// "kişisini ara" biçimi korunur. Yakınlık varsa küçük harfle eklenir
+  /// ("Diğer" eklenmez).
+  String get callLabel {
+    final r = relation;
+    final base = '$name kişisini ara';
+    if (r == null || r == 'Diğer') return base;
+    return '$base · ${r.replaceAll('I', 'ı').replaceAll('İ', 'i').toLowerCase()}';
+  }
 
   /// Aramaya hazır numara: rakamlar, baştaki `+` korunur.
   String get dialNumber => normalizePhone(phone);
 
   Uri get telUri => Uri(scheme: 'tel', path: dialNumber);
 
-  String toJsonString() => jsonEncode({'name': name, 'phone': phone});
+  String toJsonString() => jsonEncode({
+    'name': name,
+    'phone': phone,
+    if (relation != null) 'relation': relation,
+  });
 
   static EmergencyContact? tryFromJson(String? raw) {
     if (raw == null) return null;
@@ -21,8 +46,16 @@ class EmergencyContact {
       if (map is! Map) return null;
       final name = map['name'];
       final phone = map['phone'];
+      final relation = map['relation'];
       if (name is String && phone is String) {
-        return EmergencyContact(name: name, phone: phone);
+        return EmergencyContact(
+          name: name,
+          phone: phone,
+          // Bilinmeyen ya da boş yakınlık yok sayılır.
+          relation: relation is String && relations.contains(relation)
+              ? relation
+              : null,
+        );
       }
     } on FormatException {
       return null;
@@ -64,7 +97,11 @@ class BirthPlanQuestion {
 
 /// Doğum planı: kendi tercihlerinin notu. Tıbbi öneri içermez.
 class BirthPlan {
-  const BirthPlan({this.choices = const {}, this.note = ''});
+  const BirthPlan({
+    this.choices = const {},
+    this.note = '',
+    this.includeInReport = false,
+  });
 
   static const questions = [
     BirthPlanQuestion('companion', 'Doğumda yanımda olacak kişi', [
@@ -100,6 +137,10 @@ class BirthPlan {
   final Map<String, String> choices;
   final String note;
 
+  /// "Doktor raporuna ekle" (YT6.3): rapor ekranında "Doğum planı" bölümünün
+  /// varsayılanı. Eski kayıtta yoksa `false`.
+  final bool includeInReport;
+
   /// Cevaplanan soru sayısı.
   int get answered => questions.where((q) => choices.containsKey(q.key)).length;
 
@@ -110,15 +151,27 @@ class BirthPlan {
     } else {
       next[key] = option;
     }
-    return BirthPlan(choices: next, note: note);
+    return BirthPlan(
+      choices: next,
+      note: note,
+      includeInReport: includeInReport,
+    );
   }
 
   BirthPlan withNote(String value) => BirthPlan(
     choices: choices,
     note: value.length > maxNote ? value.substring(0, maxNote) : value,
+    includeInReport: includeInReport,
   );
 
-  String toJsonString() => jsonEncode({'choices': choices, 'note': note});
+  BirthPlan withIncludeInReport(bool value) =>
+      BirthPlan(choices: choices, note: note, includeInReport: value);
+
+  String toJsonString() => jsonEncode({
+    'choices': choices,
+    'note': note,
+    'includeInReport': includeInReport,
+  });
 
   static BirthPlan fromJsonString(String? raw) {
     if (raw == null) return const BirthPlan();
@@ -134,7 +187,11 @@ class BirthPlan {
         }
       }
       final note = map['note'];
-      return BirthPlan(choices: choices, note: note is String ? note : '');
+      return BirthPlan(
+        choices: choices,
+        note: note is String ? note : '',
+        includeInReport: map['includeInReport'] == true,
+      );
     } on FormatException {
       return const BirthPlan();
     }

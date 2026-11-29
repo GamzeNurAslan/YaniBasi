@@ -92,6 +92,12 @@ Future<Uint8List> buildReportPdf(
               ),
             ),
         ],
+        if (data.hasBirthPlan) ...[
+          pw.SizedBox(height: 16),
+          pw.Text('Doğum planı', style: pw.TextStyle(font: bold, fontSize: 16)),
+          pw.SizedBox(height: 8),
+          for (final line in reportBirthPlanLines(data)) pw.Text(line),
+        ],
       ],
     ),
   );

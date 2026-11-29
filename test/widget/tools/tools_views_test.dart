@@ -70,6 +70,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('2'), findsOneWidget);
     expect(find.text('Süre: 01:15'), findsOneWidget);
+    // YT6.1: zaman şeridi iki tekmeyi gösterir.
+    expect(find.bySemanticsLabel('Zaman şeridi, 2 tekme'), findsOneWidget);
+    expect(find.text('Son tekme 00:00 önce'), findsOneWidget);
 
     await tester.tap(find.text('Geri al'));
     await tester.pumpAndSettle();

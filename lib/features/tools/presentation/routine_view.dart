@@ -4,7 +4,7 @@ import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
-import '../../../core/widgets/info_banner.dart';
+import '../../../core/widgets/disclaimer_text.dart';
 import '../domain/local_models.dart';
 
 /// Günlük rutin: kendi yazdığın maddeleri (ör. vitamin, yürüyüş) her gün işaretle.
@@ -60,23 +60,39 @@ class _RoutineViewState extends State<RoutineView> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          // PNG 38: bal kartta sayaç ve ilerleme.
           AppCard(
-            color: AppColors.butter,
-            padding: const EdgeInsets.all(20),
-            child: Text(
-              items.isEmpty
-                  ? 'Henüz madde eklemedin'
-                  : 'Bugün $doneCount/${items.length} tamam',
-              style: theme.textTheme.titleLarge,
+            tone: AppCardTone.honey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  items.isEmpty
+                      ? 'Henüz madde eklemedin'
+                      : 'Bugün $doneCount/${items.length} tamam',
+                  style: theme.textTheme.headlineSmall,
+                ),
+                if (items.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  LinearProgressIndicator(
+                    value: doneCount / items.length,
+                    minHeight: 8,
+                    borderRadius: BorderRadius.circular(999),
+                    color: AppColors.deep,
+                    backgroundColor: AppColors.deep.withValues(alpha: 0.12),
+                  ),
+                ],
+              ],
             ),
           ),
           const SizedBox(height: 16),
           if (items.isNotEmpty)
             AppCard(
-              padding: const EdgeInsets.fromLTRB(20, 8, 8, 8),
+              padding: const EdgeInsets.fromLTRB(8, 4, 4, 4),
               child: Column(
                 children: [
-                  for (final item in items)
+                  for (final (i, item) in items.indexed) ...[
+                    if (i > 0) const Divider(height: 1),
                     Row(
                       children: [
                         Expanded(
@@ -95,6 +111,7 @@ class _RoutineViewState extends State<RoutineView> {
                         ),
                       ],
                     ),
+                  ],
                 ],
               ),
             ),
@@ -122,7 +139,7 @@ class _RoutineViewState extends State<RoutineView> {
             ),
           ),
           const SizedBox(height: 16),
-          const InfoBanner(text: RoutineView.note),
+          const DisclaimerText(RoutineView.note),
         ],
       ),
     );
