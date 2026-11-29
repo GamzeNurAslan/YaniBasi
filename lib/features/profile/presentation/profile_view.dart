@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../../content/domain/disclaimers.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
@@ -84,11 +86,19 @@ class _ProfileViewState extends State<ProfileView> {
             Text('Profil', style: theme.textTheme.headlineSmall),
             const SizedBox(height: 24),
             AppCard(
+              color: AppColors.peach,
+              padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SectionHeader(title: 'Hesabın'),
-                  const SizedBox(height: 8),
+                  const Row(
+                    children: [
+                      IconBadge(icon: Icons.person_outline),
+                      SizedBox(width: 16),
+                      Expanded(child: SectionHeader(title: 'Hesabın')),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   if (_editing)
                     Form(
                       key: _formKey,
@@ -147,15 +157,27 @@ class _ProfileViewState extends State<ProfileView> {
             ),
             const SizedBox(height: 16),
             AppCard(
-              child: Column(
+              color: AppColors.butter,
+              padding: const EdgeInsets.all(20),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(consent),
-                  if (widget.hasConsent && widget.onWithdrawConsent != null)
-                    TextButton(
-                      onPressed: widget.onWithdrawConsent,
-                      child: const Text('Rızamı geri al'),
+                  const IconBadge(icon: Icons.verified_user_outlined),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(consent),
+                        if (widget.hasConsent &&
+                            widget.onWithdrawConsent != null)
+                          TextButton(
+                            onPressed: widget.onWithdrawConsent,
+                            child: const Text('Rızamı geri al'),
+                          ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),

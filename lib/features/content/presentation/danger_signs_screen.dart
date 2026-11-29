@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../domain/disclaimers.dart';
 import 'emergency_call_button.dart';
 
@@ -59,12 +60,22 @@ class DangerSignsScreen extends StatelessWidget {
             children: [
               AppCard(
                 color: AppColors.peach,
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
-                      Disclaimers.emergencyCall,
-                      style: theme.textTheme.titleMedium,
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const IconBadge(icon: Icons.call_outlined),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            Disclaimers.emergencyCall,
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 16),
                     EmergencyCallButton(onCall: onCall),
@@ -77,11 +88,20 @@ class DangerSignsScreen extends StatelessWidget {
                 style: theme.textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
-              for (final sign in Disclaimers.dangerSigns)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text('• $sign'),
+              AppCard(
+                color: AppColors.butter,
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final sign in Disclaimers.dangerSigns)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Text('• $sign'),
+                      ),
+                  ],
                 ),
+              ),
               const SizedBox(height: 24),
               Text('Kaynak', style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -89,6 +109,11 @@ class DangerSignsScreen extends StatelessWidget {
                 onTap: () => _open(context),
                 child: Row(
                   children: [
+                    const IconBadge(
+                      icon: Icons.menu_book_outlined,
+                      color: AppColors.mist,
+                    ),
+                    const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

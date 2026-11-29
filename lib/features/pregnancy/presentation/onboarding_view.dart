@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/info_banner.dart';
@@ -149,10 +151,22 @@ class _OnboardingViewState extends State<OnboardingView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (widget.showNameField) ...[
-              const SizedBox(height: 24),
-              Text(
-                'Hoş geldin, birlikte başlayalım',
-                style: theme.textTheme.headlineSmall,
+              const SizedBox(height: 16),
+              AppCard(
+                color: theme.colorScheme.secondaryContainer,
+                padding: const EdgeInsets.all(20),
+                child: Row(
+                  children: [
+                    const IconBadge(icon: Icons.favorite_border),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        'Hoş geldin, birlikte başlayalım',
+                        style: theme.textTheme.headlineSmall,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 24),
             ],
