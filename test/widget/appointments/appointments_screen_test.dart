@@ -104,8 +104,9 @@ void main() {
       onOpen: opened.add,
     );
 
-    expect(find.text('Yaklaşan'), findsOneWidget);
-    expect(find.text('Geçmiş'), findsOneWidget);
+    // YT8: bölümlü kontrol sayıyla (PNG 17).
+    expect(find.text('Yaklaşan 1'), findsOneWidget);
+    expect(find.text('Geçmiş 1'), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('Ultrason')).dy,
       lessThan(tester.getTopLeft(find.text('Eski kontrol')).dy),

@@ -70,7 +70,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+    await tester.tap(find.text('Gebelik bilgileri'));
     await tester.pumpAndSettle();
 
     expect(find.byType(PregnancyEditScreen), findsOneWidget);

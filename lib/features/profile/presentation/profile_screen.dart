@@ -7,6 +7,9 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../auth/presentation/sign_out_button.dart';
+import '../../pregnancy/presentation/active_pregnancy_controller.dart';
+import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
+import '../../tools/presentation/tools_providers.dart';
 import '../domain/profile.dart';
 import 'profile_controller.dart';
 import 'profile_view.dart';
@@ -19,6 +22,9 @@ class ProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileControllerProvider);
     final email = ref.watch(authRepositoryProvider).currentEmail;
+    final age = ref.watch(pregnancySummaryProvider).value;
+    final lmp = ref.watch(activePregnancyProvider).value?.lmpDate;
+    final contact = ref.watch(emergencyContactProvider).value;
 
     return Scaffold(
       body: AsyncValueView<Profile?>(
@@ -31,8 +37,21 @@ class ProfileScreen extends ConsumerWidget {
           email: email,
           hasConsent: p.healthDataConsentAt != null,
           consentAt: p.healthDataConsentAt,
+          consentVersion: p.consentVersion,
+          pregnancy: age == null
+              ? null
+              : (
+                  weeks: age.weeks,
+                  days: age.days,
+                  trimester: age.trimester,
+                  lmp: lmp,
+                  edd: age.edd,
+                ),
           signOutButton: const SignOutButton(),
           onEditPregnancy: () => context.go('/profil/gebelik'),
+          onOpenReport: () => context.go('/ana-sayfa/rapor'),
+          onOpenEmergencyContact: () => context.go('/araclar/yakin'),
+          emergencyContactName: contact?.name,
           onWithdrawConsent: () => _confirmWithdraw(context, ref),
           onSaveDisplayName: (name) async {
             try {

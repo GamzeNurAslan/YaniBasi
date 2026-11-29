@@ -44,6 +44,38 @@ void main() {
 
   setUp(() {});
 
+  testWidgets(
+    'YT8: hatırlatma seçilince bildirim zamanı yazılır (sabit saat)',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(host(form([], initial: initial())));
+      expect(find.textContaining('Bildirim:'), findsNothing);
+      await tester.tap(find.text('1 gün önce'));
+      await tester.pump();
+      expect(find.text('Bildirim: 11 Kasım Çarşamba, 14:00'), findsOneWidget);
+      await tester.tap(find.text('1 saat önce'));
+      await tester.pump();
+      expect(find.text('Bildirim: 12 Kasım Perşembe, 13:00'), findsOneWidget);
+    },
+  );
+
+  testWidgets('YT8: hazır başlık çipi alana yazar ve kaydedilir', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final sink = <AppointmentInput>[];
+    await tester.pumpWidget(host(form(sink)));
+    await tester.tap(find.text('Kan tahlili'));
+    await tester.pump();
+    await tester.tap(find.text('Kaydet'));
+    await tester.pump();
+    expect(sink.single.title, 'Kan tahlili');
+  });
+
   Future<void> bigScreen(WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 2400);
     tester.view.devicePixelRatio = 1;

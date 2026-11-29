@@ -3,7 +3,7 @@ import 'package:yanibasi_app/core/dates/calendar_date.dart';
 import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
 import 'package:yanibasi_app/core/widgets/app_card.dart';
-import 'package:yanibasi_app/core/widgets/icon_badge.dart';
+import 'package:yanibasi_app/core/widgets/bottom_action_bar.dart';
 import 'package:yanibasi_app/core/widgets/info_banner.dart';
 import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
@@ -84,24 +84,56 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
     );
   }
 
+  /// "2 Kasım – 29 Kasım 2026" (yardım metni).
+  String _rangeText() {
+    // Ay adları sabit: yerel tarih verisi gerekmez (testlerde de çalışır).
+    const months = [
+      'Ocak',
+      'Şubat',
+      'Mart',
+      'Nisan',
+      'Mayıs',
+      'Haziran',
+      'Temmuz',
+      'Ağustos',
+      'Eylül',
+      'Ekim',
+      'Kasım',
+      'Aralık',
+    ];
+    String day(DateTime d, {required bool year}) =>
+        '${d.day} ${months[d.month - 1]}${year ? ' ${d.year}' : ''}';
+    return '${day(_from, year: _from.year != _to.year)} – '
+        '${day(_to, year: true)}';
+  }
+
   @override
   Widget build(BuildContext context) {
     final start = widget.pregnancyStart;
+    final theme = Theme.of(context).textTheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Rapor oluştur')),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Section(
-              icon: Icons.date_range_outlined,
-              title: 'Tarih aralığı',
-              color: AppColors.butter,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
                 children: [
+                  // PNG 24: sayfa başlığı ve açıklama.
+                  Text('Doktoruna götür', style: theme.headlineMedium),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Seçtiğin kayıtlardan tek bir PDF hazırlanır.',
+                    style: theme.bodyMedium,
+                  ),
+                  const SizedBox(height: 24),
+                  Text('Tarih aralığı', style: theme.titleLarge),
+                  const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: [
                       ChoiceChip(
                         label: const Text('Son 30 gün'),
@@ -126,10 +158,25 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
                   const SizedBox(height: 8),
                   Row(
                     children: [
+                      const Icon(
+                        Icons.calendar_today_outlined,
+                        size: 16,
+                        color: AppColors.muted,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(_rangeText(), style: theme.bodySmall),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
                       Expanded(
                         child: AppButton(
                           label: 'Başlangıç: ${_fmt(_from)}',
                           variant: AppButtonVariant.secondary,
+                          size: AppButtonSize.small,
                           onPressed: () => _pick(isFrom: true),
                         ),
                       ),
@@ -138,111 +185,81 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
                         child: AppButton(
                           label: 'Bitiş: ${_fmt(_to)}',
                           variant: AppButtonVariant.secondary,
+                          size: AppButtonSize.small,
                           onPressed: () => _pick(isFrom: false),
                         ),
                       ),
                     ],
                   ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 16),
-            _Section(
-              icon: Icons.monitor_heart_outlined,
-              title: 'Ölçümler',
-              color: AppColors.aqua,
-              child: Column(
-                children: [
-                  for (final type in MeasurementType.values)
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(type.label),
-                      value: _types.contains(type),
-                      onChanged: (v) => setState(() {
-                        if (v ?? false) {
-                          _types.add(type);
-                        } else {
-                          _types.remove(type);
-                        }
-                      }),
+                  const SizedBox(height: 24),
+                  Text('Ölçümler', style: theme.titleLarge),
+                  const SizedBox(height: 12),
+                  AppCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        for (final (i, type)
+                            in MeasurementType.values.indexed) ...[
+                          if (i > 0) const Divider(height: 1),
+                          CheckboxListTile(
+                            controlAffinity: ListTileControlAffinity.leading,
+                            title: Text(type.label),
+                            value: _types.contains(type),
+                            onChanged: (v) => setState(() {
+                              if (v ?? false) {
+                                _types.add(type);
+                              } else {
+                                _types.remove(type);
+                              }
+                            }),
+                          ),
+                        ],
+                      ],
                     ),
+                  ),
+                  const SizedBox(height: 24),
+                  Text('Ek bölümler', style: theme.titleLarge),
+                  const SizedBox(height: 12),
+                  AppCard(
+                    padding: EdgeInsets.zero,
+                    child: Column(
+                      children: [
+                        SwitchListTile(
+                          title: const Text('Randevuları ekle'),
+                          value: _appointments,
+                          onChanged: (v) => setState(() => _appointments = v),
+                        ),
+                        const Divider(height: 1),
+                        SwitchListTile(
+                          title: const Text('Soruları ve notları ekle'),
+                          value: _appointments && _questions,
+                          onChanged: _appointments
+                              ? (v) => setState(() => _questions = v)
+                              : null,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const InfoBanner(
+                    tone: InfoBannerTone.outline,
+                    icon: Icons.shield_outlined,
+                    text:
+                        'Rapor yalnızca bu telefonda oluşturulur. Paylaşıp '
+                        'paylaşmamaya sen karar verirsin.',
+                  ),
                 ],
               ),
             ),
-            const SizedBox(height: 16),
-            _Section(
-              icon: Icons.event_outlined,
-              title: 'Randevular',
-              color: AppColors.peach,
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Randevuları ekle'),
-                    value: _appointments,
-                    onChanged: (v) => setState(() => _appointments = v),
-                  ),
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('Soruları ve notları ekle'),
-                    value: _appointments && _questions,
-                    onChanged: _appointments
-                        ? (v) => setState(() => _questions = v)
-                        : null,
-                  ),
-                ],
+            BottomActionBar(
+              child: AppButton(
+                label: 'Önizle',
+                icon: Icons.visibility_outlined,
+                onPressed: _canPreview ? _submit : null,
               ),
             ),
-            const SizedBox(height: 16),
-            const InfoBanner(
-              text: 'Rapor yalnızca bu telefonda oluşturulur. Paylaşıp paylaşmamaya sen karar verirsin.',
-            ),
-            const SizedBox(height: 24),
-            AppButton(label: 'Önizle', onPressed: _canPreview ? _submit : null),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Rapor ayarlarının renkli bölüm kartı: ikon rozeti, başlık ve içerik.
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.icon,
-    required this.title,
-    required this.color,
-    required this.child,
-  });
-
-  final IconData icon;
-  final String title;
-  final Color color;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      color: color,
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              IconBadge(icon: icon),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          child,
-        ],
       ),
     );
   }

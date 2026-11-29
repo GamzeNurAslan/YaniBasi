@@ -46,6 +46,7 @@ class OnboardingView extends StatefulWidget {
     this.errorMessage,
     this.showNameField = true,
     this.submitLabel = 'Başla',
+    this.footer,
   });
 
   final DateTime today;
@@ -57,6 +58,10 @@ class OnboardingView extends StatefulWidget {
   final String? errorMessage;
   final bool showNameField;
   final String submitLabel;
+
+  /// Kaydırılan alanın en altında (uyarı metninden sonra) ek içerik; ör.
+  /// gebelik bilgilerinde "Takibi sonlandır" bölümü (YT9, PNG 21).
+  final Widget? footer;
 
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
@@ -324,6 +329,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                   ],
                   const SizedBox(height: 16),
                   const DisclaimerText(Disclaimers.estimate),
+                  ?widget.footer,
                 ],
               ),
             ),

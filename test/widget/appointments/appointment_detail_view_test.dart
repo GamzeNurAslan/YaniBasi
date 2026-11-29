@@ -37,13 +37,23 @@ Widget host(Calls calls, Appointment appointment) => MaterialApp(
       size: Size(360, 800),
       textScaler: TextScaler.linear(1.3),
     ),
+    // YT8: Düzenle / İptal et / Sil AppBar'da (PNG 18).
     child: Scaffold(
+      appBar: AppBar(
+        actions: [
+          AppointmentDetailActions(
+            appointment: appointment,
+            onEdit: () => calls.edited++,
+            onChangeStatus: (s) async => calls.statuses.add(s),
+            onDelete: () async => calls.deleted++,
+          ),
+        ],
+      ),
       body: AppointmentDetailView(
         appointment: appointment,
         questionsSection: const Text('SORULAR'),
         onEdit: () => calls.edited++,
         onChangeStatus: (s) async => calls.statuses.add(s),
-        onDelete: () async => calls.deleted++,
       ),
     ),
   ),
@@ -53,6 +63,11 @@ void main() {
   setUpAll(() => initializeDateFormatting('tr_TR'));
 
   setUp(() {});
+
+  Future<void> openMenu(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await tester.pumpAndSettle();
+  }
 
   Future<void> bigScreen(WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 2400);
@@ -64,11 +79,12 @@ void main() {
     await bigScreen(tester);
     await tester.pumpWidget(host(Calls(), appt()));
     expect(find.text('Kontrol'), findsOneWidget);
-    expect(find.textContaining('14:00'), findsOneWidget);
+    expect(find.text('12 Kasım Perşembe, 14:00'), findsOneWidget);
     expect(find.text('Dr. Deneme'), findsOneWidget);
     expect(find.text('Poliklinik 3'), findsOneWidget);
     expect(find.text('Aç gel'), findsOneWidget);
-    expect(find.text('Hatırlatma: 1 gün önce'), findsOneWidget);
+    expect(find.text('Hatırlatma'), findsOneWidget);
+    expect(find.text('1 gün önce · 11 Kas, 14:00'), findsOneWidget);
     expect(find.text('SORULAR'), findsOneWidget);
   });
 
@@ -96,6 +112,7 @@ void main() {
     await bigScreen(tester);
     final calls = Calls();
     await tester.pumpWidget(host(calls, appt()));
+    await openMenu(tester);
     await tester.tap(find.text('İptal et'));
     await tester.pumpAndSettle();
     expect(
@@ -111,13 +128,15 @@ void main() {
     await bigScreen(tester);
     final calls = Calls();
     await tester.pumpWidget(host(calls, appt()));
-    await tester.tap(find.widgetWithText(TextButton, 'Sil'));
+    await openMenu(tester);
+    await tester.tap(find.text('Sil'));
     await tester.pumpAndSettle();
     expect(find.text('Randevu ve soruları silinecek.'), findsOneWidget);
     await tester.tap(find.text('Vazgeç'));
     await tester.pumpAndSettle();
     expect(calls.deleted, 0);
-    await tester.tap(find.widgetWithText(TextButton, 'Sil'));
+    await openMenu(tester);
+    await tester.tap(find.text('Sil'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Sil'));
     await tester.pumpAndSettle();
@@ -128,7 +147,7 @@ void main() {
     await bigScreen(tester);
     final calls = Calls();
     await tester.pumpWidget(host(calls, appt()));
-    await tester.tap(find.text('Düzenle'));
+    await tester.tap(find.byTooltip('Düzenle'));
     expect(calls.edited, 1);
   });
 
@@ -153,6 +172,8 @@ void main() {
     );
     expect(find.text('İptal edildi'), findsOneWidget);
     expect(find.text('Tamamlandı olarak işaretle'), findsNothing);
+    await openMenu(tester);
     expect(find.text('İptal et'), findsNothing);
+    expect(find.text('Sil'), findsOneWidget);
   });
 }

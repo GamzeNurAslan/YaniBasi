@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
-import 'package:yanibasi_app/core/widgets/app_card.dart';
+import 'package:yanibasi_app/core/widgets/bottom_action_bar.dart';
 import 'package:yanibasi_app/core/widgets/empty_state.dart';
-import 'package:yanibasi_app/core/widgets/icon_badge.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
 import 'package:yanibasi_app/features/report/domain/report_format.dart';
 
+/// Rapor önizleme (PNG 25): kum zeminde beyaz kâğıt; alt çubukta "Paylaş".
+/// Önizleme mekanizması aynı (metin özet); yalnızca çerçeve değişti.
 class ReportPreviewView extends StatelessWidget {
   const ReportPreviewView({
     super.key,
@@ -23,22 +25,27 @@ class ReportPreviewView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Rapor önizleme')),
+      backgroundColor: AppColors.paper,
+      appBar: AppBar(
+        title: const Text('Rapor önizleme'),
+        backgroundColor: AppColors.paper,
+      ),
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
               child: data.isEmpty
                   ? const EmptyState(message: 'Bu aralıkta kayıt yok.')
                   : SingleChildScrollView(
-                      padding: const EdgeInsets.all(16),
-                      child: _ReportContent(data: data),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                      child: _Paper(child: _ReportContent(data: data)),
                     ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(16),
+            BottomActionBar(
               child: AppButton(
                 label: 'Paylaş',
+                icon: Icons.share_outlined,
                 onPressed: data.isEmpty || isGenerating || onShare == null
                     ? null
                     : onShare,
@@ -52,6 +59,26 @@ class ReportPreviewView extends StatelessWidget {
   }
 }
 
+/// Beyaz kâğıt: köşe 8, ince `stone` kenar (gölge yok).
+class _Paper extends StatelessWidget {
+  const _Paper({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: AppColors.stone),
+      ),
+      child: child,
+    );
+  }
+}
+
 class _ReportContent extends StatelessWidget {
   const _ReportContent({required this.data});
 
@@ -59,43 +86,59 @@ class _ReportContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
     final pregnancy = data.pregnancy;
+    final small = theme.bodySmall;
+    Widget section(String title) => Padding(
+      padding: const EdgeInsets.only(top: 20, bottom: 8),
+      child: Text(
+        title,
+        style: theme.titleSmall?.copyWith(color: AppColors.primary),
+      ),
+    );
+    Widget line(Widget child) => Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: const BoxDecoration(
+        border: Border(bottom: BorderSide(color: AppColors.stone)),
+      ),
+      child: child,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppCard(
-          color: Theme.of(context).colorScheme.secondaryContainer,
-          padding: const EdgeInsets.all(20),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                'Yanıbaşı kişisel kayıt özeti',
+                style: theme.titleLarge?.copyWith(fontFamily: 'Fraunces'),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Oluşturulma tarihi: ${formatReportDate(data.generatedAt)}',
+          style: small,
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppColors.paper,
+            borderRadius: BorderRadius.circular(8),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  const IconBadge(icon: Icons.description_outlined),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      'Yanıbaşı kişisel kayıt özeti',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text('Oluşturulma tarihi: ${formatReportDate(data.generatedAt)}'),
-              if (data.displayName case final name?) ...[
-                const SizedBox(height: 4),
-                Text('Ad: $name'),
-              ],
+              if (data.displayName case final name?) Text('Ad: $name'),
               if (pregnancy != null) ...[
-                const SizedBox(height: 4),
                 Text('Gebelik: ${pregnancy.weeks} hafta ${pregnancy.days} gün'),
                 Text(
                   'Tahmini doğum tarihi: ${formatReportDate(pregnancy.edd)}',
                 ),
               ],
-              const SizedBox(height: 4),
               Text(
                 'Aralık: ${formatReportDate(data.options.from)} - '
                 '${formatReportDate(data.options.to)}',
@@ -104,54 +147,63 @@ class _ReportContent extends StatelessWidget {
           ),
         ),
         if (data.measurements.isNotEmpty) ...[
-          const SizedBox(height: 20),
-          Text('Ölçümler', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
-          AppCard(
-            child: Column(
-              children: data.measurements
-                  .map(
-                    (measurement) => ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(measurement.type.label),
-                      subtitle: Text(formatReportDate(measurement.measuredAt)),
-                      trailing: Text(reportMeasurementValue(measurement)),
+          section('Ölçümler'),
+          for (final m in data.measurements)
+            line(
+              Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Text(formatReportDate(m.measuredAt), style: small),
+                  ),
+                  Expanded(flex: 3, child: Text(m.type.label)),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      reportMeasurementValue(m),
+                      textAlign: TextAlign.end,
                     ),
-                  )
-                  .toList(),
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
         if (data.appointments.isNotEmpty) ...[
-          const SizedBox(height: 20),
-          Text('Randevular', style: Theme.of(context).textTheme.titleLarge),
-          const SizedBox(height: 8),
-          ...data.appointments.map(
-            (entry) => AppCard(
-              child: Column(
+          section('Randevular'),
+          for (final entry in data.appointments)
+            line(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    entry.appointment.title,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          entry.appointment.title,
+                          style: theme.titleSmall,
+                        ),
+                      ),
+                      Text(
+                        formatReportDate(entry.appointment.scheduledAt),
+                        style: small,
+                      ),
+                    ],
                   ),
-                  Text(formatReportDate(entry.appointment.scheduledAt)),
                   for (final question in entry.questions) ...[
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
                     Text(question.question),
                     if (question.answerNote case final note?)
-                      Text('Not: $note'),
+                      Text('Not: $note', style: small),
                   ],
                 ],
               ),
             ),
-          ),
         ],
         const SizedBox(height: 20),
         Text(
           'Bu rapor kişisel kayıtlardan oluşturulmuştur, '
           'tıbbi değerlendirme içermez.',
-          style: Theme.of(context).textTheme.bodySmall,
+          style: small,
         ),
       ],
     );

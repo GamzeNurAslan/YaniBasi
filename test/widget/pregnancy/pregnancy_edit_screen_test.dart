@@ -39,11 +39,24 @@ Future<void> pumpEdit(WidgetTester tester, FakePregnancyRepository fake) async {
 }
 
 Future<void> openEndDialog(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('Gebelik takibini sonlandır'));
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Gebelik takibini sonlandır'));
   await tester.pumpAndSettle();
 }
 
 void main() {
+  testWidgets('YT9: sonlandırma alt sayfada açılır (PNG 22)', (tester) async {
+    await pumpEdit(tester, existing());
+    await openEndDialog(tester);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text('Doğum gerçekleşti'), findsOneWidget);
+    await tester.tap(find.text('Vazgeç'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+  });
+
   testWidgets('ilk yükleme hatası: sonsuz gösterge değil, mesaj ve Tekrar dene '
       '(BT6.1 B2)', (tester) async {
     final fake = existing()..errorToThrow = const NetworkFailure();

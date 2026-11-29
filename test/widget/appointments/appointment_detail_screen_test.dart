@@ -76,6 +76,11 @@ Future<void> addQuestion(WidgetTester tester, String text) async {
 }
 
 Future<void> confirm(WidgetTester tester, String button, String ok) async {
+  // YT8: "İptal et" ve "Sil" AppBar'daki "⋮" menüsünde (PNG 18).
+  if (button == 'İptal et' || button == 'Sil') {
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await tester.pumpAndSettle();
+  }
   await tester.ensureVisible(find.text(button));
   await tester.tap(find.text(button));
   await tester.pumpAndSettle();
@@ -252,8 +257,9 @@ void main() {
     var deleted = 0;
     await pumpDetail(tester, repo: repo, onDeleted: () => deleted++);
 
-    await tester.ensureVisible(find.widgetWithText(TextButton, 'Sil'));
-    await tester.tap(find.widgetWithText(TextButton, 'Sil'));
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sil'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Sil'));
     await tester.pumpAndSettle();
@@ -269,8 +275,7 @@ void main() {
       repo: FakeAppointmentRepository(items: [visit()]),
       onEdit: () => edits++,
     );
-    await tester.ensureVisible(find.text('Düzenle'));
-    await tester.tap(find.text('Düzenle'));
+    await tester.tap(find.byTooltip('Düzenle'));
     expect(edits, 1);
   });
 
@@ -280,8 +285,9 @@ void main() {
     await pumpDetail(tester, repo: repo, onDeleted: () => deleted++);
 
     repo.errorToThrow = const UnauthorizedFailure();
-    await tester.ensureVisible(find.widgetWithText(TextButton, 'Sil'));
-    await tester.tap(find.widgetWithText(TextButton, 'Sil'));
+    await tester.tap(find.byTooltip('Diğer işlemler'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sil'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Sil'));
     await tester.pumpAndSettle();

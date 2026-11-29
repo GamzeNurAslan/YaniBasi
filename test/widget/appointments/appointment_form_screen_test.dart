@@ -151,7 +151,19 @@ void main() {
     await save(tester);
 
     expect(find.text(const ValidationFailure().userMessage), findsOneWidget);
-    expect(find.text('Ultrason'), findsOneWidget);
+    // YT8: "Ultrason" hazır başlık çipinde de var; alanın içeriğine bak.
+    expect(
+      tester
+          .widget<EditableText>(
+            find.descendant(
+              of: field('Başlık'),
+              matching: find.byType(EditableText),
+            ),
+          )
+          .controller
+          .text,
+      'Ultrason',
+    );
     expect(saved, isEmpty);
   });
 
