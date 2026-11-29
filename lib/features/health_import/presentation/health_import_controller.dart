@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/dates/calendar_date.dart';
@@ -10,6 +12,8 @@ import '../../measurements/domain/measurement_type.dart';
 import '../../measurements/presentation/measurements_controller.dart';
 import '../../pregnancy/domain/gestational_age.dart';
 import '../../pregnancy/presentation/active_pregnancy_controller.dart';
+import '../../health_alert/domain/heart_rate_alert.dart';
+import '../../health_alert/presentation/heart_rate_alert_providers.dart';
 import '../data/health_connect_data_source.dart';
 import '../domain/health_import.dart';
 import '../domain/health_reading.dart';
@@ -96,6 +100,13 @@ class HealthImportController extends Notifier<HealthImportState> {
               now.toUtc().toIso8601String(),
             );
         ref.invalidate(healthLastReadProvider);
+        // YT-S3: "Şimdi oku" sonrası uyarı kuralı da değerlendirilir.
+        unawaited(
+          ref
+              .read(heartRateAlertCheckerProvider)
+              .check()
+              .catchError((_) => AlertDecision.inactive),
+        );
       } catch (_) {
         // Yerel yazılamazsa aktarım sürer.
       }

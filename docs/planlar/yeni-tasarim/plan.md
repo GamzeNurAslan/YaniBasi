@@ -634,7 +634,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Adımlar:** Bütün ekranlarda yükleniyor/boş/hata durumlarının yeni bileşenlerle göründüğünü tara; 360×640 + 1.3 ölçek taramasını bütün rotalar için yap (mevcut taşma testlerini genişlet); `AppCard(color:)` ve `IconBadge(color:)` eski çağrılarını `tone:`'a çevir ve `color` parametresini kaldır; kullanılmayan eski widget/stil artıklarını sil; `lib/showcase/gorunum_galerisi.dart` son hali; `docs/architecture.md` ve README ekran görüntüleri (varsa) güncelle.
   - **Kabul ölçütleri:** [ ] `git grep -n "color: AppColors" -- lib/core/widgets` yalnızca bileşen içinde · [ ] taşma testleri bütün ekranlarda yeşil · [ ] `/verify` PASS
 
-- [ ] **YT12 — Health Connect ekranları ve "Bağlı kaynaklar"**
+- [x] **YT12 — Health Connect ekranları ve "Bağlı kaynaklar"** (#220)
   - **Dal:** `feature/yt12-baglantilar` · **Bağımlı:** BT7.H4, YT9 · **Süre:** 1 oturum
   - **Sahip:** Büşra Tıraş (Health Connect onun işi; BT7.H1–H5). Başkası yapacaksa Büşra Tıraş'a haber verilir.
   - **Ekranlar:** 37, 40
@@ -686,7 +686,7 @@ Bu yüzden YT-S **ayrı bir kapsam kararıyla** başlar (YT-S0). Tasarım (PNG 4
 
 ### 7.4 Görevler
 
-- [ ] **YT-S0 — Kapsam kararı: yakınına haber ver**
+- [x] **YT-S0 — Kapsam kararı: yakınına haber ver** (#220)
   - **Dal:** `docs/yts0-uyari-karari` · **Bağımlı:** BT7.H0 · **Süre:** 30 dk (Meyrem + Gamze; hoca bilgilendirilir)
   - **Adımlar:** `docs/open-questions.md`'ye Q18 (A mı B mi, neden); `docs/adr/ADR-007-external-integrations.md`'ye "Uyarı" bölümü (okuma zamanı, izinler, mesaj içeriği, tıbbi sınır cümlesi); `docs/mvp-scope.md` satırı; `docs/content-strategy.md §5`'e istisna: "Kullanıcının kendi yazdığı sınır uygulamanın yorumu değildir; uygulama varsayılan sınır önermez." Rıza metni etkisi: uyarı açılınca yakının telefon numarası ve uyarı olayı **cihazda** kalır; mesaj içeriği sabit ve değersiz → rıza sürümü değişmez (A için). B seçilirse BT7.H2'deki rıza metnine ek gerekir.
   - **Kabul ölçütleri:** [ ] Q18 ve ADR-007 aynı seçeneği söylüyor · [ ] tıbbi sınır istisnası yazılı
