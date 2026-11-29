@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · BT7.HK · chore/bt7hk-kontrol
+- **Yapılan:** `main` (`c468fed`, #212) üzerinde `/verify`. BT7.H4 ve BT7.H5 `[x]` (#212). Bulut: `supabase migration list --linked` 17/17, `20261128120000` yerelde ve bulutta (Büşra Tıraş çalıştırdı).
+- **Testler:** `flutter pub get`; `dart format --set-exit-if-changed lib test integration_test` 0 değişiklik; `flutter analyze` temiz; `flutter test -j 12` → 916/916; `supabase db reset` + `supabase test db` → 245/245. Gizli bilgi taraması temiz (eşleşmeler yalnızca `service_role` rol adı geçen yorumlar ve test yardımcıları; gitleaks kurulu değil), log kuralı temiz (tek `log(` hata türü + SQL kodu), kod kalıpları ve tasarım yasakları temiz.
+- **Sorun / karar:** "İlgili belgeler güncel" ölçütü açık: bu görevin kendi belgeleri güncel; kullanıcı rehberi (Büşra Yaşar), mimari (Gamze) ve güvenlik raporu (Meyrem) başkalarının dosyası, sahiplerine haber verilecek. BT7.H3'ün "gizlilik bağlantısı telefonda" ölçütü açık (denenmedi). Yeni APK ve sürüm kararı Gamze'de (v1.0.0 Health Connect'siz).
+- **Sıradaki:** belge sahiplerine haber; BT7.R
+
 ## 2026-11-29 · BT7.H5 · feature/bt7-health-connect
 - **Yapılan:** Gerçek telefon denemesi (Büşra Tıraş): Samsung SM-A245F, Android 16, release derleme, yerel Supabase (`adb reverse`), gerçek Health Connect kaynağı. Samsung Health'e uydurma kilo (67,3 kg) → okuma izni → listede 67,3 kg / Samsung Health ("Prototip" notu yok) → eklendi → ölçüm listesinde → tekrar okumada "Zaten eklendi" → izin geri alınınca izin ekranı ve ret mesajı, çökme yok. `FlutterFragmentActivity` sonrası bildirim, rapor paylaşımı ve 112 arama ekranı çalıştı. Kayıt: `docs/test-kayitlari/health-connect.md`.
 - **Testler:** Yalnızca belge değişti; push öncesi doğrulama aşağıda (PR yorumu).
