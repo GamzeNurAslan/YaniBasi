@@ -87,6 +87,11 @@
 - **Karar:** **Evet, sınırlı.** Health Connect'ten uygulamada elle girilebilen dört tür okunur: **kilo, tansiyon, kan şekeri, nabız**. İzinler yalnızca okuma: `READ_WEIGHT`, `READ_BLOOD_PRESSURE`, `READ_BLOOD_GLUCOSE`, `READ_HEART_RATE`, `READ_RESTING_HEART_RATE`. Nabızda dinlenme nabzı ve tek örnekli ölçümler aktarılır, sürekli takip serileri aktarılmaz. Okuma yalnızca kullanıcı başlatınca; kaydedilenler yalnızca kullanıcının seçtikleri; elle girişteki doğrulama aralıkları geçerli. Adım, uyku ve diğer türler kapsam dışı kalır. Kararın kaynağı: ders hocası isteği (ilk hâli yalnızca kiloydu, aynı gün dört türe genişletildi). Migration, RLS, rıza ve gizlilik yetkisi: Meyrem → Büşra Tıraş (2026-11-28). Paket (`health` 13.3.2): Gamze (2026-11-28). Ayrıntı: [ADR-007](adr/ADR-007-external-integrations.md).
 - **Uygulayan:** BT7.H0–BT7.HK
 
+### Q18: Yeni tasarım kararları (2026-11-29)
+- **Soru:** [devir-ve-kararlar.md §3](planlar/yeni-tasarim/devir-ve-kararlar.md): "yakınına haber ver" (A/B), ölçüm kaydında "doktoruna danış" notu, küçük tasarım kararları.
+- **Karar:** Onaylandı: Meyrem + Gamze (Büşra Tıraş bildirdi, 2026-11-29). **"Yakınına haber ver": A** (uygulama açıkken; mesajı kullanıcı SMS uygulamasından gönderir; arka plan okuması ve `SEND_SMS` yok; eşik ve süreyi kullanıcı yazar, uygulama değer önermez). **Ölçüm notu: (a)** yorum yok (`content-strategy.md §5` değişmez). **Küçük kararlar:** tür ön seçimi, kalıcı olmayan "yalnızca eksikler" filtresi, hafta detayında kil nokta, takvim özet kartı ve randevu noktası, açılış rengi `#2F5D50`; ana sayfada "N soru hazır" ve ayrı şifre başarı ekranı yok; rıza düğmesi "Onayla".
+- **Uygulayan:** YT5.F1, YT7, YT8, YT-S0…S4
+
 ## 2. Ek kararlar (2026-10-18)
 
 | Konu | Karar |

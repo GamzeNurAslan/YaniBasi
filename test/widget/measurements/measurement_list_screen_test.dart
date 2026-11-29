@@ -80,6 +80,7 @@ Future<void> deleteFirst(WidgetTester tester) async {
 }
 
 void main() {
+  group('tür ön seçimi', turTestleri);
   testWidgets('yüklenirken gösterge görünür', (tester) async {
     final repo = FakeMeasurementRepository()..gate = Completer<void>();
     await pumpList(tester, repo, settle: false);
@@ -198,5 +199,48 @@ void main() {
 
     await tester.tap(find.text('Belirti günlüğü'));
     expect(opened, 1);
+  });
+}
+
+void turTestleri() {
+  testWidgets('YT7: seçili tür "Ölçüm ekle" ile forma gider', (tester) async {
+    MeasurementType? sent;
+    var called = false;
+    tester.view.physicalSize = const Size(400, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpApp(
+      MeasurementListScreen(
+        onAddType: (t) {
+          called = true;
+          sent = t;
+        },
+      ),
+      overrides: [
+        measurementRepositoryProvider.overrideWithValue(
+          FakeMeasurementRepository(),
+        ),
+        pregnancyRepositoryProvider.overrideWithValue(
+          FakePregnancyRepository(
+            active: Pregnancy(
+              id: 'p1',
+              status: PregnancyStatus.active,
+              lmpDate: DateTime(2026, 5, 17),
+            ),
+          ),
+        ),
+        currentUserIdProvider.overrideWithValue('user-a'),
+        clockProvider.overrideWithValue(FixedClock(_now)),
+      ],
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Ölçüm ekle'));
+    expect(called, isTrue);
+    expect(sent, isNull);
+
+    await tester.tap(find.text('Tansiyon').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Ölçüm ekle'));
+    expect(sent, MeasurementType.bloodPressure);
   });
 }

@@ -43,6 +43,30 @@ Widget host(
 void main() {
   setUp(() {});
 
+  testWidgets('yalnızca eksikler: işaretli madde gizlenir, kapatınca döner', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final list = [
+      e('kimlik', 'Kimlik kartı', 'belgeler', done: true),
+      e('rapor', 'Gebelik raporu', 'belgeler'),
+    ];
+    await tester.pumpWidget(host((_, _) async {}, list: list));
+    expect(find.text('Kimlik kartı'), findsOneWidget);
+    await tester.tap(find.text('Yalnızca eksikleri göster'));
+    await tester.pump();
+    expect(find.text('Kimlik kartı'), findsNothing);
+    expect(find.text('Gebelik raporu'), findsOneWidget);
+    await tester.tap(find.text('Gebelik raporu'));
+    await tester.pump();
+    expect(find.text('Bu kategoride eksik kalmadı.'), findsOneWidget);
+    await tester.tap(find.text('Yalnızca eksikleri göster'));
+    await tester.pump();
+    expect(find.text('Kimlik kartı'), findsOneWidget);
+  });
+
   Future<void> bigScreen(WidgetTester tester) async {
     tester.view.physicalSize = const Size(360, 2400);
     tester.view.devicePixelRatio = 1;

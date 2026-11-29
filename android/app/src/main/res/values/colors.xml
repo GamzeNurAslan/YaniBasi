@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Açılış rengi: AppColors.primary (devir-ve-kararlar §3.3-6, onaylandı). -->
+    <color name="launch_background">#2F5D50</color>
+</resources>

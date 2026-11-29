@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/error_state.dart';
+import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 import '../data/weekly_content_source.dart';
 import '../domain/weekly_content.dart';
 import 'week_detail_view.dart';
@@ -66,8 +67,9 @@ class WeekDetailScreen extends ConsumerWidget {
           ],
           onOpenSource: (uri) => _open(context, uri),
           // Hafta çipleri ve önceki/sonraki düğmeleri (4–40). Kullanıcının
-          // haftası (kil nokta) bu ekrandan henüz bağlanmadı.
+          // haftası kil noktayla (devir-ve-kararlar §3.3-4, onaylandı).
           onSelectWeek: (n) => context.go('/ana-sayfa/hafta/$n'),
+          currentWeek: ref.watch(pregnancySummaryProvider).value?.weeks,
         );
       },
     );

@@ -35,3 +35,9 @@ test_katmanlari: [W]
 
 ## Test eşlemesi
 AC-2: `measurement_list_view_test.dart` (gün grupları), `measurement_list_screen_test.dart`. AC-3, AC-6: `symptoms_screen_test.dart`, `symptom_list_view_test.dart`. AC-4: `measurement_form_*_test.dart`, `measurement_route_test.dart`. AC-5: `symptom_form_severity_test.dart` (yeni), `symptom_form_view_test.dart`. AC-1: `symptom_route_test.dart` ("Belirti günlüğü" geçişi). Görsel: 360 dp'de test ortamında çizilip PNG 13–16 ile karşılaştırıldı.
+
+## Grup 2 (karar §3.3-1 onaylandı)
+- **AC-7 Tür ön seçimi:** Listede tür seçiliyken "Ölçüm ekle" `/takip/yeni?tur=<dbValue>` açar, form o türle başlar; "Tümü"de `?tur` yok, form kiloyla başlar. Bilinmeyen `tur` → kilo.
+- **AC-8 Büyük serif rakam:** Değer alanları (kilo, büyük/küçük tansiyon, nabız, kan şekeri) yeni ortak `BigValueField` (Fraunces 48, `deep`, renklendirme yok). İsteğe bağlı nabız ve not `AppTextField` olarak kalır. `labeledField` yeni bileşeni de tanır.
+
+Test eşlemesi: AC-7 `measurement_list_screen_test.dart` ("tür ön seçimi"), `measurement_form_view_test.dart` ("tür ön seçimi": `initialType`, `typeFromQuery`); AC-8 mevcut form testleri (`labeledField`). Görsel: PNG 14 ile 360 dp'de.

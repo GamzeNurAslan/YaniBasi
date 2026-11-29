@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yanibasi_app/core/widgets/app_text_field.dart';
+import 'package:yanibasi_app/core/widgets/big_value_field.dart';
 
 /// Etiketiyle metin alanı bulur.
 ///
@@ -14,7 +15,8 @@ Finder labeledField(String label) => find.byElementPredicate((element) {
   var ownedByLabel = false;
   element.visitAncestorElements((ancestor) {
     final widget = ancestor.widget;
-    if (widget is AppTextField && widget.label == label) {
+    if ((widget is AppTextField && widget.label == label) ||
+        (widget is BigValueField && widget.label == label)) {
       ownedByLabel = true;
       return false;
     }

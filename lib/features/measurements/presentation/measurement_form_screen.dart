@@ -7,13 +7,30 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../domain/measurement.dart';
 import '../domain/measurement_input.dart';
+import '../domain/measurement_type.dart';
 import 'measurement_form_controller.dart';
 import 'measurement_form_view.dart';
 import 'measurements_controller.dart';
 
 /// `/takip/yeni` (`id == null`) ve `/takip/:id`.
 class MeasurementFormScreen extends ConsumerStatefulWidget {
-  const MeasurementFormScreen({super.key, this.id, this.onSaved});
+  const MeasurementFormScreen({
+    super.key,
+    this.id,
+    this.onSaved,
+    this.initialType,
+  });
+
+  /// `?tur=` ile gelen tür (yeni kayıtta ön seçim).
+  final MeasurementType? initialType;
+
+  /// Bilinmeyen ya da boş `tur` değeri `null` olur (varsayılan: kilo).
+  static MeasurementType? typeFromQuery(String? value) {
+    for (final t in MeasurementType.values) {
+      if (t.dbValue == value) return t;
+    }
+    return null;
+  }
 
   final String? id;
 
@@ -45,6 +62,7 @@ class _MeasurementFormScreenState extends ConsumerState<MeasurementFormScreen> {
     return MeasurementFormView(
       now: ref.watch(clockProvider).now(),
       initial: initial,
+      initialType: widget.initialType,
       isSubmitting: state.isLoading,
       errorMessage: _attempted && state.hasError
           ? userMessageOf(state.error!)

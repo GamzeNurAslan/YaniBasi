@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/platform/screen_awake.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/icon_badge.dart';
@@ -455,8 +456,26 @@ class KickCounterScreen extends ConsumerWidget {
   }
 }
 
-class BreathingScreen extends StatelessWidget {
+class BreathingScreen extends StatefulWidget {
   const BreathingScreen({super.key});
+
+  @override
+  State<BreathingScreen> createState() => _BreathingScreenState();
+}
+
+class _BreathingScreenState extends State<BreathingScreen> {
+  // Egzersiz sürerken ekran kararmasın (YT6.1); çıkınca normale döner.
+  @override
+  void initState() {
+    super.initState();
+    ScreenAwake.set(on: true);
+  }
+
+  @override
+  void dispose() {
+    ScreenAwake.set(on: false);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

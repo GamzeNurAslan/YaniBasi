@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.F1, YT6.1, YT7 (kalanlar) · feature/yt-grup2
+- **Yapılan:** Kararlar onaylandı (Q18, §3 → Öneri). YT5.F1: hafta detayında kullanıcının haftası kil nokta (`WeekDetailScreen` → `currentWeek`); takvim (10) özet kartı (hafta + gün, ilerleme, başlangıç, tahmini doğum), açıklama satırı, trimester aralıkları, yaklaşan randevunun haftasında kil nokta, "Sırada" listesi; çantada kalıcı olmayan "Yalnızca eksikleri göster"; Android açılış rengi `#2F5D50`. YT6.1: nefes ekranı açıkken ekran kararmaz (`MainActivity` yöntem kanalı, `lib/core/platform/screen_awake.dart`). YT7: "Ölçüm ekle" listede seçili türü `?tur=` ile forma taşır; değer alanları yeni `BigValueField` (Fraunces 48). ATDD grup 2 bölümleri YT5.F1/YT6.1/YT7'ye eklendi.
+- **Testler:** İlgili testler yeşil (takvim, çanta, ölçüm, hafta detayı; yeni testler eklendi). `flutter build apk --debug` → derlendi (Kotlin + açılış kaynakları). Tam test: grup sonunda (PR açıklamasında). Görsel: PNG 10 ve 14 ile 360 dp'de karşılaştırıldı.
+- **Sorun / karar:** Karar notları `devir-ve-kararlar.md §5`'te (geçmiş randevu noktası yok, 40. hafta düz kenar, kanal yöntemi, `?tur` düşüşü). Tekme zaman şeridi veri katmanı (`KickCounterState`) değişikliği ister; talimat gereği önce soruldu, yapılmadı.
+- **Sıradaki:** YT8
+
 ## 2026-11-29 · YT7 · feature/yt7-takip
 - **Yapılan:** Takip (13, 15): ortak `TrackingHeader` (hafta + "Takip", rapor kısayolu, Health Connect aktarımı, "Ölçümler / Belirti günlüğü" bölümlü kontrol); AppBar yok; yükleniyor/hata durumunda başlık yerinde (27). Ölçümler: yatay çipler, gün grupları ("Bugün", "Dün · 28 Kasım", tarih; `day_label.dart`), tür ikonu + tür adı + saat + değer, geniş FAB. Belirtiler: "Son 7 gün" şeridi, gün grupları, `SeverityBars`, kum zeminli not. Ölçüm formu (14): dört kare tür kutusu, yan yana tansiyon, aralık yardım metni, yan yana tarih/saat, `BottomActionBar('Kaydet')`. Belirti formu (16): beş kare şiddet seçici, şiddet ≥ 4'te uyarı kutusu + "Tehlike işaretlerine bak ›" (router `context.go('/ana-sayfa/tehlike-isaretleri')`), `BottomActionBar`. Router: `MeasurementListScreen.onOpenReport`, `SymptomsScreen.onOpenMeasurements/onOpenReport`, `SymptomFormScreen.onOpenDangerSigns`. ATDD `docs/planlar/yeni-tasarim/atdd/YT7.md`.
 - **Testler:** İlgili testler → 70/70 (yeni: `symptom_form_severity_test.dart`, gün grupları testi). Görsel: PNG 13–16 ile 360 dp'de karşılaştırıldı.

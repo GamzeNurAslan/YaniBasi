@@ -8,6 +8,7 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/content/domain/disclaimers.dart';
 import 'package:yanibasi_app/features/measurements/domain/measurement_input.dart';
 import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
+import 'package:yanibasi_app/features/measurements/presentation/measurement_form_screen.dart';
 import 'package:yanibasi_app/features/measurements/presentation/measurement_form_view.dart';
 
 import '../../helpers/finders.dart';
@@ -69,6 +70,7 @@ Future<List<MeasurementInput>> pump(
 }
 
 void main() {
+  group('tür ön seçimi', onSecimTestleri);
   setUpAll(() => initializeDateFormatting('tr_TR'));
 
   testWidgets('kilo: 65,5 kabul edilir, onSubmit doğru girdiyle çağrılır', (
@@ -243,5 +245,33 @@ void main() {
     ).readAsStringSync();
     expect(source.contains('flutter_riverpod'), isFalse);
     expect(source.contains('supabase_flutter'), isFalse);
+  });
+}
+
+void onSecimTestleri() {
+  testWidgets('YT7: initialType tansiyon gelirse form tansiyonla açılır', (
+    tester,
+  ) async {
+    await initializeDateFormatting('tr_TR');
+    await tester.pumpWidget(
+      host(
+        MeasurementFormView(
+          now: DateTime(2026, 11, 29, 10),
+          initialType: MeasurementType.bloodPressure,
+          onSubmit: (_) async {},
+        ),
+      ),
+    );
+    expect(field('Büyük tansiyon (mmHg)'), findsOneWidget);
+    expect(field('Kilo (kg)'), findsNothing);
+  });
+
+  test('YT7: ?tur= değeri türe çevrilir, bilinmeyen değer null', () {
+    expect(
+      MeasurementFormScreen.typeFromQuery('blood_glucose'),
+      MeasurementType.bloodGlucose,
+    );
+    expect(MeasurementFormScreen.typeFromQuery('xyz'), isNull);
+    expect(MeasurementFormScreen.typeFromQuery(null), isNull);
   });
 }

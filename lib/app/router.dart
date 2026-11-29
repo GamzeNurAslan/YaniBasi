@@ -210,6 +210,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/takip',
                 builder: (context, state) => MeasurementListScreen(
                   onAdd: () => context.go('/takip/yeni'),
+                  // YT7: listede seçili tür forma ön seçili gider.
+                  onAddType: (type) => context.go(
+                    type == null
+                        ? '/takip/yeni'
+                        : '/takip/yeni?tur=${type.dbValue}',
+                  ),
                   onEdit: (m) => context.go('/takip/${m.id}'),
                   onOpenSymptoms: () => context.go('/takip/belirti'),
                   onImportWeight: () => context.go('/takip/aktar'),
@@ -245,6 +251,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'yeni',
                     builder: (context, state) => MeasurementFormScreen(
+                      initialType: MeasurementFormScreen.typeFromQuery(
+                        state.uri.queryParameters['tur'],
+                      ),
                       onSaved: () => context.go('/takip'),
                     ),
                   ),
