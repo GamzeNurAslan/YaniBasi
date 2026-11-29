@@ -574,10 +574,10 @@ Ders hocası, uygulamada elle girilen dört değerin (kilo, tansiyon, kan şeker
   - **Not (2026-11-29):** Paket ve Android ayarları (`health` 13.3.2, `minSdk 26`, `FlutterFragmentActivity`) M7.11'de (#206) geldi; cherry-pick gerekmedi. Ekran doğrudan yeni tasarımla (YT12 "Aktarım (37)") kuruldu; rota `/takip/aktar`.
   - **Kabul ölçütleri:** [x] dört tür listeleniyor, kullanıcı seçmeden kayıt yok (`health_import_route_test.dart`, `health_import_controller_test.dart`) · [x] tansiyon çifti doğru eşleşiyor, eksik çift alınmıyor (`health_import_test.dart`) · [x] kan şekeri bağlam seçilmeden eklenemiyor (route + controller testi) · [x] nabızda çok örnekli seri listelenmiyor (domain + route testi) · [x] aralık dışı değer seçilemiyor (domain testi) · [x] izin reddinde ve Health Connect yoksa mesaj, çökme yok (route testi) · [x] ikinci aktarımda tekrar yok ("Zaten eklendi", sunucuda varsa atlanır; controller + route testi) · [x] yalnızca ADR-007'deki okuma izinleri isteniyor (`health_permissions_test.dart`) · [x] `flutter test` yeşil (916/916, `main` ile birleşik; debug APK derlendi)
 
-- [ ] **BT7.H5 — Gerçek telefonda Health Connect denemesi**
+- [~] **BT7.H5 — Gerçek telefonda Health Connect denemesi**
   - **Dal:** `test/bt7-health-connect-cihaz` · **Bağımlı:** BT7.H4 · **Süre:** 2,5 saat
   - **Adımlar:** Samsung SM-A245F'te (Android 16) dört türün her biri için uydurma değerle deneme (veri Samsung Health ya da Health Connect'e yazabilen bir uygulama üzerinden); `FlutterFragmentActivity` değişikliği yüzünden bildirim, PDF paylaşımı ve 112 butonu yeniden denenir. Sonuç `docs/test-kayitlari/health-connect.md`.
-  - **Kabul ölçütleri:** [ ] kilo, tansiyon, kan şekeri ve nabız kaydı listeye geldi ve doğru değerle kaydedildi · [ ] izin geri alınınca uygulama doğru mesaj veriyor · [ ] bildirim, PDF paylaşımı ve 112 butonu çalışıyor
+  - **Kabul ölçütleri:** [x] kilo kaydı listeye geldi ve doğru değerle kaydedildi (67,3 kg, Samsung Health → Health Connect; `docs/test-kayitlari/health-connect.md`) · [-] tansiyon, kan şekeri ve nabız telefonda denenemedi: Samsung Health bu cihazda yalnızca kilo ve boy için elle girişe izin veriyor; bu üç tür otomatik testlerle doğrulandı · [x] izin geri alınınca uygulama doğru mesaj veriyor · [x] bildirim, PDF paylaşımı ve 112 butonu çalışıyor
 
 - [ ] **BT7.HK — Health Connect kontrolü**
   - **Dal:** `chore/bt7hk-kontrol` · **Bağımlı:** BT7.H5 · **Süre:** 1 saat
