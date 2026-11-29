@@ -196,14 +196,14 @@ MVP'de dosya yükleme yok, bu yüzden bucket da oluşturulmaz. İleride fotoğra
 
 ---
 
-## 9.1 Cihazda tutulan araç verileri (M7.9, M7.10)
+## 9.1 Cihazda tutulan araç verileri (M7.9, M7.10, M7.11)
 
 Araçlar bölümündeki veriler (yakın kişi adı ve telefonu, doğum planı, su sayacı, günlük rutin maddeleri, bebek isimleri) **Supabase'e gitmez**; uygulama belgeleri klasöründeki `yanibasi_local.json` dosyasında, anahtarı `<kullanıcı kimliği>/<ad>` olan kayıtlar olarak tutulur (`lib/core/storage/local_store.dart`).
 
 - Başka bir hesapla girişte başka anahtar okunur; ama çıkış yapmak dosyayı **silmez**. Paylaşılan cihaz için sonraki iş: çıkışta ve rıza geri alınınca bu kayıtları silmek.
 - Dosya şifrelenmez; Android'in uygulama özel klasöründedir, uygulama verisini silince kaybolur.
 - Değerler loglanmaz; yakın kişinin telefonu yalnızca `tel:` bağlantısıyla arama ekranına gider.
-- Kasılma zamanlayıcısı ve tekme sayacı hiçbir yere yazmaz (yalnızca ekran açıkken bellekte).
+- Kasılma geçmişi (başlangıç ve süre) ve bugünkü tekme sayısı da aynı dosyada tutulur (M7.11); "Sıfırla" siler, tekme sayısı ertesi gün geçersizdir.
 
 ## 10. KVKK ve hukuki değerlendirme gerektiren konular
 

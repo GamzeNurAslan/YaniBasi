@@ -6,6 +6,8 @@ import '../../../core/dates/calendar_date.dart';
 import '../../../core/storage/local_store.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/time/clock.dart';
+import '../domain/contraction_timer.dart';
+import '../domain/kick_counter.dart';
 import '../domain/local_models.dart';
 
 /// Araçların cihazda tuttuğu veriler. Kullanıcıya özel anahtarla yazılır
@@ -144,4 +146,51 @@ class BabyNamesController extends AsyncNotifier<BabyNamesState> {
 final babyNamesProvider =
     AsyncNotifierProvider<BabyNamesController, BabyNamesState>(
       BabyNamesController.new,
+    );
+
+class ContractionHistoryController
+    extends AsyncNotifier<ContractionTimerState> {
+  @override
+  FutureOr<ContractionTimerState> build() async =>
+      ContractionTimerState.fromJsonString(
+        await ref.read(localStoreProvider).read(_key(ref, 'contractions')),
+      );
+
+  Future<void> save(ContractionTimerState value) async {
+    final store = ref.read(localStoreProvider);
+    final key = _key(ref, 'contractions');
+    if (value.records.isEmpty) {
+      await store.remove(key);
+    } else {
+      await store.write(key, value.toJsonString());
+    }
+  }
+}
+
+final contractionHistoryProvider =
+    AsyncNotifierProvider<ContractionHistoryController, ContractionTimerState>(
+      ContractionHistoryController.new,
+    );
+
+class KickCounterController extends AsyncNotifier<KickCounterState> {
+  @override
+  FutureOr<KickCounterState> build() async => KickCounterState.fromJsonString(
+    await ref.read(localStoreProvider).read(_key(ref, 'kicks')),
+    now: ref.read(clockProvider).now(),
+  );
+
+  Future<void> save(KickCounterState value) async {
+    final store = ref.read(localStoreProvider);
+    final key = _key(ref, 'kicks');
+    if (value.count == 0) {
+      await store.remove(key);
+    } else {
+      await store.write(key, value.toJsonString());
+    }
+  }
+}
+
+final kickCounterProvider =
+    AsyncNotifierProvider<KickCounterController, KickCounterState>(
+      KickCounterController.new,
     );

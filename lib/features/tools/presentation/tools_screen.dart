@@ -9,6 +9,8 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/icon_badge.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../content/presentation/emergency_call_button.dart';
+import '../domain/contraction_timer.dart';
+import '../domain/kick_counter.dart';
 import '../domain/local_models.dart';
 import 'baby_names_view.dart';
 import 'birth_plan_view.dart';
@@ -151,7 +153,15 @@ class ContractionTimerScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('Kasılma zamanlayıcı')),
-      body: ContractionTimerView(now: ref.read(clockProvider).now),
+      body: AsyncValueView<ContractionTimerState>(
+        value: ref.watch(contractionHistoryProvider),
+        onRetry: () => ref.invalidate(contractionHistoryProvider),
+        data: (history) => ContractionTimerView(
+          now: ref.read(clockProvider).now,
+          initial: history,
+          onChanged: ref.read(contractionHistoryProvider.notifier).save,
+        ),
+      ),
     );
   }
 }
@@ -163,7 +173,15 @@ class KickCounterScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(title: const Text('Tekme sayacı')),
-      body: KickCounterView(now: ref.read(clockProvider).now),
+      body: AsyncValueView<KickCounterState>(
+        value: ref.watch(kickCounterProvider),
+        onRetry: () => ref.invalidate(kickCounterProvider),
+        data: (kicks) => KickCounterView(
+          now: ref.read(clockProvider).now,
+          initial: kicks,
+          onChanged: ref.read(kickCounterProvider.notifier).save,
+        ),
+      ),
     );
   }
 }

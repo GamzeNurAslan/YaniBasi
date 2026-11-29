@@ -8,24 +8,46 @@ import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../domain/kick_counter.dart';
 
-/// Bebek tekmesi sayacı. Sayı ve süre gösterir, yorumlamaz. Kayıt yalnızca
-/// bu ekran açıkken tutulur.
+/// Bebek tekmesi sayacı. Sayı ve süre gösterir, yorumlamaz. Sayı bu telefonda
+/// tutulur ve ertesi gün sıfırlanır.
 class KickCounterView extends StatefulWidget {
-  const KickCounterView({super.key, required this.now});
+  const KickCounterView({
+    super.key,
+    required this.now,
+    this.initial = const KickCounterState(),
+    this.onChanged,
+  });
 
   final DateTime Function() now;
 
+  /// Açılışta gösterilen sayaç (bugün saklanan).
+  final KickCounterState initial;
+
+  /// Sayaç değişince çağrılır.
+  final void Function(KickCounterState state)? onChanged;
+
   static const note =
-      'Bu sayaç yalnızca bu ekran açıkken tutulur. Bebeğinin hareketlerinde '
-      "değişiklik fark edersen doktorunla konuş ya da 112'yi ara.";
+      'Sayı bu telefonda tutulur ve ertesi gün sıfırlanır. Bebeğinin '
+      "hareketlerinde değişiklik fark edersen doktorunla konuş ya da 112'yi ara.";
 
   @override
   State<KickCounterView> createState() => _KickCounterViewState();
 }
 
 class _KickCounterViewState extends State<KickCounterView> {
-  KickCounterState _state = const KickCounterState();
+  late KickCounterState _state = widget.initial;
   Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_state.count > 0) {
+      _ticker = Timer.periodic(
+        const Duration(seconds: 1),
+        (_) => setState(() {}),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -36,6 +58,7 @@ class _KickCounterViewState extends State<KickCounterView> {
   void _add() {
     setState(() {
       _state = _state.add(widget.now());
+      widget.onChanged?.call(_state);
       _ticker ??= Timer.periodic(
         const Duration(seconds: 1),
         (_) => setState(() {}),
@@ -100,6 +123,7 @@ class _KickCounterViewState extends State<KickCounterView> {
                     variant: AppButtonVariant.secondary,
                     onPressed: () => setState(() {
                       _state = _state.undo();
+                      widget.onChanged?.call(_state);
                       if (_state.count == 0) _stopTicker();
                     }),
                   ),
@@ -112,6 +136,7 @@ class _KickCounterViewState extends State<KickCounterView> {
                     onPressed: () => setState(() {
                       _stopTicker();
                       _state = _state.reset();
+                      widget.onChanged?.call(_state);
                     }),
                   ),
                 ),
