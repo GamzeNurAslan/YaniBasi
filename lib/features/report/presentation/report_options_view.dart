@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:yanibasi_app/core/dates/calendar_date.dart';
+import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
+import 'package:yanibasi_app/core/widgets/app_card.dart';
+import 'package:yanibasi_app/core/widgets/icon_badge.dart';
 import 'package:yanibasi_app/core/widgets/info_banner.dart';
-import 'package:yanibasi_app/core/widgets/section_header.dart';
 import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
 
@@ -91,81 +93,105 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const SectionHeader(title: 'Tarih aralığı'),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  label: const Text('Son 30 gün'),
-                  selected: _preset == _Preset.last30,
-                  onSelected: (_) => setState(() {
-                    _preset = _Preset.last30;
-                    _applyLast30();
-                  }),
-                ),
-                if (start != null)
-                  ChoiceChip(
-                    label: const Text('Gebelik başından beri'),
-                    selected: _preset == _Preset.sincePregnancy,
-                    onSelected: (_) => setState(() {
-                      _preset = _Preset.sincePregnancy;
-                      _from = CalendarDate.dateOnly(start);
-                      _to = _today;
-                    }),
+            _Section(
+              icon: Icons.date_range_outlined,
+              title: 'Tarih aralığı',
+              color: AppColors.butter,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: const Text('Son 30 gün'),
+                        selected: _preset == _Preset.last30,
+                        onSelected: (_) => setState(() {
+                          _preset = _Preset.last30;
+                          _applyLast30();
+                        }),
+                      ),
+                      if (start != null)
+                        ChoiceChip(
+                          label: const Text('Gebelik başından beri'),
+                          selected: _preset == _Preset.sincePregnancy,
+                          onSelected: (_) => setState(() {
+                            _preset = _Preset.sincePregnancy;
+                            _from = CalendarDate.dateOnly(start);
+                            _to = _today;
+                          }),
+                        ),
+                    ],
                   ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton(
-                    label: 'Başlangıç: ${_fmt(_from)}',
-                    variant: AppButtonVariant.secondary,
-                    onPressed: () => _pick(isFrom: true),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppButton(
+                          label: 'Başlangıç: ${_fmt(_from)}',
+                          variant: AppButtonVariant.secondary,
+                          onPressed: () => _pick(isFrom: true),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: AppButton(
+                          label: 'Bitiş: ${_fmt(_to)}',
+                          variant: AppButtonVariant.secondary,
+                          onPressed: () => _pick(isFrom: false),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: AppButton(
-                    label: 'Bitiş: ${_fmt(_to)}',
-                    variant: AppButtonVariant.secondary,
-                    onPressed: () => _pick(isFrom: false),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 24),
-            const SectionHeader(title: 'Ölçümler'),
-            for (final type in MeasurementType.values)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(type.label),
-                value: _types.contains(type),
-                onChanged: (v) => setState(() {
-                  if (v ?? false) {
-                    _types.add(type);
-                  } else {
-                    _types.remove(type);
-                  }
-                }),
+                ],
               ),
-            const SizedBox(height: 16),
-            const SectionHeader(title: 'Randevular'),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Randevuları ekle'),
-              value: _appointments,
-              onChanged: (v) => setState(() => _appointments = v),
             ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Soruları ve notları ekle'),
-              value: _appointments && _questions,
-              onChanged: _appointments
-                  ? (v) => setState(() => _questions = v)
-                  : null,
+            const SizedBox(height: 16),
+            _Section(
+              icon: Icons.monitor_heart_outlined,
+              title: 'Ölçümler',
+              color: AppColors.aqua,
+              child: Column(
+                children: [
+                  for (final type in MeasurementType.values)
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(type.label),
+                      value: _types.contains(type),
+                      onChanged: (v) => setState(() {
+                        if (v ?? false) {
+                          _types.add(type);
+                        } else {
+                          _types.remove(type);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            _Section(
+              icon: Icons.event_outlined,
+              title: 'Randevular',
+              color: AppColors.peach,
+              child: Column(
+                children: [
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Randevuları ekle'),
+                    value: _appointments,
+                    onChanged: (v) => setState(() => _appointments = v),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Soruları ve notları ekle'),
+                    value: _appointments && _questions,
+                    onChanged: _appointments
+                        ? (v) => setState(() => _questions = v)
+                        : null,
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             const InfoBanner(
@@ -175,6 +201,48 @@ class _ReportOptionsViewState extends State<ReportOptionsView> {
             AppButton(label: 'Önizle', onPressed: _canPreview ? _submit : null),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Rapor ayarlarının renkli bölüm kartı: ikon rozeti, başlık ve içerik.
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.icon,
+    required this.title,
+    required this.color,
+    required this.child,
+  });
+
+  final IconData icon;
+  final String title;
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppCard(
+      color: color,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              IconBadge(icon: icon),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          child,
+        ],
       ),
     );
   }

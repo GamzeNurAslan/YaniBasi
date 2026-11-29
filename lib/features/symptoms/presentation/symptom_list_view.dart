@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/symptom_log.dart';
 import '../domain/symptom_validators.dart';
@@ -87,7 +88,14 @@ class _SymptomTile extends StatelessWidget {
     return AppCard(
       child: ListTile(
         contentPadding: EdgeInsets.zero,
-        title: Text(item.symptom.label),
+        leading: IconBadge(
+          icon: Icons.edit_note_outlined,
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        ),
+        title: Text(
+          item.symptom.label,
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         subtitle: Text(lines.join('\n')),
         trailing: PopupMenuButton<_SymptomAction>(
           tooltip: 'İşlemler',

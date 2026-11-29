@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
+
 /// Giriş, kayıt ve şifre sıfırlama görünümlerinin ortak iskeleti.
 class AuthFormLayout extends StatelessWidget {
   const AuthFormLayout({
@@ -24,10 +27,27 @@ class AuthFormLayout extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 24),
-            Text('Yanıbaşı', style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(title, style: theme.textTheme.headlineSmall),
+            const SizedBox(height: 16),
+            AppCard(
+              color: theme.colorScheme.secondaryContainer,
+              padding: const EdgeInsets.all(20),
+              child: Row(
+                children: [
+                  const IconBadge(icon: Icons.favorite_border),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Yanıbaşı', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 4),
+                        Text(title, style: theme.textTheme.headlineSmall),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
             const SizedBox(height: 24),
             if (infoMessage != null) ...[
               Text(infoMessage!),

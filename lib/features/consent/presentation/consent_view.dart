@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
+import '../../../app/theme.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/consent_texts.dart';
@@ -36,14 +39,31 @@ class _ConsentViewState extends State<ConsentView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 24),
-            Text(consentTitle, style: theme.textTheme.headlineSmall),
+            Row(
+              children: [
+                const IconBadge(
+                  icon: Icons.verified_user_outlined,
+                  color: AppColors.aqua,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    consentTitle,
+                    style: theme.textTheme.headlineSmall,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 16),
             const InfoBanner(
               text: Disclaimers.studentProject,
               tone: InfoBannerTone.warning,
             ),
             const SizedBox(height: 16),
-            Text(consentBody, style: theme.textTheme.bodyLarge),
+            AppCard(
+              padding: const EdgeInsets.all(20),
+              child: Text(consentBody, style: theme.textTheme.bodyLarge),
+            ),
             const SizedBox(height: 16),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
