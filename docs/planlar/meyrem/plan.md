@@ -401,6 +401,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `.claude/CLAUDE.md` kural 1 ve Ortam bölümü.
   - **Kabul ölçütleri:** [x] kural yazıldı
 
+- [ ] **M7.8 — Arayüz güzelleştirme devamı** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-arayuz-<ekran-grubu>` · **Bağımlı:** — · **Süre:** ekran grubu başına 1–2 saat
+  - **Amaç:** M7.6'nın kalan ekranları: rapor (bitti), takip, belirti, hastane çantası, tehlike işaretleri, takvim, profil, giriş/kayıt/rıza. Davranış ve metin değişmez.
+  - **Kabul ölçütleri:** [x] rapor · [ ] takip · [ ] belirti · [ ] çanta · [ ] tehlike · [ ] takvim · [ ] profil · [ ] giriş
+
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
 import 'package:yanibasi_app/core/widgets/app_card.dart';
 import 'package:yanibasi_app/core/widgets/empty_state.dart';
+import 'package:yanibasi_app/core/widgets/icon_badge.dart';
 import 'package:yanibasi_app/features/report/domain/report_data.dart';
 import 'package:yanibasi_app/features/report/domain/report_format.dart';
 
@@ -63,32 +64,48 @@ class _ReportContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Yanıbaşı kişisel kayıt özeti',
-          style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 12),
-        Text('Oluşturulma tarihi: ${formatReportDate(data.generatedAt)}'),
-        if (data.displayName case final name?) ...[
-          const SizedBox(height: 4),
-          Text('Ad: $name'),
-        ],
-        if (pregnancy != null) ...[
-          const SizedBox(height: 4),
-          Text('Gebelik: ${pregnancy.weeks} hafta ${pregnancy.days} gün'),
-          Text('Tahmini doğum tarihi: ${formatReportDate(pregnancy.edd)}'),
-        ],
-        const SizedBox(height: 4),
-        Text(
-          'Aralık: ${formatReportDate(data.options.from)} - '
-          '${formatReportDate(data.options.to)}',
+        AppCard(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const IconBadge(icon: Icons.description_outlined),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(
+                      'Yanıbaşı kişisel kayıt özeti',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text('Oluşturulma tarihi: ${formatReportDate(data.generatedAt)}'),
+              if (data.displayName case final name?) ...[
+                const SizedBox(height: 4),
+                Text('Ad: $name'),
+              ],
+              if (pregnancy != null) ...[
+                const SizedBox(height: 4),
+                Text('Gebelik: ${pregnancy.weeks} hafta ${pregnancy.days} gün'),
+                Text(
+                  'Tahmini doğum tarihi: ${formatReportDate(pregnancy.edd)}',
+                ),
+              ],
+              const SizedBox(height: 4),
+              Text(
+                'Aralık: ${formatReportDate(data.options.from)} - '
+                '${formatReportDate(data.options.to)}',
+              ),
+            ],
+          ),
         ),
         if (data.measurements.isNotEmpty) ...[
           const SizedBox(height: 20),
-          const Text(
-            'Ölçümler',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
+          Text('Ölçümler', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           AppCard(
             child: Column(
@@ -107,10 +124,7 @@ class _ReportContent extends StatelessWidget {
         ],
         if (data.appointments.isNotEmpty) ...[
           const SizedBox(height: 20),
-          const Text(
-            'Randevular',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
+          Text('Randevular', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 8),
           ...data.appointments.map(
             (entry) => AppCard(
@@ -119,7 +133,7 @@ class _ReportContent extends StatelessWidget {
                 children: [
                   Text(
                     entry.appointment.title,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                   Text(formatReportDate(entry.appointment.scheduledAt)),
                   for (final question in entry.questions) ...[
@@ -134,9 +148,10 @@ class _ReportContent extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 20),
-        const Text(
+        Text(
           'Bu rapor kişisel kayıtlardan oluşturulmuştur, '
           'tıbbi değerlendirme içermez.',
+          style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
     );

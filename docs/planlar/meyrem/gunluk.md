@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.8 · feature/m7-arayuz-rapor
+- **Yapılan:** Rapor seçenekleri: tarih, ölçümler ve randevular ayrı renkli kartlarda (sarı, su, şeftali), ikon rozetli başlıklar. Rapor önizleme: üstte şeftali özet kartı, bölüm başlıkları tema yazı stilinde.
+- **Testler:** `flutter analyze` temiz; `flutter test test/widget` → 392/392 geçti. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
+- **Sorun / karar:** Karar notu: M7.6 v1.0.0 için ertelenmişti (2026-11-28); Meyrem 2026-11-29'da devam etmemi istedi, devamı M7.8 olarak açıldı. Metinler ve widget türleri değişmedi.
+- **Sıradaki:** M7.8 takip (ölçümler), belirti, çanta, tehlike işaretleri, takvim, profil, giriş
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-randevular
 - **Yapılan:** Randevu listesi: ikon rozetli kartlar, yaklaşanlar sarı, geçmişler beyaz; ayrıntı kartı sarı, büyük başlık; durum rozeti kenarlıklı. `EmptyState` ikonu renkli dairede (bütün boş ekranlara yayıldı), `SectionHeader` biraz büyük.
 - **Testler:** `flutter test -j 12` → 729/729; `flutter analyze` temiz. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
