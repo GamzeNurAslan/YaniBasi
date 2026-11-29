@@ -90,7 +90,7 @@
 ### Q18: Yeni tasarım kararları (2026-11-29)
 - **Soru:** [devir-ve-kararlar.md §3](planlar/yeni-tasarim/devir-ve-kararlar.md): "yakınına haber ver" (A/B), ölçüm kaydında "doktoruna danış" notu, küçük tasarım kararları.
 - **Karar:** Onaylandı: Meyrem + Gamze (Büşra Tıraş bildirdi, 2026-11-29). **"Yakınına haber ver": A** (uygulama açıkken; mesajı kullanıcı SMS uygulamasından gönderir; arka plan okuması ve `SEND_SMS` yok; eşik ve süreyi kullanıcı yazar, uygulama değer önermez). **Ölçüm notu: (a)** yorum yok (`content-strategy.md §5` değişmez). **Küçük kararlar:** tür ön seçimi, kalıcı olmayan "yalnızca eksikler" filtresi, hafta detayında kil nokta, takvim özet kartı ve randevu noktası, açılış rengi `#2F5D50`; ana sayfada "N soru hazır" ve ayrı şifre başarı ekranı yok; rıza düğmesi "Onayla".
-- **Uygulayan:** YT5.F1, YT7, YT8, YT-S0…S4
+- **Uygulayan:** YT5.F1, YT7, YT8, YT-S0…S4. YT-S0 belgeleri (2026-11-30): [ADR-007](adr/ADR-007-external-integrations.md) "Uyarı" bölümü, [mvp-scope.md](mvp-scope.md) satırı, [content-strategy.md §5](content-strategy.md) istisnası; hepsi seçenek A.
 
 ## 2. Ek kararlar (2026-10-18)
 

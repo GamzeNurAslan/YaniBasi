@@ -34,6 +34,7 @@ Widget host({
 }
 
 void main() {
+  group('bağlantılar', baglantilarTestleri);
   testWidgets('ad, e-posta, rıza tarihi ve çıkış görünür', (tester) async {
     await tester.pumpWidget(host());
     expect(find.text('Ayşe'), findsOneWidget);
@@ -72,5 +73,33 @@ void main() {
     await tester.pump();
     expect(find.text('Adını yaz.'), findsOneWidget);
     expect(saved, isEmpty);
+  });
+}
+
+void baglantilarTestleri() {
+  testWidgets('YT12: "Bağlı kaynaklar" satırı callback verilince görünür', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var opened = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: ProfileView(
+            hasConsent: true,
+            onSaveDisplayName: (_) async {},
+            onOpenConnectedSources: () => opened++,
+            onOpenReminders: () {},
+            signOutButton: const SizedBox(),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Hatırlatıcılar'), findsOneWidget);
+    await tester.tap(find.text('Bağlı kaynaklar'));
+    expect(opened, 1);
   });
 }

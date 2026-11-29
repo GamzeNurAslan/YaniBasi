@@ -52,6 +52,7 @@ class ProfileView extends StatefulWidget {
     this.onOpenReport,
     this.onOpenEmergencyContact,
     this.onOpenReminders,
+    this.onOpenConnectedSources,
     this.emergencyContactName,
     this.onWithdrawConsent,
     this.pregnancy,
@@ -70,6 +71,9 @@ class ProfileView extends StatefulWidget {
 
   /// "Hatırlatıcılar" (YT10: su, vitamin, sessiz saatler).
   final VoidCallback? onOpenReminders;
+
+  /// "Bağlı kaynaklar" (YT12: Health Connect).
+  final VoidCallback? onOpenConnectedSources;
   final String? emergencyContactName;
   final VoidCallback? onWithdrawConsent;
   final ProfilePregnancySummary? pregnancy;
@@ -145,6 +149,14 @@ class _ProfileViewState extends State<ProfileView> {
           tone: IconBadgeTone.sky,
           title: 'Hatırlatıcılar',
           subtitle: 'Su, vitamin, sessiz saatler',
+          onTap: open,
+        ),
+      if (widget.onOpenConnectedSources case final open?)
+        _Row(
+          icon: Icons.link,
+          tone: IconBadgeTone.sand,
+          title: 'Bağlı kaynaklar',
+          subtitle: 'Health Connect, akıllı saat',
           onTap: open,
         ),
     ];

@@ -616,7 +616,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Önizleme (25):** zemin `paper`; PDF önizlemesi beyaz kâğıt kartta; alt çubukta "İndir" (ikincil, 120) + "Paylaş" (ana). Mevcut önizleme mekanizması (`pdf` görüntüsü ya da metin özet) değişmez; yalnızca çerçeve. PDF'in kendi renkleri (başlık `#2F5D50`, tablo çizgileri) **isteğe bağlı**: `report_pdf_builder.dart`'ta `PdfColor.fromInt(0xFF2F5D50)` (bu dosya PDF paketidir, `Color(0x` yasağı Flutter `Color` için; yine de `/verify` grep'i takılırsa sabiti `report_format.dart`'a al ve `Color` değil `int` tut).
   - **Kabul ölçütleri:** [ ] 6 ekran PNG ile uyumlu · [ ] sonlandırma ve rıza geri alma akışları önceki gibi çalışıyor (mevcut testler + güncellenen tür aramaları) · [ ] e-posta maskeleme birim testi · [ ] `/verify` PASS
 
-- [ ] **YT10 — Su ve vitamin hatırlatıcıları**
+- [x] **YT10 — Su ve vitamin hatırlatıcıları** (#219)
   - **Dal:** `feature/yt10-hatirlaticilar` · **Bağımlı:** YT6.2 · **Süre:** 1–2 oturum
   - **Ekranlar:** 34 (vitamin kartı, su kartındaki anahtar ve "Hatırlat/Sonraki" satırları, sessiz saatler), 35 (yalnızca görünüm; metin §5.7-4)
   - **Kapsam:** Kullanıcının açıp kapattığı iki hatırlatıcı: **Su** (başlangıç–bitiş saati, aralık: 1/2/3 saat; varsayılan 09:00–21:00, 2 saat) ve **Vitamin** (günde bir saat; varsayılan 09:00) + **sessiz saatler** (varsayılan 22:00–08:00). Vitamin kartında "Bugün aldım" (yerel, günlük) ve 7 günlük alındı/alınmadı şeridi (alınmayan gün "–", kırmızı yok).
@@ -629,7 +629,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kabul ölçütleri:** [ ] su ve vitamin bildirimleri kurulup iptal ediliyor (birim + emülatörde bir deneme: saati 2 dk sonraya kur) · [ ] randevu hatırlatmaları etkilenmiyor (kimlik aralığı testi) · [ ] kilit ekranı metni nötr · [ ] `/verify` PASS
   - **Tuzaklar:** §5.7 (hepsi). `/threat-model` çalıştır (bildirim = gizlilik yüzeyi).
 
-- [ ] **YT11 — Son cila: durumlar, taşma, temizlik**
+- [x] **YT11 — Son cila: durumlar, taşma, temizlik** (#219)
   - **Dal:** `feature/yt11-cila` · **Bağımlı:** YT4, YT5.2, YT6.2, YT7, YT8, YT9 · **Süre:** 1 oturum
   - **Adımlar:** Bütün ekranlarda yükleniyor/boş/hata durumlarının yeni bileşenlerle göründüğünü tara; 360×640 + 1.3 ölçek taramasını bütün rotalar için yap (mevcut taşma testlerini genişlet); `AppCard(color:)` ve `IconBadge(color:)` eski çağrılarını `tone:`'a çevir ve `color` parametresini kaldır; kullanılmayan eski widget/stil artıklarını sil; `lib/showcase/gorunum_galerisi.dart` son hali; `docs/architecture.md` ve README ekran görüntüleri (varsa) güncelle.
   - **Kabul ölçütleri:** [ ] `git grep -n "color: AppColors" -- lib/core/widgets` yalnızca bileşen içinde · [ ] taşma testleri bütün ekranlarda yeşil · [ ] `/verify` PASS

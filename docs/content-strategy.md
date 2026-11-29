@@ -88,10 +88,13 @@
 |---|---|---|
 | Genel bilgilendirme (haftalık gelişim) | Evet | Kaynaklı, kişiye özel yorum yok |
 | Kullanıcının kendi kayıtları (ölçüm, randevu) | Evet | Değerler **yorumlanmaz**: "yüksek", "normal", "riskli" etiketi yok, renkli uyarı yok |
-| Hatırlatmalar | Evet (sınırlı) | Yalnızca kullanıcının kendi kurduğu randevu hatırlatması |
+| Hatırlatmalar | Evet (sınırlı) | Yalnızca kullanıcının kendi kurduğu randevu, su ve vitamin hatırlatması; metin nötr |
+| Nabız uyarısı ("yakınına haber ver", YT-S) | Evet (sınırlı, seçenek A) | Sınırı ve süreyi kullanıcı yazar; uygulama varsayılan sınır önermez; ekranda "tıbbi uyarı sistemi değildir" notu |
 | Doktora soru hazırlama | Evet | Uygulama soru önermez veya önerirse genel ve kaynaklı olur |
 | Tanı, risk hesabı, tedavi veya ilaç önerisi | **Hayır** | — |
 | AI tabanlı sağlık danışmanlığı / soru-cevap | **Hayır** (MVP dışı) | Yanlış bilgi riski, denetim ve sorumluluk belirsiz |
+
+**İstisna (YT-S0, 2026-11-30):** Kullanıcının kendi yazdığı sınır uygulamanın yorumu değildir; uygulama varsayılan sınır önermez. Uyarı ekranı değeri "yüksek" ya da "riskli" diye etiketlemez; yalnızca "belirlediğin sınırın üzerinde" der.
 
 **Doğrulama ile yorum ayrımı:** Ölçüm formundaki aralık kontrolleri (ör. sistolik 50–260) yalnızca yazım hatasını yakalar. Hata mesajı tıbbi değil teknik dildedir: "Bu değer geçerli bir ölçüm aralığında değil, kontrol edin."
 

@@ -16,6 +16,7 @@ import '../features/consent/presentation/consent_screen.dart';
 import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
+import '../features/health_import/presentation/connected_sources_screen.dart';
 import '../features/health_import/presentation/health_import_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/checklist/presentation/checklist_screen.dart';
@@ -360,6 +361,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'gebelik',
                     builder: (context, state) => PregnancyEditScreen(
                       onSaved: () => context.go('/profil'),
+                    ),
+                  ),
+                  // YT12: Health Connect durumu ve izinleri.
+                  GoRoute(
+                    path: 'baglantilar',
+                    builder: (context, state) => ConnectedSourcesScreen(
+                      onReadNow: () => context.go('/takip/aktar'),
                     ),
                   ),
                 ],

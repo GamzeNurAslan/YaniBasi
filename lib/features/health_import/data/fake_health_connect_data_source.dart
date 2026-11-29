@@ -1,3 +1,4 @@
+import '../../measurements/domain/measurement_type.dart';
 import '../domain/health_point.dart';
 import 'health_connect_data_source.dart';
 
@@ -9,11 +10,15 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
     List<HealthPoint>? points,
     this.available = true,
     this.permissionGranted = true,
+    this.granted,
   }) : points = points ?? (now == null ? const [] : demoPoints(now));
 
   final List<HealthPoint> points;
   bool available;
   bool permissionGranted;
+
+  /// YT12: izin verilmiş türler; verilmezse izin varken hepsi, yokken hiçbiri.
+  Set<MeasurementType>? granted;
   Object? errorToThrow;
 
   int readCalls = 0;
@@ -49,6 +54,12 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
 
   @override
   Future<bool> ensurePermissions() async => permissionGranted;
+
+  @override
+  Future<Set<MeasurementType>> grantedTypes() async {
+    if (!available) return {};
+    return granted ?? (permissionGranted ? MeasurementType.values.toSet() : {});
+  }
 
   @override
   Future<List<HealthPoint>> readPoints({

@@ -52,6 +52,7 @@ class ProfileScreen extends ConsumerWidget {
           onOpenReport: () => context.go('/ana-sayfa/rapor'),
           onOpenEmergencyContact: () => context.go('/araclar/yakin'),
           onOpenReminders: () => context.go('/araclar/su'),
+          onOpenConnectedSources: () => context.go('/profil/baglantilar'),
           emergencyContactName: contact?.name,
           onWithdrawConsent: () => _confirmWithdraw(context, ref),
           onSaveDisplayName: (name) async {
