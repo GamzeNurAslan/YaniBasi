@@ -9,13 +9,22 @@ import 'emergency_call_button.dart';
 
 /// Gebelikte tehlike işaretleri. Statik metin; veri çekmez.
 class DangerSignsScreen extends StatelessWidget {
-  const DangerSignsScreen({super.key, this.onOpenSource, this.onCall});
+  const DangerSignsScreen({
+    super.key,
+    this.onOpenSource,
+    this.onCall,
+    this.contactAction,
+  });
 
   /// Testlerde bağlantı açmayı değiştirmek için; boşsa tarayıcı açılır.
   final void Function(Uri uri)? onOpenSource;
 
   /// Testlerde 112 aramasını değiştirmek için (M7.5).
   final EmergencyCallLauncher? onCall;
+
+  /// 112'nin altında "Ad kişisini ara" alanı (yakın kişi kayıtlıysa); screen
+  /// bağlar.
+  final Widget? contactAction;
 
   static const sourceTitle =
       'Doğum Öncesi Bakım Yönetim Rehberi (2018), madde 6.2';
@@ -59,26 +68,61 @@ class DangerSignsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               AppCard(
-                color: AppColors.peach,
-                padding: const EdgeInsets.all(20),
+                tone: AppCardTone.dark,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const IconBadge(icon: Icons.call_outlined),
+                        Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: AppColors.white.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.call_outlined,
+                            size: 20,
+                            color: AppColors.white,
+                          ),
+                        ),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Text(
                             Disclaimers.emergencyCall,
-                            style: theme.textTheme.titleMedium,
+                            style: theme.textTheme.titleMedium?.copyWith(
+                              color: AppColors.white,
+                            ),
                           ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
-                    EmergencyCallButton(onCall: onCall),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: AppColors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8),
+                        child: EmergencyCallButton(onCall: onCall),
+                      ),
+                    ),
+                    if (contactAction case final action?) ...[
+                      const SizedBox(height: 12),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppColors.white,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
+                          child: action,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -89,15 +133,30 @@ class DangerSignsScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               AppCard(
-                color: AppColors.butter,
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final sign in Disclaimers.dangerSigns)
+                    for (final (i, sign) in Disclaimers.dangerSigns.indexed)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Text('• $sign'),
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 32,
+                              child: Text(
+                                (i + 1).toString().padLeft(2, '0'),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Expanded(child: Text(sign)),
+                          ],
+                        ),
                       ),
                   ],
                 ),
@@ -109,10 +168,7 @@ class DangerSignsScreen extends StatelessWidget {
                 onTap: () => _open(context),
                 child: Row(
                   children: [
-                    const IconBadge(
-                      icon: Icons.menu_book_outlined,
-                      color: AppColors.mist,
-                    ),
+                    const IconBadge(icon: Icons.menu_book_outlined),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(

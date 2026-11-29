@@ -4,6 +4,8 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/appointments/domain/appointment_question.dart';
 import 'package:yanibasi_app/features/appointments/presentation/appointment_questions_view.dart';
 
+import '../../helpers/finders.dart';
+
 AppointmentQuestion q(
   String id,
   String text, {
@@ -245,7 +247,7 @@ void main() {
       expect(find.text('Demir al'), findsOneWidget);
       await tester.tap(find.byTooltip('Cevap notunu düzenle'));
       await tester.pumpAndSettle();
-      expect(find.widgetWithText(TextFormField, 'Demir al'), findsOneWidget);
+      expect(labeledField('Demir al'), findsOneWidget);
       await tester.enterText(
         find.byKey(const Key('edit_answer_note_field')),
         '   ',

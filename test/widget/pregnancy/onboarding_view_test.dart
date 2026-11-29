@@ -8,6 +8,8 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/dates/calendar_date.dart';
 import 'package:yanibasi_app/features/pregnancy/presentation/onboarding_view.dart';
 
+import '../../helpers/calendar.dart';
+
 final today = DateTime(2026, 10, 26);
 DateTime day(int offset) => CalendarDate.addDays(today, offset);
 
@@ -111,10 +113,8 @@ void main() {
     await tester.pumpWidget(
       host(OnboardingView(today: today, onSubmit: (_) async {})),
     );
-    await tester.tap(find.text('Son adet tarihi'));
-    await tester.pumpAndSettle();
-    final picker = tester.widget<DatePickerDialog>(
-      find.byType(DatePickerDialog),
+    final picker = tester.widget<CalendarDatePicker>(
+      find.byType(CalendarDatePicker),
     );
     expect(picker.lastDate, today);
     expect(picker.firstDate, day(-300));
@@ -126,10 +126,8 @@ void main() {
     );
     await tester.tap(find.text('Doktorumun verdiği tahmini doğum tarihi'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Tahmini doğum tarihi'));
-    await tester.pumpAndSettle();
-    final picker = tester.widget<DatePickerDialog>(
-      find.byType(DatePickerDialog),
+    final picker = tester.widget<CalendarDatePicker>(
+      find.byType(CalendarDatePicker),
     );
     expect(picker.firstDate, day(-28));
     expect(picker.lastDate, day(280));
@@ -148,11 +146,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Son adet tarihi'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('5'));
-    await tester.tap(find.text('Tamam'));
-    await tester.pumpAndSettle();
+    await pickCalendarDay(tester, 5);
     expect(find.text('5 Ekim 2026'), findsOneWidget);
     await tapSubmit(tester);
     expect(calls.single.lmpDate, DateTime(2026, 10, 5));
@@ -228,9 +222,8 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.byIcon(Icons.calendar_today_outlined));
     await tester.pumpAndSettle();
-    expect(find.byType(DatePickerDialog), findsOneWidget);
+    expect(find.byType(CalendarDatePicker), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

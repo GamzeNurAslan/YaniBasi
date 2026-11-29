@@ -37,7 +37,7 @@ void main() {
     });
 
     test('korunan konumları girişe yönlendirir', () {
-      for (final location in ['/takip', '/randevular', '/profil']) {
+      for (final location in ['/takip', '/araclar', '/randevular', '/profil']) {
         expect(
           r(location, SessionStatus.signedOut),
           '/giris',
@@ -92,7 +92,7 @@ void main() {
     });
 
     test('diğer korunan konumlarda kalır', () {
-      for (final location in ['/takip', '/randevular', '/profil']) {
+      for (final location in ['/takip', '/araclar', '/randevular', '/profil']) {
         expect(r(location, SessionStatus.signedIn), isNull, reason: location);
       }
     });
@@ -215,7 +215,13 @@ void main() {
     });
 
     test('aktif gebelik varken korunan konumlarda kalır', () {
-      for (final location in ['/ana-sayfa', '/takip', '/profil/gebelik']) {
+      for (final location in [
+        '/ana-sayfa',
+        '/takip',
+        '/araclar',
+        '/araclar/kasilma',
+        '/profil/gebelik',
+      ]) {
         expect(p(location, PregnancyGate.active), isNull, reason: location);
       }
     });

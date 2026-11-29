@@ -50,9 +50,9 @@ class PregnancyCalendarView extends StatelessWidget {
             ),
           ),
           GridView.count(
-            crossAxisCount: 5,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
+            crossAxisCount: 7,
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
@@ -87,12 +87,16 @@ class _WeekTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final background = isCurrent
-        ? scheme.primary
+        ? AppColors.primary
         : isPast
-        ? scheme.primaryContainer
-        : scheme.surface;
+        ? AppColors.seafoam
+        : AppColors.white;
+    final foreground = isCurrent
+        ? AppColors.white
+        : isPast
+        ? AppColors.primaryDark
+        : AppColors.ink;
 
     return Semantics(
       label: isCurrent ? '$week. hafta, Bu hafta' : '$week. hafta',
@@ -104,8 +108,14 @@ class _WeekTile extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: isCurrent ? scheme.primary : scheme.outlineVariant,
-            width: 1,
+            color: week == 40
+                ? AppColors.clay
+                : isCurrent
+                ? AppColors.primary
+                : isPast
+                ? AppColors.seafoam
+                : AppColors.stone,
+            width: week == 40 ? 1.5 : 1,
           ),
         ),
         child: InkWell(
@@ -115,8 +125,9 @@ class _WeekTile extends StatelessWidget {
             child: Text(
               '$week',
               style: TextStyle(
-                color: isCurrent ? scheme.onPrimary : scheme.onSurface,
-                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
+                color: foreground,
+                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
           ),

@@ -55,7 +55,7 @@ void main() {
 
     expect(find.text(_message), findsOneWidget);
     expect(find.text('Tekrar dene'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
 
     // Otomatik denemeler sürerken mesaj kalır, göstergeye dönmez.
     for (var i = 0; i < 10; i++) {
@@ -83,7 +83,7 @@ void main() {
 
     await tester.tap(find.text('Tekrar dene'));
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
     expect(find.text(_message), findsNothing);
 
     gate.complete();
@@ -105,7 +105,7 @@ void main() {
     source.fail = false;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
 
     gate.complete();
     source.gate = null;

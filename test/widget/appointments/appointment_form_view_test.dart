@@ -6,6 +6,8 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/appointments/domain/appointment.dart';
 import 'package:yanibasi_app/features/appointments/presentation/appointment_form_view.dart';
 
+import '../../helpers/finders.dart';
+
 final now = DateTime(2026, 11, 1, 10);
 
 Widget host(Widget child) => MaterialApp(
@@ -76,10 +78,7 @@ void main() {
     await bigScreen(tester);
     final sink = <AppointmentInput>[];
     await tester.pumpWidget(host(form(sink, initial: initial())));
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Başlık'),
-      'a' * 121,
-    );
+    await tester.enterText(labeledField('Başlık'), 'a' * 121);
     await tester.tap(find.text('Kaydet'));
     await tester.pump();
     expect(find.text('Başlık en fazla 120 karakter olabilir.'), findsOneWidget);

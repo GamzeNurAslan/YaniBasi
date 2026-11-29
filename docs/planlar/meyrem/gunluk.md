@@ -10,6 +10,42 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.2 · feature/yt5-icerik-ekranlari
+- **Yapılan:** Hafta detayı (çipler, kartlar, numaralı öneriler, önceki/sonraki), takvim (7 sütun), çanta (bal sayaç), tehlike (koyu kart, numaralı liste, yakın arama). Araçlar sekmesine ana sayfadan çıkan girişler (112, çanta, rapor, tehlike) geçici eklendi. Devir ve karar araştırması: `docs/planlar/yeni-tasarim/devir-ve-kararlar.md`.
+- **Testler:** `flutter test -j 12` tam koşu: 886 geçti, 4 hata (rapor yolu artık Araçlar'dan, klavyede marka paneli, takvim günü çakışması, çip kaydırma) düzeltildi; ilgili testler yeniden koşuldu.
+- **Sorun / karar:** Klavye algısı `viewInsets` yerine gövde yüksekliğiyle (Scaffold `viewInsets`i tüketiyor). Karar notları ATDD'de.
+- **Sıradaki:** YT6.1 (başka kişi devralır)
+
+## 2026-11-29 · YT5.1 · feature/yt5-ana-sayfa
+- **Yapılan:** Ana sayfa yeni tasarım: tarih + selamlama + profil kısayolu, halkalı gebelik kartı, sıradaki randevu kartı, haftalık içerik kartı, "Kayıt ekle". Hazırlık/rapor/tehlike/112 ana sayfadan çıktı (Araçlar'a, YT6.1).
+- **Testler:** Kullanıcı isteğiyle koşulmadı; ana sayfa, gebelik kartı, haftalık içerik kartı, oturum değişimi, açılış ve galeri testleri güncellendi; selamlama için birim testi eklendi.
+- **Sorun / karar:** Karar notları ATDD dosyasında. **YT6.1'den önce tek başına birleştirme** (112 girişi geçici kaybolur).
+- **Sıradaki:** YT6.1
+
+## 2026-11-29 · YT4 · feature/yt4-giris-akisi
+- **Yapılan:** Açılış, giriş (marka paneli), kayıt (adım çubuğu, alt çubuk), şifre sıfırlama iskeleti, rıza (4 soru-cevap, tam metin açılır panel), başlangıç (radyo kartları, gömülü takvim, sonuç kartı); `BrandMark`.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni test dosyası yazıldı, tarih seçici testleri takvime uyarlandı.
+- **Sorun / karar:** Karar notları ATDD dosyasında (açılışta çark korundu, şifre başarı ekranı çizilmedi, "Onayla" etiketi kaldı, takvim).
+- **Sıradaki:** YT5.1
+
+## 2026-11-29 · YT3 · feature/yt3-araclar-sekmesi
+- **Yapılan:** Araçlar beşinci sekme (indeks 2): rotalar `/araclar/...`, `AppShell` 5 hedef + üst kenarlık, etiketler hep görünür; mimari belge güncellendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; redirect ve kabuk testleri güncellendi.
+- **Sorun / karar:** Karar notu: `redirect.dart` değişmedi (korunan yol listesi yok). `integration_test` sekme metinle bulunuyor, değişiklik gerekmedi (çalıştırılmadı).
+- **Sıradaki:** YT4, YT5.1, YT6.1, YT7, YT8, YT9 (bağımsız)
+
+## 2026-11-29 · YT2.2 · feature/yt2-bilesenler-2
+- **Yapılan:** WeekRing (+ `tickColors`), ValueText, SeverityBars, DateBox, StepProgress, BigCircleButton; örnek sayfasına eklendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni testler yazıldı.
+- **Sorun / karar:** Karar notu: SeverityBars etiketi `semanticLabel` ile gelir (çekirdek features'a bağlanmaz).
+- **Sıradaki:** YT3
+
+## 2026-11-29 · YT2.1 · feature/yt2-bilesenler-1
+- **Yapılan:** Temel bileşenler yeni tasarıma göre: AppCard tonları, AppButton çeşitleri, InfoBanner tonları, IconBadge, SectionHeader, AppTextField (etiket üstte), EmptyState, ErrorState, iskelet yükleniyor; yeni Eyebrow/trUpper, DisclaimerText, BottomActionBar, AppSegmented; bileşen örnekleri sayfası.
+- **Testler:** Kullanıcı isteğiyle bu görevde tam test koşusu yapılmadı (yalnızca önceki koşunun hata kaydından düzeltme). Yeni birim ve widget testleri yazıldı.
+- **Sorun / karar:** Karar notu: test bulucusu `labeledField`, yükleniyor testleri semantik etiketle. Koşulmadı: `local_tools_test` doğum planı testinde "Eşim" dokunuşu daha önce de uyarı vermişti, kontrol edilecek.
+- **Sıradaki:** YT2.2
+
 ## 2026-11-29 · YT1 · feature/yt1-tema
 - **Yapılan:** Yeni tema: çam/kil/kâğıt paleti, Fraunces + DM Sans (6 TTF), 15 bileşen teması, kural belgeleri baştan yazıldı. `rose` → `clay`.
 - **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.

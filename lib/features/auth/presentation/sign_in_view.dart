@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/info_banner.dart';
+import '../../content/domain/disclaimers.dart';
 import '../domain/auth_validators.dart';
 import 'auth_form_layout.dart';
 
@@ -46,6 +48,8 @@ class _SignInViewState extends State<SignInView> {
   Widget build(BuildContext context) {
     return AuthFormLayout(
       title: 'Hoş geldin',
+      tagline: 'Haftaların, ölçümlerin ve randevuların tek yerde.',
+      subtitle: 'Kaldığın haftadan devam edelim.',
       errorMessage: widget.errorMessage,
       children: [
         Form(
@@ -54,6 +58,7 @@ class _SignInViewState extends State<SignInView> {
             children: [
               AppTextField(
                 label: 'E-posta',
+                prefixIcon: Icons.mail_outline,
                 controller: _email,
                 validator: emailError,
                 keyboardType: TextInputType.emailAddress,
@@ -63,6 +68,7 @@ class _SignInViewState extends State<SignInView> {
               const SizedBox(height: 16),
               AppTextField(
                 label: 'Şifre',
+                prefixIcon: Icons.lock_outline,
                 controller: _password,
                 validator: passwordError,
                 obscureText: true,
@@ -72,7 +78,15 @@ class _SignInViewState extends State<SignInView> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        Align(
+          alignment: Alignment.centerRight,
+          child: AppButton(
+            label: 'Şifremi unuttum',
+            variant: AppButtonVariant.text,
+            onPressed: widget.onForgotPassword,
+          ),
+        ),
+        const SizedBox(height: 8),
         AppButton(
           label: 'Giriş yap',
           onPressed: _submit,
@@ -80,14 +94,14 @@ class _SignInViewState extends State<SignInView> {
         ),
         const SizedBox(height: 8),
         AppButton(
-          label: 'Şifremi unuttum',
-          variant: AppButtonVariant.text,
-          onPressed: widget.onForgotPassword,
-        ),
-        AppButton(
           label: 'Hesabın yok mu? Kayıt ol',
           variant: AppButtonVariant.text,
           onPressed: widget.onGoToSignUp,
+        ),
+        const SizedBox(height: 16),
+        const InfoBanner(
+          text: Disclaimers.studentProject,
+          tone: InfoBannerTone.note,
         ),
       ],
     );

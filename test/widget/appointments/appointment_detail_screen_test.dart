@@ -16,6 +16,7 @@ import 'package:yanibasi_app/features/appointments/presentation/appointment_ques
 import '../../fake/fake_appointment_question_repository.dart';
 import '../../fake/fake_appointment_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 final _now = DateTime(2026, 11, 10, 9);
 
@@ -69,7 +70,7 @@ List<String> shownQuestions(WidgetTester tester) => tester
     .toList();
 
 Future<void> addQuestion(WidgetTester tester, String text) async {
-  await tester.enterText(find.widgetWithText(TextFormField, 'Yeni soru'), text);
+  await tester.enterText(labeledField('Yeni soru'), text);
   await tester.tap(find.widgetWithText(FilledButton, 'Ekle'));
   await tester.pumpAndSettle();
 }
@@ -101,7 +102,7 @@ void main() {
       ],
     );
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
 
     repo.gate!.complete();
     await tester.pumpAndSettle();
@@ -215,7 +216,7 @@ void main() {
 
     expect(find.text('İptal edildi'), findsOneWidget);
     expect(find.text('A'), findsOneWidget);
-    expect(find.widgetWithText(TextFormField, 'Yeni soru'), findsNothing);
+    expect(labeledField('Yeni soru'), findsNothing);
     expect(find.byTooltip('Soruyu sil'), findsNothing);
     expect(tester.widget<Checkbox>(find.byType(Checkbox)).onChanged, isNull);
   });
@@ -229,7 +230,7 @@ void main() {
         items: [visit(status: AppointmentStatus.completed)],
       ),
     );
-    expect(find.widgetWithText(TextFormField, 'Yeni soru'), findsOneWidget);
+    expect(labeledField('Yeni soru'), findsOneWidget);
   });
 
   testWidgets('iptal onaylanınca setStatus, rozet güncellenir (AC-8)', (
@@ -243,7 +244,7 @@ void main() {
     expect(repo.setStatusCalls, 1);
     expect(repo.lastStatus, AppointmentStatus.cancelled);
     expect(find.text('İptal edildi'), findsOneWidget);
-    expect(find.widgetWithText(TextFormField, 'Yeni soru'), findsNothing);
+    expect(labeledField('Yeni soru'), findsNothing);
   });
 
   testWidgets('silme onaylanınca delete ve onDeleted (AC-8)', (tester) async {

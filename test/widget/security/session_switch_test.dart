@@ -15,6 +15,7 @@ import 'package:yanibasi_app/features/profile/domain/profile.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 /// Testte "şu an oturumdaki kullanıcı".
 class _TestUser extends Notifier<String?> {
@@ -109,7 +110,7 @@ Future<void> _switchTo(WidgetTester tester, String? userId) async {
 }
 
 void _expectNothingOfA() {
-  expect(find.text('24 hafta 0 gün'), findsNothing);
+  expect(find.text('24'), findsNothing);
   expect(find.textContaining('Hafta 24'), findsNothing);
   expect(find.textContaining('Ayşe'), findsNothing);
 }
@@ -137,18 +138,18 @@ void main() {
       tester,
       pregnancies: {'user-a': aPregnancy, 'user-b': bPregnancy},
     );
-    expect(find.text('24 hafta 0 gün'), findsOneWidget);
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
 
     await _switchTo(tester, null);
     _expectNothingOfA();
     expect(find.text('Gebelik bilgilerini ekle'), findsOneWidget);
-    expect(find.text('Merhaba'), findsOneWidget);
+    expect(greetingText(), findsOneWidget);
 
     await _switchTo(tester, 'user-b');
     _expectNothingOfA();
-    expect(find.text('13 hafta 0 gün'), findsOneWidget);
-    expect(find.text('Merhaba, Zeynep'), findsOneWidget);
+    expect(find.text('13'), findsOneWidget);
+    expect(greetingText('Zeynep'), findsOneWidget);
   });
 
   testWidgets('W8: çıkışsız doğrudan A → B geçişinde A\'nın verisi kalmaz', (
@@ -158,25 +159,25 @@ void main() {
       tester,
       pregnancies: {'user-a': aPregnancy, 'user-b': bPregnancy},
     );
-    expect(find.text('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
 
     await _switchTo(tester, 'user-b');
 
     _expectNothingOfA();
-    expect(find.text('13 hafta 0 gün'), findsOneWidget);
+    expect(find.text('13'), findsOneWidget);
   });
 
   testWidgets('W8: B\'nin gebeliği yoksa A\'nın haftası değil boş durum', (
     tester,
   ) async {
     await pumpAsA(tester, pregnancies: {'user-a': aPregnancy});
-    expect(find.text('24 hafta 0 gün'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
 
     await _switchTo(tester, null);
     await _switchTo(tester, 'user-b');
 
     _expectNothingOfA();
     expect(find.text('Gebelik bilgilerini ekle'), findsOneWidget);
-    expect(find.text('Merhaba, Zeynep'), findsOneWidget);
+    expect(greetingText('Zeynep'), findsOneWidget);
   });
 }

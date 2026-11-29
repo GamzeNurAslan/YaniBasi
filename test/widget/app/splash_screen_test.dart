@@ -24,6 +24,7 @@ import 'package:yanibasi_app/features/profile/domain/profile.dart';
 
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
+import '../../helpers/finders.dart';
 
 final _message = const NetworkFailure().userMessage;
 
@@ -133,7 +134,7 @@ void main() {
     profiles.errorToThrow = null;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('gebelik hatasında da Tekrar dene açar', (tester) async {
@@ -144,7 +145,7 @@ void main() {
     pregnancies.errorToThrow = null;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('ağ gelince dokunmadan da kendiliğinden açılır', (tester) async {
@@ -155,7 +156,7 @@ void main() {
     profiles.errorToThrow = null;
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('Tekrar dene: gösterge, yine hata olursa mesaj geri gelir', (
@@ -191,7 +192,7 @@ void main() {
 
     gate.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Merhaba, Ayşe'), findsOneWidget);
+    expect(greetingText('Ayşe'), findsOneWidget);
   });
 
   testWidgets('ağ dışı hatada kendi mesajı, teknik ayrıntı yok', (

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+/// Bölüm başlığı. Üst (28) ve alt (12) boşluğu çağıran verir.
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
     super.key,
@@ -20,7 +21,10 @@ class SectionHeader extends StatelessWidget {
           child: Text(title, style: Theme.of(context).textTheme.titleLarge),
         ),
         if (actionLabel != null && onAction != null)
-          TextButton(onPressed: onAction, child: Text(actionLabel!)),
+          TextButton(
+            onPressed: onAction,
+            child: Text(actionLabel!, style: const TextStyle(fontSize: 13)),
+          ),
       ],
     );
   }

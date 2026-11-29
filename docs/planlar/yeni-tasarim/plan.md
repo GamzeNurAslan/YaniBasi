@@ -3,6 +3,8 @@
 - **Karar:** Meyrem (proje yöneticisi), 2026-11-29: "Tasarımı onaylıyorum. Sarı kayısı olsun." Eski "renkli kartlar" görünümü (M7.8) bütünüyle yeni tasarımla değişir.
 - **Tasarım (tek kaynak):** [docs/ui/yeni-tasarim/](../../ui/yeni-tasarim/README.md): `ekranlar/NN-*.png` (her ekranın tam boy görüntüsü ve tasarım notları), `index.html` (tuval).
 - **Kimler yapar:** Önce Meyrem; yetişmeyen görevleri Gamze, Büşra Tıraş veya Büşra Yaşar `/durum <ad> <ID>` ile devralır. Görevleri büyük ölçüde Claude Code (Sonnet) yazacağı için plan, **olası hataları önceden söyleyecek** ayrıntıda yazıldı.
+- **Test kuralı (Meyrem, 2026-11-29):** Her işten sonra tam test koşma. Birkaç ekran bitince **oturumu kapatmadan ve push etmeden önce tek sefer** koştur.
+- **Devir (2026-11-29):** Durum, karar araştırması ve sıradaki işler: [devir-ve-kararlar.md](devir-ve-kararlar.md). YT0–YT5.2 bitti.
 - **Görev kimliği:** `YT<n>` ya da `YT<n>.<m>`. Commit ve PR başlığı: `YT5.1: Ana sayfa yeni tasarım`.
 
 > **Bu planı uygulayan Claude oturumu için:** Kodlamaya başlamadan önce §3 (değişmeyecekler), §4 (belirteçler) ve §5'in (tuzaklar) **tamamını** oku. Görevini §6'da bul. Görevin "Ekranlar" satırındaki PNG'leri `Read` aracıyla aç ve bak. İşi bitirince §5.9'daki son kontrol listesinden geç.
@@ -435,12 +437,12 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
 
 ### Temel (sıralı)
 
-- [ ] **YT0 — Önkoşul: #206 birleşmesi ve kapsam notu**
+- [x] **YT0 — Önkoşul: #206 birleşmesi ve kapsam notu**
   - **Dal:** yok (elle) · **Bağımlı:** M7.9, M7.10 · **Süre:** 15 dk (Meyrem)
   - **Adımlar:** §2.1'deki (a)/(b) kararını ver ve #206'yı birleştir. Kararı `docs/planlar/meyrem/gunluk.md`'ye "Karar notu" olarak yaz.
   - **Kabul ölçütleri:** [ ] `git log origin/main --grep "M7.11:"` sonuç veriyor · [ ] karar notu yazılı
 
-- [ ] **YT1 — Tema temeli: renk, yazı tipi, bileşen temaları, kurallar belgesi**
+- [x] **YT1 — Tema temeli: renk, yazı tipi, bileşen temaları, kurallar belgesi**
   - **Dal:** `feature/yt1-tema` · **Bağımlı:** M7.11 · **Süre:** 1 oturum (2–3 saat)
   - **Ekranlar:** `index.html` → 00 Tasarım sistemi; kontrol için 08, 13, 19
   - **Dosyalar:** `lib/app/theme.dart`, `pubspec.yaml` (yalnızca `fonts:`), `assets/fonts/*` (yeni 6 TTF + 2 lisans), `docs/ui/tasarim-kurallari.md`, `.claude/rules/tasarim.md`, `test/widget/theme_test.dart`, `lib/showcase/gorunum_galerisi.dart` (yalnızca renk/yazı örnekleri derlenecek kadar)
@@ -457,7 +459,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kabul ölçütleri:** [ ] uygulama açılınca zemin kâğıt, butonlar çam, başlıklar Fraunces (emülatör ekran görüntüsü PR'da) · [ ] `pubspec.lock` değişmedi · [ ] `tasarim-kurallari.md` ve `.claude/rules/tasarim.md` yeni paleti anlatıyor · [ ] `flutter test` yeşil · [ ] `/verify` PASS
   - **Tuzaklar:** §5.1-3 (kullanımdan kalkmış API), §5.2 (hepsi), §5.3-5 (w500)
 
-- [ ] **YT2.1 — Temel ortak bileşenler**
+- [x] **YT2.1 — Temel ortak bileşenler**
   - **Dal:** `feature/yt2-bilesenler-1` · **Bağımlı:** YT1 · **Süre:** 1 oturum
   - **Ekranlar:** 08, 11, 13, 19, 26, 27, 28 ve `index.html` → Bileşenler panosu
   - **Dosyalar:** `core/widgets/app_card.dart`, `app_button.dart`, `info_banner.dart`, `icon_badge.dart`, `section_header.dart`, `app_text_field.dart`, `empty_state.dart`, `error_state.dart`, `async_value_view.dart`; yeni: `eyebrow.dart` (+ `trUpper`), `disclaimer_text.dart`, `bottom_action_bar.dart`, `app_segmented.dart`; `test/widget/core/widgets/*`, `test/unit/core/tr_upper_test.dart`, `lib/showcase/gorunum_galerisi.dart`
@@ -479,7 +481,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kabul ölçütleri:** [ ] her bileşenin widget testi (ton → renk, ikonlu buton, segment seçimi, trUpper) · [ ] eski çağrılar derleniyor, mevcut testler yeşil · [ ] galeri testleri yeşil · [ ] `/verify` PASS
   - **Tuzaklar:** §5.3-1 (testte büyük harf), §5.5-13 (geri uyumluluk)
 
-- [ ] **YT2.2 — Özel bileşenler: halka, değer, şiddet, tarih kutusu, adımlar, büyük düğme**
+- [x] **YT2.2 — Özel bileşenler: halka, değer, şiddet, tarih kutusu, adımlar, büyük düğme**
   - **Dal:** `feature/yt2-bilesenler-2` · **Bağımlı:** YT2.1 · **Süre:** 1 oturum
   - **Ekranlar:** 03 (adımlar), 08 (halka), 13 (değer), 15–16 (şiddet), 17 (tarih kutusu), 30–31 (büyük düğme)
   - **Dosyalar (yeni):** `core/widgets/week_ring.dart`, `value_text.dart`, `severity_bars.dart`, `date_box.dart`, `step_progress.dart`, `big_circle_button.dart` + testleri + galeri
@@ -492,7 +494,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - `BigCircleButton(label, {sublabel, timeText, running = false, size = 188, onPressed})`: daire `primary` (running: `deep`), dışında 12 px boşlukla 1.5 px halka (`stone`; running: `clay` ve 1,6 sn'lik ölçek + opaklık nabzı, `disableAnimations` ise sabit). Basınca 0.94 ölçek. `Semantics(button: true, label: …)`. Dokunma alanı dairenin tamamı.
   - **Kabul ölçütleri:** [ ] `WeekRing` için `CustomPainter` birim testi: 0, 1, 24, 40, 45 haftada doğru renk listesi (boyama mantığını `List<Color> tickColors(int weeks)` gibi saf bir fonksiyona ayır ve onu test et) · [ ] diğer bileşenlerin widget testleri · [ ] galeri güncel · [ ] `/verify` PASS
 
-- [ ] **YT3 — Beşinci sekme: Araçlar**
+- [x] **YT3 — Beşinci sekme: Araçlar**
   - **Dal:** `feature/yt3-araclar-sekmesi` · **Bağımlı:** YT2.2 · **Süre:** 1 oturum
   - **Ekranlar:** 08 (sekme çubuğu), 29
   - **Dosyalar:** `lib/app/router.dart`, `lib/app/app_shell.dart`, `lib/app/redirect.dart` (gerekirse), `features/home/presentation/home_screen.dart` (Araçlar bağlantısı), `features/tools/presentation/tools_screen.dart` (rota önekleri), ilgili testler, `integration_test/app_flow_test.dart`, `docs/architecture.md` (rota listesi)
@@ -508,7 +510,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
 
 ### Ekranlar (YT3 sonrası paralel)
 
-- [ ] **YT4 — Giriş akışı: açılış, giriş, kayıt, şifre, rıza, başlangıç**
+- [x] **YT4 — Giriş akışı: açılış, giriş, kayıt, şifre, rıza, başlangıç**
   - **Dal:** `feature/yt4-giris-akisi` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 01, 02, 03, 04, 05, 06, 07
   - **Dosyalar:** `lib/app/splash_screen.dart`, `features/auth/presentation/*_view.dart`, `auth_form_layout.dart`, `features/consent/presentation/consent_view.dart`, `features/pregnancy/presentation/onboarding_view.dart` + testleri
@@ -522,7 +524,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kabul ölçütleri:** [ ] 7 ekran PNG ile uyumlu · [ ] mevcut auth, rıza, onboarding testleri yeşil (güncellenen test nedeniyle birlikte PR'da) · [ ] klavye açıkken giriş formu taşmıyor (360×640) · [ ] `/verify` PASS
   - **Tuzaklar:** §3-2 (metinler), §5.3-4, rıza metni değişmez
 
-- [ ] **YT5.1 — Ana sayfa**
+- [x] **YT5.1 — Ana sayfa**
   - **Dal:** `feature/yt5-ana-sayfa` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 08, 28 (iskelet)
   - **Dosyalar:** `features/home/presentation/home_view.dart`, `home_screen.dart`, `pregnancy/presentation/pregnancy_progress_card.dart`, `content/presentation/weekly_content_card.dart` + testleri
@@ -535,7 +537,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kaldırılanlar:** son ölçümler listesi, araç/kısayol ızgarası, eski "Araçlar" kartı, trimester çubukları. Bunları bulan testler silinmez, **güncellenir** (ilgili ekranın kendi testine taşınır ya da beklenti `findsNothing` olur) ve PR'da listelenir.
   - **Kabul ölçütleri:** [ ] PNG 08 ile uyumlu · [ ] renkli kart yalnızca iki (gebelik, randevu) · [ ] selamlama saate göre (birim testi) · [ ] gebelik yoksa ve randevu yoksa durumları · [ ] 1.3 ölçekte taşma yok · [ ] `/verify` PASS
 
-- [ ] **YT5.2 — İçerik ekranları: hafta, takvim, çanta, tehlike işaretleri**
+- [x] **YT5.2 — İçerik ekranları: hafta, takvim, çanta, tehlike işaretleri**
   - **Dal:** `feature/yt5-icerik` · **Bağımlı:** YT5.1 · **Süre:** 1 oturum
   - **Ekranlar:** 09, 10, 11, 12
   - **Adımlar:**
@@ -544,6 +546,12 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Çanta (11):** `AppCard(honey)` sayaç (Fraunces 48 "17" + "/ 30" + "öğe hazır" + ilerleme + kalan gün cümlesi **yalnızca mevcut kodda varsa**); `AppSegmented` kategori + sayaç; "Yalnızca eksikleri göster" anahtarı **yeni davranıştır**: basit bir filtre, kalıcı değil; eklemek istemezsen atla ve günlüğe yaz. Liste: satırın tamamı dokunulabilir, işaretli satır `muted` + üstü çizili (`TextDecoration.lineThrough`, `decorationColor: pebble`).
     - **Tehlike (12):** `AppCard(tone: dark)`: beyaz-saydam ikon kutusu, `headlineSmall` beyaz başlık (`Disclaimers.dangerSignsTitle`), açıklama, beyaz zeminli "112'yi ara" (`deep` metin) ve **altında** çerçeveli "<Ad>'i ara" (mevcut `contact_call_button.dart`; kişi yoksa "Acil durum kişisi ekle" → `/araclar/yakin`). Liste numaralı (01–13, tabular, `muted`). Kaynak satırı.
   - **Kabul ölçütleri:** [ ] 4 ekran PNG ile uyumlu · [ ] tehlike ekranında 112 ve yakın düğmeleri çalışıyor (mevcut testler) · [ ] takvimde randevu noktası açıklamasıyla birlikte · [ ] `/verify` PASS
+
+- [ ] **YT5.F1 — Kalan eksikler (sıradaki ilk iş)**
+  - **Dal:** `feature/yt5-f1-eksikler` · **Bağımlı:** YT5.2 · **Süre:** yarım oturum
+  - **Adımlar:** (1) `ToolsView` geçici girişlerini koru ama YT6.1'de PNG 29'a göre yeniden çiz (112 kaybolmasın). (2) Hafta çiplerine kullanıcının haftası (kil nokta): `WeekDetailScreen` `pregnancySummaryProvider`'dan `currentWeek` versin; testlerde sağlayıcı override'ı. (3) Takvim: özet kartı (hafta, ilerleme, başlangıç, tahmini doğum) ve randevulu haftada kil nokta + açıklama satırı. (4) Çanta: `AppSegmented` kategori ve (karar §3.3-2 onaylanırsa) "yalnızca eksikleri göster". (5) Açılış rengi (karar §3.3-6). Kararlar [devir-ve-kararlar.md](devir-ve-kararlar.md) §3.3'te; **onay yoksa ilgili adımı atla**.
+  - **Kabul ölçütleri:** [ ] yapılan adımlar PNG 09–11 ile uyumlu · [ ] ilgili testler güncel
+  - **Test kuralı (Meyrem):** İş başına tam test koşusu **yapma** (≈10 dk). Birkaç ekranı bitir, **oturumu kapatmadan ve push etmeden önce tek sefer** `dart format lib test && flutter analyze && flutter test -j 12` koştur, hataları düzelt, öyle push et.
 
 - [ ] **YT6.1 — Araçlar sekmesi ve doğuma hazırlık araçları**
   - **Dal:** `feature/yt6-araclar-1` · **Bağımlı:** YT3 · **Süre:** 1 oturum

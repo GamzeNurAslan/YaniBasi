@@ -77,25 +77,26 @@ void main() {
     expect(find.text('7. hafta için içerik hazırlanıyor.'), findsOneWidget);
   });
 
-  testWidgets('uzun metin kelime sınırında ~120 karakterde kesilir', (
+  testWidgets('özet en fazla iki satır, taşan kısım üç nokta ile kesilir', (
     tester,
   ) async {
     final long = List.filled(40, 'sözcük').join(' ');
     await pumpCard(tester, week: 24, content: weekContent(baby: long));
 
-    final shown = tester
-        .widgetList<Text>(find.byType(Text))
-        .map((t) => t.data!)
-        .firstWhere((t) => t.endsWith('…'));
-    expect(shown.length, lessThanOrEqualTo(121));
-    expect(shown.length, greaterThan(100));
-    expect(shown.endsWith(' …'), isFalse);
-    expect(shown.substring(0, shown.length - 1).endsWith('sözcük'), isTrue);
+    final summary = tester.widget<Text>(find.text(long));
+    expect(summary.maxLines, 2);
+    expect(summary.overflow, TextOverflow.ellipsis);
   });
 
-  testWidgets('120 karakterden kısa metne üç nokta eklenmez', (tester) async {
+  testWidgets('kısa metin olduğu gibi gösterilir', (tester) async {
     await pumpCard(tester, week: 24, content: weekContent());
+    expect(find.text('Bebeğin akciğerleri gelişiyor.'), findsOneWidget);
     expect(find.textContaining('…'), findsNothing);
+  });
+
+  testWidgets('üst etiket büyük harfle görünür', (tester) async {
+    await pumpCard(tester, week: 24, content: weekContent());
+    expect(find.text('BU HAFTA OKUYABİLECEĞİN'), findsOneWidget);
   });
 
   testWidgets('kart ve düğme onOpen çağırır', (tester) async {

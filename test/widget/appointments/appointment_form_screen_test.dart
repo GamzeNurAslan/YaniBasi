@@ -14,6 +14,7 @@ import '../../fake/fake_appointment_repository.dart';
 import '../../fake/fake_reminder_scheduler.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 final _now = DateTime(2026, 11, 10, 9);
 
@@ -27,7 +28,7 @@ Appointment cancelledVisit() => Appointment(
   reminderOffsetMinutes: 60,
 );
 
-Finder field(String label) => find.widgetWithText(TextFormField, label);
+Finder field(String label) => labeledField(label);
 
 Future<void> pumpForm(
   WidgetTester tester,
