@@ -107,6 +107,8 @@ Soru: Tansiyon gibi bir değer kaydedilince nötr bir "doktorunla paylaş" notu 
 | YT6.3 (#218) | Doğum planı rapora `ReportData.birthPlan` (soru, seçenek) + `birthPlanNote` olarak taşınır; tools domain'ine yalnızca rapor sağlayıcısında bağlanılır. Plan yüklenmediyse anahtar yok, boşsa pasif; varsayılanı "Doktor raporuna ekle". |
 | YT10 (#219) | Randevu `rescheduleAll` artık `cancelAll()` değil, yalnızca günlük aralık (900000–900099) dışındaki bekleyen bildirimleri iptal eder; randevu kimliği aralığa düşerse kaydırılır. Çıkışta `cancelAll` aynen (kullanıcı değişince hepsi silinir). Zamanlayıcı `DailyNotificationPort` arayüzüyle; testler sahte port kullanır. Rota `/araclar/su` kaldı, başlık "Su takibi" koddan. Kesin alarm izni yok; bildirim yaklaşık zamanda. Cihazda bildirim denemesi elle bekliyor. |
 | YT11 (#219) | `AppCard`/`IconBadge` `color` parametresi kaldırıldı; eski `color` testi plan gereği silindi. Taşma taraması 360×640 + 1,3'te 18 ekran (`yt11_tasma_test.dart`). |
+| YT12 (#220) | `HealthConnectDataSource.grantedTypes()` veri katmanı eki önce soruldu, Büşra Tıraş onayladı (2026-11-30); izin istemez, yalnızca bakar. Nabızda anlık ya da dinlenme izninden biri yeter; tansiyonda iki değerin izni birlikte. "Son okuma" yalnızca an, yerel. |
+| YT-S0 (#220) | Q18 zaten YT-S kararını içerdiği için yeni soru numarası açılmadı; ADR-007 "Uyarı", `mvp-scope`, `content-strategy §5` istisnası Q18'den bağlandı. |
 | Görsel karşılaştırma | Emülatör yok: ekranlar test ortamında 360 dp ve gerçek yazı tipleriyle çizilip PNG'lerle karşılaştırılıyor (yerel, commit'lenmeyen `test/_gorsel/`). |
 
 ## 4. Doğrulama komutları (her görev sonunda)

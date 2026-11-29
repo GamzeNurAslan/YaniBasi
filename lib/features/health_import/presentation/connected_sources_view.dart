@@ -21,6 +21,8 @@ class ConnectedSourcesView extends StatelessWidget {
     required this.onReadNow,
     required this.onPermissions,
     this.isFakeSource = false,
+    this.alertEnabled,
+    this.onOpenAlert,
   });
 
   final bool available;
@@ -30,6 +32,10 @@ class ConnectedSourcesView extends StatelessWidget {
   final VoidCallback onReadNow;
   final VoidCallback onPermissions;
   final bool isFakeSource;
+
+  /// "Yakınına haber ver" (YT-S): `null` iken satır yok.
+  final bool? alertEnabled;
+  final VoidCallback? onOpenAlert;
 
   static const writersNote =
       'Yanıbaşı saatine doğrudan bağlanmaz. Saatin verisini Health '
@@ -179,6 +185,35 @@ class ConnectedSourcesView extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         const InfoBanner(text: writersNote),
+        if (onOpenAlert case final open?) ...[
+          const SizedBox(height: 16),
+          AppCard(
+            onTap: open,
+            child: Row(
+              children: [
+                const IconBadge(
+                  icon: Icons.notifications_none_outlined,
+                  tone: IconBadgeTone.dark,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Yakınına haber ver', style: theme.titleMedium),
+                      Text(
+                        '${(alertEnabled ?? false) ? 'Açık' : 'Kapalı'} · '
+                        'nabız sınırını sen belirlersin',
+                        style: theme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.chevron_right, color: AppColors.muted),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         const DisclaimerText(privacyNote, icon: Icons.shield_outlined),
       ],

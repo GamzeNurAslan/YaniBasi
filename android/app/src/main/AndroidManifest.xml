@@ -94,5 +94,19 @@
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="tel" />
         </intent>
+        <!-- YT-S3: SMS uygulamasını mesaj yazılı açar; SEND_SMS izni istenmez,
+             mesajı kullanıcı gönderir (ADR-007 "Uyarı", seçenek A). -->
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="smsto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="sms" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
     </queries>
 </manifest>

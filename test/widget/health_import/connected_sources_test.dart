@@ -43,6 +43,7 @@ Future<void> pumpScreen(
 }
 
 void main() {
+  group('uyarı satırı', uyariSatiriTestleri);
   testWidgets('verilen ve verilmeyen izinler ayrı gösterilir', (tester) async {
     await pumpScreen(
       tester,
@@ -117,5 +118,39 @@ void main() {
       ConnectedSourcesView.lastReadLabel(DateTime(2026, 11, 28, 8, 0), now),
       '28.11.2026, 08:00',
     );
+  });
+}
+
+void uyariSatiriTestleri() {
+  testWidgets('YT-S: "Yakınına haber ver" satırı durumla görünür', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    var opened = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildAppTheme(),
+        home: Scaffold(
+          body: ConnectedSourcesView(
+            available: true,
+            granted: const {},
+            lastRead: null,
+            now: now,
+            onReadNow: () {},
+            onPermissions: () {},
+            alertEnabled: false,
+            onOpenAlert: () => opened++,
+          ),
+        ),
+      ),
+    );
+    expect(
+      find.text('Kapalı · nabız sınırını sen belirlersin'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Yakınına haber ver'));
+    expect(opened, 1);
   });
 }

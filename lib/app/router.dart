@@ -16,6 +16,8 @@ import '../features/consent/presentation/consent_screen.dart';
 import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
+import '../features/health_alert/presentation/alert_moment_screen.dart';
+import '../features/health_alert/presentation/alert_settings_screen.dart';
 import '../features/health_import/presentation/connected_sources_screen.dart';
 import '../features/health_import/presentation/health_import_screen.dart';
 import '../features/home/presentation/home_screen.dart';
@@ -132,6 +134,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: HealthConnectPrivacy.route,
         builder: (context, state) => const HealthConnectPrivacyScreen(),
+      ),
+      // YT-S3: uyarı anı; kabuk dışında tam ekran. `?deneme=1` SMS açmaz.
+      GoRoute(
+        path: '/uyari',
+        pageBuilder: (context, state) => MaterialPage(
+          fullscreenDialog: true,
+          child: AlertMomentScreen(
+            trial: state.uri.queryParameters['deneme'] == '1',
+            onClose: () =>
+                context.canPop() ? context.pop() : context.go('/ana-sayfa'),
+          ),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -368,7 +382,19 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'baglantilar',
                     builder: (context, state) => ConnectedSourcesScreen(
                       onReadNow: () => context.go('/takip/aktar'),
+                      onOpenAlert: () =>
+                          context.go('/profil/baglantilar/uyari'),
                     ),
+                    routes: [
+                      // YT-S1: "Yakınına haber ver" ayarı.
+                      GoRoute(
+                        path: 'uyari',
+                        builder: (context, state) => AlertSettingsScreen(
+                          onEditContact: () => context.go('/araclar/yakin'),
+                          onTrial: () => context.push('/uyari?deneme=1'),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
