@@ -15,6 +15,8 @@ import 'package:yanibasi_app/features/tools/presentation/routine_view.dart';
 import 'package:yanibasi_app/features/tools/presentation/tools_screen.dart';
 import 'package:yanibasi_app/features/tools/presentation/water_view.dart';
 
+import '../../helpers/finders.dart';
+
 Widget host(Widget child, {List<Override> overrides = const []}) =>
     ProviderScope(
       overrides: overrides,
@@ -46,11 +48,8 @@ void main() {
     expect(find.text('Adı yaz.'), findsOneWidget);
     expect(saved, isNull);
 
-    await tester.enterText(find.widgetWithText(TextFormField, 'Adı'), 'Eşim');
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Telefon'),
-      '0532 123 45 67',
-    );
+    await tester.enterText(labeledField('Adı'), 'Eşim');
+    await tester.enterText(labeledField('Telefon'), '0532 123 45 67');
     await tester.tap(find.text('Kaydet'));
     await tester.pump();
     expect(saved?.name, 'Eşim');

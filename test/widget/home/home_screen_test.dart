@@ -120,7 +120,7 @@ void main() {
     await pumpHome(tester, fake);
     await tester.pump();
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
     expect(find.textContaining('hafta'), findsNothing);
   });
 

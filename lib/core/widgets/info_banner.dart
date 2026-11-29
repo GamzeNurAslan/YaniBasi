@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:yanibasi_app/app/theme.dart';
 
-enum InfoBannerTone { info, warning }
+/// `info` gök, `warning` ten, `note` bal, `outline` saydam + `stone` kenarlık.
+enum InfoBannerTone { info, warning, note, outline }
 
 class InfoBanner extends StatelessWidget {
   const InfoBanner({
@@ -18,24 +20,40 @@ class InfoBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final warning = tone == InfoBannerTone.warning;
+    final color = switch (tone) {
+      InfoBannerTone.info => AppColors.aqua,
+      InfoBannerTone.warning => AppColors.peach,
+      InfoBannerTone.note => AppColors.butter,
+      InfoBannerTone.outline => Colors.transparent,
+    };
+    final defaultIcon = switch (tone) {
+      InfoBannerTone.info => Icons.lightbulb_outline,
+      InfoBannerTone.warning => Icons.info_outline,
+      InfoBannerTone.note => Icons.sticky_note_2_outlined,
+      InfoBannerTone.outline => Icons.info_outline,
+    };
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: warning ? scheme.secondaryContainer : scheme.tertiaryContainer,
-        borderRadius: BorderRadius.circular(14),
+        color: color,
+        borderRadius: BorderRadius.circular(16),
+        border: tone == InfoBannerTone.outline
+            ? Border.all(color: AppColors.stone)
+            : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon ?? (warning ? Icons.info_outline : Icons.lightbulb_outline),
-            color: scheme.onSurface,
-          ),
+          Icon(icon ?? defaultIcon, size: 20, color: AppColors.deep),
           const SizedBox(width: 12),
-          Expanded(child: Text(text)),
+          Expanded(
+            child: Text(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontSize: 14, height: 20 / 14),
+            ),
+          ),
         ],
       ),
     );

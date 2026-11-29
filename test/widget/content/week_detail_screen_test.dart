@@ -84,7 +84,7 @@ void main() {
   testWidgets('yükleniyor göstergesi, sonra içerik', (tester) async {
     final source = FakeWeeklyContentSource(fileWith('https://example.com'));
     await pump(tester, source);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(find.text('On ikinci hafta'), findsOneWidget);
     expect(find.text('Örnek Rehber'), findsOneWidget);

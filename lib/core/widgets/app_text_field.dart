@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+/// Etiket alanın **üstünde** (yüzen etiket yok). Etiket ekranda ayrı bir `Text`;
+/// ekran okuyucu için alan `Semantics(label:)` ile adlandırılır.
 class AppTextField extends StatefulWidget {
   const AppTextField({
     super.key,
@@ -37,32 +39,47 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: widget.controller,
-      validator: widget.validator,
-      keyboardType: widget.keyboardType,
-      obscureText: _hidden,
-      maxLength: widget.maxLength,
-      maxLines: widget.obscureText ? 1 : widget.maxLines,
-      textInputAction: widget.textInputAction,
-      autofillHints: widget.autofillHints,
-      readOnly: widget.readOnly,
-      decoration: InputDecoration(
-        labelText: widget.label,
-        hintText: widget.hint,
-        counterText: widget.maxLength == null ? null : '',
-        suffixIcon: widget.obscureText
-            ? IconButton(
-                tooltip: _hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
-                icon: Icon(
-                  _hidden
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
-                ),
-                onPressed: () => setState(() => _hidden = !_hidden),
-              )
-            : null,
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(
+          child: Text(
+            widget.label,
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Semantics(
+          label: widget.label,
+          child: TextFormField(
+            controller: widget.controller,
+            validator: widget.validator,
+            keyboardType: widget.keyboardType,
+            obscureText: _hidden,
+            maxLength: widget.maxLength,
+            maxLines: widget.obscureText ? 1 : widget.maxLines,
+            textInputAction: widget.textInputAction,
+            autofillHints: widget.autofillHints,
+            readOnly: widget.readOnly,
+            decoration: InputDecoration(
+              hintText: widget.hint,
+              counterText: widget.maxLength == null ? null : '',
+              suffixIcon: widget.obscureText
+                  ? IconButton(
+                      tooltip: _hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
+                      icon: Icon(
+                        _hidden
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                      onPressed: () => setState(() => _hidden = !_hidden),
+                    )
+                  : null,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

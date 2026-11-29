@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT2.1 · feature/yt2-bilesenler-1
+- **Yapılan:** Temel bileşenler yeni tasarıma göre: AppCard tonları, AppButton çeşitleri, InfoBanner tonları, IconBadge, SectionHeader, AppTextField (etiket üstte), EmptyState, ErrorState, iskelet yükleniyor; yeni Eyebrow/trUpper, DisclaimerText, BottomActionBar, AppSegmented; bileşen örnekleri sayfası.
+- **Testler:** Kullanıcı isteğiyle bu görevde tam test koşusu yapılmadı (yalnızca önceki koşunun hata kaydından düzeltme). Yeni birim ve widget testleri yazıldı.
+- **Sorun / karar:** Karar notu: test bulucusu `labeledField`, yükleniyor testleri semantik etiketle. Koşulmadı: `local_tools_test` doğum planı testinde "Eşim" dokunuşu daha önce de uyarı vermişti, kontrol edilecek.
+- **Sıradaki:** YT2.2
+
 ## 2026-11-29 · YT1 · feature/yt1-tema
 - **Yapılan:** Yeni tema: çam/kil/kâğıt paleti, Fraunces + DM Sans (6 TTF), 15 bileşen teması, kural belgeleri baştan yazıldı. `rose` → `clay`.
 - **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.
