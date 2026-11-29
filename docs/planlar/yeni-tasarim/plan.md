@@ -644,6 +644,14 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - "Son okuma" zamanı yerelde (`LocalStore`) saklanır; sağlık değeri saklanmaz.
   - **Kabul ölçütleri:** [ ] iki ekran PNG ile uyumlu · [ ] izin durumu doğru gösteriliyor (sahte kaynakla widget testi) · [ ] BT7.H4 testleri yeşil · [ ] `/verify` PASS
 
+- [x] **YT.F1 — Tehlike işaretleri kartı (YT.K farkı)**
+  - **Dal:** `feature/yt-grup8` · 112 ve yakın kişi düğmeleri koyu kartta (beyaz ana, çerçeveli ikincil), liste satırları ayırıcılı ve kalın ([fark-listesi.md](../../ui/yeni-tasarim/fark-listesi.md) 12).
+
+- [ ] **YT.F2 — Randevu detayında soru listesi (YT.K farkı)**
+  - **Dal:** `feature/yt-f2-sorular` · **Bağımlı:** YT.K · **Süre:** yarım oturum
+  - **Adımlar:** PNG 18'e göre kesikli kenarlıklı "Yeni bir soru yaz" alanı (dokununca mevcut ekleme davranışı), onay kutulu kompakt satırlar, soru görünümü iç kaydırma yerine sayfayla birlikte. Ekleme, işaretleme, sıralama, cevap notu davranışı değişmez.
+  - **Kabul ölçütleri:** [ ] PNG 18 ile uyumlu · [ ] `appointment_detail_screen_test.dart` ve `appointment_questions_view_test.dart` yeşil · [ ] `/verify` PASS
+
 - [ ] **YT.K — Yeni tasarım kontrolü**
   - **Dal:** `chore/ytk-kontrol` · **Bağımlı:** YT11 · **Süre:** 1 saat
   - **Adımlar:** `/verify`; 42 PNG ile uygulamanın ekran görüntüleri tek tek karşılaştırılır (emülatör), farklar listesi `docs/ui/yeni-tasarim/fark-listesi.md`'ye; büyük fark varsa düzeltme görevi `YT.F<n>` olarak bu plana eklenir; `tasarim-kurallari.md` son halini alır; Gamze'ye yeni APK için haber (G7.3 sürüm kararı).
@@ -691,20 +699,20 @@ Bu yüzden YT-S **ayrı bir kapsam kararıyla** başlar (YT-S0). Tasarım (PNG 4
   - **Adımlar:** `docs/open-questions.md`'ye Q18 (A mı B mi, neden); `docs/adr/ADR-007-external-integrations.md`'ye "Uyarı" bölümü (okuma zamanı, izinler, mesaj içeriği, tıbbi sınır cümlesi); `docs/mvp-scope.md` satırı; `docs/content-strategy.md §5`'e istisna: "Kullanıcının kendi yazdığı sınır uygulamanın yorumu değildir; uygulama varsayılan sınır önermez." Rıza metni etkisi: uyarı açılınca yakının telefon numarası ve uyarı olayı **cihazda** kalır; mesaj içeriği sabit ve değersiz → rıza sürümü değişmez (A için). B seçilirse BT7.H2'deki rıza metnine ek gerekir.
   - **Kabul ölçütleri:** [ ] Q18 ve ADR-007 aynı seçeneği söylüyor · [ ] tıbbi sınır istisnası yazılı
 
-- [ ] **YT-S1 — Uyarı kuralı: model ve ayar ekranı**
+- [x] **YT-S1 — Uyarı kuralı: model ve ayar ekranı** (#221)
   - **Dal:** `feature/yts1-uyari-ayar` · **Bağımlı:** YT-S0, YT12, YT6.2 · **Süre:** 1 oturum
   - **Ekran:** 41 (rota `/profil/baglantilar/uyari`)
   - **Adımlar:** `HeartRateAlertRule { bool enabled; int? thresholdBpm; int? minutes; }` (JSON, `LocalStore`, kullanıcıya özel anahtar). Alanlar **boş başlar**; kaydetmek için iki değer de dolu ve geçerli olmalı: nabız 60–220 (elle giriş aralığıyla tutarlı, `measurement_limits.dart`), dakika 5–60. Kişi: `EmergencyContact` (yoksa "Önce acil durum kişisi ekle" → `/araclar/yakin`). Mesaj metni sabit (`alert_texts.dart`): "<Ad>'in saatindeki nabız ölçümü <dk> dakikadır belirlediği sınırın üzerinde. <Ad>'e ulaşmayı dene. (Yanıbaşı)": **ad ekini doğru çekemiyorsan** (§YT6.2 Türkçe ek) "Saatindeki nabız ölçümü … (Yanıbaşı, <Ad>)" gibi eksiz bir kalıp kullan. Değer (bpm) ve konum **mesaja girmez**. "Deneme uyarısı gönder" → 42'yi deneme kipinde açar (SMS açmaz).
   - **Testler:** JSON geri uyumu, doğrulama sınırları (59/60/220/221, 4/5/60/61), boşken kaydetme pasif, kişi yokken yönlendirme.
   - **Kabul ölçütleri:** [ ] PNG 41 ile uyumlu · [ ] uygulama hazır değer önermiyor · [ ] `/verify` PASS
 
-- [ ] **YT-S2 — Uyarı değerlendirmesi (saf mantık)**
+- [x] **YT-S2 — Uyarı değerlendirmesi (saf mantık)** (#221)
   - **Dal:** `feature/yts2-uyari-mantigi` · **Bağımlı:** YT-S1 · **Süre:** 1 oturum
   - **Adımlar:** `evaluateHeartRateAlert(List<HeartRateSample> samples, HeartRateAlertRule rule, DateTime now) → AlertDecision` (domain, saf). Kural: pencere `[now - minutes, now]`; pencere içinde **en az 3 örnek** var ve **bütün örnekler** `> thresholdBpm` ve örnekler pencerenin en az **%80'ini** kapsıyor (ilk ve son örnek arası süre ≥ 0.8 × minutes) → tetikle. Aksi halde tetikleme. Son tetiklemeden sonra **30 dk** içinde yeniden tetikleme yok (`lastTriggeredAt` yerelde). Seyrek veri, tek yüksek örnek, pencere dışı örnekler tetiklemez.
   - **Testler (sözleşme tablosu):** boş liste; 2 örnek; hepsi yüksek ama kapsam %50; hepsi yüksek, kapsam %90 → tetikle; biri eşit (`==` threshold) → tetikleme; biri düşük → tetikleme; 30 dk soğuma; `enabled: false`; saat dilimi (UTC örnek, yerel `now`).
   - **Kabul ölçütleri:** [ ] sözleşme tablosunun her satırı birim testli · [ ] fonksiyon Flutter/IO import etmiyor
 
-- [ ] **YT-S3 — Uyarı anı ekranı ve tetikleme (seçenek A)**
+- [x] **YT-S3 — Uyarı anı ekranı ve tetikleme (seçenek A)** (#221)
   - **Dal:** `feature/yts3-uyari-ani` · **Bağımlı:** YT-S2, BT7.H4 · **Süre:** 1 oturum
   - **Ekran:** 42
   - **Adımlar:**

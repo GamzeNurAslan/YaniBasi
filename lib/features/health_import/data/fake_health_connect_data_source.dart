@@ -11,6 +11,7 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
     this.available = true,
     this.permissionGranted = true,
     this.granted,
+    this.liveHeartRate = 0,
   }) : points = points ?? (now == null ? const [] : demoPoints(now));
 
   final List<HealthPoint> points;
@@ -19,6 +20,13 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
 
   /// YT12: izin verilmiş türler; verilmezse izin varken hepsi, yokken hiçbiri.
   Set<MeasurementType>? granted;
+
+  /// YT-S4 cihaz denemesi: 0'dan büyükse okunan aralığın son 15 dakikasına
+  /// dakikada bir bu değerde nabız örneği eklenir (`--dart-define=
+  /// HEALTH_FAKE_HR=130`). Gerçek nabız verisi yerine uyarıyı denemek içindir;
+  /// seri olduğu için aktarım listesinde görünmez. Varsayılan kapalı.
+  final int liveHeartRate;
+
   Object? errorToThrow;
 
   int readCalls = 0;
@@ -74,6 +82,17 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
     return [
       for (final p in points)
         if (!p.at.isBefore(from) && !p.at.isAfter(to)) p,
+      if (liveHeartRate > 0)
+        for (var m = 14; m >= 0; m--)
+          if (to.subtract(Duration(minutes: m)) case final at
+              when !at.isBefore(from))
+            HealthPoint(
+              kind: HealthPointKind.heartRate,
+              recordId: 'demo-live-hr',
+              at: at,
+              value: liveHeartRate.toDouble(),
+              sourceApp: 'com.sec.android.app.shealth',
+            ),
     ];
   }
 }
