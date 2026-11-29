@@ -16,6 +16,7 @@ class AppTextField extends StatefulWidget {
     this.textInputAction,
     this.autofillHints,
     this.readOnly = false,
+    this.prefixIcon,
   });
 
   final String label;
@@ -29,6 +30,9 @@ class AppTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
   final bool readOnly;
+
+  /// Alanın solunda küçük ikon (ör. e-posta, kilit).
+  final IconData? prefixIcon;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -64,6 +68,9 @@ class _AppTextFieldState extends State<AppTextField> {
             readOnly: widget.readOnly,
             decoration: InputDecoration(
               hintText: widget.hint,
+              prefixIcon: widget.prefixIcon == null
+                  ? null
+                  : Icon(widget.prefixIcon, size: 20),
               counterText: widget.maxLength == null ? null : '',
               suffixIcon: widget.obscureText
                   ? IconButton(

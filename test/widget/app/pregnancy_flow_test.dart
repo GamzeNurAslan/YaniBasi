@@ -15,6 +15,7 @@ import '../../fake/fake_auth_repository.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/calendar.dart';
 
 Future<void> pumpFlow(
   WidgetTester tester,
@@ -76,10 +77,7 @@ void main() {
 
       expect(find.text('Hoş geldin, birlikte başlayalım'), findsOneWidget);
 
-      await tester.tap(find.text('Son adet tarihi'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Tamam'));
-      await tester.pumpAndSettle();
+      await pickCalendarDay(tester, 1);
       await tester.tap(find.text('Başla'));
       await tester.pumpAndSettle();
 
@@ -96,10 +94,7 @@ void main() {
     await pumpFlow(tester, fake);
     fake.errorToThrow = const NetworkFailure();
 
-    await tester.tap(find.text('Son adet tarihi'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Tamam'));
-    await tester.pumpAndSettle();
+    await pickCalendarDay(tester, 1);
     await tester.tap(find.text('Başla'));
     await tester.pumpAndSettle();
 

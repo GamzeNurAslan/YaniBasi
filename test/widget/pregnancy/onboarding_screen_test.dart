@@ -14,6 +14,7 @@ import 'package:yanibasi_app/features/profile/domain/profile.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/calendar.dart';
 
 final _today = DateTime(2026, 11, 1);
 
@@ -36,13 +37,9 @@ Future<void> pumpOnboarding(
   );
 }
 
-/// Tarih seçiciyi açar ve başlangıç günü (bugün) ile onaylar.
-Future<void> pickToday(WidgetTester tester) async {
-  await tester.tap(find.text('Son adet tarihi'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Tamam'));
-  await tester.pumpAndSettle();
-}
+/// Gömülü takvimde bugünün gününü seçer.
+Future<void> pickToday(WidgetTester tester) =>
+    pickCalendarDay(tester, _today.day);
 
 Future<void> submit(WidgetTester tester) async {
   await tester.tap(find.text('Başla'));

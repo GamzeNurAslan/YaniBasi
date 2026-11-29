@@ -4,6 +4,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:yanibasi_app/features/consent/domain/consent_texts.dart';
 import 'package:yanibasi_app/showcase/gorunum_galerisi.dart';
 
+import '../helpers/calendar.dart';
+
 Future<void> girisYap(WidgetTester tester, String e, String p) async {
   await tester.enterText(find.byType(EditableText).at(0), e);
   await tester.enterText(find.byType(EditableText).at(1), p);
@@ -31,11 +33,7 @@ bool onaylaAcik(WidgetTester tester) =>
 /// Başlangıç formu açıksa bugünün tarihiyle doldurup gönderir.
 Future<void> baslangicDoldur(WidgetTester tester) async {
   if (find.text('Başla').evaluate().isEmpty) return;
-  await tester.ensureVisible(find.text('Son adet tarihi'));
-  await tester.tap(find.text('Son adet tarihi'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Tamam'));
-  await tester.pumpAndSettle();
+  await pickCalendarDay(tester, DateTime.now().day);
   await tester.ensureVisible(find.text('Başla'));
   await tester.tap(find.text('Başla'));
   await tester.pumpAndSettle();

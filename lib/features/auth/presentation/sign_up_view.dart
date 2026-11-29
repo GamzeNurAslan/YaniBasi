@@ -51,11 +51,17 @@ class _SignUpViewState extends State<SignUpView> {
   Widget build(BuildContext context) {
     return AuthFormLayout(
       title: 'Hesap oluştur',
+      stepCurrent: 0,
+      bottomBar: AppButton(
+        label: 'Kayıt ol',
+        onPressed: _submit,
+        isLoading: widget.isSubmitting,
+      ),
       errorMessage: widget.errorMessage,
       children: [
         const InfoBanner(
           text: Disclaimers.studentProject,
-          tone: InfoBannerTone.warning,
+          tone: InfoBannerTone.note,
         ),
         const SizedBox(height: 24),
         Form(
@@ -99,13 +105,7 @@ class _SignUpViewState extends State<SignUpView> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
-        AppButton(
-          label: 'Kayıt ol',
-          onPressed: _submit,
-          isLoading: widget.isSubmitting,
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 16),
         AppButton(
           label: 'Hesabın var mı? Giriş yap',
           variant: AppButtonVariant.text,

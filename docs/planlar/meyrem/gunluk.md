@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT4 · feature/yt4-giris-akisi
+- **Yapılan:** Açılış, giriş (marka paneli), kayıt (adım çubuğu, alt çubuk), şifre sıfırlama iskeleti, rıza (4 soru-cevap, tam metin açılır panel), başlangıç (radyo kartları, gömülü takvim, sonuç kartı); `BrandMark`.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni test dosyası yazıldı, tarih seçici testleri takvime uyarlandı.
+- **Sorun / karar:** Karar notları ATDD dosyasında (açılışta çark korundu, şifre başarı ekranı çizilmedi, "Onayla" etiketi kaldı, takvim).
+- **Sıradaki:** YT5.1
+
 ## 2026-11-29 · YT3 · feature/yt3-araclar-sekmesi
 - **Yapılan:** Araçlar beşinci sekme (indeks 2): rotalar `/araclar/...`, `AppShell` 5 hedef + üst kenarlık, etiketler hep görünür; mimari belge güncellendi.
 - **Testler:** Kullanıcı isteğiyle koşulmadı; redirect ve kabuk testleri güncellendi.
