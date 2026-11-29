@@ -154,6 +154,8 @@ Seçenekler ([open-questions.md](open-questions.md) Q4):
 
 Bildirim metni yalnızca **"Yaklaşan randevunuz var: 14:00"** gibi nötr bilgi içerir. Doktor adı, not ve soru metni kilit ekranında gösterilmez.
 
+**Günlük hatırlatma metinleri (YT10):** başlık `Yanıbaşı`; gövde su için "Su içme hatırlatman", vitamin için "Günlük hatırlatman var". "Vitamin", "gebelik", ilaç adı ya da miktar kilit ekranında görünmez. Ayarlar (saatler, sessiz saatler) ve "Bugün aldım" kaydı yalnızca telefonda, kullanıcıya özel anahtarla tutulur; sunucuya gitmez. Çıkışta bütün bildirimler iptal edilir; günlük hatırlatma kimlikleri ayrılmış aralıktadır (900000–900099) ve randevu hatırlatmalarını silmez.
+
 ---
 
 ## 7. Storage (MVP dışı)

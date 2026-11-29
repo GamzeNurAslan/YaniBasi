@@ -51,6 +51,7 @@ class ProfileScreen extends ConsumerWidget {
           onEditPregnancy: () => context.go('/profil/gebelik'),
           onOpenReport: () => context.go('/ana-sayfa/rapor'),
           onOpenEmergencyContact: () => context.go('/araclar/yakin'),
+          onOpenReminders: () => context.go('/araclar/su'),
           emergencyContactName: contact?.name,
           onWithdrawConsent: () => _confirmWithdraw(context, ref),
           onSaveDisplayName: (name) async {

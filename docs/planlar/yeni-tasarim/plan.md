@@ -553,7 +553,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Kabul ölçütleri:** [ ] yapılan adımlar PNG 09–11 ile uyumlu · [ ] ilgili testler güncel
   - **Test kuralı (Meyrem):** İş başına tam test koşusu **yapma** (≈10 dk). Birkaç ekranı bitir, **oturumu kapatmadan ve push etmeden önce tek sefer** `dart format lib test && flutter analyze && flutter test -j 12` koştur, hataları düzelt, öyle push et.
 
-- [x] **YT6.1 — Araçlar sekmesi ve doğuma hazırlık araçları** (#215; #216: nefes ekranı açık kalır; tekme şeridi veri katmanı onayı bekliyor)
+- [x] **YT6.1 — Araçlar sekmesi ve doğuma hazırlık araçları** (#215; #216: nefes ekranı açık kalır; #218: tekme zaman şeridi)
   - **Dal:** `feature/yt6-araclar-1` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 29, 30, 31, 32
   - **Dosyalar:** `features/tools/presentation/tools_screen.dart`, `contraction_timer_view.dart`, `kick_counter_view.dart`, `breathing_view.dart` + testleri
@@ -564,7 +564,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Nefes (32):** tam ekran `primary` zemin, açık durum çubuğu; ortada kesikli beyaz halka içinde `peach` daire 0.56 ↔ 1.0 ölçekte (mevcut `breathing_pattern.dart` evreleri: 4 al, 4 tut, 6 ver); daire içinde evre adı (Fraunces 28 `deep`) ve geri sayım; altta 4:4:6 oranlı üç ilerleme çubuğu ve etiketleri; beyaz "Durdur/Başla" butonu; not metni. Ekran açıkken kapanmasın istenirse **paket gerekir → yapma**. `disableAnimations` → daire sabit, yazı ve çubuklar ilerler.
   - **Kabul ölçütleri:** [ ] 4 ekran PNG ile uyumlu · [ ] `tools_views_test`, `local_tools_test`, `tools_domain_test` yeşil · [ ] sayılar renksiz, yorum yok · [ ] `/verify` PASS
 
-- [ ] **YT6.2 — Yerel araçlar: doğum planı, su, rutin, isimler, acil kişi**
+- [x] **YT6.2 — Yerel araçlar: doğum planı, su, rutin, isimler, acil kişi** (#218)
   - **Dal:** `feature/yt6-araclar-2` · **Bağımlı:** YT6.1 · **Süre:** 1 oturum
   - **Ekranlar:** 33, 34 (yalnızca su kartı), 36, 38, 39
   - **Adımlar:**
@@ -577,7 +577,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
       - **Türkçe ek:** "Mehmet'i ara", "Ayşe'yi ara", "Elif'i ara". Ünlü uyumuna göre `'i/'ı/'u/'ü/'yi/'yı/'yu/'yü` gerekir. Mevcut kod bunu çözüyorsa (`contact_call_button.dart`) aynen kullan. Çözmüyorsa **ek yazma**, "Ara: Mehmet" biçimini kullan. Yanlış ek ("Ayşe'i") görünmemeli.
   - **Kabul ölçütleri:** [ ] 5 ekran PNG ile uyumlu · [ ] eski acil kişi kaydı uygulama güncellenince kaybolmuyor (birim testi) · [ ] `local_tools_test` yeşil · [ ] `/verify` PASS
 
-- [ ] **YT6.3 — Doğum planı raporda**
+- [x] **YT6.3 — Doğum planı raporda** (#218)
   - **Dal:** `feature/yt6-dogum-plani-rapor` · **Bağımlı:** YT6.2, YT9 · **Süre:** 1 oturum
   - **Ekranlar:** 24 (Ek bölümler: "Doğum planı"), 25 (PDF'te "Doğum planı" bölümü), 33 (anahtar)
   - **Adımlar:** `ReportOptions`'a `includeBirthPlan` (varsayılan `false`; `==`/`hashCode`/`copyWith` varsa güncelle). Rapor seçeneklerinde anahtar "Doğum planı · N tercih" (plan boşsa pasif + "Henüz tercih yok"). Doğum planı ekranındaki "Doktor raporuna ekle" anahtarı yerelde saklanır ve rapor ekranında varsayılanı belirler. `report_pdf_builder.dart`: "Doğum planı" başlığı; cevaplanan sorular "Soru: Seçenek" satırları; not varsa son satır. Veri `LocalStore`'dan (screen/provider katmanında okunur, builder'a parametre olarak verilir).

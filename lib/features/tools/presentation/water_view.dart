@@ -17,6 +17,8 @@ class WaterView extends StatelessWidget {
     required this.goal,
     required this.onAdd,
     required this.onGoalChanged,
+    this.waterReminder,
+    this.extra = const [],
   });
 
   final int count;
@@ -25,6 +27,12 @@ class WaterView extends StatelessWidget {
   /// +1 ya da -1 bardak.
   final void Function(int delta) onAdd;
   final void Function(int goal) onGoalChanged;
+
+  /// Su kartının altında hatırlatma anahtarı ve satırları (YT10).
+  final Widget? waterReminder;
+
+  /// Su kartından sonra (vitamin kartı, sessiz saatler; YT10).
+  final List<Widget> extra;
 
   static const note =
       'Hedef senin seçimindir, tıbbi bir öneri değildir. Ne kadar su '
@@ -92,9 +100,15 @@ class WaterView extends StatelessWidget {
                   variant: AppButtonVariant.text,
                   onPressed: count > 0 ? () => onAdd(-1) : null,
                 ),
+                if (waterReminder case final r?) ...[
+                  const SizedBox(height: 8),
+                  const Divider(height: 1),
+                  r,
+                ],
               ],
             ),
           ),
+          for (final w in extra) ...[const SizedBox(height: 16), w],
           const SizedBox(height: 16),
           AppCard(
             padding: const EdgeInsets.all(20),

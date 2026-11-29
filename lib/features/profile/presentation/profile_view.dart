@@ -51,6 +51,7 @@ class ProfileView extends StatefulWidget {
     this.onEditPregnancy,
     this.onOpenReport,
     this.onOpenEmergencyContact,
+    this.onOpenReminders,
     this.emergencyContactName,
     this.onWithdrawConsent,
     this.pregnancy,
@@ -66,6 +67,9 @@ class ProfileView extends StatefulWidget {
   final VoidCallback? onEditPregnancy;
   final VoidCallback? onOpenReport;
   final VoidCallback? onOpenEmergencyContact;
+
+  /// "Hatırlatıcılar" (YT10: su, vitamin, sessiz saatler).
+  final VoidCallback? onOpenReminders;
   final String? emergencyContactName;
   final VoidCallback? onWithdrawConsent;
   final ProfilePregnancySummary? pregnancy;
@@ -122,6 +126,25 @@ class _ProfileViewState extends State<ProfileView> {
           tone: IconBadgeTone.sky,
           title: 'Doktor raporu',
           subtitle: 'PDF oluştur ve paylaş',
+          onTap: open,
+        ),
+    ];
+
+    final settingsRows = [
+      if (widget.onOpenEmergencyContact case final open?)
+        _Row(
+          icon: Icons.phone_outlined,
+          tone: IconBadgeTone.dark,
+          title: 'Acil durum kişisi',
+          subtitle: widget.emergencyContactName ?? 'Yakınını ekle',
+          onTap: open,
+        ),
+      if (widget.onOpenReminders case final open?)
+        _Row(
+          icon: Icons.notifications_none_outlined,
+          tone: IconBadgeTone.sky,
+          title: 'Hatırlatıcılar',
+          subtitle: 'Su, vitamin, sessiz saatler',
           onTap: open,
         ),
     ];
@@ -235,21 +258,11 @@ class _ProfileViewState extends State<ProfileView> {
                   ),
               ],
             ),
-            if (widget.onOpenEmergencyContact case final open?) ...[
+            if (settingsRows.isNotEmpty) ...[
               const SizedBox(height: 24),
               const Eyebrow('Ayarlar'),
               const SizedBox(height: 12),
-              _Group(
-                rows: [
-                  _Row(
-                    icon: Icons.phone_outlined,
-                    tone: IconBadgeTone.dark,
-                    title: 'Acil durum kişisi',
-                    subtitle: widget.emergencyContactName ?? 'Yakınını ekle',
-                    onTap: open,
-                  ),
-                ],
-              ),
+              _Group(rows: settingsRows),
             ],
             const SizedBox(height: 24),
             widget.signOutButton,

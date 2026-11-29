@@ -22,7 +22,6 @@ class AppCard extends StatelessWidget {
     super.key,
     required this.child,
     this.tone = AppCardTone.plain,
-    this.color,
     this.onTap,
     this.padding = const EdgeInsets.all(20),
   });
@@ -30,15 +29,13 @@ class AppCard extends StatelessWidget {
   final Widget child;
   final AppCardTone tone;
 
-  /// Eski çağrılar için; verilirse `tone`'u ezer (YT11'de kaldırılır).
-  final Color? color;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
-    final dark = color == null && tone == AppCardTone.dark;
-    final bordered = color == null && tone == AppCardTone.plain;
+    final dark = tone == AppCardTone.dark;
+    final bordered = tone == AppCardTone.plain;
     Widget content = Padding(padding: padding, child: child);
     if (dark) {
       content = DefaultTextStyle.merge(
@@ -50,7 +47,7 @@ class AppCard extends StatelessWidget {
       );
     }
     return Card(
-      color: color ?? tone.background,
+      color: tone.background,
       // Pastel kartta kenarlık yok; beyaz kart temadaki `stone` kenarlığı korur.
       shape: bordered
           ? null
