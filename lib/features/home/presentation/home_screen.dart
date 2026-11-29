@@ -41,7 +41,6 @@ class HomeScreen extends ConsumerWidget {
         empty: const AppCard(child: Text('Gebelik bilgilerini ekle')),
         data: (age) => PregnancyProgressCard(
           age: age!,
-          onOpenWeek: () => context.go('/ana-sayfa/hafta/${age.weeks}'),
           onOpenCalendar: () => context.go('/ana-sayfa/takvim'),
         ),
       ),
