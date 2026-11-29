@@ -109,7 +109,17 @@ Pastel kart üstündeki küçük metin `muted` olur; yeni renk eklenmez.
 
 ## 5. Ekran örnekleri
 
-Her ekranın tam görüntüsü ve notları: [yeni-tasarim/ekranlar/](yeni-tasarim/ekranlar/) ve [yeni-tasarim/README.md](yeni-tasarim/README.md). Geçiş planı: [planlar/yeni-tasarim/plan.md](../planlar/yeni-tasarim/plan.md) (belirteçler §4).
+Her ekranın tam görüntüsü ve notları: [yeni-tasarim/ekranlar/](yeni-tasarim/ekranlar/) ve [yeni-tasarim/README.md](yeni-tasarim/README.md). Geçiş planı: [planlar/yeni-tasarim/plan.md](../planlar/yeni-tasarim/plan.md) (belirteçler §4). Uygulanan hâlin PNG'lerle farkları: [yeni-tasarim/fark-listesi.md](yeni-tasarim/fark-listesi.md) (YT.K).
+
+**Son hâl (YT.K, 2026-11-30):**
+
+- Kart ve ikon kutusu rengi yalnızca `tone` ile verilir (`AppCardTone`, `IconBadgeTone`); `color` parametresi kaldırıldı (YT11).
+- Ölçüm değeri alanı `BigValueField` (Fraunces 48, `deep`, renklendirme yok).
+- Koyu kart üstündeki düğmeler: ana düğme beyaz zemin + `deep` yazı; ikincil düğme saydam + yarı saydam beyaz kenarlık (tehlike işaretleri, acil kart, uyarı anı).
+- Geri sayım ve uyarı ekranında halka `peach`; kırmızı kullanılmaz.
+- Dolgulu ikon yalnızca seçili durumu anlatır (isimlerde yıldız); geri kalan ikonlar outlined.
+- Kullanıcının adına Türkçe ek eklenmez: "Mehmet kişisini ara", "Şimdi yaz: Mehmet".
+- Ekran metinleri koddan gelir; PNG metinleri örnektir.
 
 ## 6. Kontrol
 

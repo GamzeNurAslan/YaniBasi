@@ -153,10 +153,16 @@ class DeviceHealthConnectDataSource implements HealthConnectDataSource {
 
 const _source = String.fromEnvironment('HEALTH_SOURCE');
 
+/// YT-S4: sahte kaynakta canlı nabız (atım/dk); 0 = kapalı.
+const _fakeHeartRate = int.fromEnvironment('HEALTH_FAKE_HR');
+
 /// Varsayılan gerçek Health Connect; emülatör ve demo için
 /// `--dart-define=HEALTH_SOURCE=fake` uydurma veriyi açar (BT7.H4).
 final healthConnectDataSourceProvider = Provider<HealthConnectDataSource>(
   (ref) => _source == 'fake'
-      ? FakeHealthConnectDataSource(now: ref.watch(clockProvider).now())
+      ? FakeHealthConnectDataSource(
+          now: ref.watch(clockProvider).now(),
+          liveHeartRate: _fakeHeartRate,
+        )
       : DeviceHealthConnectDataSource(),
 );

@@ -14,6 +14,7 @@ import 'package:yanibasi_app/features/health_alert/presentation/heart_rate_alert
 import 'package:yanibasi_app/features/health_alert/presentation/heart_rate_alert_watcher.dart';
 import 'package:yanibasi_app/features/health_import/data/fake_health_connect_data_source.dart';
 import 'package:yanibasi_app/features/health_import/data/health_connect_data_source.dart';
+import 'package:yanibasi_app/features/health_import/domain/health_import.dart';
 import 'package:yanibasi_app/features/health_import/domain/health_point.dart';
 import 'package:yanibasi_app/features/profile/data/profile_repository.dart';
 import 'package:yanibasi_app/features/tools/domain/local_models.dart';
@@ -81,6 +82,7 @@ List<Override> overrides(
 ];
 
 void main() {
+  group('canlı nabız (YT-S4)', canliNabizTestleri);
   group('uyarı anı görünümü', () {
     testWidgets('geri sayım biter → onExpire; düğme metinleri', (tester) async {
       var expired = 0;
@@ -349,5 +351,45 @@ void main() {
       await tester.pump();
       expect(find.text('60 ile 220 arasında olmalı.'), findsOneWidget);
     });
+  });
+}
+
+/// YT-S4 cihaz denemesi: `HEALTH_FAKE_HR` ile sahte kaynağın canlı nabzı.
+void canliNabizTestleri() {
+  test(
+    'canlı nabız (130) uyarıyı tetikler; kapalıyken (0) tetiklemez',
+    () async {
+      for (final (hr, expected) in [
+        (130, AlertDecision.trigger),
+        (0, AlertDecision.notEnoughData),
+      ]) {
+        final container = ProviderContainer(
+          overrides: overrides(
+            await storeWith(r: rule),
+            source: FakeHealthConnectDataSource(now: now, liveHeartRate: hr),
+          ),
+        );
+        addTearDown(container.dispose);
+        expect(
+          await container.read(heartRateAlertCheckerProvider).check(),
+          expected,
+        );
+      }
+    },
+  );
+
+  test('canlı nabız serisi aktarım listesinde görünmez', () async {
+    final source = FakeHealthConnectDataSource(liveHeartRate: 130);
+    final points = await source.readPoints(
+      from: now.subtract(const Duration(days: 30)),
+      to: now,
+    );
+    expect(points.length, 15);
+    final readings = buildHealthReadings(
+      points: points,
+      from: now.subtract(const Duration(days: 30)),
+      now: now,
+    );
+    expect(readings, isEmpty);
   });
 }
