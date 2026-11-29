@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.10 · feature/m7-yerel-ozellikler
+- **Yapılan:** Beş yerel araç: yakınımı ara (kayıt + tek dokunuşla arama, ana sayfada 112'nin altında), doğum planım (5 soru + not), su takibi (günlük sayaç ve kendi hedefin), günlük rutin (kendi maddelerin, her gün işaretleme), bebek isimleri (favori). Hepsi araçlar listesinde.
+- **Testler:** `flutter analyze` temiz; araç testleri geçti; tam `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: Meyrem "Supabase'i boşver" dedi; veri cihazda tutulur. `shared_preferences` eklemek kural 10 gereği engellendi, bu yüzden projede olan `path_provider` ile tek JSON dosyası (`FileLocalStore`); dosya yazılamazsa (web) belleğe düşer. Çıkışta silme yapılmadı, güvenlik belgesi §9.1'e sonraki iş olarak yazıldı. Hocaya gösterdikten sonra: Supabase'e taşıma ve çıkışta silme.
+- **Sıradaki:** Hocaya gösterim; sunum
+
 ## 2026-11-29 · M7.9 · feature/m7-yeni-ozellikler
 - **Yapılan:** "Araçlar" bölümü: kasılma zamanlayıcı (süre, aralık, ortalamalar), bebek tekmesi sayacı (geri al, süre), nefes egzersizi (4-4-6, animasyonlu daire). Ana sayfada Araçlar kartı. Hiçbir veri kaydedilmez, hiçbir değer yorumlanmaz; her araçta doktora/112 notu.
 - **Testler:** `flutter analyze` temiz; `flutter test -j 12` sonucu PR açıklamasında.

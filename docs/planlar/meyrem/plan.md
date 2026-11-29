@@ -407,6 +407,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `lib/features/tools/` (domain, view, screen), rotalar `/ana-sayfa/araclar[/kasilma|tekme|nefes]`, ana sayfada "Araçlar" kartı. Yeni paket, tablo ve migration yok.
   - **Kabul ölçütleri:** [x] araçlar listesi · [x] kasılma · [x] tekme · [x] nefes · [x] uyarı notları · [x] 1.3 ölçekte taşma yok
 
+- [x] **M7.10 — Yerel araçlar: yakınımı ara, doğum planı, su, rutin, bebek isimleri** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-yerel-ozellikler` · **Bağımlı:** M7.9 · **Süre:** 4 saat
+  - **Amaç:** Supabase'e dokunmadan, cihazda tutulan beş araç. ATDD: [atdd/M7.10.md](atdd/M7.10.md)
+  - **Adımlar:** `lib/core/storage/local_store.dart` (dosya deposu, `path_provider` ile; **yeni paket yok**), `lib/features/tools/` altında modeller, sağlayıcılar, beş ekran; ana sayfada yakın kişiyi arama butonu; `docs/security-and-privacy.md §9.1`.
+  - **Kabul ölçütleri:** [x] yakın kişi kaydı ve arama · [x] doğum planı · [x] su · [x] rutin · [x] isimler · [x] kullanıcıya özel anahtar · [x] depo yazılamazsa çökmez
+
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.

@@ -19,6 +19,7 @@ import '../../pregnancy/presentation/active_pregnancy_controller.dart';
 import '../../pregnancy/presentation/pregnancy_progress_card.dart';
 import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 import '../../profile/presentation/profile_controller.dart';
+import '../../tools/presentation/contact_call_button.dart';
 import 'home_view.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -188,7 +189,10 @@ class HomeScreen extends ConsumerWidget {
         ),
       ),
       onOpenDangerSigns: () => context.go('/ana-sayfa/tehlike-isaretleri'),
-      emergencyAction: const EmergencyCallButton(),
+      emergencyAction: const Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [EmergencyCallButton(), ContactCallButton()],
+      ),
     );
   }
 }
