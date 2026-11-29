@@ -156,7 +156,8 @@ void main() {
 
     expect(find.text('24 hafta 0 gün'), findsOneWidget);
     expect(find.text('2. trimester'), findsOneWidget);
-    expect(find.text('Bu haftayı oku'), findsOneWidget);
+    // Haftalık içerik kartı zaten o haftaya gider; aynı yere ikinci düğme yok.
+    expect(find.text('Bu haftayı oku'), findsNothing);
     expect(find.text('Takvim'), findsOneWidget);
     expect(find.text('Merhaba, Ayşe'), findsOneWidget);
   });

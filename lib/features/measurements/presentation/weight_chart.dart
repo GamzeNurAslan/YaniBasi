@@ -58,12 +58,19 @@ class WeightChart extends StatelessWidget {
       borderData: FlBorderData(show: false),
       lineTouchData: LineTouchData(
         touchTooltipData: LineTouchTooltipData(
+          getTooltipColor: (_) =>
+              Theme.of(context).colorScheme.secondaryContainer,
+          tooltipBorderRadius: BorderRadius.circular(14),
+          tooltipPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 8,
+          ),
           getTooltipItems: (spots) => spots.map((spot) {
             final point = points[spot.spotIndex];
             return LineTooltipItem(
               '${NumberFormat.decimalPattern('tr_TR').format(point.kg)} kg\n'
               '${DateFormat('d MMM HH:mm', 'tr_TR').format(point.at)}',
-              textStyle,
+              Theme.of(context).textTheme.bodyMedium ?? textStyle,
             );
           }).toList(),
         ),

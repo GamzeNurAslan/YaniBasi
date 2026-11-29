@@ -63,6 +63,10 @@ class WeeklyContentCard extends StatelessWidget {
                   Text(excerpt(published.baby)),
                   const SizedBox(height: 4),
                   TextButton(
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      alignment: Alignment.centerLeft,
+                    ),
                     onPressed: onOpen,
                     child: const Text('Devamını oku'),
                   ),

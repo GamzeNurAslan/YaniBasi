@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
+
 /// 1–40. haftaları trimester başlıklarıyla 5 sütunlu ızgarada gösterir.
 /// Trimester sınırları `GestationalAge.trimester` ile aynıdır (1–13, 14–27, 28–40).
 class PregnancyCalendarView extends StatelessWidget {
@@ -14,6 +16,11 @@ class PregnancyCalendarView extends StatelessWidget {
   final void Function(int week) onOpenWeek;
 
   static const _trimesters = [(1, 13), (14, 27), (28, 40)];
+  static const _trimesterColors = [
+    AppColors.butter,
+    AppColors.aqua,
+    AppColors.peach,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +30,22 @@ class PregnancyCalendarView extends StatelessWidget {
       children: [
         for (var i = 0; i < _trimesters.length; i++) ...[
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              '${i + 1}. trimester',
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.secondary,
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: _trimesterColors[i],
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '${i + 1}. trimester',
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
             ),
           ),
@@ -71,9 +89,9 @@ class _WeekTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final background = isCurrent
-        ? scheme.tertiaryContainer
+        ? scheme.primary
         : isPast
-        ? scheme.surfaceContainerLow
+        ? scheme.primaryContainer
         : scheme.surface;
 
     return Semantics(
@@ -87,7 +105,7 @@ class _WeekTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
             color: isCurrent ? scheme.primary : scheme.outlineVariant,
-            width: isCurrent ? 2 : 1,
+            width: 1,
           ),
         ),
         child: InkWell(
@@ -97,9 +115,7 @@ class _WeekTile extends StatelessWidget {
             child: Text(
               '$week',
               style: TextStyle(
-                color: isPast
-                    ? scheme.onSurface.withValues(alpha: 0.7)
-                    : scheme.onSurface,
+                color: isCurrent ? scheme.onPrimary : scheme.onSurface,
                 fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
               ),
             ),
