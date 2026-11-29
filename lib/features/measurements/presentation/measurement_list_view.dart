@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/measurement.dart';
 import '../domain/measurement_series.dart';
@@ -209,8 +210,14 @@ class _MeasurementTile extends StatelessWidget {
     return AppCard(
       child: ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(_iconFor(item.type)),
-        title: Text(formatMeasurementValue(item)),
+        leading: IconBadge(
+          icon: _iconFor(item.type),
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
+        ),
+        title: Text(
+          formatMeasurementValue(item),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         subtitle: Text(subtitle),
         onTap: () => onEdit(item),
         trailing: PopupMenuButton<_MeasurementAction>(
