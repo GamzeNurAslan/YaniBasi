@@ -13,11 +13,11 @@ const ORDER = [
 ];
 const OUT = path.join(__dirname, "..", "Yanibasi-Final-Sunumu.pptx");
 
-// Sayılar (2026-11-29): gh pr list --state merged; flutter test; pgTAP matrisi
+// Sayılar (2026-11-29, main c468fed): gh pr list --state merged → 205; flutter test → 916; supabase test db → 245
 const N = {
-  pr: process.env.PR || "200",
-  test: process.env.TESTS || "818",
-  guvenlik: "224",
+  pr: process.env.PR || "205",
+  test: process.env.TESTS || "916",
+  guvenlik: "245",
 };
 
 const HEAD = "Cambria"; // Fraunces yerine her bilgisayarda bulunan serif
@@ -191,9 +191,9 @@ function stepRow(s, x, y, w, n, title, sub) {
   const s = frame("ekip-isler", "BEJ", "4. – 7. HAFTA · SON SUNUMDAN BU YANA", "Dört haftada kim ne yaptı?");
   const team = [
     ["GA", "Gamze Nur Aslan", "Teknik koordinasyon", "11", K.peach, ["Doktor raporunun içeriği", "Uygulamanın baştan sona denenmesi", "Telefonda deneme ve APK", "Demo senaryosu, v1.0.0 kaydı"]],
-    ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "12", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect kilo aktarma ilk sürümü"]],
+    ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "18", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect: dört ölçüm türü, rıza ve gizlilik"]],
     ["BY", "Büşra Yaşar", "Gebelik, sağlık, içerik", "18", K.beige, ["Randevu ekranları, hastane çantası", "Tehlike işaretleri, rapor metinleri", "Kullanıcı rehberi, kaynaklar belgesi", "Uygulama ikonu, sunum görselleri"]],
-    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "17", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
+    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "18", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
   ];
   team.forEach((t, i) => {
     const x = 128 + i * 422, y = 330, w = 398, h = 640, me = i === 3;
@@ -328,20 +328,20 @@ function stepRow(s, x, y, w, n, title, sub) {
 
 // ============ 9 HEALTH CONNECT ============
 {
-  const s = frame("saglik-aktarma", "ACIK", "HAFTA 7 · HEALTH CONNECT", "Kilonu telefondan\nkendin aktar.", { w: 900 });
-  stepRow(s, 128, 470, 960, 1, "Takip ekranında “Kilo aktar”a dokun", "Android’in ortak sağlık verisi katmanı Health Connect kullanılır.");
-  stepRow(s, 128, 650, 960, 2, "İzin ver, kiloları oku", "Son 30 gündeki kilo kayıtların listelenir.");
+  const s = frame("saglik-aktarma", "ACIK", "HAFTA 7 · HEALTH CONNECT", "Ölçümlerini telefondan\nkendin aktar.", { w: 900 });
+  stepRow(s, 128, 470, 960, 1, "Takip’te “Health Connect’ten aktar”a dokun", "Android’in ortak sağlık verisi katmanı Health Connect kullanılır; uygulama yalnızca okur.");
+  stepRow(s, 128, 650, 960, 2, "İzin ver, kayıtları oku", "Son 30 gündeki kilo, tansiyon, kan şekeri ve nabız kayıtların listelenir.");
   stepRow(s, 128, 800, 960, 3, "Eklemek istediklerini seç", "Sen onaylamadan hiçbir kayıt eklenmez; aynı kayıt ikinci kez eklenmez.");
   phone(s, 1202, 150, [
-    { k: "h", t: "Kilo aktar" },
-    { k: "s", t: "Eklemek istediklerini seç." },
-    { k: "card", fill: K.aqua, rows: [{ k: "s", t: "✓  64,8 kg · bugün 08:10" }] },
-    { k: "card", fill: K.aqua, rows: [{ k: "s", t: "✓  64,5 kg · 5 gün önce" }] },
-    { k: "card", rows: [{ k: "s", t: "○  64,1 kg · 12 gün önce" }] },
+    { k: "h", t: "Health Connect’ten aktar" },
+    { k: "s", t: "Kilo · Tansiyon · Kan şekeri · Nabız" },
+    { k: "card", fill: K.aqua, rows: [{ k: "s", t: "✓  Kilo · 66,5 kg" }] },
+    { k: "card", fill: K.aqua, rows: [{ k: "s", t: "✓  Tansiyon · 112/72 mmHg" }] },
+    { k: "card", rows: [{ k: "s", t: "○  Kan şekeri · 88 mg/dl" }] },
     { k: "btn", t: "Seçilenleri ekle (2)" },
-    { k: "s", t: "Aktarılan kayıtta “Health Connect’ten aktarıldı” yazar." },
+    { k: "s", t: "Saatin sürekli nabız takibi aktarılmaz." },
   ]);
-  foot(s, "İlk sürüm kilo içindir; ekrandaki değerler sahte örnektir.");
+  foot(s, "Telefonda kilo baştan sona denendi; ekrandaki değerler sahte örnektir.");
 }
 
 // ============ 10 ARAYÜZ ============
@@ -410,7 +410,7 @@ function stepRow(s, x, y, w, n, title, sub) {
   const s = frame("yol-haritasi", "BEJ", "SIRADA NE VAR?", "Yanıbaşı büyümeye hazır.");
   const r = [
     ["YENİ EKLENDİ", "112 ve yakınını ara", "Tek dokunuşla telefonun arama ekranı 112 ya da kayıtlı yakının numarasıyla açılır. Aramayı kullanıcı başlatır.", 1],
-    ["SIRADA", "Health Connect’in devamı", "Kilodan sonra tansiyon, kan şekeri ve nabız da kullanıcının izniyle, seçerek aktarılabilir.", 0],
+    ["SIRADA", "Health Connect: bağlı kaynaklar", "Hangi verinin hangi uygulamadan geldiği ve okuma izinleri tek ekranda.", 0],
     ["GELECEK", "Gebeler topluluğu", "Diğer gebelerle tartışma alanı. Önce takma ad, moderasyon ve kullanıcılar arası yeni güvenlik kuralları gerekir.", 0],
   ];
   r.forEach((c, i) => {
