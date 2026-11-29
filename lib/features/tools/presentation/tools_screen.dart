@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -8,7 +9,9 @@ import '../../../core/time/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/icon_badge.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/eyebrow.dart';
 import '../../content/presentation/emergency_call_button.dart';
+import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 import '../domain/contraction_timer.dart';
 import '../domain/kick_counter.dart';
 import '../domain/local_models.dart';
@@ -19,17 +22,18 @@ import 'contraction_timer_view.dart';
 import 'emergency_contact_view.dart';
 import 'kick_counter_view.dart';
 import 'routine_view.dart';
-import 'contact_call_button.dart';
 import 'tools_providers.dart';
 import 'water_view.dart';
 
-/// Araçlar listesi: kasılma zamanlayıcı, tekme sayacı, nefes egzersizi.
+/// Araçlar sekmesi (yeni tasarım, PNG 29): üstte hafta ve başlık, koyu acil
+/// kartı, ardından kullanım anına göre gruplar.
 class ToolsView extends StatelessWidget {
   const ToolsView({
     super.key,
     required this.onOpen,
     this.emergencyAction,
     this.infoItems = const [],
+    this.weekLabel,
   });
 
   /// Dokunulan aracın rotası (kısa ad ya da `/` ile başlayan tam yol).
@@ -38,8 +42,23 @@ class ToolsView extends StatelessWidget {
   /// En üstte acil durum alanı: 112 ve kayıtlı yakını ara.
   final Widget? emergencyAction;
 
-  /// Araç listesinin altındaki giriş satırları (hazırlık, rapor, tehlike).
+  /// Gruplara dağıtılan giriş satırları (hazırlık, rapor, tehlike).
   final List<ToolInfoItem> infoItems;
+
+  /// Başlığın üstündeki etiket ("24. hafta"); gebelik yoksa `null`.
+  final String? weekLabel;
+
+  /// Grup başlıkları ve sıraları (rota ya da kısa ad). Listede olmayan bir
+  /// araç "Diğer" grubuna düşer; böylece hiçbir giriş kaybolmaz.
+  static const groups = [
+    ('Hazırlık', ['/ana-sayfa/hazirlik', 'dogum-plani', 'yakin']),
+    ('Her gün', ['su', 'rutin']),
+    ('Kendin için', ['isimler']),
+    ('Bilgi', ['/ana-sayfa/tehlike-isaretleri', '/ana-sayfa/rapor']),
+  ];
+
+  /// "Doğuma yaklaşırken" grubunun araçları (büyük kartlar).
+  static const _birthRoutes = ['kasilma', 'tekme', 'nefes'];
 
   static const items = [
     (
@@ -92,77 +111,263 @@ class ToolsView extends StatelessWidget {
     ),
   ];
 
-  static const _colors = [
-    AppColors.butter,
-    AppColors.peach,
-    AppColors.aqua,
-    AppColors.peach,
-    AppColors.butter,
-    AppColors.aqua,
-    AppColors.butter,
-    AppColors.peach,
-  ];
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tools = {for (final t in items) t.route: t};
+    final rows = <String, _ToolRow>{
+      for (final t in items)
+        if (!_birthRoutes.contains(t.route))
+          t.route: _ToolRow(t.title, t.text, t.icon, t.route),
+      for (final i in infoItems)
+        i.route: _ToolRow(i.title, null, i.icon, i.route),
+    };
+    final placed = <String>{};
+    final grouped = [
+      for (final (title, routes) in groups)
+        (title, [for (final r in routes) ?rows[r]]),
+    ];
+    for (final (_, list) in grouped) {
+      placed.addAll(list.map((r) => r.route));
+    }
+    final others = [
+      for (final r in rows.values)
+        if (!placed.contains(r.route)) r,
+    ];
+
+    Widget birthCard(String route, AppCardTone tone, {bool wide = false}) {
+      final t = tools[route]!;
+      final text = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(t.title, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(t.text, style: theme.textTheme.bodySmall),
+        ],
+      );
+      return AppCard(
+        tone: tone,
+        padding: const EdgeInsets.all(16),
+        onTap: () => onOpen(route),
+        child: wide
+            ? Row(
+                children: [
+                  _WhiteIconBox(t.icon),
+                  const SizedBox(width: 16),
+                  Expanded(child: text),
+                  const Icon(Icons.chevron_right),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _WhiteIconBox(t.icon),
+                  const SizedBox(height: 24),
+                  text,
+                ],
+              ),
+      );
+    }
+
+    final hasBirth = _birthRoutes.every(tools.containsKey);
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+        children: [
+          if (weekLabel case final week?) Eyebrow(week),
+          Text('Araçlar', style: theme.textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          if (emergencyAction case final action?) ...[
+            action,
+            const SizedBox(height: 12),
+          ],
+          if (hasBirth) ...[
+            const _GroupTitle('Doğuma yaklaşırken'),
+            birthCard('kasilma', AppCardTone.peach, wide: true),
+            const SizedBox(height: 12),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: birthCard('tekme', AppCardTone.sky)),
+                  const SizedBox(width: 12),
+                  Expanded(child: birthCard('nefes', AppCardTone.mint)),
+                ],
+              ),
+            ),
+          ],
+          for (final (title, list) in [...grouped, ('Diğer', others)])
+            if (list.isNotEmpty) ...[
+              _GroupTitle(title),
+              AppCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    for (final (i, row) in list.indexed) ...[
+                      if (i > 0) const Divider(),
+                      _ToolTile(row: row, onTap: () => onOpen(row.route)),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ToolRow {
+  const _ToolRow(this.title, this.text, this.icon, this.route);
+
+  final String title;
+  final String? text;
+  final IconData icon;
+  final String route;
+}
+
+class _GroupTitle extends StatelessWidget {
+  const _GroupTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 28, bottom: 12),
+    child: Text(text, style: Theme.of(context).textTheme.titleLarge),
+  );
+}
+
+class _WhiteIconBox extends StatelessWidget {
+  const _WhiteIconBox(this.icon);
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 48,
+    height: 48,
+    decoration: BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(14),
+    ),
+    child: Icon(icon, size: 24, color: AppColors.deep),
+  );
+}
+
+class _ToolTile extends StatelessWidget {
+  const _ToolTile({required this.row, required this.onTap});
+
+  final _ToolRow row;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          if (emergencyAction case final action?) ...[
-            action,
-            const SizedBox(height: 16),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          children: [
+            IconBadge(icon: row.icon, tone: IconBadgeTone.sand),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(row.title, style: theme.textTheme.titleMedium),
+                  if (row.text case final text?)
+                    Text(text, style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: AppColors.muted),
           ],
-          for (var i = 0; i < items.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: AppCard(
-                color: _colors[i],
-                padding: const EdgeInsets.all(20),
-                onTap: () => onOpen(items[i].route),
-                child: Row(
-                  children: [
-                    IconBadge(icon: items[i].icon),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            items[i].title,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(items[i].text),
-                        ],
-                      ),
-                    ),
-                    const Icon(Icons.chevron_right),
-                  ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Araçlar sekmesinin koyu acil kartı: 112 ve kayıtlı yakın yan yana. Yakın
+/// kaydı yoksa ikinci düğme "Yakınını ekle" olur (PNG 29).
+class ToolsEmergencyCard extends ConsumerWidget {
+  const ToolsEmergencyCard({super.key, required this.onAddContact});
+
+  final VoidCallback onAddContact;
+
+  static const title = 'Acil durumda tek dokunuş';
+  static const addContact = 'Yakınını ekle';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final contact = ref.watch(emergencyContactProvider).value;
+    final theme = Theme.of(context);
+    // Temadaki ikincil düğme zemini beyaz; koyu kartta saydam olmalı.
+    final onDark = OutlinedButton.styleFrom(
+      backgroundColor: Colors.transparent,
+      foregroundColor: AppColors.white,
+      side: BorderSide(color: AppColors.white.withValues(alpha: 0.4)),
+    );
+    final label = contact == null ? addContact : '${contact.name} kişisini ara';
+    return AppCard(
+      tone: AppCardTone.dark,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: AppColors.white,
+                  ),
                 ),
               ),
-            ),
-          for (final info in infoItems)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: AppCard(
-                onTap: () => onOpen(info.route),
-                child: Row(
-                  children: [
-                    IconBadge(icon: info.icon),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Text(
-                        info.title,
-                        style: theme.textTheme.titleMedium,
-                      ),
+              const Icon(Icons.warning_amber_outlined, size: 20),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              // 112 kendi genişliği kadar; kalan yer yakın düğmesinin (PNG 29).
+              FilledButtonTheme(
+                data: FilledButtonThemeData(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.white,
+                    foregroundColor: AppColors.deep,
+                  ),
+                ),
+                child: const EmergencyCallButton(),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                // Ad uzunsa düğmede kesilir; tam metin ipucunda.
+                child: Tooltip(
+                  message: label,
+                  child: OutlinedButton.icon(
+                    style: onDark,
+                    onPressed: contact == null
+                        ? onAddContact
+                        : () => callContact(context, contact),
+                    icon: Icon(
+                      contact == null
+                          ? Icons.person_add_alt_outlined
+                          : Icons.phone_outlined,
                     ),
-                    const Icon(Icons.chevron_right),
-                  ],
+                    label: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
                 ),
               ),
-            ),
+            ],
+          ),
         ],
       ),
     );
@@ -190,20 +395,20 @@ const toolInfoItems = <ToolInfoItem>[
   ),
 ];
 
-class ToolsScreen extends StatelessWidget {
+class ToolsScreen extends ConsumerWidget {
   const ToolsScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    void open(String route) =>
+        context.go(route.startsWith('/') ? route : '/araclar/$route');
+    final weeks = ref.watch(pregnancySummaryProvider).value?.weeks;
+    // Sekme kökü: AppBar yok, başlık gövdede (plan §5.2-11).
     return Scaffold(
-      appBar: AppBar(title: const Text('Araçlar')),
       body: ToolsView(
-        onOpen: (route) =>
-            context.go(route.startsWith('/') ? route : '/araclar/$route'),
-        emergencyAction: const Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [EmergencyCallButton(), ContactCallButton()],
-        ),
+        onOpen: open,
+        weekLabel: weeks == null ? null : '$weeks. hafta',
+        emergencyAction: ToolsEmergencyCard(onAddContact: () => open('yakin')),
         infoItems: toolInfoItems,
       ),
     );
@@ -255,9 +460,19 @@ class BreathingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Nefes egzersizi')),
-      body: const BreathingView(),
+    // Tam ekran koyu an: çam zemin, açık durum çubuğu (plan §5.5-8).
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        appBar: AppBar(
+          title: const Text('Nefes egzersizi'),
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.white,
+          systemOverlayStyle: SystemUiOverlayStyle.light,
+        ),
+        body: const BreathingView(),
+      ),
     );
   }
 }

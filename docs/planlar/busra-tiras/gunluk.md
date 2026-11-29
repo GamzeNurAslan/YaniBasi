@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT6.1 · feature/yt6-araclar-1
+- **Yapılan:** Araçlar (29): AppBar yerine hafta etiketi + "Araçlar"; koyu acil kartı (`ToolsEmergencyCard`: "112'yi ara" + "<Ad> kişisini ara" ya da "Yakınını ekle"); gruplar "Doğuma yaklaşırken / Hazırlık / Her gün / Kendin için / Bilgi"; bütün araçlar ve geçici girişler (çanta, rapor, tehlike işaretleri) duruyor. Kasılma (30): üç istatistik, `BigCircleButton`, "Kasılmalar" listesi (süren kil nokta). Tekme (31): 128 punto sayı (ölçek 1,15'te sınırlı), süre kartı, 168'lik düğme, soluk "Sıfırla". Nefes (32): çam zemin, açık durum çubuğu, kesikli halka içinde ten daire (0,56–1,0), geri sayım, 4:4:6 çubuklar. Metinler ve `Key`'ler korundu. ATDD `docs/planlar/yeni-tasarim/atdd/YT6.1.md`.
+- **Testler:** `test/widget/tools`, `test/unit/tools`, `test/widget/content/yt52_icerik_test.dart`, `app_smoke_test.dart` → yeşil (tam test grup sonunda). Görsel: 360 dp'de test ortamında çizilip PNG 29–32 ile karşılaştırıldı; acil karttaki yakın düğmesinin metni beyaz zeminde görünmüyordu (temada ikincil düğme zemini beyaz), saydam yapıldı.
+- **Sorun / karar:** Karar notu: tekme zaman şeridi çizilmedi (model tekme zamanlarını tutmuyor; plan "model değiştirme" diyor). Karar notu: kasılmada "Sıfırla" AppBar yerine liste altında ikincil düğme (durum görünümde). Karar notu: çanta satırında ilerleme ve doğum planında "N tercih" yok (liste veri okumuyor). Uzun yakın adı ("Mehmet kişisini ara") düğmede kesiliyor; metin koddan geldiği için kısaltılmadı, ipucunda tam.
+- **Sıradaki:** YT7
+
 ## 2026-11-29 · YT5.F1 · feature/yt5-f1-eksikler
 - **Yapılan:** Yeni tasarım işleri Meyrem'den devralındı (2026-11-29). Çanta (PNG 11): kategoriler `AppSegmented` ile, her biri kendi sayacıyla ("Senin için 9/14"); altta yalnızca seçili kategorinin maddeleri tek beyaz kartta, aralarında çizgi. Üst kart ve metinler aynı. ATDD `docs/planlar/yeni-tasarim/atdd/YT5.F1.md`.
 - **Testler:** `test/widget/checklist`, `test/widget/content` → 51/51 (yalnızca ilgili dosyalar; tam test birkaç görev sonra tek sefer).

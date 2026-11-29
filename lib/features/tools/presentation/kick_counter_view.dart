@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
-import '../../../core/widgets/info_banner.dart';
+import '../../../core/widgets/big_circle_button.dart';
+import '../../../core/widgets/disclaimer_text.dart';
 import '../domain/kick_counter.dart';
 
 /// Bebek tekmesi sayacı. Sayı ve süre gösterir, yorumlamaz. Sayı bu telefonda
@@ -76,50 +76,60 @@ class _KickCounterViewState extends State<KickCounterView> {
     final theme = Theme.of(context);
     final elapsed = _state.elapsed(widget.now());
 
+    // Yeni tasarım (PNG 31): sayı ekranın kahramanı, altında süre kartı,
+    // büyük "Tekme" düğmesi. Zaman şeridi çizilmez: model tekme zamanlarını
+    // tutmuyor (yalnızca sayı ve ilk tekme anı; plan YT6.1).
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          AppCard(
-            color: AppColors.peach,
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Text('Tekme sayısı', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  transitionBuilder: (child, animation) =>
-                      ScaleTransition(scale: animation, child: child),
-                  child: Text(
-                    '${_state.count}',
-                    key: ValueKey(_state.count),
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      fontSize: 64,
-                    ),
+          Center(
+            // Dekoratif büyük sayı: yazı ölçeği sınırlı (plan §5.3-4).
+            child: MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.15,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                transitionBuilder: (child, animation) =>
+                    ScaleTransition(scale: animation, child: child),
+                child: Text(
+                  '${_state.count}',
+                  key: ValueKey(_state.count),
+                  style: theme.textTheme.displayLarge?.copyWith(
+                    fontSize: 128,
+                    letterSpacing: -3,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-                Text(
-                  elapsed == null
-                      ? 'İlk tekmede süre başlar'
-                      : 'Süre: ${formatClock(elapsed)}',
-                  key: const Key('kick-elapsed'),
-                ),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: AppButton(label: 'Tekme', onPressed: _add),
-                ),
-              ],
+              ),
             ),
           ),
+          Center(
+            child: Text('Tekme sayısı', style: theme.textTheme.titleMedium),
+          ),
+          const SizedBox(height: 16),
+          AppCard(
+            child: Text(
+              elapsed == null
+                  ? 'İlk tekmede süre başlar'
+                  : 'Süre: ${formatClock(elapsed)}',
+              key: const Key('kick-elapsed'),
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Center(
+            child: BigCircleButton(label: 'Tekme', size: 168, onPressed: _add),
+          ),
           if (_state.count > 0) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             Row(
               children: [
                 Expanded(
                   child: AppButton(
                     label: 'Geri al',
+                    icon: Icons.undo,
                     variant: AppButtonVariant.secondary,
                     onPressed: () => setState(() {
                       _state = _state.undo();
@@ -128,11 +138,12 @@ class _KickCounterViewState extends State<KickCounterView> {
                     }),
                   ),
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: 12),
+                // Sıfırla soluk: yanlışlıkla basılmasın (PNG 31 notu).
                 Expanded(
                   child: AppButton(
                     label: 'Sıfırla',
-                    variant: AppButtonVariant.secondary,
+                    variant: AppButtonVariant.text,
                     onPressed: () => setState(() {
                       _stopTicker();
                       _state = _state.reset();
@@ -144,7 +155,7 @@ class _KickCounterViewState extends State<KickCounterView> {
             ),
           ],
           const SizedBox(height: 16),
-          const InfoBanner(text: KickCounterView.note),
+          const DisclaimerText(KickCounterView.note),
         ],
       ),
     );
