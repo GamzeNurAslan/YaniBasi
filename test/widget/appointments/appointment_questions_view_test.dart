@@ -42,17 +42,21 @@ Widget host(
         size: Size(360, 800),
         textScaler: TextScaler.linear(1.3),
       ),
+      // YT.F2: görünüm iç kaydırma yapmaz; detay sayfasındaki gibi kaydırılan
+      // bir sayfanın içinde çizilir.
       child: Scaffold(
-        body: AppointmentQuestionsView(
-          questions: questions,
-          readOnly: readOnly,
-          emphasizeAnswerNote: emphasize,
-          onAdd: (t) async => calls.added.add(t),
-          onEditText: (id, t) async => calls.edited.add((id, t)),
-          onToggleAsked: (id, v) async => calls.toggled.add((id, v)),
-          onReorder: (ids) async => calls.reordered.add(ids),
-          onDelete: (id) async => calls.deleted.add(id),
-          onEditAnswerNote: (id, n) async => calls.notes.add((id, n)),
+        body: SingleChildScrollView(
+          child: AppointmentQuestionsView(
+            questions: questions,
+            readOnly: readOnly,
+            emphasizeAnswerNote: emphasize,
+            onAdd: (t) async => calls.added.add(t),
+            onEditText: (id, t) async => calls.edited.add((id, t)),
+            onToggleAsked: (id, v) async => calls.toggled.add((id, v)),
+            onReorder: (ids) async => calls.reordered.add(ids),
+            onDelete: (id) async => calls.deleted.add(id),
+            onEditAnswerNote: (id, n) async => calls.notes.add((id, n)),
+          ),
         ),
       ),
     ),
@@ -60,6 +64,7 @@ Widget host(
 }
 
 void main() {
+  group('yeni görünüm', yeniGorunumTestleri);
   testWidgets('boş liste: boş durum metni görünür', (tester) async {
     await tester.pumpWidget(host(Calls()));
     expect(
@@ -293,5 +298,38 @@ void main() {
       expect(find.byTooltip('Cevap notunu düzenle'), findsNothing);
       expect(find.byTooltip('Cevap notu ekle'), findsNothing);
     });
+  });
+}
+
+void yeniGorunumTestleri() {
+  testWidgets('YT.F2: kesikli ekleme alanı ipucu ve alt not görünür', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      host(Calls(), questions: [q('q1', 'Birinci'), q('q2', 'İkinci')]),
+    );
+    expect(find.text('Yeni bir soru yaz'), findsOneWidget);
+    expect(
+      find.text(
+        'Soruldu olarak işaretlediğinde cevabını kısa bir notla '
+        'kaydedebilirsin.',
+      ),
+      findsOneWidget,
+    );
+    // Sorular tek kartta, iç kaydırma yok: liste sayfayla kayar.
+    final list = tester.widget<ReorderableListView>(
+      find.byType(ReorderableListView),
+    );
+    expect(list.shrinkWrap, isTrue);
+    expect(list.physics, isA<NeverScrollableScrollPhysics>());
+  });
+
+  testWidgets('YT.F2: salt okunurda ekleme alanı ve not yok', (tester) async {
+    await tester.pumpWidget(
+      host(Calls(), questions: [q('q1', 'Birinci')], readOnly: true),
+    );
+    expect(find.text('Yeni bir soru yaz'), findsNothing);
+    expect(find.textContaining('Soruldu olarak işaretlediğinde'), findsNothing);
+    expect(find.byType(ReorderableListView), findsNothing);
   });
 }

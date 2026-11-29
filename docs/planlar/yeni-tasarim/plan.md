@@ -644,15 +644,15 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - "Son okuma" zamanı yerelde (`LocalStore`) saklanır; sağlık değeri saklanmaz.
   - **Kabul ölçütleri:** [ ] iki ekran PNG ile uyumlu · [ ] izin durumu doğru gösteriliyor (sahte kaynakla widget testi) · [ ] BT7.H4 testleri yeşil · [ ] `/verify` PASS
 
-- [x] **YT.F1 — Tehlike işaretleri kartı (YT.K farkı)**
+- [x] **YT.F1 — Tehlike işaretleri kartı (YT.K farkı)** (#222)
   - **Dal:** `feature/yt-grup8` · 112 ve yakın kişi düğmeleri koyu kartta (beyaz ana, çerçeveli ikincil), liste satırları ayırıcılı ve kalın ([fark-listesi.md](../../ui/yeni-tasarim/fark-listesi.md) 12).
 
-- [ ] **YT.F2 — Randevu detayında soru listesi (YT.K farkı)**
+- [x] **YT.F2 — Randevu detayında soru listesi (YT.K farkı)** (feature/yt-f2-sorular)
   - **Dal:** `feature/yt-f2-sorular` · **Bağımlı:** YT.K · **Süre:** yarım oturum
   - **Adımlar:** PNG 18'e göre kesikli kenarlıklı "Yeni bir soru yaz" alanı (dokununca mevcut ekleme davranışı), onay kutulu kompakt satırlar, soru görünümü iç kaydırma yerine sayfayla birlikte. Ekleme, işaretleme, sıralama, cevap notu davranışı değişmez.
   - **Kabul ölçütleri:** [ ] PNG 18 ile uyumlu · [ ] `appointment_detail_screen_test.dart` ve `appointment_questions_view_test.dart` yeşil · [ ] `/verify` PASS
 
-- [ ] **YT.K — Yeni tasarım kontrolü**
+- [x] **YT.K — Yeni tasarım kontrolü** (#222)
   - **Dal:** `chore/ytk-kontrol` · **Bağımlı:** YT11 · **Süre:** 1 saat
   - **Adımlar:** `/verify`; 42 PNG ile uygulamanın ekran görüntüleri tek tek karşılaştırılır (emülatör), farklar listesi `docs/ui/yeni-tasarim/fark-listesi.md`'ye; büyük fark varsa düzeltme görevi `YT.F<n>` olarak bu plana eklenir; `tasarim-kurallari.md` son halini alır; Gamze'ye yeni APK için haber (G7.3 sürüm kararı).
   - **Kabul ölçütleri:** [ ] fark listesi yazılı · [ ] açık düzeltme görevi yok ya da planlandı · [ ] `/verify` PASS

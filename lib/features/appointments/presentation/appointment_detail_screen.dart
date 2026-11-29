@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -95,11 +93,6 @@ class _AppointmentDetailScreenState
   @override
   Widget build(BuildContext context) {
     final id = widget.id;
-    // Soru görünümü `Expanded` kullanır: kaydırılan sayfada sınırlı yükseklik.
-    final questionsHeight = math.max(
-      360.0,
-      MediaQuery.sizeOf(context).height * 0.7,
-    );
     Future<void> changeStatus(AppointmentStatus status) async {
       await _action((c) => c.setStatus(id: id, status: status));
     }
@@ -140,10 +133,8 @@ class _AppointmentDetailScreenState
               : PregnancyCalendarScreen.weekOf(a.scheduledAt, start),
           askedCount: questions?.where((q) => q.isAsked).length,
           questionCount: questions?.length,
-          questionsSection: SizedBox(
-            height: questionsHeight,
-            child: _questions(a),
-          ),
+          // YT.F2: sorular sayfayla birlikte kayar (sabit yükseklik yok).
+          questionsSection: _questions(a),
           onEdit: () => widget.onEdit?.call(),
           onChangeStatus: changeStatus,
         ),
