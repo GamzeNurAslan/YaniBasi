@@ -8,10 +8,9 @@ on:
     paths-ignore:
       - 'docs/**'
   pull_request:
+    # paths-ignore yok: `flutter` kontrolü zorunlu (dal kuralı); yalnızca docs/ değişen PR'da
+    # hiç başlamazsa PR sonsuza dek engellenir. Aşağıdaki kapsam adımı docs/ için kodu atlar.
     branches: [main]
-    # Yalnızca dokümantasyon değişikliği kod veya veritabanı CI'ını gerektirmez.
-    paths-ignore:
-      - 'docs/**'
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
@@ -24,13 +23,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # Yalnızca docs/planlar/** değiştiyse (plan, günlük, atdd) kod denetimi atlanır; iş yine yeşil görünür.
+      # Yalnızca docs/** değiştiyse (plan, günlük, sunum, belge) kod denetimi atlanır; iş yine yeşil görünür.
       - name: Değişiklik kapsamı
         id: scope
         run: |
           code=true
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^docs/planlar/' || true)
+            other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^docs/' || true)
             [ -z "$other" ] && code=false
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"
