@@ -4,13 +4,26 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../../core/notifications/notification_ids.dart';
 import '../domain/appointment.dart';
 import '../domain/reminder_text.dart';
 import '../domain/reminder_time.dart';
 
 /// Bildirim kimliği: UUID'nin ilk 8 hanesi, 31 bite indirilmiş (Android int).
-int notificationIdFor(String uuid) =>
-    int.parse(uuid.replaceAll('-', '').substring(0, 8), radix: 16) & 0x7fffffff;
+/// Günlük hatırlatma aralığına düşerse aralığın dışına kaydırılır (YT10).
+int notificationIdFor(String uuid) {
+  final id =
+      int.parse(uuid.replaceAll('-', '').substring(0, 8), radix: 16) &
+      0x7fffffff;
+  return isDailyReminderId(id) ? id + dailyReminderIdCount : id;
+}
+
+/// Randevu yeniden kurulurken iptal edilecek bekleyen bildirimler: günlük
+/// hatırlatmalar (su, vitamin) hariç hepsi (YT10).
+List<int> appointmentIdsToCancel(Iterable<int> pendingIds) => [
+  for (final id in pendingIds)
+    if (!isDailyReminderId(id)) id,
+];
 
 /// Yerel randevu hatırlatmaları. Metin nötrdür: doktor, yer, not ve randevu
 /// başlığı bildirime girmez (security-and-privacy §6.5).
@@ -110,12 +123,17 @@ class ReminderScheduler {
     await _plugin.cancelAll();
   }
 
-  /// Önce hepsini iptal eder, sonra kurulması gerekenleri kurar.
+  /// Önce randevu bildirimlerini iptal eder (günlük hatırlatmalar kalır),
+  /// sonra kurulması gerekenleri kurar.
   Future<void> rescheduleAll(
     List<Appointment> appointments, {
     required DateTime now,
   }) async {
-    await cancelAll();
+    await init();
+    final pending = await _plugin.pendingNotificationRequests();
+    for (final id in appointmentIdsToCancel(pending.map((p) => p.id))) {
+      await _plugin.cancel(id: id);
+    }
     for (final a in appointments) {
       final at = reminderTimeFor(
         scheduledAt: a.scheduledAt,

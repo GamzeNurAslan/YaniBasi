@@ -8,15 +8,12 @@ class IconBadge extends StatelessWidget {
   const IconBadge({
     super.key,
     required this.icon,
-    this.color,
     this.tone = IconBadgeTone.mint,
     this.large = false,
   });
 
   final IconData icon;
 
-  /// Eski çağrılar için kutu rengi; verilirse `tone` zemini yerine kullanılır.
-  final Color? color;
   final IconBadgeTone tone;
   final bool large;
 
@@ -35,7 +32,7 @@ class IconBadge extends StatelessWidget {
       width: side,
       height: side,
       decoration: BoxDecoration(
-        color: color ?? background,
+        color: background,
         borderRadius: BorderRadius.circular(large ? 14 : 12),
       ),
       child: Icon(icon, size: large ? 24 : 20, color: foreground),

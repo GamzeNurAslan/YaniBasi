@@ -45,18 +45,8 @@ void main() {
       });
     }
 
-    testWidgets('eski color parametresi tonu ezer', (tester) async {
-      await tester.pumpWidget(
-        host(
-          const AppCard(
-            tone: AppCardTone.dark,
-            color: AppColors.butter,
-            child: Text('x'),
-          ),
-        ),
-      );
-      expect(cardColor(tester), AppColors.butter);
-    });
+    // YT11: eski `color` parametresi plan gereği kaldırıldı; renk yalnızca
+    // `tone` ile verilir (yukarıdaki ton testleri).
 
     testWidgets('koyu kartta metin beyaz', (tester) async {
       await tester.pumpWidget(

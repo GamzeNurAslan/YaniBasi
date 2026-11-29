@@ -6,6 +6,10 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/platform/screen_awake.dart';
+import '../data/daily_reminder_scheduler.dart';
+import '../domain/daily_reminders.dart';
+import 'daily_reminders_providers.dart';
+import 'daily_reminders_section.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/icon_badge.dart';
@@ -575,6 +579,34 @@ class WaterScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(waterProvider.notifier);
     final today = todayKey(ref.read(clockProvider));
+    // YT10: hatırlatıcılar yüklenemezse su sayacı yine çalışır.
+    final settings = ref.watch(dailyReminderSettingsProvider).value;
+    final log = ref.watch(vitaminLogProvider).value ?? const VitaminLog();
+    final clock = ref.watch(clockProvider);
+
+    Future<void> change(DailyReminderSettings next) async {
+      final turningOn =
+          (next.waterOn && !(settings?.waterOn ?? false)) ||
+          (next.vitaminOn && !(settings?.vitaminOn ?? false));
+      if (turningOn) {
+        final messenger = ScaffoldMessenger.of(context);
+        final granted = await ref
+            .read(dailyReminderSchedulerProvider)
+            .requestPermission();
+        if (!granted) {
+          messenger.showSnackBar(
+            const SnackBar(
+              content: Text(
+                'Bildirim izni kapalı; hatırlatma gönderilemez. '
+                'Ayarlardan açabilirsin.',
+              ),
+            ),
+          );
+        }
+      }
+      await ref.read(dailyReminderSettingsProvider.notifier).save(next);
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Su takibi')),
       body: AsyncValueView<WaterState>(
@@ -585,6 +617,26 @@ class WaterScreen extends ConsumerWidget {
           goal: water.goal,
           onAdd: notifier.add,
           onGoalChanged: notifier.setGoal,
+          waterReminder: settings == null
+              ? null
+              : WaterReminderRows(
+                  settings: settings,
+                  now: clock.now(),
+                  onChanged: change,
+                ),
+          extra: settings == null
+              ? const []
+              : [
+                  VitaminCard(
+                    settings: settings,
+                    log: log,
+                    today: clock.today(),
+                    onChanged: change,
+                    onToggleToday: () =>
+                        ref.read(vitaminLogProvider.notifier).toggleToday(),
+                  ),
+                  QuietHoursRow(settings: settings, onChanged: change),
+                ],
         ),
       ),
     );

@@ -404,7 +404,10 @@ lib/
     time/clock.dart               # Clock, SystemClock, FixedClock, clockProvider ("bugün" tek kaynaktan)
     errors/app_failure.dart       # sealed AppFailure + Supabase hata eşleme
     dates/calendar_date.dart      # yalnızca-tarih yardımcıları (UTC gün farkı, 'YYYY-MM-DD')
-    widgets/                      # app_button, app_text_field, app_card, async_value_view, empty_state, error_state, section_header
+    widgets/                      # app_button, app_text_field, app_card (yalnızca tone), icon_badge (yalnızca tone), async_value_view, empty_state, error_state, section_header, app_segmented, eyebrow, date_box, bottom_action_bar, big_circle_button, big_value_field, severity_bars, value_text, info_banner, disclaimer_text, week_ring
+    storage/local_store.dart      # cihazda kullanıcıya özel anahtarlı küçük veri (araçlar, hatırlatıcı ayarları)
+    notifications/notification_ids.dart  # yerel bildirim kimlik aralıkları (randevu / günlük 900000–900099)
+    platform/screen_awake.dart    # nefes ekranında ekranın kararmaması (MainActivity yöntem kanalı)
   features/
     auth/
       data/auth_repository.dart

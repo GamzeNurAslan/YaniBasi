@@ -69,7 +69,7 @@ class _EmergencyContactViewState extends State<EmergencyContactView> {
         children: [
           if (contact != null && !_editing)
             AppCard(
-              color: AppColors.peach,
+              tone: AppCardTone.peach,
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
