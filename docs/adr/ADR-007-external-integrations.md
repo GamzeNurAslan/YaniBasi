@@ -93,6 +93,18 @@ dört tür için değişti: **kilo, tansiyon, kan şekeri ve nabız okuma**
 ([Q17](../open-questions.md)). Uygulama görevleri Büşra Tıraş'ın planında
 (BT7.H0–BT7.HK). Adım, uyku ve diğer veri türleri kapsam dışı kalır.
 
+## Sonuç (2026-11-30): Uyarı — "yakınına haber ver" (seçenek A)
+
+Karar: [Q18](../open-questions.md) (Meyrem + Gamze, 2026-11-29), plan YT-S0. Seçenek **A**.
+
+- **Okuma zamanı:** Nabız yalnızca **uygulama açıkken** okunur: ön plandayken 5 dakikada bir ve "Şimdi oku" sonrası. Arka plan okuması yok; Q17'deki "kullanıcı başlatınca" kuralına tek ek "uygulama açıkken periyodik okuma"dır. Uygulama arka plana geçince zamanlayıcı durur.
+- **İzinler:** Yeni izin yok. Yalnızca mevcut `READ_HEART_RATE` / `READ_RESTING_HEART_RATE`. `READ_HEALTH_DATA_IN_BACKGROUND` ve `SEND_SMS` **istenmez**. SMS uygulamasını açmak için `AndroidManifest.xml`'e `<queries>` (smsto/sms) eklenir; bu izin değil, Android 11+ paket görünürlüğüdür.
+- **Kural:** Eşik (nabız) ve süreyi (dakika) **kullanıcı yazar**; alanlar boş başlar, uygulama değer önermez. Kişi: mevcut acil durum kişisi.
+- **Akış:** Kural sağlanınca önce kullanıcıya sorulur (60 sn geri sayım, "İptal"); süre dolunca **SMS uygulaması mesaj yazılı hâlde açılır**, mesajı kullanıcı (ya da yanındaki) gönderir. Uygulama kendiliğinden mesaj göndermez.
+- **Mesaj içeriği:** Sabit metin; **nabız değeri ve konum yok**. Telefon numarası ve uyarı olayı yalnızca cihazda kalır; sunucuya gitmez. Rıza sürümü değişmez.
+- **Tıbbi sınır:** Ekranda "Bu bir tıbbi uyarı sistemi değildir; uyarının gelmemesi her şeyin yolunda olduğu anlamına gelmez" notu. Kullanıcının kendi yazdığı sınır uygulamanın yorumu değildir ([content-strategy.md §5](../content-strategy.md)).
+- **B (arka planda, otomatik SMS)** sunumda "sonraki adım" olarak anlatılır; bu projede yapılmaz.
+
 ## Kaynaklar
 
 | Başlık | URL | Kontrol | Desteklediği karar | Sınırlama |

@@ -1,6 +1,9 @@
 // BT7.H4: Takip → Health Connect'ten aktar (yeni tasarım, 360 dp, 1.3 ölçek).
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yanibasi_app/core/storage/local_store.dart';
+import 'package:yanibasi_app/features/health_import/presentation/connected_sources_providers.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/core/time/clock.dart';
 import 'package:yanibasi_app/features/auth/data/auth_repository.dart';
@@ -89,6 +92,7 @@ Finder addButton(int n) =>
     find.widgetWithText(FilledButton, 'Seçilenleri ekle ($n)');
 
 void main() {
+  group('YT12', yt12Testleri);
   testWidgets(
     'oku → dört tür çipleri, seri yok, nabız notu; hiçbir şey yazılmaz',
     (tester) async {
@@ -226,5 +230,35 @@ void main() {
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Aktarılacak yeni kayıt yok.'), findsOneWidget);
+  });
+}
+
+void yt12Testleri() {
+  testWidgets('YT12: okuma "Son okuma" anını yerelde saklar (değer yok)', (
+    tester,
+  ) async {
+    await pumpImport(tester);
+    await tapText(tester, 'Kayıtları oku');
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(HealthImportView)),
+    );
+    final raw = await container
+        .read(localStoreProvider)
+        .read(healthLastReadKey('u1'));
+    expect(DateTime.parse(raw!).toLocal(), _now);
+  });
+
+  testWidgets('YT12: "Hiçbirini seçme" / "Tümünü seç" seçimi değiştirir', (
+    tester,
+  ) async {
+    await pumpImport(tester);
+    await tapText(tester, 'Kayıtları oku');
+    expect(find.text('Seçilenleri ekle (6)'), findsOneWidget);
+    await tester.tap(await reveal(tester, find.text('Hiçbirini seçme')));
+    await tester.pumpAndSettle();
+    expect(find.text('Seçilenleri ekle (0)'), findsOneWidget);
+    await tester.tap(await reveal(tester, find.text('Tümünü seç')));
+    await tester.pumpAndSettle();
+    expect(find.text('Seçilenleri ekle (6)'), findsOneWidget);
   });
 }

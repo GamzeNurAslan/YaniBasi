@@ -105,6 +105,8 @@ Soru: Tansiyon gibi bir değer kaydedilince nötr bir "doktorunla paylaş" notu 
 | YT6.1 tekme şeridi (#218) | Yapıldı: en çok 200 saat tutulur; eski kayıtta saatli tekme sayıdan azsa geri al listeyi değiştirmez. |
 | YT6.2 (#218) | Acil kişi düğmesinde Türkçe ek yazılmaz (kod "kişisini ara"); yakınlık " · eşim" olarak eklenir, "Diğer" eklenmez; etiket tek yerde (`EmergencyContact.callLabel`). "Rehberden seç" yok (paket gerekir). Doğum planında "PDF olarak önizle" yok (rapor ekranı aynı işi yapar). Su kartında "Bir bardak geri al" metinli kaldı; bardaklar tek satıra sığacak boyutta. Gizlilik notları koddaki metin. |
 | YT6.3 (#218) | Doğum planı rapora `ReportData.birthPlan` (soru, seçenek) + `birthPlanNote` olarak taşınır; tools domain'ine yalnızca rapor sağlayıcısında bağlanılır. Plan yüklenmediyse anahtar yok, boşsa pasif; varsayılanı "Doktor raporuna ekle". |
+| YT10 (#219) | Randevu `rescheduleAll` artık `cancelAll()` değil, yalnızca günlük aralık (900000–900099) dışındaki bekleyen bildirimleri iptal eder; randevu kimliği aralığa düşerse kaydırılır. Çıkışta `cancelAll` aynen (kullanıcı değişince hepsi silinir). Zamanlayıcı `DailyNotificationPort` arayüzüyle; testler sahte port kullanır. Rota `/araclar/su` kaldı, başlık "Su takibi" koddan. Kesin alarm izni yok; bildirim yaklaşık zamanda. Cihazda bildirim denemesi elle bekliyor. |
+| YT11 (#219) | `AppCard`/`IconBadge` `color` parametresi kaldırıldı; eski `color` testi plan gereği silindi. Taşma taraması 360×640 + 1,3'te 18 ekran (`yt11_tasma_test.dart`). |
 | Görsel karşılaştırma | Emülatör yok: ekranlar test ortamında 360 dp ve gerçek yazı tipleriyle çizilip PNG'lerle karşılaştırılıyor (yerel, commit'lenmeyen `test/_gorsel/`). |
 
 ## 4. Doğrulama komutları (her görev sonunda)

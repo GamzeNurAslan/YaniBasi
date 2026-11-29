@@ -230,6 +230,32 @@ class _HealthImportViewState extends State<HealthImportView> {
         ),
       ),
       const SizedBox(height: 16),
+      Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Eklemek istediklerini seç',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          TextButton(
+            onPressed: widget.isBusy
+                ? null
+                : () => setState(() {
+                    final allOn = _excluded.isEmpty;
+                    _excluded.clear();
+                    if (allOn) {
+                      _excluded.addAll([
+                        for (final r in widget.readings)
+                          if (r.selectable) r.externalId,
+                      ]);
+                    }
+                  }),
+            child: Text(_excluded.isEmpty ? 'Hiçbirini seçme' : 'Tümünü seç'),
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
       if (visible.isNotEmpty)
         AppCard(
           padding: EdgeInsets.zero,
@@ -266,30 +292,40 @@ class _HealthImportViewState extends State<HealthImportView> {
   }
 }
 
-/// Health Connect → Yanıbaşı yön çizimi.
+/// Health Connect → Yanıbaşı yön çizimi (PNG 37): veri telefondan uygulamaya
+/// gelir, tersine gitmez.
 class _Direction extends StatelessWidget {
   const _Direction();
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.titleSmall;
-    return AppCard(
-      tone: AppCardTone.mint,
+    final style = Theme.of(context).textTheme.bodySmall;
+    Widget end(IconBadgeTone tone, IconData icon, String label) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconBadge(icon: icon, tone: tone, large: true),
+        const SizedBox(height: 6),
+        Text(label, style: style),
+      ],
+    );
+    return Semantics(
+      container: true,
+      label: "Health Connect'ten Yanıbaşı'na",
+      excludeSemantics: true,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const IconBadge(
-            icon: Icons.favorite_outline,
-            tone: IconBadgeTone.sky,
-          ),
-          const SizedBox(width: 8),
-          Flexible(child: Text('Health Connect', style: style)),
+          end(IconBadgeTone.sky, Icons.favorite_outline, 'Health Connect'),
           const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 8),
-            child: Icon(Icons.arrow_forward_outlined, color: AppColors.ink),
+            padding: EdgeInsets.fromLTRB(12, 0, 12, 20),
+            child: Row(
+              children: [
+                Text('· · · · ·', style: TextStyle(color: AppColors.muted)),
+                Icon(Icons.chevron_right, color: AppColors.muted),
+              ],
+            ),
           ),
-          const IconBadge(icon: Icons.home_outlined),
-          const SizedBox(width: 8),
-          Flexible(child: Text('Yanıbaşı', style: style)),
+          end(IconBadgeTone.peach, Icons.home_outlined, 'Yanıbaşı'),
         ],
       ),
     );

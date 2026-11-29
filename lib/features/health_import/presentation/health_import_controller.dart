@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/errors/app_failure.dart';
+import '../../../core/storage/local_store.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/time/clock.dart';
 import '../../measurements/data/measurement_repository.dart';
@@ -12,6 +13,7 @@ import '../../pregnancy/presentation/active_pregnancy_controller.dart';
 import '../data/health_connect_data_source.dart';
 import '../domain/health_import.dart';
 import '../domain/health_reading.dart';
+import 'connected_sources_providers.dart';
 
 class HealthImportState {
   const HealthImportState({
@@ -85,6 +87,18 @@ class HealthImportController extends Notifier<HealthImportState> {
       );
       final points = await source.readPoints(from: from, to: now);
       if (!_alive(generation)) return;
+      // YT12: "Son okuma" (yalnızca an; değer saklanmaz).
+      try {
+        await ref
+            .read(localStoreProvider)
+            .write(
+              healthLastReadKey(ref.read(currentUserIdProvider)),
+              now.toUtc().toIso8601String(),
+            );
+        ref.invalidate(healthLastReadProvider);
+      } catch (_) {
+        // Yerel yazılamazsa aktarım sürer.
+      }
       final imported = await repo.importedExternalIds(from: from);
       if (!_alive(generation)) return;
       state = HealthImportState(

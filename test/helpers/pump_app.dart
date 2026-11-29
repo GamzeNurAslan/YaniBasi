@@ -10,7 +10,9 @@ import 'package:yanibasi_app/app/router.dart';
 import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/supabase/supabase_providers.dart';
 import 'package:yanibasi_app/features/appointments/data/reminder_scheduler.dart';
+import 'package:yanibasi_app/features/tools/data/daily_reminder_scheduler.dart';
 
+import '../fake/fake_daily_notification_port.dart';
 import '../fake/fake_reminder_scheduler.dart';
 
 import 'package:flutter_riverpod/misc.dart';
@@ -108,6 +110,10 @@ extension PumpApp on WidgetTester {
           ),
           // Gerçek eklenti testlerde çağrılmaz.
           reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
+          // YT10: günlük hatırlatmalar testlerde gerçek eklentiye gitmez.
+          dailyReminderSchedulerProvider.overrideWithValue(
+            DailyReminderScheduler(FakeDailyNotificationPort()),
+          ),
           ...overrides,
           initialLocationProvider.overrideWithValue(initialLocation),
         ],

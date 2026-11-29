@@ -34,6 +34,7 @@ Kullanıcı değeri, ana akışa katkı, uygulama + **test + hata düzeltme** ma
 | Çekirdek akış testleri (U, W, R, E1–E8) | [testing-strategy.md](testing-strategy.md) | |
 | Uygulama içi tıbbi sınır ve uyarı metinleri | [content-strategy.md §5](content-strategy.md#5-tıbbi-sınırlar) | |
 | **Health Connect'ten ölçüm aktarma: kilo, tansiyon, kan şekeri, nabız** (2026-11-28, ders hocası isteği; Q17) | Hoca isteği; telefonda (tartı, tansiyon aleti, saat veya başka uygulamayla) kaydedilmiş değerleri elle yeniden girmeyi önler | Yalnızca uygulamada elle girilebilen dört tür; yalnızca okuma izinleri; yalnızca kullanıcı başlatınca ve seçtiği kayıtlar; arka plan okuması yok; elle girişteki doğrulama aralıkları aynen geçerli. Adım/uyku kapsam dışı ([ADR-007](adr/ADR-007-external-integrations.md)) |
+| **"Yakınına haber ver" — nabız uyarısı, seçenek A** (2026-11-30; Q18, YT-S) | Ders hocasının akıllı saat isteği; acil durum kişisine tek dokunuşla haber | Yalnızca uygulama açıkken okuma; eşik ve süreyi kullanıcı yazar (uygulama değer önermez); önce kullanıcıya 60 sn sorulur; SMS uygulaması mesaj yazılı açılır, kendiliğinden gönderilmez; mesajda değer ve konum yok; yeni izin yok ([ADR-007](adr/ADR-007-external-integrations.md)) |
 
 ### MVP (koşullu)
 

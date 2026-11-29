@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:health/health.dart';
 
 import '../../../core/time/clock.dart';
+import '../../measurements/domain/measurement_type.dart';
 import '../domain/health_point.dart';
 import 'fake_health_connect_data_source.dart';
 
@@ -14,6 +15,10 @@ abstract interface class HealthConnectDataSource {
 
   /// İzin yoksa ister; sonuçta okuma izinleri varsa `true`.
   Future<bool> ensurePermissions();
+
+  /// Okuma izni verilmiş türler (YT12, "Bağlı kaynaklar"). İzin **istemez**,
+  /// yalnızca bakar; Health Connect yoksa ya da hata olursa boş küme.
+  Future<Set<MeasurementType>> grantedTypes();
 
   Future<List<HealthPoint>> readPoints({
     required DateTime from,
@@ -67,6 +72,51 @@ class DeviceHealthConnectDataSource implements HealthConnectDataSource {
       return true;
     }
     return _health.requestAuthorization(_types, permissions: _access);
+  }
+
+  /// Tür başına okuma izinleri (tansiyonda iki değer birlikte; nabızda
+  /// anlık ya da dinlenme nabzından biri yeter).
+  static const _typeGroups = {
+    MeasurementType.weight: [
+      [HealthDataType.WEIGHT],
+    ],
+    MeasurementType.bloodPressure: [
+      [
+        HealthDataType.BLOOD_PRESSURE_SYSTOLIC,
+        HealthDataType.BLOOD_PRESSURE_DIASTOLIC,
+      ],
+    ],
+    MeasurementType.bloodGlucose: [
+      [HealthDataType.BLOOD_GLUCOSE],
+    ],
+    MeasurementType.pulse: [
+      [HealthDataType.HEART_RATE],
+      [HealthDataType.RESTING_HEART_RATE],
+    ],
+  };
+
+  @override
+  Future<Set<MeasurementType>> grantedTypes() async {
+    try {
+      await _configure();
+      if (!await _health.isHealthConnectAvailable()) return {};
+      final granted = <MeasurementType>{};
+      for (final MapEntry(key: type, value: groups) in _typeGroups.entries) {
+        for (final g in groups) {
+          final ok = await _health.hasPermissions(
+            g,
+            permissions: [for (final _ in g) HealthDataAccess.READ],
+          );
+          if (ok ?? false) {
+            granted.add(type);
+            break;
+          }
+        }
+      }
+      return granted;
+    } catch (_) {
+      return {};
+    }
   }
 
   @override
