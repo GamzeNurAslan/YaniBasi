@@ -6,6 +6,9 @@ import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/features/content/data/weekly_content_source.dart';
 import 'package:yanibasi_app/features/content/domain/weekly_content.dart';
 import 'package:yanibasi_app/features/content/presentation/week_detail_screen.dart';
+import 'package:yanibasi_app/features/content/presentation/week_detail_view.dart';
+import 'package:yanibasi_app/features/pregnancy/domain/gestational_age.dart';
+import 'package:yanibasi_app/features/pregnancy/presentation/pregnancy_summary_provider.dart';
 
 class FakeWeeklyContentSource implements WeeklyContentSource {
   FakeWeeklyContentSource(this.file);
@@ -79,6 +82,7 @@ Future<void> pump(
 }
 
 void main() {
+  group('hafta noktası', haftaNoktasiTestleri);
   setUpAll(() => initializeDateFormatting('tr_TR'));
 
   testWidgets('yükleniyor göstergesi, sonra içerik', (tester) async {
@@ -165,5 +169,34 @@ void main() {
     await tester.pump();
     expect(called, isFalse);
     expect(find.text('Bağlantı açılamadı.'), findsOneWidget);
+  });
+}
+
+void haftaNoktasiTestleri() {
+  testWidgets('YT5.F1 AC-7: kullanıcının haftası WeekDetailView\'a gider', (
+    tester,
+  ) async {
+    final age = calculateGestationalAge(
+      lmpDate: DateTime(2026, 6, 11),
+      today: DateTime(2026, 11, 29),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          weeklyContentSourceProvider.overrideWithValue(
+            FakeWeeklyContentSource(fileWith('https://example.com')),
+          ),
+          pregnancySummaryProvider.overrideWithValue(AsyncData(age)),
+        ],
+        child: MaterialApp(
+          theme: buildAppTheme(),
+          home: const Scaffold(body: WeekDetailScreen(week: 12)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final view = tester.widget<WeekDetailView>(find.byType(WeekDetailView));
+    expect(view.currentWeek, age.weeks);
   });
 }

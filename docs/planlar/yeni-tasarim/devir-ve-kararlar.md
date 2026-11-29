@@ -96,6 +96,9 @@ Soru: Tansiyon gibi bir değer kaydedilince nötr bir "doktorunla paylaş" notu 
 | YT5.F1 | Çanta: tek kategoride de bölümlü kontrol (kategori adı görünsün). |
 | YT6.1 | Kasılmada "Sıfırla" liste altında ikincil düğme (durum görünümde); Araçlar listesi veri okumadığı için çanta satırında ilerleme ve doğum planında "N tercih" yok; uzun yakın adı düğmede kesilir, tam metin ipucunda. |
 | YT7 | Belirti formu: uyarı metni her durumda görünür (BY3.2 AC-2), şiddet ≥ 4'te ten rengi kutu + "Tehlike işaretlerine bak ›". Ölçüm satırında değer başlığın altında (uzun değerler 360 dp / 1,3'te sağa sığmıyor); değer metni mevcut biçimiyle tek parça. Hizalı rakam (tabular) DM Sans'ta virgülü açtığı için ondalıklı değerlerde kullanılmaz. Boş listede FAB yalnızca ikon. |
+| YT5.F1 (grup 2) | Takvimde yalnızca yaklaşan **planlanmış** randevular nokta alır (geçmiş randevu sağlayıcısı yok; PNG'deki geçmiş noktalar çizilmedi). Randevunun haftası başlangıçtan gün farkı ÷ 7. 40. hafta düz kil kenar (kesik çizgi için özel çizim gerekir). "Yalnızca eksikler" kalıcı değil; kategoride eksik yoksa kısa metin. Açılış: `values/colors.xml` + Android 12+ için `values-v31` `windowSplashScreenBackground`. |
+| YT6.1 (grup 2) | Nefes ekranı açık kalır: paket yerine `MainActivity` yöntem kanalı (`yanibasi/screen`, `FLAG_KEEP_SCREEN_ON`); yeni izin yok. Tekme zaman şeridi `KickCounterState` değişikliği (veri katmanı) ister: kullanıcıya soruldu, yapılmadı. |
+| YT7 (grup 2) | Tür ön seçimi `?tur=<dbValue>`; bilinmeyen değer kiloya düşer. `BigValueField` yeni dosyada (`AppTextField` değişmedi); isteğe bağlı nabız ve not normal alan. `labeledField` yeni bileşeni de tanır. |
 | Görsel karşılaştırma | Emülatör yok: ekranlar test ortamında 360 dp ve gerçek yazı tipleriyle çizilip PNG'lerle karşılaştırılıyor (yerel, commit'lenmeyen `test/_gorsel/`). |
 
 ## 4. Doğrulama komutları (her görev sonunda)

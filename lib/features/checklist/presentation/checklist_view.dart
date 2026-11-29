@@ -38,6 +38,9 @@ class _ChecklistViewState extends State<ChecklistView> {
   /// Bölümlü kontrolde seçili kategori; `null` iken ilk kategori.
   String? _selectedGroup;
 
+  /// "Yalnızca eksikleri göster"; kalıcı değil (devir-ve-kararlar §3.3-2).
+  bool _onlyMissing = false;
+
   @override
   void didUpdateWidget(ChecklistView oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -88,6 +91,12 @@ class _ChecklistViewState extends State<ChecklistView> {
     final selected = groups.contains(_selectedGroup)
         ? _selectedGroup
         : (groups.isEmpty ? null : groups.first);
+    final visible = selected == null
+        ? const <ChecklistEntry>[]
+        : [
+            for (final e in byGroup[selected]!)
+              if (!_onlyMissing || !_isDone(e)) e,
+          ];
 
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -147,34 +156,52 @@ class _ChecklistViewState extends State<ChecklistView> {
               selected: selected!,
               onChanged: (g) => setState(() => _selectedGroup = g),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 4),
           ],
-          AppCard(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                for (final (i, entry) in byGroup[selected]!.indexed) ...[
-                  if (i > 0) const Divider(),
-                  CheckboxListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-                    controlAffinity: ListTileControlAffinity.leading,
-                    title: Text(
-                      entry.title,
-                      style: _isDone(entry)
-                          ? Theme.of(context).textTheme.bodyLarge?.copyWith(
-                              color: AppColors.muted,
-                              decoration: TextDecoration.lineThrough,
-                              decorationColor: AppColors.pebble,
-                            )
-                          : Theme.of(context).textTheme.titleMedium,
-                    ),
-                    value: _isDone(entry),
-                    onChanged: (value) => _toggle(entry, value ?? false),
-                  ),
-                ],
-              ],
-            ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Yalnızca eksikleri göster'),
+            value: _onlyMissing,
+            onChanged: (v) => setState(() => _onlyMissing = v),
           ),
+          const SizedBox(height: 8),
+          if (visible.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Text(
+                'Bu kategoride eksik kalmadı.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            )
+          else
+            AppCard(
+              padding: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  for (final (i, entry) in visible.indexed) ...[
+                    if (i > 0) const Divider(),
+                    CheckboxListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                      ),
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(
+                        entry.title,
+                        style: _isDone(entry)
+                            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColors.muted,
+                                decoration: TextDecoration.lineThrough,
+                                decorationColor: AppColors.pebble,
+                              )
+                            : Theme.of(context).textTheme.titleMedium,
+                      ),
+                      value: _isDone(entry),
+                      onChanged: (value) => _toggle(entry, value ?? false),
+                    ),
+                  ],
+                ],
+              ),
+            ),
         ],
       ],
     );

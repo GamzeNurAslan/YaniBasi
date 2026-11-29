@@ -20,8 +20,14 @@ test_katmanlari: [W]
 ## Yapılmayanlar (plan gereği)
 - Tekme zaman şeridi: model tekme zamanlarını tutmuyor (yalnızca sayı ve ilk tekme anı); model değiştirilmedi.
 - Hastane çantası satırında ilerleme ve doğum planı satırında "N tercih": araç listesi veri okumuyor; bu satırlar başlık ve açıklamayla.
-- Nefes ekranının açık kalması: paket gerekir.
+- Nefes ekranının açık kalması: grup 2'de yapıldı (aşağıda).
 - Kasılmada "Sıfırla" AppBar eylemi değil, listenin altında ikincil düğme: durum görünümün içinde.
 
 ## Test eşlemesi
 AC-1…AC-6: `test/widget/tools/tools_views_test.dart`, `local_tools_test.dart`, `test/widget/content/yt52_icerik_test.dart` (giriş satırları tam rota), `test/unit/tools/tools_domain_test.dart`. Görsel: 360 dp'de test ortamında çizilip PNG 29–32 ile karşılaştırıldı (emülatör yok).
+
+## Grup 2
+- **AC-7 Nefes ekranı açık kalır:** Nefes ekranı açıkken ekran kararmaz, çıkınca normale döner. Yeni paket ve izin yok: `MainActivity` `yanibasi/screen` kanalında `FLAG_KEEP_SCREEN_ON` koyar/kaldırır (`lib/core/platform/screen_awake.dart`). Kanal yoksa (test) sessizce geçer.
+- Tekme zaman şeridi: `KickCounterState` tekme zamanlarını tutmuyor; model değişikliği (veri katmanı) gerektirdiği için kullanıcıya soruldu, yapılmadı.
+
+Test eşlemesi: AC-7 `flutter build apk --debug` + nefes ekranı testleri (kanal yokken hata yok). Gerçek cihazda elle denenecek.

@@ -8,6 +8,7 @@ import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/disclaimer_text.dart';
 import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/big_value_field.dart';
 import '../../content/domain/disclaimers.dart';
 import '../domain/measurement_input.dart';
 import '../domain/measurement_limits.dart';
@@ -23,12 +24,16 @@ class MeasurementFormView extends StatefulWidget {
     required this.now,
     required this.onSubmit,
     this.initial,
+    this.initialType,
     this.isSubmitting = false,
     this.errorMessage,
   });
 
   final DateTime now;
   final MeasurementInput? initial;
+
+  /// Yeni kayıtta önceden seçili tür (listede seçili tür, YT7). Düzenlemede yok sayılır.
+  final MeasurementType? initialType;
   final Future<void> Function(MeasurementInput input) onSubmit;
   final bool isSubmitting;
   final String? errorMessage;
@@ -47,7 +52,8 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
     update();
     _changed = true;
   });
-  late MeasurementType _type = widget.initial?.type ?? MeasurementType.weight;
+  late MeasurementType _type =
+      widget.initial?.type ?? widget.initialType ?? MeasurementType.weight;
   late DateTime _measuredAt = widget.initial?.measuredAt ?? widget.now;
   late GlucoseContext? _context = widget.initial?.glucoseContext;
   bool _submitted = false;
@@ -169,7 +175,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
     switch (_type) {
       case MeasurementType.weight:
         return [
-          AppTextField(
+          BigValueField(
             label: 'Kilo (kg)',
             controller: _weight,
             validator: (v) => weightError(v ?? ''),
@@ -183,7 +189,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: AppTextField(
+                child: BigValueField(
                   label: 'Büyük tansiyon (mmHg)',
                   controller: _systolic,
                   validator: (v) => systolicError(v ?? ''),
@@ -192,7 +198,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: AppTextField(
+                child: BigValueField(
                   label: 'Küçük tansiyon (mmHg)',
                   controller: _diastolic,
                   validator: (v) =>
@@ -216,7 +222,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
         ];
       case MeasurementType.pulse:
         return [
-          AppTextField(
+          BigValueField(
             label: 'Nabız (atım/dk)',
             controller: _pulse,
             validator: (v) => pulseError(v ?? ''),
@@ -227,7 +233,7 @@ class _MeasurementFormViewState extends State<MeasurementFormView> {
         final theme = Theme.of(context);
         final contextError = _submitted ? _contextError : null;
         return [
-          AppTextField(
+          BigValueField(
             label: 'Kan şekeri (mg/dl)',
             controller: _glucose,
             validator: (v) => glucoseError(v ?? ''),

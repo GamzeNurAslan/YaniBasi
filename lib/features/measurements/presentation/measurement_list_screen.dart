@@ -20,6 +20,7 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
   const MeasurementListScreen({
     super.key,
     this.onAdd,
+    this.onAddType,
     this.onEdit,
     this.onOpenSymptoms,
     this.onImportWeight,
@@ -27,6 +28,10 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
   });
 
   final VoidCallback? onAdd;
+
+  /// "Ölçüm ekle": listede seçili tür (yoksa `null`) forma taşınır (YT7, `?tur=`).
+  /// Verilirse [onAdd] yerine çağrılır.
+  final void Function(MeasurementType? type)? onAddType;
   final void Function(Measurement)? onEdit;
 
   /// "Belirti günlüğü" girişi (`/takip/belirti`).
@@ -111,7 +116,9 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
                     selectedRange: _filter.range,
                     onTypeChanged: _setType,
                     onRangeChanged: _setRange,
-                    onAdd: () => widget.onAdd?.call(),
+                    onAdd: () => widget.onAddType != null
+                        ? widget.onAddType!(_filter.type)
+                        : widget.onAdd?.call(),
                     onEdit: (measurement) => widget.onEdit?.call(measurement),
                     onDelete: _delete,
                     chart: chart,
