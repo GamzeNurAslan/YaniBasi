@@ -183,6 +183,27 @@ final routerProvider = Provider<GoRouter>((ref) {
                         path: 'nefes',
                         builder: (context, state) => const BreathingScreen(),
                       ),
+                      GoRoute(
+                        path: 'yakin',
+                        builder: (context, state) =>
+                            const EmergencyContactScreen(),
+                      ),
+                      GoRoute(
+                        path: 'dogum-plani',
+                        builder: (context, state) => const BirthPlanScreen(),
+                      ),
+                      GoRoute(
+                        path: 'su',
+                        builder: (context, state) => const WaterScreen(),
+                      ),
+                      GoRoute(
+                        path: 'rutin',
+                        builder: (context, state) => const RoutineScreen(),
+                      ),
+                      GoRoute(
+                        path: 'isimler',
+                        builder: (context, state) => const BabyNamesScreen(),
+                      ),
                     ],
                   ),
                   GoRoute(

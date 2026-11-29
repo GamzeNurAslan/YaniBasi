@@ -1,14 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/icon_badge.dart';
+import '../../../core/widgets/async_value_view.dart';
+import '../../content/presentation/emergency_call_button.dart';
+import '../domain/local_models.dart';
+import 'baby_names_view.dart';
+import 'birth_plan_view.dart';
 import 'breathing_view.dart';
 import 'contraction_timer_view.dart';
+import 'emergency_contact_view.dart';
 import 'kick_counter_view.dart';
+import 'routine_view.dart';
+import 'tools_providers.dart';
+import 'water_view.dart';
 
 /// Araçlar listesi: kasılma zamanlayıcı, tekme sayacı, nefes egzersizi.
 class ToolsView extends StatelessWidget {
@@ -35,9 +45,48 @@ class ToolsView extends StatelessWidget {
       icon: Icons.air_outlined,
       route: 'nefes',
     ),
+    (
+      title: 'Yakınımı ara',
+      text: 'Acil durumda aranacak kişiyi kaydet.',
+      icon: Icons.contact_phone_outlined,
+      route: 'yakin',
+    ),
+    (
+      title: 'Doğum planım',
+      text: 'Tercihlerini seç, notlarını ekle.',
+      icon: Icons.assignment_outlined,
+      route: 'dogum-plani',
+    ),
+    (
+      title: 'Su takibi',
+      text: 'Bugün kaç bardak içtin?',
+      icon: Icons.water_drop_outlined,
+      route: 'su',
+    ),
+    (
+      title: 'Günlük rutin',
+      text: 'Kendi maddelerini her gün işaretle.',
+      icon: Icons.task_alt_outlined,
+      route: 'rutin',
+    ),
+    (
+      title: 'Bebek isimleri',
+      text: 'Aklındaki isimleri listele, favori yap.',
+      icon: Icons.child_care_outlined,
+      route: 'isimler',
+    ),
   ];
 
-  static const _colors = [AppColors.butter, AppColors.peach, AppColors.aqua];
+  static const _colors = [
+    AppColors.butter,
+    AppColors.peach,
+    AppColors.aqua,
+    AppColors.peach,
+    AppColors.butter,
+    AppColors.aqua,
+    AppColors.butter,
+    AppColors.peach,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +176,146 @@ class BreathingScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Nefes egzersizi')),
       body: const BreathingView(),
+    );
+  }
+}
+
+Future<bool> _launchTel(Uri uri) =>
+    launchUrl(uri, mode: LaunchMode.externalApplication);
+
+/// Kayıtlı yakını arar; açılamazsa mesaj gösterir.
+Future<void> callContact(
+  BuildContext context,
+  EmergencyContact contact, {
+  EmergencyCallLauncher? launcher,
+}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  var opened = false;
+  try {
+    opened = await (launcher ?? _launchTel)(contact.telUri);
+  } on Object {
+    opened = false;
+  }
+  if (!opened) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Arama ekranı açılamadı.')),
+    );
+  }
+}
+
+class EmergencyContactScreen extends ConsumerWidget {
+  const EmergencyContactScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(emergencyContactProvider.notifier);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Yakınımı ara')),
+      body: AsyncValueView<EmergencyContact?>(
+        value: ref.watch(emergencyContactProvider),
+        onRetry: () => ref.invalidate(emergencyContactProvider),
+        data: (contact) => EmergencyContactView(
+          contact: contact,
+          onSave: notifier.save,
+          onClear: notifier.clear,
+          onCall: (c) => callContact(context, c),
+        ),
+      ),
+    );
+  }
+}
+
+class BirthPlanScreen extends ConsumerWidget {
+  const BirthPlanScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(birthPlanProvider.notifier);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Doğum planım')),
+      body: AsyncValueView<BirthPlan>(
+        value: ref.watch(birthPlanProvider),
+        onRetry: () => ref.invalidate(birthPlanProvider),
+        data: (plan) => BirthPlanView(
+          plan: plan,
+          onChoose: notifier.choose,
+          onSaveNote: (note) async {
+            await notifier.setNote(note);
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Not kaydedildi.')));
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class WaterScreen extends ConsumerWidget {
+  const WaterScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(waterProvider.notifier);
+    final today = todayKey(ref.read(clockProvider));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Su takibi')),
+      body: AsyncValueView<WaterState>(
+        value: ref.watch(waterProvider),
+        onRetry: () => ref.invalidate(waterProvider),
+        data: (water) => WaterView(
+          count: water.countFor(today),
+          goal: water.goal,
+          onAdd: notifier.add,
+          onGoalChanged: notifier.setGoal,
+        ),
+      ),
+    );
+  }
+}
+
+class RoutineScreen extends ConsumerWidget {
+  const RoutineScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(routineProvider.notifier);
+    final today = todayKey(ref.read(clockProvider));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Günlük rutin')),
+      body: AsyncValueView<RoutineState>(
+        value: ref.watch(routineProvider),
+        onRetry: () => ref.invalidate(routineProvider),
+        data: (routine) => RoutineView(
+          items: routine.items,
+          done: routine.doneFor(today),
+          onToggle: notifier.toggle,
+          onAdd: notifier.add,
+          onRemove: notifier.remove,
+        ),
+      ),
+    );
+  }
+}
+
+class BabyNamesScreen extends ConsumerWidget {
+  const BabyNamesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notifier = ref.read(babyNamesProvider.notifier);
+    return Scaffold(
+      appBar: AppBar(title: const Text('Bebek isimleri')),
+      body: AsyncValueView<BabyNamesState>(
+        value: ref.watch(babyNamesProvider),
+        onRetry: () => ref.invalidate(babyNamesProvider),
+        data: (state) => BabyNamesView(
+          names: state.sorted,
+          onAdd: notifier.add,
+          onToggleFavorite: notifier.toggleFavorite,
+          onRemove: notifier.remove,
+        ),
+      ),
     );
   }
 }
