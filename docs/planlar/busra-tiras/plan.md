@@ -582,3 +582,12 @@ Ders hocası, uygulamada elle girilen dört değerin (kilo, tansiyon, kan şeker
   - **Dal:** `chore/bt7hk-kontrol` · **Bağımlı:** BT7.H5 · **Süre:** 1 saat
   - **Adımlar:** `/verify`; `supabase migration list --linked` 17/17. Belge sahiplerine haber: kullanıcı rehberi (Büşra Yaşar), mimari (Gamze), güvenlik raporu (Meyrem). Yeni APK ve sürüm kararı Gamze'de (G7.3).
   - **Kabul ölçütleri:** [ ] bulut ve yerel aynı · [ ] ilgili belgeler güncel
+
+### Hafta raporu (bu hafta rapor sırası Büşra Tıraş'ta)
+
+- [ ] **BT7.R — Hafta raporu için sunum belgelerini incele** (2026-11-29, Meyrem'in isteği)
+  - **Dal:** `docs/bt7-hafta-raporu` · **Bağımlı:** — · **Süre:** 1 saat
+  - **Amaç:** Bu haftanın raporu sende. 4.–7. haftayı baştan yazma; aşağıdaki hazır belgeleri incele, rapora gereken kısmı al, eksik/yanlış gördüğünü düzelt.
+  - **Belgeler (hepsi `docs/sunum/final/` altında):** `Yanibasi-Sunum-Metni.txt` (slayt slayt anlatım, 8–9 dk) · `Yanibasi-Final-Sunumu.pptx` (düzenlenebilir sunum, konuşmacı notlu) · `Yanibasi-Final-Sunumu.pdf` · `Yanibasi-Final-Sunumu.html` (tarayıcıda: ok tuşları, `N` notlar) · kaynak: `kaynak/slides/*.html`. Kim ne yaptı: 2. slayt (Gamze 11, Büşra Tıraş 12, Büşra Yaşar 18, Meyrem 17, toplam 58; K işleri hariç). Rakamlar (200 birleşen PR, 818 test, 224 güvenlik testi): 3. slayt. Yeni özellikler: Araçlar (7–8. slayt), Health Connect kilo aktarma (9. slayt), renkli arayüz (10. slayt). Meyrem'in günlüğü: `docs/planlar/meyrem/gunluk.md` (2026-11-29 · M7.12).
+  - **Not:** Health Connect slaydı yalnızca kilo aktarma ilk sürümünü anlatıyor; BT7.H1–H5 bitince rapora gerçek durumu sen yaz.
+  - **Kabul ölçütleri:** [ ] belgeler incelendi · [ ] rapor bu belgelerle uyumlu · [ ] sunumda hata görürsen Meyrem'e bildirildi
