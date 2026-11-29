@@ -168,46 +168,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ],
                   ),
                   GoRoute(
-                    path: 'araclar',
-                    builder: (context, state) => const ToolsScreen(),
-                    routes: [
-                      GoRoute(
-                        path: 'kasilma',
-                        builder: (context, state) =>
-                            const ContractionTimerScreen(),
-                      ),
-                      GoRoute(
-                        path: 'tekme',
-                        builder: (context, state) => const KickCounterScreen(),
-                      ),
-                      GoRoute(
-                        path: 'nefes',
-                        builder: (context, state) => const BreathingScreen(),
-                      ),
-                      GoRoute(
-                        path: 'yakin',
-                        builder: (context, state) =>
-                            const EmergencyContactScreen(),
-                      ),
-                      GoRoute(
-                        path: 'dogum-plani',
-                        builder: (context, state) => const BirthPlanScreen(),
-                      ),
-                      GoRoute(
-                        path: 'su',
-                        builder: (context, state) => const WaterScreen(),
-                      ),
-                      GoRoute(
-                        path: 'rutin',
-                        builder: (context, state) => const RoutineScreen(),
-                      ),
-                      GoRoute(
-                        path: 'isimler',
-                        builder: (context, state) => const BabyNamesScreen(),
-                      ),
-                    ],
-                  ),
-                  GoRoute(
                     path: 'tehlike-isaretleri',
                     builder: (context, state) => const DangerSignsScreen(),
                   ),
@@ -278,6 +238,48 @@ final routerProvider = Provider<GoRouter>((ref) {
                       id: state.pathParameters['id'],
                       onSaved: () => context.go('/takip'),
                     ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/araclar',
+                builder: (context, state) => const ToolsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'kasilma',
+                    builder: (context, state) => const ContractionTimerScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tekme',
+                    builder: (context, state) => const KickCounterScreen(),
+                  ),
+                  GoRoute(
+                    path: 'nefes',
+                    builder: (context, state) => const BreathingScreen(),
+                  ),
+                  GoRoute(
+                    path: 'yakin',
+                    builder: (context, state) => const EmergencyContactScreen(),
+                  ),
+                  GoRoute(
+                    path: 'dogum-plani',
+                    builder: (context, state) => const BirthPlanScreen(),
+                  ),
+                  GoRoute(
+                    path: 'su',
+                    builder: (context, state) => const WaterScreen(),
+                  ),
+                  GoRoute(
+                    path: 'rutin',
+                    builder: (context, state) => const RoutineScreen(),
+                  ),
+                  GoRoute(
+                    path: 'isimler',
+                    builder: (context, state) => const BabyNamesScreen(),
                   ),
                 ],
               ),

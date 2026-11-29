@@ -166,7 +166,7 @@ class HomeScreen extends ConsumerWidget {
       ),
       toolsSection: AppCard(
         color: Theme.of(context).colorScheme.tertiaryContainer,
-        onTap: () => context.go('/ana-sayfa/araclar'),
+        onTap: () => context.go('/araclar'),
         child: Row(
           children: [
             const IconBadge(icon: Icons.handyman_outlined),

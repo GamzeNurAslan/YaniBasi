@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT3 · feature/yt3-araclar-sekmesi
+- **Yapılan:** Araçlar beşinci sekme (indeks 2): rotalar `/araclar/...`, `AppShell` 5 hedef + üst kenarlık, etiketler hep görünür; mimari belge güncellendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; redirect ve kabuk testleri güncellendi.
+- **Sorun / karar:** Karar notu: `redirect.dart` değişmedi (korunan yol listesi yok). `integration_test` sekme metinle bulunuyor, değişiklik gerekmedi (çalıştırılmadı).
+- **Sıradaki:** YT4, YT5.1, YT6.1, YT7, YT8, YT9 (bağımsız)
+
 ## 2026-11-29 · YT2.2 · feature/yt2-bilesenler-2
 - **Yapılan:** WeekRing (+ `tickColors`), ValueText, SeverityBars, DateBox, StepProgress, BigCircleButton; örnek sayfasına eklendi.
 - **Testler:** Kullanıcı isteğiyle koşulmadı; yeni testler yazıldı.

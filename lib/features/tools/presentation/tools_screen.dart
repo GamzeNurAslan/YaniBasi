@@ -139,9 +139,7 @@ class ToolsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Araçlar')),
-      body: ToolsView(
-        onOpen: (route) => context.go('/ana-sayfa/araclar/$route'),
-      ),
+      body: ToolsView(onOpen: (route) => context.go('/araclar/$route')),
     );
   }
 }

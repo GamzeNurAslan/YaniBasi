@@ -219,7 +219,7 @@ Yerel cihaz servisleri ─── randevu bildirimi, PDF paylaşımı
 
 - `YanibasiApp`, `MaterialApp.router` ile uygulama kökünü kurar ve
   `reminderSyncProvider`ı izleyerek oturum değişiminde bildirimleri temizler.
-- `AppShell`, `/ana-sayfa`, `/takip`, `/randevular` ve `/profil` için
+- `AppShell`, `/ana-sayfa`, `/takip`, `/araclar`, `/randevular` ve `/profil` için
   `StatefulShellRoute.indexedStack` kullanır; sekme yığınları korunur.
 - Yerel rapor, `report_data.dart` ile kullanıcının kendi verilerinden üretilir;
   `report_pdf_builder.dart` Noto Sans gömülü PDF üretir ve `report_share.dart`
@@ -244,7 +244,7 @@ kapılarını uygulayarak kullanıcıyı doğru ekrana gönderir.
    ├─ rıza yok → /riza
    ├─ gebelik yükleniyor → /acilis
    ├─ aktif gebelik yok → /baslangic
-   └─ aktif gebelik var → dört sekmeli uygulama kabuğu
+   └─ aktif gebelik var → beş sekmeli uygulama kabuğu
       ├─ /ana-sayfa
       │  ├─ /takvim
       │  ├─ /hazirlik
@@ -254,6 +254,8 @@ kapılarını uygulayarak kullanıcıyı doğru ekrana gönderir.
       ├─ /takip
       │  ├─ /yeni, /:id
       │  └─ /belirti → /belirti/yeni
+      ├─ /araclar
+      │  └─ /kasilma, /tekme, /nefes, /yakin, /dogum-plani, /su, /rutin, /isimler
       ├─ /randevular
       │  ├─ /yeni
       │  └─ /:id → /:id/duzenle
@@ -264,7 +266,9 @@ Rota tam yolları sırasıyla şunlardır: `/ana-sayfa/takvim`,
 `/ana-sayfa/hazirlik`, `/ana-sayfa/rapor`,
 `/ana-sayfa/rapor/onizleme`, `/ana-sayfa/tehlike-isaretleri`,
 `/ana-sayfa/hafta/:hafta`, `/takip/yeni`, `/takip/:id`,
-`/takip/belirti`, `/takip/belirti/yeni`, `/randevular/yeni`,
+`/takip/belirti`, `/takip/belirti/yeni`, `/araclar/kasilma`, `/araclar/tekme`,
+`/araclar/nefes`, `/araclar/yakin`, `/araclar/dogum-plani`, `/araclar/su`,
+`/araclar/rutin`, `/araclar/isimler`, `/randevular/yeni`,
 `/randevular/:id`, `/randevular/:id/duzenle` ve `/profil/gebelik`tir.
 `yeni` ve `belirti` statik yolları, `:id` dinamik yolundan önce tanımlanır.
 Rapor önizleme seçenekleri URL'ye yazılmaz; `GoRouterState.extra` ile taşınır
@@ -502,6 +506,8 @@ integration_test/                 # çekirdek uçtan uca akış (yerel Supabase'
           ├─ /takip                ölçüm listesi + kilo grafiği
           │    ├─ /takip/yeni, /takip/:id      ölçüm formu (BT3.3)
           │    └─ /takip/belirti, /takip/belirti/yeni   (paket S)
+          ├─ /araclar              araçlar listesi (kasılma, tekme, nefes, doğum planı, su, rutin, isimler, yakın kişi)
+          │    └─ /araclar/<araç>
           ├─ /randevular           yaklaşan / geçmiş randevular
           │    ├─ /randevular/yeni
           │    ├─ /randevular/:id              detay + sorular
