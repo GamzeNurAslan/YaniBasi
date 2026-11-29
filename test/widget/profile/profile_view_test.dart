@@ -37,9 +37,11 @@ void main() {
   testWidgets('ad, e-posta, rıza tarihi ve çıkış görünür', (tester) async {
     await tester.pumpWidget(host());
     expect(find.text('Ayşe'), findsOneWidget);
-    expect(find.text('ayse.demo@example.com'), findsOneWidget);
-    expect(find.textContaining("20 Ekim 2026'da verildi"), findsOneWidget);
-    expect(find.text('Gebelik bilgilerini düzenle'), findsOneWidget);
+    // YT9: e-posta maskeli (PNG 20).
+    expect(find.text('ay•••••@example.com'), findsOneWidget);
+    expect(find.text('ayse.demo@example.com'), findsNothing);
+    expect(find.text('Verildi · 20 Ekim 2026'), findsOneWidget);
+    expect(find.text('Gebelik bilgileri'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Çıkış yap'), 100);
     expect(tester.takeException(), isNull);
   });

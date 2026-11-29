@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../app/theme.dart';
 
 import '../../../core/dates/calendar_date.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/info_banner.dart';
 import '../domain/appointment.dart';
 import '../domain/appointment_validators.dart';
@@ -173,19 +177,49 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
                     validator: titleError,
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: 16),
-                  _PickerField(
-                    label: 'Tarih',
-                    value: formatAppointmentDate(_scheduledAt),
-                    icon: Icons.calendar_today_outlined,
-                    onTap: _pickDate,
+                  const SizedBox(height: 8),
+                  // Hazır başlıklar (PNG 19): dokununca alana yazar.
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final t in quickTitles)
+                        ChoiceChip(
+                          label: Text(t),
+                          selected: _title.text.trim() == t,
+                          onSelected: (_) => _change(() {
+                            _title.text = t;
+                            _title.selection = TextSelection.collapsed(
+                              offset: t.length,
+                            );
+                          }),
+                        ),
+                    ],
                   ),
                   const SizedBox(height: 16),
-                  _PickerField(
-                    label: 'Saat',
-                    value: formatAppointmentTime(_scheduledAt),
-                    icon: Icons.schedule_outlined,
-                    onTap: _pickTime,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 3,
+                        child: _PickerField(
+                          label: 'Tarih',
+                          value: formatAppointmentDate(_scheduledAt),
+                          icon: Icons.calendar_today_outlined,
+                          onTap: _pickDate,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        flex: 2,
+                        child: _PickerField(
+                          label: 'Saat',
+                          value: formatAppointmentTime(_scheduledAt),
+                          icon: Icons.schedule_outlined,
+                          onTap: _pickTime,
+                        ),
+                      ),
+                    ],
                   ),
                   if (warning != null) ...[
                     const SizedBox(height: 16),
@@ -197,6 +231,7 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
                     controller: _doctor,
                     validator: doctorNameError,
                     textInputAction: TextInputAction.next,
+                    prefixIcon: Icons.medical_services_outlined,
                   ),
                   const SizedBox(height: 16),
                   AppTextField(
@@ -204,28 +239,43 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
                     controller: _location,
                     validator: locationError,
                     textInputAction: TextInputAction.next,
+                    prefixIcon: Icons.place_outlined,
                   ),
                   const SizedBox(height: 16),
-                  AppTextField(
-                    label: 'Notlar',
-                    controller: _notes,
-                    validator: notesError,
-                    maxLines: 3,
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<int?>(
-                    initialValue: _reminder,
-                    decoration: const InputDecoration(labelText: 'Hatırlatma'),
-                    items: [
+                  Text('Hatırlatma', style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
                       for (final option in reminderOffsetOptions)
-                        DropdownMenuItem(
-                          value: option,
-                          child: Text(reminderOffsetLabel(option)),
+                        ChoiceChip(
+                          label: Text(reminderOffsetLabel(option)),
+                          selected: _reminder == option,
+                          onSelected: (_) => _change(() => _reminder = option),
                         ),
                     ],
-                    onChanged: (value) => _change(() => _reminder = value),
                   ),
-                  const SizedBox(height: 8),
+                  if (_reminder case final offset?) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.notifications_none_outlined,
+                          size: 16,
+                          color: AppColors.muted,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Bildirim: ${reminderSentence(_scheduledAt, offset)}',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 4),
                   Text(
                     'Hatırlatma yaklaşık zamanda gelir.',
                     style: theme.textTheme.bodySmall,
@@ -239,22 +289,45 @@ class _AppointmentFormViewState extends State<AppointmentFormView> {
                       tone: InfoBannerTone.warning,
                     ),
                   ],
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    label: 'Notlar',
+                    controller: _notes,
+                    validator: notesError,
+                    maxLines: 3,
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(height: 24),
-            AppButton(
-              label: 'Kaydet',
-              onPressed: _submit,
-              isLoading: widget.isSubmitting,
             ),
           ],
         ),
       ),
     );
-    return UnsavedChangesScope(hasChanges: _changed, child: content);
+    final page = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(child: content),
+        BottomActionBar(
+          child: AppButton(
+            label: 'Kaydet',
+            onPressed: _submit,
+            isLoading: widget.isSubmitting,
+          ),
+        ),
+      ],
+    );
+    return UnsavedChangesScope(hasChanges: _changed, child: page);
   }
 }
+
+/// Hazır başlık çipleri (PNG 19).
+const quickTitles = ['Rutin kontrol', 'Ultrason', 'Kan tahlili'];
+
+/// "2 Aralık Çarşamba, 10:30": bildirimin geleceği zaman (randevu − süre).
+String reminderSentence(DateTime scheduledAt, int offsetMinutes) => DateFormat(
+  'd MMMM EEEE, HH:mm',
+  'tr_TR',
+).format(scheduledAt.subtract(Duration(minutes: offsetMinutes)));
 
 class _PickerField extends StatelessWidget {
   const _PickerField({
@@ -271,13 +344,27 @@ class _PickerField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: InputDecorator(
-        decoration: InputDecoration(labelText: label, suffixIcon: Icon(icon)),
-        child: Text(value),
-      ),
+    final theme = Theme.of(context).textTheme;
+    // Etiket üstte (AppTextField gibi); alan dolgulu, solda ikon (PNG 19).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ExcludeSemantics(child: Text(label, style: theme.titleSmall)),
+        const SizedBox(height: 8),
+        Semantics(
+          label: label,
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
+            child: InputDecorator(
+              decoration: InputDecoration(prefixIcon: Icon(icon, size: 20)),
+              child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

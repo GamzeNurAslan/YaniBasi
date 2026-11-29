@@ -223,7 +223,7 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
       children: [
         if (!widget.readOnly)
           Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.only(bottom: 12),
             child: Form(
               key: _formKey,
               child: Column(
@@ -250,13 +250,13 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
                 )
               : widget.readOnly
               ? ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  padding: const EdgeInsets.only(top: 8),
                   children: [
                     for (var i = 0; i < items.length; i++) _tile(items[i], i),
                   ],
                 )
               : ReorderableListView.builder(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  padding: EdgeInsets.zero,
                   buildDefaultDragHandles: false,
                   itemCount: items.length,
                   onReorderItem: _reorder,

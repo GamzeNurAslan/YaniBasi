@@ -63,8 +63,8 @@ FakePregnancyRepository existing() => FakePregnancyRepository(
 Future<void> openEdit(WidgetTester tester) async {
   await tester.tap(find.text('Profil'));
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.text('Gebelik bilgilerini düzenle'));
-  await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+  await tester.ensureVisible(find.text('Gebelik bilgileri'));
+  await tester.tap(find.text('Gebelik bilgileri'));
   await tester.pumpAndSettle();
 }
 
@@ -116,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fake.updateCalls, 1);
-    expect(find.text('Gebelik bilgilerini düzenle'), findsOneWidget);
+    expect(find.text('Gebelik bilgileri'), findsOneWidget);
     expect(find.text('Kaydet'), findsNothing);
   });
 
@@ -139,6 +139,8 @@ void main() {
     await pumpFlow(tester, fake);
     await openEdit(tester);
 
+    await tester.ensureVisible(find.text('Gebelik takibini sonlandır'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Gebelik takibini sonlandır'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Takibi sonlandır'));

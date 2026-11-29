@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
 import '../../../core/time/clock.dart';
+import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/error_state.dart';
 import '../domain/pregnancy.dart';
 import 'active_pregnancy_controller.dart';
@@ -77,18 +78,27 @@ class _PregnancyEditScreenState extends ConsumerState<PregnancyEditScreen> {
                         ? userMessageOf(state.error!)
                         : null,
                     onSubmit: _save,
-                  ),
-                ),
-                SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                    child: OutlinedButton(
-                      onPressed: state.isLoading ? null : _end,
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Theme.of(context).colorScheme.error,
-                      ),
-                      child: const Text('Gebelik takibini sonlandır'),
+                    // PNG 21: sonlandırma en altta, ayırıcıyla ayrık (kazara
+                    // dokunulmasın); ana eylem alt çubukta "Kaydet".
+                    footer: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        const SizedBox(height: 24),
+                        const Divider(height: 1),
+                        const SizedBox(height: 24),
+                        Text(
+                          'Doğum gerçekleştiyse ya da bu takibi kapatmak '
+                          'istiyorsan. İstediğin zaman yeni bir takip '
+                          'başlatabilirsin.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 16),
+                        AppButton(
+                          label: 'Gebelik takibini sonlandır',
+                          variant: AppButtonVariant.danger,
+                          onPressed: state.isLoading ? null : _end,
+                        ),
+                      ],
                     ),
                   ),
                 ),

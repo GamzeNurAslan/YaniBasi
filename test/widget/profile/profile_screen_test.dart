@@ -42,7 +42,9 @@ void main() {
     repo.gate!.complete();
     await tester.pumpAndSettle();
     expect(find.text('Ayşe'), findsOneWidget);
-    expect(find.text('ayse.demo@example.com'), findsOneWidget);
+    // YT9: e-posta maskeli (PNG 20).
+    expect(find.text('ay•••••@example.com'), findsOneWidget);
+    expect(find.text('ayse.demo@example.com'), findsNothing);
   });
 
   testWidgets('hata mesajı görünür, tekrar dene yeniden okur', (tester) async {
@@ -140,6 +142,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('yeniden onay vermen gerekir'), findsOneWidget);
     expect(repo.withdrawCalls, 0);
+    // YT9 (PNG 23): geri alma üstte, "Vazgeç" (ana) altta.
+    final inDialog = find.byType(AlertDialog);
+    expect(
+      tester
+          .getTopLeft(
+            find.descendant(
+              of: inDialog,
+              matching: find.text('Rızamı geri al'),
+            ),
+          )
+          .dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.descendant(of: inDialog, matching: find.text('Vazgeç')),
+            )
+            .dy,
+      ),
+    );
 
     await tester.tap(find.text('Rızamı geri al').last);
     await tester.pumpAndSettle();

@@ -32,6 +32,12 @@ void main() {
     b.platformDispatcher.views.first.physicalSize = const Size(360, 3000);
     b.platformDispatcher.views.first.devicePixelRatio = 1;
   });
+  testWidgets('YT9: başlık ve dönem yardım metni', (tester) async {
+    await tester.pumpWidget(host([]));
+    expect(find.text('Doktoruna götür'), findsOneWidget);
+    expect(find.text('18 Ekim – 17 Kasım 2026'), findsOneWidget);
+  });
+
   tearDown(() {
     final b = TestWidgetsFlutterBinding.ensureInitialized();
     b.platformDispatcher.views.first.resetPhysicalSize();

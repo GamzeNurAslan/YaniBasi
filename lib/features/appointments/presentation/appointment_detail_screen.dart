@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_failure.dart';
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../domain/appointment.dart';
@@ -13,6 +14,8 @@ import 'appointment_detail_view.dart';
 import 'appointment_questions_controller.dart';
 import 'appointment_questions_view.dart';
 import 'appointments_providers.dart';
+import '../../pregnancy/presentation/pregnancy_calendar_screen.dart';
+import '../../pregnancy/presentation/pregnancy_summary_provider.dart';
 
 /// `/randevular/:id`: randevu ayrıntısı ve soruları.
 class AppointmentDetailScreen extends ConsumerStatefulWidget {
@@ -97,8 +100,33 @@ class _AppointmentDetailScreenState
       360.0,
       MediaQuery.sizeOf(context).height * 0.7,
     );
+    Future<void> changeStatus(AppointmentStatus status) async {
+      await _action((c) => c.setStatus(id: id, status: status));
+    }
+
+    final loaded = ref.watch(appointmentProvider(id)).value;
+    final questions = ref
+        .watch(appointmentQuestionsControllerProvider(id))
+        .value;
+    final start = ref.watch(pregnancySummaryProvider).value?.pregnancyStart;
     return Scaffold(
-      appBar: AppBar(title: const Text('Randevu')),
+      // Başlık sayfada (PNG 18); AppBar'da düzenle ve "⋮" menüsü.
+      appBar: AppBar(
+        actions: [
+          if (loaded != null)
+            AppointmentDetailActions(
+              appointment: loaded,
+              onEdit: () => widget.onEdit?.call(),
+              onChangeStatus: changeStatus,
+              onDelete: () async {
+                if (await _action((c) => c.delete(id)) && mounted) {
+                  widget.onDeleted?.call();
+                }
+              },
+            ),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: AsyncValueView<Appointment?>(
         value: ref.watch(appointmentProvider(id)),
         onRetry: () => ref.invalidate(appointmentProvider(id)),
@@ -106,19 +134,18 @@ class _AppointmentDetailScreenState
         empty: const EmptyState(message: 'Bu randevu bulunamadı.'),
         data: (a) => AppointmentDetailView(
           appointment: a!,
+          today: ref.watch(clockProvider).today(),
+          week: start == null
+              ? null
+              : PregnancyCalendarScreen.weekOf(a.scheduledAt, start),
+          askedCount: questions?.where((q) => q.isAsked).length,
+          questionCount: questions?.length,
           questionsSection: SizedBox(
             height: questionsHeight,
             child: _questions(a),
           ),
           onEdit: () => widget.onEdit?.call(),
-          onChangeStatus: (status) async {
-            await _action((c) => c.setStatus(id: id, status: status));
-          },
-          onDelete: () async {
-            if (await _action((c) => c.delete(id)) && mounted) {
-              widget.onDeleted?.call();
-            }
-          },
+          onChangeStatus: changeStatus,
         ),
       ),
     );

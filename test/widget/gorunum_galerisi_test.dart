@@ -102,17 +102,19 @@ void main() {
     await rizaVer(tester);
     await profileGit(tester);
 
-    await tester.ensureVisible(find.text('Gebelik bilgilerini düzenle'));
-    await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+    await tester.ensureVisible(find.text('Gebelik bilgileri'));
+    await tester.tap(find.text('Gebelik bilgileri'));
     await tester.pumpAndSettle();
     expect(find.text('Kaydet'), findsOneWidget);
 
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
-    expect(find.text('Gebelik bilgileri'), findsNothing);
+    expect(find.widgetWithText(AppBar, 'Gebelik bilgileri'), findsNothing);
 
-    await tester.ensureVisible(find.text('Gebelik bilgilerini düzenle'));
-    await tester.tap(find.text('Gebelik bilgilerini düzenle'));
+    await tester.ensureVisible(find.text('Gebelik bilgileri'));
+    await tester.tap(find.text('Gebelik bilgileri'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Gebelik takibini sonlandır'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Gebelik takibini sonlandır'));
     await tester.pumpAndSettle();
