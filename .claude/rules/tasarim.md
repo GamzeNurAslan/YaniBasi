@@ -10,6 +10,8 @@ paths:
 
 # Tasarım
 
+> **2026-11-29: Yeni tasarım onaylandı.** Geçiş planı: `docs/planlar/yeni-tasarim/plan.md`, tasarım: `docs/ui/yeni-tasarim/`. YT1 birleşene kadar kod aşağıdaki eski paletle çalışır; YT işlerinde plan §4 geçerlidir.
+
 Tek kaynak: `docs/ui/tasarim-kurallari.md`. Uygulamanın hissi: **sakin, sıcak, yumuşak**; gebelik sürecindeki birini yormayan düz renkler.
 
 ## Palet (yalnızca bunlar)

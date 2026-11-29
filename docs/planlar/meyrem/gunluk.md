@@ -275,3 +275,9 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** —
 - **Sorun / karar:** Yok
 - **Sıradaki:** M0.1
+
+## 2026-11-29 · YT0 · docs/yeni-tasarim-plani
+
+- **Yapılan:** Yeni tasarım (v1.3, 42 ekran) onaylandı ve `docs/ui/yeni-tasarim/` altına eklendi; geçiş planı `docs/planlar/yeni-tasarim/plan.md` (YT1–YT12, YT-S akıllı saat uyarısı).
+- **Karar notu:** Sarı tonu kayısı (#F9E3C3). "Yakınına haber ver" için seçenek A önerildi (YT-S0 kararı bekliyor).
+- **Sıradaki:** YT0 (#206 kararı), sonra YT1.
