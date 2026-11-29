@@ -62,8 +62,9 @@ Future<FakeChecklistRepository> pumpScreen(
 void main() {
   testWidgets('liste, grup başlıkları ve ilerleme görünür', (tester) async {
     await pumpScreen(tester, done: {'sabahlik'});
-    expect(find.text('Belgeler'), findsOneWidget);
-    expect(find.text('Senin için'), findsOneWidget);
+    // YT5.F1: kategoriler bölümlü kontrolde, kendi sayaçlarıyla.
+    expect(find.textContaining('Belgeler'), findsOneWidget);
+    expect(find.textContaining('Senin için'), findsOneWidget);
     expect(find.text('1/2 hazır'), findsOneWidget);
   });
 

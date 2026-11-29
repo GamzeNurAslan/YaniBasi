@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.F1 · feature/yt5-f1-eksikler
+- **Yapılan:** Yeni tasarım işleri Meyrem'den devralındı (2026-11-29). Çanta (PNG 11): kategoriler `AppSegmented` ile, her biri kendi sayacıyla ("Senin için 9/14"); altta yalnızca seçili kategorinin maddeleri tek beyaz kartta, aralarında çizgi. Üst kart ve metinler aynı. ATDD `docs/planlar/yeni-tasarim/atdd/YT5.F1.md`.
+- **Testler:** `test/widget/checklist`, `test/widget/content` → 51/51 (yalnızca ilgili dosyalar; tam test birkaç görev sonra tek sefer).
+- **Sorun / karar:** Atlanan adımlar (devir-ve-kararlar §3.3 onay bekliyor): hafta çipinde kil nokta (§3.3-4), takvim özet kartı ve randevu noktası (§3.3-5), "yalnızca eksikleri göster" (§3.3-2), Android açılış rengi (§3.3-6). Karar notu: tek kategoride de bölümlü kontrol gösteriliyor (kategori adı görünsün; gerçek veride üç kategori var). Test güncellemesi: kategori adları artık sayaçla birlikte ("Belgeler 1/1"); başka kategorideki maddeye dokunmadan önce o kategori seçiliyor. Görsel karşılaştırma emülatörde yapılmadı.
+- **Sıradaki:** YT6.1
+
 ## 2026-11-29 · BT7.R (anlatıcı) · docs/bt7-hafta-raporu
 - **Yapılan:** Sunumu baştan sona Büşra Tıraş anlatıyor ve bu son hafta ekibi o yönetiyor. Slayt 2 konuşmacı notu: kendi işleri birinci şahıs ("Ben randevu ve hastane çantası kayıtlarını kurdum … Bu son haftada ekip yönetimini ben devraldım."), Meyrem üçüncü şahıs ("Meyrem … sorumluydu; önceki haftalarda projeyi de o yönetti."). Slayt 2'de koyu (öne çıkan) kart Meyrem'den Büşra Tıraş'a geçti: HTML'de `me` sınıfı, PPTX'te iki kartın altı şeklinin renkleri karşılıklı değişti, `pptx-uret.js` `me = i === 1`. PPTX dipnotu "Toplam 58 iş" → 65 (önceki rakam güncellemesinde atlanmıştı). Metin, HTML kaynağı, PPTX slayt ve notu güncellendi; HTML yeniden derlendi, PDF güncel HTML'den yeniden basıldı (14 sayfa); slayt 2 ekran görüntüsüyle kontrol edildi. Güncel `main` (#213, BT7.HK) birleştirildi.
 - **Testler:** `main` (`60e1c15`) birleştirildikten sonra tek sefer: `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 916/916. Sonrasında yalnızca sunum dosyaları ve günlük değişti.
