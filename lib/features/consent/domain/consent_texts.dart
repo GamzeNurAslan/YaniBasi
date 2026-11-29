@@ -29,7 +29,10 @@ const consentCheckboxLabel =
 const consentSummary = [
   (
     question: 'Ne işlenir?',
-    answer: 'Gebelik tarihlerin, sağlık ölçümlerin ve randevu notların.',
+    answer:
+        'Gebelik tarihlerin, sağlık ölçümlerin ve randevu notların. İstersen '
+        'Health Connect\'teki kilo, tansiyon, kan şekeri ve nabız kayıtların; '
+        'yalnızca sen başlatınca ve seçtiklerin.',
   ),
   (
     question: 'Nerede saklanır?',

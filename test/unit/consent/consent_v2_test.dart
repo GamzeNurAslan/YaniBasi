@@ -68,6 +68,19 @@ void main() {
     },
   );
 
+  test('ekrandaki özet de Health Connect\'i ve dört türü söyler', () {
+    final what = consentSummary.first.answer;
+    for (final word in [
+      'Health Connect',
+      'kilo',
+      'tansiyon',
+      'kan şekeri',
+      'nabız',
+    ]) {
+      expect(what, contains(word), reason: word);
+    }
+  });
+
   test('metinde tıbbi yorum ve yasaklı ifade yok', () {
     final lower = consentBody.toLowerCase();
     for (final word in [

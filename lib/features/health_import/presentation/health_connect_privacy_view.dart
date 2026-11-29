@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/info_banner.dart';
 import '../domain/health_connect_privacy.dart';
 
-/// Health Connect gizlilik metni. Statik; veri çekmez.
+/// Health Connect gizlilik metni. Statik; veri çekmez. Yeni tasarım (v1.3):
+/// beyaz kartlar (`AppCardTone.plain`, `stone` kenarlık), öğrenci notu bal
+/// tonlu `InfoBanner`.
 class HealthConnectPrivacyView extends StatelessWidget {
   const HealthConnectPrivacyView({super.key});
 
@@ -29,9 +32,9 @@ class HealthConnectPrivacyView extends StatelessWidget {
             ),
             const SizedBox(height: 16),
           ],
-          Text(
-            HealthConnectPrivacy.studentNote,
-            style: theme.textTheme.bodyMedium,
+          const InfoBanner(
+            text: HealthConnectPrivacy.studentNote,
+            tone: InfoBannerTone.note,
           ),
         ],
       ),
