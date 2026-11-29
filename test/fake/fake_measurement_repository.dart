@@ -85,8 +85,16 @@ class FakeMeasurementRepository implements MeasurementRepository {
   }
 
   /// Aktarılmış Health Connect kimlikleri; gerçek kısıt gibi tekrarı reddeder.
-  final Set<String> importedExternalIds = {};
+  final Set<String> importedIds = {};
   int importCalls = 0;
+  DateTime? lastImportedFrom;
+
+  @override
+  Future<Set<String>> importedExternalIds({required DateTime from}) async {
+    lastImportedFrom = from;
+    await _run();
+    return {...importedIds};
+  }
 
   @override
   Future<bool> importFromHealthConnect({
@@ -98,7 +106,7 @@ class FakeMeasurementRepository implements MeasurementRepository {
     lastPregnancyId = pregnancyId;
     lastInput = input;
     await _run();
-    if (!importedExternalIds.add(externalId)) return false;
+    if (!importedIds.add(externalId)) return false;
     items.add(_fromInput('m${_nextId++}', pregnancyId, input));
     return true;
   }

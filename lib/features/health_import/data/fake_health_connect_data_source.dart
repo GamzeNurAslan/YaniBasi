@@ -1,16 +1,17 @@
-import '../domain/weight_sample.dart';
+import '../domain/health_point.dart';
 import 'health_connect_data_source.dart';
 
-/// Uydurma kilo verisi: prototipin varsayılan kaynağı ve testlerin sahtesi.
+/// Uydurma Health Connect verisi: emülatör/demo kaynağı ve testlerin sahtesi.
+/// Dört tür; ayrıca aktarılmaması gereken bir nabız serisi içerir.
 class FakeHealthConnectDataSource implements HealthConnectDataSource {
   FakeHealthConnectDataSource({
     DateTime? now,
-    List<WeightSample>? samples,
+    List<HealthPoint>? points,
     this.available = true,
     this.permissionGranted = true,
-  }) : samples = samples ?? (now == null ? const [] : _demoSamples(now));
+  }) : points = points ?? (now == null ? const [] : demoPoints(now));
 
-  final List<WeightSample> samples;
+  final List<HealthPoint> points;
   bool available;
   bool permissionGranted;
   Object? errorToThrow;
@@ -19,13 +20,24 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
   DateTime? lastFrom;
   DateTime? lastTo;
 
-  static List<WeightSample> _demoSamples(DateTime now) {
-    DateTime at(int daysAgo) =>
-        DateTime(now.year, now.month, now.day - daysAgo, 8);
+  static List<HealthPoint> demoPoints(DateTime now) {
+    DateTime at(int daysAgo, int hour) =>
+        DateTime(now.year, now.month, now.day - daysAgo, hour);
+    const app = 'com.sec.android.app.shealth';
+    HealthPoint p(HealthPointKind kind, String id, DateTime at, double v) =>
+        HealthPoint(kind: kind, recordId: id, at: at, value: v, sourceApp: app);
     return [
-      WeightSample(measuredAt: at(14), weightKg: 65.8),
-      WeightSample(measuredAt: at(7), weightKg: 66.2),
-      WeightSample(measuredAt: at(1), weightKg: 66.5),
+      p(HealthPointKind.weight, 'demo-w1', at(7, 8), 66.2),
+      p(HealthPointKind.weight, 'demo-w2', at(1, 8), 66.5),
+      p(HealthPointKind.systolic, 'demo-bp1', at(2, 9), 112),
+      p(HealthPointKind.diastolic, 'demo-bp1', at(2, 9), 72),
+      p(HealthPointKind.glucose, 'demo-bg1', at(3, 8), 88),
+      p(HealthPointKind.restingHeartRate, 'demo-rhr1', at(1, 7), 74),
+      p(HealthPointKind.heartRate, 'demo-hr1', at(4, 18), 80),
+      // Saatin sürekli takibi: üç örnekli seri, listede görünmemeli.
+      p(HealthPointKind.heartRate, 'demo-hrs', at(5, 10), 91),
+      p(HealthPointKind.heartRate, 'demo-hrs', at(5, 11), 95),
+      p(HealthPointKind.heartRate, 'demo-hrs', at(5, 12), 93),
     ];
   }
 
@@ -36,10 +48,10 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
   Future<bool> isAvailable() async => available;
 
   @override
-  Future<bool> ensureWeightPermission() async => permissionGranted;
+  Future<bool> ensurePermissions() async => permissionGranted;
 
   @override
-  Future<List<WeightSample>> readWeights({
+  Future<List<HealthPoint>> readPoints({
     required DateTime from,
     required DateTime to,
   }) async {
@@ -49,8 +61,8 @@ class FakeHealthConnectDataSource implements HealthConnectDataSource {
     final error = errorToThrow;
     if (error != null) throw error;
     return [
-      for (final s in samples)
-        if (!s.measuredAt.isBefore(from) && !s.measuredAt.isAfter(to)) s,
+      for (final p in points)
+        if (!p.at.isBefore(from) && !p.at.isAfter(to)) p,
     ];
   }
 }

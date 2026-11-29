@@ -86,6 +86,21 @@ class MeasurementRepository {
   /// `source` kolonundaki değer (migration ile aynı).
   static const healthConnectSource = 'health_connect';
 
+  /// [from]'dan beri bu kullanıcıya aktarılmış Health Connect kayıt
+  /// kimlikleri (BT7.H4: ekranda "zaten eklendi" göstermek için). Yalnızca
+  /// kimlik okunur, değer okunmaz.
+  Future<Set<String>> importedExternalIds({required DateTime from}) =>
+      guardSupabase(() async {
+        final rows = await _client.rest
+            .from(_table)
+            .select('external_id')
+            .eq('source', healthConnectSource)
+            .gte('measured_at', from.toUtc().toIso8601String())
+            .order('measured_at', ascending: false)
+            .limit(1000);
+        return {for (final row in rows) row['external_id'] as String};
+      });
+
   Future<void> update({required String id, required MeasurementInput input}) =>
       guardSupabase(() async {
         final rows = await _client.rest

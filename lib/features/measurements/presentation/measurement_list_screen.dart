@@ -28,7 +28,7 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
   /// "Belirti günlüğü" girişi (`/takip/belirti`).
   final VoidCallback? onOpenSymptoms;
 
-  /// Kilo aktarımı (`/takip/kilo-aktar`, prototip); `null` iken giriş yok.
+  /// Health Connect aktarımı (`/takip/aktar`, BT7.H4); `null` iken giriş yok.
   final VoidCallback? onImportWeight;
 
   @override
@@ -74,7 +74,7 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
         leading: widget.onImportWeight == null
             ? null
             : IconButton(
-                tooltip: 'Kilo aktar',
+                tooltip: 'Health Connect\'ten aktar',
                 onPressed: widget.onImportWeight,
                 icon: const Icon(Icons.download_outlined),
               ),

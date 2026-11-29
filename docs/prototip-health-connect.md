@@ -1,36 +1,43 @@
-# Prototip: Health Connect'ten kilo okuma
+# Health Connect aktarımı (BT7.H4)
 
-- **Dal:** `feat/health-connect-prototype`. **`main`'e birleştirilmez**; Büşra Tıraş'ın isteğiyle hazırlanmış bir denemedir.
-- **Kapsam:** [mvp-scope](mvp-scope.md) sağlık platformlarından otomatik veri almayı kapsam dışı sayar. Birleştirmek için önce Meyrem ve Gamze'nin kapsam kararı gerekir.
+- **Durum:** `main`'de. İlk prototip yalnızca kilo okuyordu (M7.11, #206); BT7.H4 dört türe genişletti. Kapsam kararı: [Q17](open-questions.md), [ADR-007](adr/ADR-007-external-integrations.md) "Health Connect davranışı". Kararın kaynağı: ders hocası isteği (2026-11-28).
+- **Gerçek telefonda deneme:** BT7.H5 (`docs/test-kayitlari/health-connect.md`).
 
 ## Akış
 
-Takip → indirme simgesi ("Kilo aktar") → "Kiloları oku" → seçim → "Seçilenleri ekle" → `MeasurementRepository.create` → `health_measurements` (`type = 'weight'`).
+Takip → indirme simgesi ("Health Connect'ten aktar", `/takip/aktar`) → "Kayıtları oku" → izin (yalnızca okuma) → tür çipleri ve liste → seçim (kan şekerinde ölçüm koşulu) → "Seçilenleri ekle (N)" → `MeasurementRepository.importFromHealthConnect` → `health_measurements` (`source = 'health_connect'`, `external_id = <tür>:<kayıt kimliği>`).
 
-- Yeni tablo, kolon ya da migration yok; RLS ve `user_id` davranışı değişmedi.
-- Kullanıcı onaylamadan hiçbir şey kaydedilmez. Arka plan okuması yok.
-- Son 30 gün (gebelik başlangıcından önce değil), 20–300 kg. Aynı dakikada aynı kiloya sahip kayıt tekrar eklenmez.
-- Kaynak bilgisi `note` alanında: "Health Connect'ten aktarıldı".
+- Kullanıcı seçmeden hiçbir şey kaydedilmez. Arka plan okuması yok, Health Connect'e yazılmaz.
+- Son 30 gün (gebelik başlangıcından önce değil).
+- Elle girişin aralıkları geçerli (`measurement_limits.dart`); aralık dışı kayıt listede soluk, seçilemez.
+- Tekrar veritabanında önlenir (`unique (user_id, source, external_id)`, BT7.H1). Daha önce aktarılanlar "Zaten eklendi" diye soluk görünür.
+- Gizlilik ekranı: `/gizlilik/health-connect` (BT7.H3); Health Connect izin ekranındaki bağlantı da bunu açar.
+
+## Türler
+
+| Tür | Health Connect | Kural |
+|---|---|---|
+| Kilo | `WEIGHT` (kg) | İki ondalık |
+| Tansiyon | `BLOOD_PRESSURE_SYSTOLIC` + `_DIASTOLIC` (paket tek kaydı ikiye böler) | Aynı kayıt kimliğiyle eşleşir; yarım kayıt alınmaz; nabız boş |
+| Kan şekeri | `BLOOD_GLUCOSE` (mg/dL, paket çevirir) | Tam sayı; ölçüm koşulunu kullanıcı seçer (paket vermiyor) |
+| Nabız | `RESTING_HEART_RATE`, `HEART_RATE` | Dinlenme nabzı ve tek örnekli kayıtlar; çok örnekli seriler (saatin sürekli takibi) aktarılmaz, ortalama üretilmez |
+
+İzinler (manifest, `health_permissions_test.dart` denetler): `READ_WEIGHT`, `READ_BLOOD_PRESSURE`, `READ_BLOOD_GLUCOSE`, `READ_HEART_RATE`, `READ_RESTING_HEART_RATE`.
 
 ## Veri kaynağı
 
 | Kaynak | Ne zaman |
 |---|---|
-| `FakeHealthConnectDataSource` | Varsayılan. Uydurma üç kilo; ekranda belirtilir |
-| `DeviceHealthConnectDataSource` (`health` 13.3.2) | Yalnızca `--dart-define=HEALTH_SOURCE=health_connect` |
+| `DeviceHealthConnectDataSource` (`health` 13.3.2) | **Varsayılan** |
+| `FakeHealthConnectDataSource` | `--dart-define=HEALTH_SOURCE=fake` (emülatör, demo yedeği) ve testler; ekranda "Prototip: gösterilen değerler uydurmadır." |
 
-Gerçek kaynakla denerken telefona yalnızca **uydurma** kilo gir.
+Gerçek kaynakla denerken telefona yalnızca **uydurma** değer gir (öğrenci projesi, Q5).
 
-## Android değişiklikleri
+## Android
 
-`minSdk` 24 → 26 (Android 8'in altı desteklenmez), `MainActivity` → `FlutterFragmentActivity`, yalnızca `READ_WEIGHT` izni.
+`minSdk` 26, `MainActivity` → `FlutterFragmentActivity` (M7.11). `health` 14.0.0 `compileSdk 37` istiyor, Flutter 3.47.7'nin varsayılanı 36; bu yüzden 13.3.2. Derlemede paketin eski Kotlin eklentisi için uyarı çıkar, derleme geçer.
 
-`health` 14.0.0 yerine 13.3.2: 14.0.0 `compileSdk 37` istiyor, Flutter 3.47.7'nin varsayılanı 36. Debug APK 13.3.2 ile derlendi; Flutter, paketin eski Kotlin eklentisini kullandığı için ileride derlenmeyebileceği uyarısını veriyor.
+## Sınırlamalar
 
-## Birleştirmeden önce gerekenler
-
-1. Kapsam kararı ve ADR-007 güncellemesi.
-2. Rıza metnine yeni veri kaynağı, yeni rıza sürümü.
-3. Android'in izin gerekçesi bağlantısı şimdilik uygulamayı açıyor; ayrı bir gizlilik ekranı gerekir.
-4. Tekrar denetimi uygulamada; kesin garanti için `source` + `external_id` ve benzersizlik kısıtı (migration).
-5. Gerçek telefonda deneme. Bu dalda yapılmadı.
+- Kullanıcı izinlerin bir kısmını verirse okuma "izin verilmedi" sayılır; bütün okuma izinleri birlikte istenir.
+- Sunumdaki "akıllı saat uyarısı" (YT-S) bu işin parçası değildir; ayrı karar.
