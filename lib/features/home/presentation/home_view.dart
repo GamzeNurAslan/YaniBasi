@@ -12,6 +12,7 @@ class HomeView extends StatelessWidget {
     this.appointmentSection,
     this.checklistSection,
     this.reportSection,
+    this.toolsSection,
     this.onOpenDangerSigns,
     this.emergencyAction,
   });
@@ -24,6 +25,9 @@ class HomeView extends StatelessWidget {
 
   /// "Doktor için rapor" girişi (paket P).
   final Widget? reportSection;
+
+  /// Araçlar girişi: kasılma zamanlayıcı, tekme sayacı, nefes.
+  final Widget? toolsSection;
   final VoidCallback? onOpenDangerSigns;
 
   /// Tehlike kartının altındaki "112'yi ara" alanı (M7.5).
@@ -39,6 +43,7 @@ class HomeView extends StatelessWidget {
       appointmentSection,
       checklistSection,
       reportSection,
+      toolsSection,
     ].whereType<Widget>();
     return SafeArea(
       child: SingleChildScrollView(

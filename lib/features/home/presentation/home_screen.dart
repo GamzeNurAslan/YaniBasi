@@ -164,6 +164,29 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
+      toolsSection: AppCard(
+        color: Theme.of(context).colorScheme.tertiaryContainer,
+        onTap: () => context.go('/ana-sayfa/araclar'),
+        child: Row(
+          children: [
+            const IconBadge(icon: Icons.handyman_outlined),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Araçlar',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const Text('Kasılma, tekme, nefes'),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+      ),
       onOpenDangerSigns: () => context.go('/ana-sayfa/tehlike-isaretleri'),
       emergencyAction: const EmergencyCallButton(),
     );

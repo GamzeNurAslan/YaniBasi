@@ -37,6 +37,13 @@ void main() {
     expect(find.text('Randevu bölümü'), findsNothing);
   });
 
+  testWidgets('araçlar bölümü verilince gösterilir (M7.9)', (tester) async {
+    await tester.pumpWidget(
+      host(const HomeView(toolsSection: Text('Araçlar bölümü'))),
+    );
+    expect(find.text('Araçlar bölümü'), findsOneWidget);
+  });
+
   testWidgets('tehlike işaretleri kartı dokununca callback çağırır', (
     tester,
   ) async {

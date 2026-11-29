@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.9 · feature/m7-yeni-ozellikler
+- **Yapılan:** "Araçlar" bölümü: kasılma zamanlayıcı (süre, aralık, ortalamalar), bebek tekmesi sayacı (geri al, süre), nefes egzersizi (4-4-6, animasyonlu daire). Ana sayfada Araçlar kartı. Hiçbir veri kaydedilmez, hiçbir değer yorumlanmaz; her araçta doktora/112 notu.
+- **Testler:** `flutter analyze` temiz; `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: kalıcı veri gerektiren öneriler (yakını ara, doğum planı, eşle paylaşım) tablo ve RLS gerektirdiği için bu göreve alınmadı; Health Connect Büşra Tıraş'ın BT7.H görevlerinde. Kasılma için "5-1-1" gibi eşik verilmedi (kaynaksız tıbbi sınır).
+- **Sıradaki:** Meyrem'in kararı: doğum planı, yakını ara
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-randevular
 - **Yapılan:** Randevu listesi: ikon rozetli kartlar, yaklaşanlar sarı, geçmişler beyaz; ayrıntı kartı sarı, büyük başlık; durum rozeti kenarlıklı. `EmptyState` ikonu renkli dairede (bütün boş ekranlara yayıldı), `SectionHeader` biraz büyük.
 - **Testler:** `flutter test -j 12` → 729/729; `flutter analyze` temiz. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
