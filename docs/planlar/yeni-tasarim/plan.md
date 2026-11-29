@@ -547,13 +547,13 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
     - **Tehlike (12):** `AppCard(tone: dark)`: beyaz-saydam ikon kutusu, `headlineSmall` beyaz başlık (`Disclaimers.dangerSignsTitle`), açıklama, beyaz zeminli "112'yi ara" (`deep` metin) ve **altında** çerçeveli "<Ad>'i ara" (mevcut `contact_call_button.dart`; kişi yoksa "Acil durum kişisi ekle" → `/araclar/yakin`). Liste numaralı (01–13, tabular, `muted`). Kaynak satırı.
   - **Kabul ölçütleri:** [ ] 4 ekran PNG ile uyumlu · [ ] tehlike ekranında 112 ve yakın düğmeleri çalışıyor (mevcut testler) · [ ] takvimde randevu noktası açıklamasıyla birlikte · [ ] `/verify` PASS
 
-- [ ] **YT5.F1 — Kalan eksikler (sıradaki ilk iş)**
+- [x] **YT5.F1 — Kalan eksikler (sıradaki ilk iş)** (#215: çanta kategorileri; kalan adımlar grup 2)
   - **Dal:** `feature/yt5-f1-eksikler` · **Bağımlı:** YT5.2 · **Süre:** yarım oturum
   - **Adımlar:** (1) `ToolsView` geçici girişlerini koru ama YT6.1'de PNG 29'a göre yeniden çiz (112 kaybolmasın). (2) Hafta çiplerine kullanıcının haftası (kil nokta): `WeekDetailScreen` `pregnancySummaryProvider`'dan `currentWeek` versin; testlerde sağlayıcı override'ı. (3) Takvim: özet kartı (hafta, ilerleme, başlangıç, tahmini doğum) ve randevulu haftada kil nokta + açıklama satırı. (4) Çanta: `AppSegmented` kategori ve (karar §3.3-2 onaylanırsa) "yalnızca eksikleri göster". (5) Açılış rengi (karar §3.3-6). Kararlar [devir-ve-kararlar.md](devir-ve-kararlar.md) §3.3'te; **onay yoksa ilgili adımı atla**.
   - **Kabul ölçütleri:** [ ] yapılan adımlar PNG 09–11 ile uyumlu · [ ] ilgili testler güncel
   - **Test kuralı (Meyrem):** İş başına tam test koşusu **yapma** (≈10 dk). Birkaç ekranı bitir, **oturumu kapatmadan ve push etmeden önce tek sefer** `dart format lib test && flutter analyze && flutter test -j 12` koştur, hataları düzelt, öyle push et.
 
-- [ ] **YT6.1 — Araçlar sekmesi ve doğuma hazırlık araçları**
+- [x] **YT6.1 — Araçlar sekmesi ve doğuma hazırlık araçları** (#215; kalanlar grup 2)
   - **Dal:** `feature/yt6-araclar-1` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 29, 30, 31, 32
   - **Dosyalar:** `features/tools/presentation/tools_screen.dart`, `contraction_timer_view.dart`, `kick_counter_view.dart`, `breathing_view.dart` + testleri
@@ -584,7 +584,7 @@ Biçim `/durum` ile uyumludur: `- [ ] **<ID> — <başlık>**`. **Süre** bir Cl
   - **Güvenlik:** PDF zaten cihazda üretiliyor; doğum planı da cihazdan çıkmaz, ancak kullanıcı paylaşırsa gider. Rapor seçeneklerindeki gizlilik notu yeterli. `/threat-model` gerekmez (yeni veri cihaz dışına otomatik gitmiyor), ATDD'de not et.
   - **Kabul ölçütleri:** [ ] anahtar kapalıyken PDF'te bölüm yok, açıkken var (birim testi: builder çıktısı metin içeriği) · [ ] plan boşken anahtar pasif · [ ] `/verify` PASS
 
-- [ ] **YT7 — Takip: ölçümler ve belirtiler**
+- [x] **YT7 — Takip: ölçümler ve belirtiler** (#215; kalanlar grup 2)
   - **Dal:** `feature/yt7-takip` · **Bağımlı:** YT3 · **Süre:** 1 oturum
   - **Ekranlar:** 13, 14, 15, 16, 27
   - **Adımlar:**
@@ -780,6 +780,7 @@ Sunumda yetişmeyen kısım `docs/ui/yeni-tasarim/index.html` üzerinden "tasar�
 | Konu | Kim | Ne zaman | Not |
 |---|---|---|---|
 | #206'nın Health Connect prototipiyle birleşmesi (§2.1 a/b) | Meyrem | YT0 | |
-| "Yakınına haber ver" A mı B mi (§7.3) | Meyrem + Gamze (hoca bilgilendirilir) | YT-S0 | Öneri: A |
+| "Yakınına haber ver" A mı B mi (§7.3) | Meyrem + Gamze (hoca bilgilendirilir) | YT-S0 | **Onaylandı: A** (Büşra Tıraş bildirdi, 2026-11-29; Q18) |
+| devir-ve-kararlar §3.2 ve §3.3 | Meyrem + Gamze | 2026-11-29 | **Onaylandı:** §3.2 (a), §3.3 öneriler (Q18) |
 | `tasarim-kurallari.md`'nin yeni palete geçişi | Büşra Yaşar (sahip) haberdar edilir | YT1 | Karar Meyrem'in (2026-11-29); bu yalnızca bilgilendirme |
-| Android yerel açılış rengi | YT4'ü yapan | YT4 | İsteğe bağlı |
+| Android yerel açılış rengi | YT4'ü yapan | YT4 | **Onaylandı:** `#2F5D50` (§3.3-6; YT5.F1 kalanlarıyla) |
