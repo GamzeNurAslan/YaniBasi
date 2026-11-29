@@ -76,6 +76,7 @@ Ayrıntılı kilometre taşları ve iş sırası: [docs/planlar/ANA-PLAN.md](doc
 | Hastane çantası hazırlık listesi | 4 | Sabit şablon + kullanıcının işaretleri |
 | Tehlike işaretleri ve 112 yönlendirmesi | 4 | Kaynaklı bilgi metni; uygulama acil yardım sağlamaz |
 | Doktor için PDF rapor | 5 | Kapı koşullu (paket P); cihazda üretilir, sunucuya yüklenmez |
+| Health Connect'ten ölçüm aktarma | 7 | Ders hocası isteği (2026-11-28); kilo, tansiyon, kan şekeri, nabız; yalnızca kullanıcı başlatınca ve seçtiği kayıtlar |
 
 Kapsamın tamamı (sonraki sürüm ve kapsam dışı özellikler dahil): [docs/mvp-scope.md](docs/mvp-scope.md).
 

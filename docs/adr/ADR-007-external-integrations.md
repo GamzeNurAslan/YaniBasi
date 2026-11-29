@@ -19,6 +19,20 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 | **PDF raporu** | Orta–yüksek (doktora götürme) | Orta: `pdf` + paylaşım paketi, Türkçe karakter için TTF font gömme, kayıt seçimi, önizleme | Yok (paylaşım sistem menüsüyle) | Dosya cihaz dışına çıkar; içerik minimum tutulmalı; dosya adında kişisel veri olmamalı | **MVP, kapı koşullu (Q7 kararı):** G5.0 kontrolü geçerse hafta 5. Cihazda `pdf` ile üretilir, `share_plus` ile kullanıcı paylaşır; sunucuya ve Storage'a **yüklenmez**. |
 | **Fotoğraf/belge yükleme** | Düşük (MVP için) | Yüksek: Storage bucket, politikalar, boyut ve tür sınırları, silme | Kamera/galeri | Yüksek ([security-and-privacy.md §7](../security-and-privacy.md#7-storage-mvp-dışı)) | **Kapsam dışı** |
 | **Grafik** (`fl_chart`) | Yüksek (görsel takip) | Düşük–orta | Yok | Yok | **MVP:** yalnızca kilo grafiği; diğerleri sonraki sürümde |
+| **Health Connect** (Android sağlık verisi deposu; 2026-11-28, ders hocası isteği) | Orta–yüksek: telefonda (tartı, tansiyon aleti, saat veya başka uygulamayla) kaydedilmiş kilo, tansiyon, kan şekeri ve nabzı elle yeniden girmeden aktarma | Orta–yüksek: `health` paketi, `minSdk` 26, `FlutterFragmentActivity`, izin gerekçesi ekranı, tekrar kaydı önleyen kısıt, tür başına eşleme (aşağıda) | Yalnızca okuma: `READ_WEIGHT`, `READ_BLOOD_PRESSURE`, `READ_BLOOD_GLUCOSE`, `READ_HEART_RATE`; `READ_RESTING_HEART_RATE` yalnızca nabız yöntemi gerektirirse (BT7.H4); çalışma zamanında, kullanıcı başlatınca. Yazma ve arka plan izni **istenmez** | Yeni veri kaynağı → rıza metni v2 ve gizlilik ekranı; okunan veri yalnızca kullanıcının seçtiği kayıtlar, mevcut RLS'li `health_measurements` tablosuna | **MVP (sınırlı, Q17):** yalnızca uygulamada elle girilebilen dört tür; adım, uyku ve diğer türler kapsam dışı |
+
+### Health Connect davranışı (MVP)
+
+Kaynak: `health` 13.3.2 Android kodu (`HealthDataConverter.kt`, `heath_data_types.dart`), 2026-11-28.
+
+| Tür | Health Connect kaydı | Eşleme |
+|---|---|---|
+| Kilo | `WeightRecord` → `WEIGHT` (kg) | Tek değer. |
+| Tansiyon | `BloodPressureRecord` → paket bunu `BLOOD_PRESSURE_SYSTOLIC` ve `BLOOD_PRESSURE_DIASTOLIC` diye iki ayrı noktaya böler | İki nokta aynı kayıt kimliğiyle (`uuid`) eşleştirilir; ikisi birden yoksa kayıt alınmaz. Kayıtta nabız yoktur, `pulse_bpm` boş kalır. |
+| Kan şekeri | `BloodGlucoseRecord` → `BLOOD_GLUCOSE`; paket varsayılan birimde mg/dL'ye çevirir (`inMilligramsPerDeciliter`) | Tam sayıya yuvarlanır. Paket öğün ilişkisini (açlık/tokluk) vermez; ölçüm bağlamını kullanıcı seçer. |
+| Nabız | `HeartRateRecord` (bir kayıtta çok örnek; paket her örneği ayrı nokta yapar, kimlik ortak) ve `RestingHeartRateRecord` (tek değer) | Yöntem BT7.H4'te kararlaştırılır. Ortalama gibi uydurma değer üretilmez. |
+
+Elle girişteki doğrulama aralıkları (`measurement_limits.dart`, veritabanı `CHECK`'leri) aynen uygulanır; aralık dışı kayıt listede gösterilir ama seçilemez. Tekrar, kayıt kimliğiyle veritabanında önlenir (BT7.H1).
 
 ### Bildirim davranışı (MVP)
 
@@ -58,6 +72,7 @@ README Firebase Cloud Messaging ve Google Maps'i teknoloji listesinde sayıyor. 
 | `flutter_local_notifications` | 22.3.2 (5 gün önce) | Dart ≥3.10 | 23.0.0-dev ön sürümlerine geçilmemeli. Birlikte `timezone` ^0.11.2 ve `flutter_timezone` ^5.1.1; Android'de core library desugaring (`desugar_jdk_libs` 2.1.4), `RECEIVE_BOOT_COMPLETED` ve paket README'sindeki receiver'lar. Kurulum GC4.2'de README'ye göre doğrulanır. |
 | `fl_chart` | 1.2.0 (7 ay önce) | Dart ≥3.6 | Yalnızca kilo grafiği için |
 | `pdf`, `share_plus` | `pdf` 3.13.1, `share_plus` 13.3.1 (2026-10-18) | — | Paket P'de (GC5.2) eklenir. Türkçe karakter için Noto Sans TTF gömülür. `printing` paketi kullanılmaz. |
+| `health` | 13.3.2 (2026-11-28) | — | Health Connect (BT7.H4). 14.0.0 `compileSdk 37` istiyor, Flutter 3.47.7'nin varsayılanı 36; bu yüzden 13.3.2. `minSdk` 26 ister. Paket kararı: Gamze, 2026-11-28. |
 | `intl` / `flutter_localizations` | **Sürüm kontrol edilmedi** | — | Türkçe tarih biçimi ve tarih seçici için gerekli. `flutter_localizations` SDK ile gelir; `intl` sürümünü o belirler. |
 
 Form doğrulama için paket gerekmez (Flutter `Form`). Tarih hesapları için paket gerekmez (`DateTime` + yardımcılar).
@@ -69,6 +84,14 @@ iptal edilir; FCM veya başka bir sunucu bildirim servisi yoktur. Paket P ile
 rapor PDF'i cihazda Noto Sans kullanılarak üretilir ve paylaşımı kullanıcı
 başlatır. macOS eklenti kaydının son derleme doğrulaması macOS ortamında
 ayrıca yapılmalıdır.
+
+## Sonuç (2026-11-28): Health Connect
+
+Ders hocası Health Connect'ten veri almayı projeye istedi. Önceki "sağlık
+platformlarından otomatik veri alma kapsam dışı" kararı uygulamada elle girilebilen
+dört tür için değişti: **kilo, tansiyon, kan şekeri ve nabız okuma**
+([Q17](../open-questions.md)). Uygulama görevleri Büşra Tıraş'ın planında
+(BT7.H0–BT7.HK). Adım, uyku ve diğer veri türleri kapsam dışı kalır.
 
 ## Kaynaklar
 
@@ -83,3 +106,4 @@ ayrıca yapılmalıdır.
 - Sunucu kaynaklı bir bildirim senaryosu ortaya çıkarsa (ör. partner bildirimi) → FCM.
 - Kapı koşulu 4. hafta sonunda sağlanırsa → PDF hafta 5'te.
 - Hastane listesi için güvenilir bir veri kaynağı bulunursa → harita yerine liste ve harita bağlantısı.
+- Bu dört tür dışında bir Health Connect veri türü istenirse → ayrı karar, yeni izin ve rıza sürümü.
