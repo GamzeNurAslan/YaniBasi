@@ -60,6 +60,32 @@ class MeasurementRepository {
     });
   });
 
+  /// Health Connect'ten gelen bir kaydı ekler. Aynı kayıt ([externalId]) bu
+  /// kullanıcıda zaten varsa veritabanı kısıtı reddeder ve `false` döner;
+  /// eklendiyse `true`.
+  Future<bool> importFromHealthConnect({
+    required String pregnancyId,
+    required MeasurementInput input,
+    required String externalId,
+  }) async {
+    try {
+      await guardSupabase(() async {
+        await _client.rest.from(_table).insert({
+          ...toWriteJson(input),
+          'pregnancy_id': pregnancyId,
+          'source': healthConnectSource,
+          'external_id': externalId,
+        });
+      });
+      return true;
+    } on ConflictFailure {
+      return false;
+    }
+  }
+
+  /// `source` kolonundaki değer (migration ile aynı).
+  static const healthConnectSource = 'health_connect';
+
   Future<void> update({required String id, required MeasurementInput input}) =>
       guardSupabase(() async {
         final rows = await _client.rest
@@ -82,7 +108,8 @@ class MeasurementRepository {
 
   /// Insert/update gövdesi. Türe ait olmayan değer kolonları açıkça `null`
   /// gönderilir; tür değişirse eski değer kalmaz. id, user_id, pregnancy_id,
-  /// created_at, updated_at GÖNDERİLMEZ.
+  /// created_at, updated_at GÖNDERİLMEZ. source ve external_id de
+  /// gönderilmez: düzenleme kaydın kaynağını değiştirmez.
   @visibleForTesting
   static Map<String, dynamic> toWriteJson(MeasurementInput input) {
     final type = input.type;

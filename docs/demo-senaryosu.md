@@ -52,6 +52,7 @@ Prova, gerçek final cihazı ve bulut demo projesiyle yapılır.
 - [x] Bulut demo projesinin aktif olduğu kontrol edildi; gerekliyse Supabase Dashboard'dan geri yüklendi.
 - [x] O haftanın migration'ları bulutta doğrulandı.
 - [x] Ayşe ve Elif demo hesapları, yalnızca sentetik verilerle hazır.
+- [ ] Rıza metni v2'ye geçti (BT7.H2, 2026-11-28; Health Connect paragrafı): Ayşe ve Elif bulut hesaplarıyla sunumdan önce bir kez giriş yapılıp yeni metin onaylandı. Yapılmazsa girişten sonra ana sayfa yerine rıza ekranı açılır.
 - [x] `main` dalındaki güncel uygulama kodunun release APK'sı gerçek cihazda bulut demo yapılandırmasıyla çalıştı.
 - [x] Yukarıdaki akış baştan sona, Ayşe ve Elif hesaplarıyla prova edildi.
 - [ ] Telefon şarjlı; ekran kilidi/uyku süresi gösterimi kesmeyecek; bildirim izni randevu senaryosuna uygun.

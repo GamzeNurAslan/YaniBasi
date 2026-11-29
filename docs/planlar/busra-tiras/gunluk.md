@@ -10,6 +10,36 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · BT7.H1–H3 güncel main ile · feature/bt7-hc-gizlilik
+- **Yapılan:** H0 (#198) `main`'e nabız kararı commit'i olmadan girmişti; bu yığınla birlikte geliyor. Güncel `main` (#206 M7.11 Health Connect prototipi, YT1–YT5.2 yeni tasarım) birleştirildi. Çakışmalar: manifest (#206 aynı izin gerekçesi bağlantılarını eklemişti; tek kopya kaldı), `MainActivity` (`FlutterFragmentActivity` + BT7.H3 yönlendirmesi), ADR-007/Q17 (nabız kararı), plan (Meyrem'in eklediği BT7.R korundu). Yeni tasarım: gizlilik ekranındaki öğrenci notu `InfoBanner(note)`. Rıza ekranındaki yeni özet (`consentSummary`, YT4) "Ne işlenir?" cevabına Health Connect eklendi; test eklendi.
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 904/904 (`main` ile birlikte); `supabase db reset` + `supabase test db` → 245/245; `flutter build apk --debug` başarılı (`FlutterFragmentActivity` + `getInitialRoute`/`onNewIntent`). Tasarım yasakları taraması temiz.
+- **Sorun / karar:** Karar notu: `health` paketi BT7.H4 yerine M7.11'de (#206, Meyrem) eklendi; kural 10'un "paketi ekleyen görev" maddesi bu yüzden BT7.H4'te `flutter pub add` gerektirmiyor, sürüm aynı (13.3.2). Karar notu: CLAUDE.md kural 1 ve `.github/hooks/pre-push` hâlâ main'e doğrudan push'u yasaklıyor; ekipteki "PR zorunluluğu kalktı" kararı repoya yazılmadı. Kanca atlatılmadı (`--no-verify` yok); Meyrem'in kararı repoya işlenene kadar dallar PR ile.
+- **Sıradaki:** BT7.H4
+
+## 2026-11-28 · BT7.H3 · feature/bt7-hc-gizlilik
+- **Yapılan:** Gizlilik ekranı `/gizlilik/health-connect` (`health_import/domain/health_connect_privacy.dart` metin, `presentation/health_connect_privacy_view.dart` + `_screen.dart`): ne okunur (dört tür; adım/uyku yok; nabızda tek ölçüm ve dinlenme nabzı, sürekli takip yok), ne zaman, nereye, izin nasıl geri alınır. Oturum, rıza ve gebelik durumundan bağımsız açılır (`redirect.dart` `_publicLocations`); Health Connect doğrudan açtığında "Kapat" ana sayfaya (oturum yoksa girişe) götürür. Android: `MainActivity.getInitialRoute` ve `onNewIntent` (`ACTION_SHOW_PERMISSIONS_RATIONALE`, `VIEW_PERMISSION_USAGE`), manifestte intent-filter ve `ViewPermissionUsageActivity` takma adı (yalnızca sistem açabilir: `START_VIEW_PERMISSION_USAGE`). `go_router` 18.1.1 kaynağında doğrulandı: platform başlangıç adresi `/` değilse `initialLocation`'ın yerine geçer. Dal H2'nin üstünde (H0 → H1 → H2 → H3).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 764/764 (4 yeni); `flutter build apk --debug` başarılı (Kotlin ve manifest derleniyor). Tasarım ve log taraması temiz.
+- **Sorun / karar:** Karar notu: adres `/takip/aktar/gizlilik` yerine `/gizlilik/health-connect`: Takip altı oturum ister, Health Connect ise bağlantıyı uygulama kapalıyken ve oturumsuz da açabilir. Ekran kişisel veri göstermediği için herkese açık olması güvenli. `router.dart` Gamze'nin (rota eklemek serbest). Telefondaki bağlantı denemesi BT7.H5'te (izinler BT7.H4'te gelince).
+- **Sıradaki:** BT7.H4
+
+## 2026-11-28 · BT7.H2 · feature/bt7-riza-v2
+- **Yapılan:** Rıza sürümü `2026-12-v2`; metne Health Connect paragrafı (dört tür, yalnızca kullanıcı başlatınca ve seçtikleri, adım/uyku okunmaz, iznin geri alınma yolu). `supabase/seed.sql` v2 (yerel demo hesapları rıza ekranına düşmesin; `demo_seed_sync_test` bunu denetliyor). Sürüm geçen belgeler: `.claude/rules/guvenlik.md`, `docs/data-model.md`, `docs/architecture.md` (Gamze), `docs/guvenlik/guvenlik-raporu.md` (Meyrem; yetki 2026-11-28). `docs/demo-senaryosu.md` (Gamze, G7.2): demo öncesi yeniden onay maddesi. ATDD `atdd/BT7.H2.md`. Dal H1'in üstünde (H0 → H1 → H2).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 760/760 (5 yeni); `supabase db reset` (seed v2) hatasız, `supabase test db` PASS.
+- **Sorun / karar:** Karar notu: rıza v2 kabul edildi (Büşra Tıraş, 2026-11-28); bulut demo hesapları (Ayşe, Elif) sunumdan önce bir kez yeniden onay verecek. Profil testlerindeki `2026-10-v1` değerleri olduğu gibi kaldı: onlar sürüme bağlı değil, kaydetme ve geri alma mekanizmasını sınıyor.
+- **Sıradaki:** BT7.H3
+
+## 2026-11-28 · BT7.H1 · feature/bt7-olcum-kaynagi
+- **Yapılan:** Yeni migration `20261128120000_alter_health_measurements_source.sql`: `source` (`manual`/`health_connect`, varsayılan `manual`), `external_id` (1–200 karakter), kaynak/kimlik tutarlılık kısıtı, `unique (user_id, source, external_id)`. `MeasurementRepository.importFromHealthConnect` (eklendi → `true`, aynı kayıt → `23505` → `false`); `update` kaynağı değiştirmez. `docs/data-model.md` §5.3, ATDD `atdd/BT7.H1.md`. BT7.F2 `[x]` (#197). Dal H0'ın üstüne kuruldu (H0 → H1).
+- **Testler:** `dart format` 0 değişiklik, `flutter analyze` temiz, `flutter test -j 12` → 755/755 (4 yeni); `supabase db reset` hatasız, `supabase test db` → 245/245 (21 yeni, `045-health-measurements-source.test.sql`; dört türün her biri için ekleme ve tekrar reddi, bağlamsız kan şekeri reddi). Gerçek yerel Supabase (Ayşe demo hesabı): ilk aktarma `true`, ikincisi `false`, tabloda tek satır; seed'deki 13 ölçüm `manual`. Deneme dosyası ve satırı silindi.
+- **Sorun / karar:** Karar notu: migration adı `*_alter_*` (kural 9 yalnızca `create`/`rls` adlarını tanımlıyor); tablo değişikliği olduğu için Büşra Tıraş'ın. `supabase/tests/` Meyrem'in; yetki Meyrem'den (2026-11-28). Karar notu: modele `source` alanı eklenmedi, şu an okuyan ekran yok; plan adımındaki "Model" bu yüzden yalnızca repository oldu. Yeni RLS gerekmedi: yetki tablo düzeyinde, politikalar `user_id` üzerinden. Bulut: birleşince `supabase db push` (Büşra Tıraş).
+- **Sıradaki:** `supabase db push` (birleşince); BT7.H2
+
+## 2026-11-28 · BT7.H0 (nabız kararı) · docs/bt7-health-connect-kapsam
+- **Yapılan:** Nabız yöntemi ADR-007, Q17 ve BT7.H4'e işlendi; `READ_RESTING_HEART_RATE` kesinleşti. Güncel `main` (#199, #200) birleştirildi.
+- **Testler:** Yalnızca belge değişti.
+- **Sorun / karar:** Karar notu: nabızda dinlenme nabzı ve tek örnekli `HeartRateRecord`'lar aktarılır, çok örnekli seriler aktarılmaz, ekranda tek cümlelik not (Büşra Tıraş onayı, 2026-11-28). #198, `main`'e eklenen zorunlu CI kuralı ve CI ödeme sorunu yüzünden birleşemedi; çözüm Gamze'de. Dallar H0 → H1 → H2 → H3 sırasıyla üst üste kuruluyor, toplu birleştirilecek.
+- **Sıradaki:** BT7.H1
+
 ## 2026-11-28 · BT7.H0 (kapsam düzeltmesi) · docs/bt7-health-connect-kapsam
 - **Yapılan:** Kapsam kilo dışında tansiyon, kan şekeri ve nabzı da kapsayacak şekilde güncellendi: mvp-scope, ADR-007 (izinler ve yeni "Health Connect davranışı" eşleme tablosu), Q17, README, planda BT7.H0–BT7.HK. `health` 13.3.2 Android kodu okundu: dört tür destekleniyor; tansiyon tek kayıttan iki noktaya bölünüyor (ortak kimlik), kan şekeri mg/dL'ye çevriliyor ama öğün ilişkisi verilmiyor, `HeartRateRecord` çok örnekli.
 - **Testler:** Yalnızca belge değişti.

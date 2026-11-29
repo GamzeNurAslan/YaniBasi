@@ -212,7 +212,7 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 | `id` | `uuid` | Evet | **PK**, `references auth.users(id) on delete cascade` |
 | `display_name` | `text` | Hayır | `char_length(btrim(display_name)) between 1 and 50` |
 | `health_data_consent_at` | `timestamptz` | Hayır | Sağlık verisi işleme açık rızasının verildiği an ([security-and-privacy.md §10](security-and-privacy.md#10-kvkk-ve-hukuki-değerlendirme-gerektiren-konular)); `null` = rıza yok |
-| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü: `2026-10-v1` (M1.3). `char_length <= 20`; `health_data_consent_at` ile birlikte dolu ya da birlikte boş |
+| `consent_version` | `text` | Hayır | Onaylanan aydınlatma/rıza metni sürümü: `2026-12-v2` (BT7.H2, Health Connect paragrafı; önceki `2026-10-v1`, M1.3). `char_length <= 20`; `health_data_consent_at` ile birlikte dolu ya da birlikte boş |
 | `created_at`, `updated_at` | `timestamptz` | Evet | |
 
 - **Oluşturma:** `auth.users` üzerinde `after insert` trigger'ı (`handle_new_user`, `security definer`, `set search_path = ''`) bir profil satırı ekler. `display_name` değeri kullanıcı kontrolündeki `raw_user_meta_data`'dan gelir ve `left(btrim(...), 50)` ile kırpılır. Uzun değer trigger'ı düşürüp kaydı engellememelidir. Trigger fonksiyonu için `revoke execute ... from public, anon, authenticated` uygulanır. E-posta doğrulama açıkken kayıt anında istemcide oturum oluşmadığı için istemci tarafında profil eklemek güvenilir değildir; trigger bu yüzden seçildi.
@@ -262,7 +262,10 @@ Ortak alanlar (aşağıda tekrar edilmez): `id uuid primary key default gen_rand
 | `glucose_mg_dl` | `smallint` | Türe göre | `between 20 and 600` |
 | `glucose_context` | `text` | Türe göre | `check (glucose_context in ('fasting','after_meal','random'))` |
 | `note` | `text` | Hayır | `char_length(note) <= 500` |
+| `source` | `text` | Evet | `default 'manual'`, `check (source in ('manual','health_connect'))` (BT7.H1, 2026-11-28) |
+| `external_id` | `text` | Kaynağa göre | Health Connect kaydının kimliği; `char_length between 1 and 200`; `check ((source = 'manual') = (external_id is null))` |
 
+- **Kaynak ve tekrar (BT7.H1):** `unique (user_id, source, external_id)`. Aynı Health Connect kaydı aynı kullanıcıya ikinci kez eklenemez (`23505`; uygulama "zaten aktarılmış" sayar). Kısıt kullanıcı başınadır: başka kullanıcıda aynı kimliğin olması çakışma üretmez, varlığı sızmaz. Düzenleme `source`/`external_id` göndermez. Migration: `20261128120000_alter_health_measurements_source.sql`.
 - **Tür-şekil kısıtı** (tek `CHECK`):
   - `weight`: `weight_kg` dolu, diğer değer kolonları boş
   - `blood_pressure`: `systolic_mmhg`, `diastolic_mmhg` dolu, `systolic_mmhg > diastolic_mmhg`; `pulse_bpm` isteğe bağlı; diğerleri boş
