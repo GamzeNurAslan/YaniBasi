@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.12 · docs/m7-sunum-devir
+- **Yapılan:** Takipsiz 34 dosya incelendi: kod değil, belge. Önceki oturumun kod işleri (ana sayfa çift bağlantı, grafik ipucu) zaten main'de. Sunum (final, arşiv) ve devir notları depoya alındı; devir notundaki demo şifresi silindi; `.vscode/` alınmadı.
+- **Testler:** Yalnızca belge değişti, kod testi gerekmedi.
+- **Sorun / karar:** PR #198 (BT7.H0) artık CLEAN ve CI yeşil; sahibi (Büşra Tıraş) birleştirir.
+- **Sıradaki:** Yeni tasarım (YT1)
+
 ## 2026-11-29 · M7.11 · feature/m7-health-connect
 - **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.
 - **Testler:** `flutter analyze` temiz; araç ve prototip testleri geçti; tam `flutter test -j 12` sonucu PR'da.
