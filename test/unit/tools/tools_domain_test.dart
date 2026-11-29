@@ -109,4 +109,36 @@ void main() {
       expect(BreathingPattern.scaleAt(const Duration(seconds: 11)), 0.5);
     });
   });
+
+  group('saklama (M7.11)', () {
+    test('kasılma geçmişi JSON gidiş dönüş; bozuk veri boş', () {
+      final s = const ContractionTimerState()
+          .start(t0)
+          .stop(t0.add(const Duration(seconds: 40)));
+      final back = ContractionTimerState.fromJsonString(s.toJsonString());
+      expect(back.records, hasLength(1));
+      expect(back.records.single.duration, const Duration(seconds: 40));
+      expect(back.records.single.start, t0);
+      expect(ContractionTimerState.fromJsonString('x{').records, isEmpty);
+      expect(ContractionTimerState.fromJsonString(null).records, isEmpty);
+      expect(ContractionTimerState.fromJsonString('{"a":1}').records, isEmpty);
+    });
+
+    test('tekme sayısı yalnızca aynı gün geçerli', () {
+      final s = const KickCounterState().add(t0).add(t0);
+      final raw = s.toJsonString();
+      final same = KickCounterState.fromJsonString(
+        raw,
+        now: t0.add(const Duration(hours: 5)),
+      );
+      expect(same.count, 2);
+      final next = KickCounterState.fromJsonString(
+        raw,
+        now: t0.add(const Duration(days: 1)),
+      );
+      expect(next.count, 0);
+      expect(KickCounterState.fromJsonString('x{', now: t0).count, 0);
+      expect(KickCounterState.fromJsonString(null, now: t0).count, 0);
+    });
+  });
 }

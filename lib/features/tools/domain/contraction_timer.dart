@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Tek bir kasılma: başlangıç anı ve süresi.
 class Contraction {
   const Contraction({required this.start, required this.duration});
@@ -40,6 +42,38 @@ class ContractionTimerState {
   }
 
   ContractionTimerState reset() => const ContractionTimerState();
+
+  /// Yalnızca biten kasılmalar saklanır; süren kasılma saklanmaz.
+  String toJsonString() => jsonEncode([
+    for (final r in records)
+      {'start': r.start.toIso8601String(), 'seconds': r.duration.inSeconds},
+  ]);
+
+  static ContractionTimerState fromJsonString(String? raw) {
+    if (raw == null) return const ContractionTimerState();
+    try {
+      final list = jsonDecode(raw);
+      if (list is! List) return const ContractionTimerState();
+      final records = <Contraction>[];
+      for (final e in list) {
+        if (e is! Map) continue;
+        final start = DateTime.tryParse('${e['start']}');
+        final seconds = e['seconds'];
+        if (start != null && seconds is int && seconds >= 0) {
+          records.add(
+            Contraction(
+              start: start,
+              duration: Duration(seconds: seconds),
+            ),
+          );
+        }
+      }
+      records.sort((a, b) => a.start.compareTo(b.start));
+      return ContractionTimerState(records: records);
+    } on FormatException {
+      return const ContractionTimerState();
+    }
+  }
 
   /// [index]. kasılmanın başlangıcı ile bir öncekinin başlangıcı arasındaki
   /// süre. İlk kasılmada `null`.

@@ -280,4 +280,82 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+
+  testWidgets('kasılma geçmişi saklanır ve yeniden açılınca görünür', (
+    tester,
+  ) async {
+    final store = InMemoryLocalStore();
+    var clock = FixedClock(DateTime(2026, 11, 29, 10));
+    Widget app() => ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        localStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('user-a'),
+        clockProvider.overrideWithValue(clock),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: const ContractionTimerScreen(),
+      ),
+    );
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kasılma başladı'));
+    await tester.pump();
+    clock = FixedClock(DateTime(2026, 11, 29, 10, 0, 45));
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.textContaining('. kasılma ·'), findsNothing);
+
+    // Süren kasılma saklanmaz; bitirilen saklanır.
+    await tester.tap(find.text('Kasılma başladı'));
+    await tester.pump();
+    await tester.tap(find.text('Kasılma bitti'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1. kasılma ·'), findsOneWidget);
+    expect(await store.read(userKey('user-a', 'contractions')), isNotNull);
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1. kasılma ·'), findsOneWidget);
+
+    await tester.tap(find.text('Sıfırla'));
+    await tester.pumpAndSettle();
+    expect(await store.read(userKey('user-a', 'contractions')), isNull);
+  });
+
+  testWidgets('tekme sayısı saklanır, ertesi gün sıfırlanır', (tester) async {
+    final store = InMemoryLocalStore();
+    var clock = FixedClock(DateTime(2026, 11, 29, 10));
+    Widget app() => ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        localStoreProvider.overrideWithValue(store),
+        currentUserIdProvider.overrideWithValue('user-a'),
+        clockProvider.overrideWithValue(clock),
+      ],
+      child: MaterialApp(
+        theme: buildAppTheme(),
+        home: const KickCounterScreen(),
+      ),
+    );
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tekme'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tekme'));
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('2'), findsOneWidget);
+
+    clock = FixedClock(DateTime(2026, 11, 30, 8));
+    await tester.pumpWidget(app());
+    await tester.pumpAndSettle();
+    expect(find.text('0'), findsOneWidget);
+  });
 }

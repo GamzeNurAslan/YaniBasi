@@ -10,23 +10,35 @@ import '../../../core/widgets/info_banner.dart';
 import '../domain/contraction_timer.dart';
 
 /// Kasılma zamanlayıcısı. Süreleri ve aralıkları gösterir, yorumlamaz.
-/// Kayıtlar yalnızca bu ekran açıkken tutulur.
+/// Biten kasılmalar bu telefonda tutulur; "Sıfırla" siler.
 class ContractionTimerView extends StatefulWidget {
-  const ContractionTimerView({super.key, required this.now});
+  const ContractionTimerView({
+    super.key,
+    required this.now,
+    this.initial = const ContractionTimerState(),
+    this.onChanged,
+  });
 
   /// Saat kaynağı (`clockProvider`'dan gelir).
   final DateTime Function() now;
 
+  /// Açılışta gösterilen kayıtlar (saklanan geçmiş).
+  final ContractionTimerState initial;
+
+  /// Kayıtlar değişince (kasılma bitti, sıfırla) çağrılır.
+  final void Function(ContractionTimerState state)? onChanged;
+
   static const note =
-      'Bu kayıtlar yalnızca bu ekran açıkken tutulur. Süreleri ve aralıkları '
-      "doktorunla paylaşabilirsin. Endişen varsa doktorunu ya da 112'yi ara.";
+      'Kayıtlar bu telefonda tutulur, istediğinde Sıfırla ile silebilirsin. '
+      'Süreleri ve aralıkları doktorunla paylaşabilirsin. '
+      "Endişen varsa doktorunu ya da 112'yi ara.";
 
   @override
   State<ContractionTimerView> createState() => _ContractionTimerViewState();
 }
 
 class _ContractionTimerViewState extends State<ContractionTimerView> {
-  ContractionTimerState _state = const ContractionTimerState();
+  late ContractionTimerState _state = widget.initial;
   Timer? _ticker;
 
   @override
@@ -40,6 +52,7 @@ class _ContractionTimerViewState extends State<ContractionTimerView> {
       if (_state.isRunning) {
         _ticker?.cancel();
         _state = _state.stop(widget.now());
+        widget.onChanged?.call(_state);
       } else {
         _state = _state.start(widget.now());
         _ticker = Timer.periodic(
@@ -53,6 +66,7 @@ class _ContractionTimerViewState extends State<ContractionTimerView> {
   void _reset() {
     _ticker?.cancel();
     setState(() => _state = _state.reset());
+    widget.onChanged?.call(_state);
   }
 
   @override

@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · M7.11 · feature/m7-health-connect
+- **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.
+- **Testler:** `flutter analyze` temiz; araç ve prototip testleri geçti; tam `flutter test -j 12` sonucu PR'da.
+- **Sorun / karar:** Karar notu: prototip belgesi "main'e birleştirilmez" diyordu; Meyrem "Büşra'nınkini çekebilirsin" dedi, kapsam kararı PR #198'de. BT7.H1–H5 (kaynak/tekrar kısıtı, rıza v2, gizlilik ekranı, gerçek telefon) yapılmadı; rıza metni güncellenmeden gerçek kaynak açılmamalı. Kasılma için ilk PR'da veri saklanmamıştı (veri sakınımı); yerel depo gelince eklendi.
+- **Sıradaki:** BT7.H1–H5 (Büşra Tıraş), hocaya gösterim
+
 ## 2026-11-29 · M7.10 · feature/m7-yerel-ozellikler
 - **Yapılan:** Beş yerel araç: yakınımı ara (kayıt + tek dokunuşla arama, ana sayfada 112'nin altında), doğum planım (5 soru + not), su takibi (günlük sayaç ve kendi hedefin), günlük rutin (kendi maddelerin, her gün işaretleme), bebek isimleri (favori). Hepsi araçlar listesinde.
 - **Testler:** `flutter analyze` temiz; araç testleri geçti; tam `flutter test -j 12` sonucu PR açıklamasında.

@@ -413,6 +413,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `lib/core/storage/local_store.dart` (dosya deposu, `path_provider` ile; **yeni paket yok**), `lib/features/tools/` altında modeller, sağlayıcılar, beş ekran; ana sayfada yakın kişiyi arama butonu; `docs/security-and-privacy.md §9.1`.
   - **Kabul ölçütleri:** [x] yakın kişi kaydı ve arama · [x] doğum planı · [x] su · [x] rutin · [x] isimler · [x] kullanıcıya özel anahtar · [x] depo yazılamazsa çökmez
 
+- [x] **M7.11 — Kasılma ve tekme geçmişi saklama; Health Connect prototipinin alınması** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-health-connect` · **Bağımlı:** M7.10 · **Süre:** 2 saat
+  - **Amaç:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanır. Büşra Tıraş'ın `feat/health-connect-prototype` dalı (kilo okuma, varsayılan sahte kaynak) birleştirme için alınır; **BT7.H1–H5 hâlâ Büşra Tıraş'ın**, gerçek telefonda deneme yapılmadı.
+  - **Adımlar:** `contraction_timer.dart` ve `kick_counter.dart` JSON, `tools_providers.dart`, ekranlar; prototip dalı merge edildi (`health` 13.3.2 paketi, Android izin ve `minSdk` 26).
+  - **Kabul ölçütleri:** [x] kasılma geçmişi kalır · [x] tekme sayısı ertesi gün sıfırlanır · [x] prototip derleniyor ve testleri geçiyor · [ ] gerçek telefonda Health Connect (BT7.H5)
+
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.
