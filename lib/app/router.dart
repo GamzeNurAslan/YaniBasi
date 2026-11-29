@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/supabase/supabase_providers.dart';
+import '../features/tools/presentation/contact_call_button.dart';
 import '../features/tools/presentation/tools_screen.dart';
 import '../features/appointments/presentation/appointment_detail_screen.dart';
 import '../features/appointments/presentation/appointment_form_screen.dart';
@@ -169,7 +170,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'tehlike-isaretleri',
-                    builder: (context, state) => const DangerSignsScreen(),
+                    builder: (context, state) => const DangerSignsScreen(
+                      contactAction: ContactCallButton(),
+                    ),
                   ),
                   GoRoute(
                     path: 'hafta/:hafta',

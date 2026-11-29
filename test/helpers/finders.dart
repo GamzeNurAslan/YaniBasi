@@ -39,7 +39,7 @@ Finder labeledField(String label) => find.byElementPredicate((element) {
 }, description: 'metin alanı "$label"');
 
 /// Ana sayfa selamlaması (saate göre değişir): "Günaydın" / "İyi günler" /
-/// "İyi akşamlar", ad varsa ", <ad>" ile.
+/// "İyi akşamlar", ad varsa virgül ve adla.
 Finder greetingText([String? name]) => find.byWidgetPredicate((widget) {
   if (widget is! Text || widget.data == null) return false;
   const greetings = ['Günaydın', 'İyi günler', 'İyi akşamlar'];

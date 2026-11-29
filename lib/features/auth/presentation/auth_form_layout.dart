@@ -39,9 +39,15 @@ class AuthFormLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final media = MediaQuery.of(context);
-    final compact = media.viewInsets.bottom > 0 || media.size.height < 700;
+    // Scaffold klavye boşluğunu (`viewInsets`) tükettiği için klavye gövde
+    // yüksekliğini küçültür; kısa gövde = klavye açık ya da kısa ekran.
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          _build(context, theme, constraints.maxHeight < 700),
+    );
+  }
 
+  Widget _build(BuildContext context, ThemeData theme, bool compact) {
     final scroll = SafeArea(
       bottom: bottomBar == null,
       child: SingleChildScrollView(

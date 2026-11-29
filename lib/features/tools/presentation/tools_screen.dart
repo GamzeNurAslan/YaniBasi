@@ -19,14 +19,27 @@ import 'contraction_timer_view.dart';
 import 'emergency_contact_view.dart';
 import 'kick_counter_view.dart';
 import 'routine_view.dart';
+import 'contact_call_button.dart';
 import 'tools_providers.dart';
 import 'water_view.dart';
 
 /// Araçlar listesi: kasılma zamanlayıcı, tekme sayacı, nefes egzersizi.
 class ToolsView extends StatelessWidget {
-  const ToolsView({super.key, required this.onOpen});
+  const ToolsView({
+    super.key,
+    required this.onOpen,
+    this.emergencyAction,
+    this.infoItems = const [],
+  });
 
+  /// Dokunulan aracın rotası (kısa ad ya da `/` ile başlayan tam yol).
   final void Function(String route) onOpen;
+
+  /// En üstte acil durum alanı: 112 ve kayıtlı yakını ara.
+  final Widget? emergencyAction;
+
+  /// Araç listesinin altındaki giriş satırları (hazırlık, rapor, tehlike).
+  final List<ToolInfoItem> infoItems;
 
   static const items = [
     (
@@ -97,6 +110,10 @@ class ToolsView extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          if (emergencyAction case final action?) ...[
+            action,
+            const SizedBox(height: 16),
+          ],
           for (var i = 0; i < items.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -126,11 +143,52 @@ class ToolsView extends StatelessWidget {
                 ),
               ),
             ),
+          for (final info in infoItems)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: AppCard(
+                onTap: () => onOpen(info.route),
+                child: Row(
+                  children: [
+                    IconBadge(icon: info.icon),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        info.title,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );
   }
 }
+
+/// Araçlar listesindeki giriş satırı (tam rota).
+typedef ToolInfoItem = ({String title, IconData icon, String route});
+
+const toolInfoItems = <ToolInfoItem>[
+  (
+    title: 'Hastane çantası',
+    icon: Icons.luggage_outlined,
+    route: '/ana-sayfa/hazirlik',
+  ),
+  (
+    title: 'Doktor için rapor',
+    icon: Icons.description_outlined,
+    route: '/ana-sayfa/rapor',
+  ),
+  (
+    title: 'Ne zaman hemen yardım almalısın?',
+    icon: Icons.info_outline,
+    route: '/ana-sayfa/tehlike-isaretleri',
+  ),
+];
 
 class ToolsScreen extends StatelessWidget {
   const ToolsScreen({super.key});
@@ -139,7 +197,15 @@ class ToolsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Araçlar')),
-      body: ToolsView(onOpen: (route) => context.go('/araclar/$route')),
+      body: ToolsView(
+        onOpen: (route) =>
+            context.go(route.startsWith('/') ? route : '/araclar/$route'),
+        emergencyAction: const Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [EmergencyCallButton(), ContactCallButton()],
+        ),
+        infoItems: toolInfoItems,
+      ),
     );
   }
 }

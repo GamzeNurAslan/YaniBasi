@@ -82,19 +82,21 @@ class _ChecklistViewState extends State<ChecklistView> {
       padding: const EdgeInsets.all(20),
       children: [
         AppCard(
-          color: AppColors.butter,
-          padding: const EdgeInsets.all(20),
+          tone: AppCardTone.honey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  const IconBadge(icon: Icons.luggage_outlined),
+                  const IconBadge(
+                    icon: Icons.luggage_outlined,
+                    tone: IconBadgeTone.dark,
+                  ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Text(
                       '$done/$total hazır',
-                      style: Theme.of(context).textTheme.titleLarge,
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
                   ),
                 ],
@@ -108,7 +110,8 @@ class _ChecklistViewState extends State<ChecklistView> {
                   value: value,
                   minHeight: 8,
                   borderRadius: BorderRadius.circular(999),
-                  backgroundColor: Theme.of(context).colorScheme.surface,
+                  color: AppColors.deep,
+                  backgroundColor: AppColors.deep.withValues(alpha: 0.12),
                 ),
               ),
             ],
@@ -131,7 +134,16 @@ class _ChecklistViewState extends State<ChecklistView> {
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(entry.title),
+                      title: Text(
+                        entry.title,
+                        style: _isDone(entry)
+                            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColors.muted,
+                                decoration: TextDecoration.lineThrough,
+                                decorationColor: AppColors.pebble,
+                              )
+                            : null,
+                      ),
                       value: _isDone(entry),
                       onChanged: (value) => _toggle(entry, value ?? false),
                     ),

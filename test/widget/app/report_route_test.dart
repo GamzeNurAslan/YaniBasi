@@ -92,23 +92,30 @@ Future<void> tapPreview(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets(
-    'ana sayfa → "Doktor için rapor" → seçim → önizleme (AC-1, AC-3)',
-    (tester) async {
-      final repo = await pumpApp(tester);
+  testWidgets('Araçlar → "Doktor için rapor" → seçim → önizleme (AC-1, AC-3)', (
+    tester,
+  ) async {
+    final repo = await pumpApp(tester);
 
-      await tester.ensureVisible(find.text('Doktor için rapor'));
-      await tester.tap(find.text('Doktor için rapor'));
-      await tester.pumpAndSettle();
-      expect(find.text('Rapor oluştur'), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Araçlar'),
+      ),
+    );
+    await tester.pumpAndSettle();
 
-      await tapPreview(tester);
-      expect(find.text('Rapor önizleme'), findsOneWidget);
-      expect(find.text('Yanıbaşı kişisel kayıt özeti'), findsOneWidget);
-      expect(repo.lastType, isNull);
-      expect(repo.lastFrom, DateTime(2026, 10, 19));
-    },
-  );
+    await tester.ensureVisible(find.text('Doktor için rapor'));
+    await tester.tap(find.text('Doktor için rapor'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rapor oluştur'), findsOneWidget);
+
+    await tapPreview(tester);
+    expect(find.text('Rapor önizleme'), findsOneWidget);
+    expect(find.text('Yanıbaşı kişisel kayıt özeti'), findsOneWidget);
+    expect(repo.lastType, isNull);
+    expect(repo.lastFrom, DateTime(2026, 10, 19));
+  });
 
   testWidgets('seçim değişince önizleme farklı seçeneklerle açılır (AC-3)', (
     tester,

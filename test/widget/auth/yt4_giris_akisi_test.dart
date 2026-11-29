@@ -47,6 +47,9 @@ void main() {
 
   group('giriş', () {
     testWidgets('uzun ekranda marka paneli ve slogan görünür', (tester) async {
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       await tester.pumpWidget(host(signIn()));
       expect(find.text(_tagline), findsOneWidget);
       expect(find.text('Hoş geldin'), findsOneWidget);
@@ -155,7 +158,7 @@ void main() {
       );
       expect(tester.widget<StepProgress>(find.byType(StepProgress)).current, 2);
       expect(find.text('BU TARİHE GÖRE'), findsOneWidget);
-      expect(find.text('24'), findsOneWidget);
+      expect(find.text('24'), findsWidgets); // sonuç kartı ve takvim günü
       expect(find.text('hafta 0 gün'), findsOneWidget);
     });
 

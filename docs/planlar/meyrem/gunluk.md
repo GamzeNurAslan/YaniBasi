@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.2 · feature/yt5-icerik-ekranlari
+- **Yapılan:** Hafta detayı (çipler, kartlar, numaralı öneriler, önceki/sonraki), takvim (7 sütun), çanta (bal sayaç), tehlike (koyu kart, numaralı liste, yakın arama). Araçlar sekmesine ana sayfadan çıkan girişler (112, çanta, rapor, tehlike) geçici eklendi. Devir ve karar araştırması: `docs/planlar/yeni-tasarim/devir-ve-kararlar.md`.
+- **Testler:** `flutter test -j 12` tam koşu: 886 geçti, 4 hata (rapor yolu artık Araçlar'dan, klavyede marka paneli, takvim günü çakışması, çip kaydırma) düzeltildi; ilgili testler yeniden koşuldu.
+- **Sorun / karar:** Klavye algısı `viewInsets` yerine gövde yüksekliğiyle (Scaffold `viewInsets`i tüketiyor). Karar notları ATDD'de.
+- **Sıradaki:** YT6.1 (başka kişi devralır)
+
 ## 2026-11-29 · YT5.1 · feature/yt5-ana-sayfa
 - **Yapılan:** Ana sayfa yeni tasarım: tarih + selamlama + profil kısayolu, halkalı gebelik kartı, sıradaki randevu kartı, haftalık içerik kartı, "Kayıt ekle". Hazırlık/rapor/tehlike/112 ana sayfadan çıktı (Araçlar'a, YT6.1).
 - **Testler:** Kullanıcı isteğiyle koşulmadı; ana sayfa, gebelik kartı, haftalık içerik kartı, oturum değişimi, açılış ve galeri testleri güncellendi; selamlama için birim testi eklendi.
