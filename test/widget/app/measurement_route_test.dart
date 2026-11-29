@@ -15,6 +15,7 @@ import '../../fake/fake_measurement_repository.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 Future<void> pumpTakip(
   WidgetTester tester,
@@ -55,10 +56,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ölçüm ekle'), findsWidgets);
 
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Kilo (kg)'),
-      '65,5',
-    );
+    await tester.enterText(labeledField('Kilo (kg)'), '65,5');
     await tester.ensureVisible(find.text('Kaydet'));
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();
@@ -99,10 +97,7 @@ void main() {
     await tester.tap(find.text(typeLabel));
     await tester.pumpAndSettle();
     for (final e in fields.entries) {
-      await tester.enterText(
-        find.widgetWithText(TextFormField, e.key),
-        e.value,
-      );
+      await tester.enterText(labeledField(e.key), e.value);
     }
     if (context != null) {
       await tester.ensureVisible(find.text(context));

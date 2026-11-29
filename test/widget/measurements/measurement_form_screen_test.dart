@@ -13,6 +13,7 @@ import 'package:yanibasi_app/features/pregnancy/domain/pregnancy.dart';
 import '../../fake/fake_measurement_repository.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 final _now = DateTime(2026, 11, 1, 10);
 
@@ -24,7 +25,7 @@ Measurement weight() => Measurement(
   weightKg: 66.5,
 );
 
-Finder field(String label) => find.widgetWithText(TextFormField, label);
+Finder field(String label) => labeledField(label);
 
 Future<void> pumpForm(
   WidgetTester tester,

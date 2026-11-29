@@ -8,6 +8,8 @@ import 'package:yanibasi_app/features/symptoms/domain/symptom_input.dart';
 import 'package:yanibasi_app/features/symptoms/domain/symptom_type.dart';
 import 'package:yanibasi_app/features/symptoms/presentation/symptom_form_view.dart';
 
+import '../../helpers/finders.dart';
+
 final now = DateTime(2026, 11, 3, 10, 30);
 
 Widget host(Widget view) {
@@ -49,6 +51,9 @@ Future<List<SymptomInput>> pump(
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  // Düzen ilk kaydırmadan sonra yer değiştirebilir (alan odağı); iki kez görünür yap.
+  await tester.ensureVisible(find.text(text));
+  await tester.pumpAndSettle();
   await tester.ensureVisible(find.text(text));
   await tester.pumpAndSettle();
   await tester.tap(find.text(text));
@@ -91,7 +96,7 @@ void main() {
     final calls = await pump(tester);
     await tapText(tester, 'Yorgunluk');
     await tapText(tester, '1');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Not'), ' ağır ');
+    await tester.enterText(labeledField('Not'), ' ağır ');
     await tapText(tester, 'Kaydet');
     expect(calls.single.note, 'ağır');
   });
@@ -110,10 +115,7 @@ void main() {
     final calls = await pump(tester);
     await tapText(tester, 'Kusma');
     await tapText(tester, '2');
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Not'),
-      'a' * 501,
-    );
+    await tester.enterText(labeledField('Not'), 'a' * 501);
     await tapText(tester, 'Kaydet');
     expect(calls, hasLength(1));
     expect(calls.single.note, hasLength(500));

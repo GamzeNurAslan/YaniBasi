@@ -22,3 +22,27 @@ const consentBody =
 
 const consentCheckboxLabel =
     'Okudum; sağlık verilerimin bu uygulamada işlenmesine açık rıza veriyorum.';
+
+/// Rıza ekranındaki dört kısa soru-cevap. Cevaplar `consentBody` metninden
+/// alınmıştır; tam ve bağlayıcı metin `consentBody`dir (sürüm
+/// `currentConsentVersion`).
+const consentSummary = [
+  (
+    question: 'Ne işlenir?',
+    answer: 'Gebelik tarihlerin, sağlık ölçümlerin ve randevu notların.',
+  ),
+  (
+    question: 'Nerede saklanır?',
+    answer: 'Supabase üzerinde, Tokyo bölgesindeki (ap-northeast-1) sunucuda.',
+  ),
+  (
+    question: 'Kim görür?',
+    answer:
+        'Yalnızca sen. Proje ekibi verilerine erişmez; üçüncü taraflarla '
+        'paylaşılmaz ve analitik aracı kullanılmaz.',
+  ),
+  (
+    question: 'Geri alabilir miyim?',
+    answer: 'Evet. İstediğin zaman Profil ekranından geri alabilirsin.',
+  ),
+];

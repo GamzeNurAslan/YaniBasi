@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
+import '../../../core/widgets/app_card.dart';
+import '../../../core/widgets/icon_badge.dart';
 import '../domain/checklist.dart';
 
 /// Hazırlık listesinin saf görünümü; veri çekme ve yönlendirme içermez.
@@ -78,32 +81,75 @@ class _ChecklistViewState extends State<ChecklistView> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text(
-          '$done/$total hazır',
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: 8),
-        LinearProgressIndicator(
-          value: total == 0 ? 0 : done / total,
-          minHeight: 8,
-          borderRadius: BorderRadius.circular(999),
+        AppCard(
+          tone: AppCardTone.honey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const IconBadge(
+                    icon: Icons.luggage_outlined,
+                    tone: IconBadgeTone.dark,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(
+                      '$done/$total hazır',
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: total == 0 ? 0 : done / total),
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeOut,
+                builder: (context, value, _) => LinearProgressIndicator(
+                  value: value,
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(999),
+                  color: AppColors.deep,
+                  backgroundColor: AppColors.deep.withValues(alpha: 0.12),
+                ),
+              ),
+            ],
+          ),
         ),
         for (final group in titles.keys)
           if (byGroup.containsKey(group)) ...[
-            const SizedBox(height: 24),
-            Text(
-              titles[group]!,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            for (final entry in byGroup[group]!)
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                title: Text(entry.title),
-                value: _isDone(entry),
-                onChanged: (value) => _toggle(entry, value ?? false),
+            const SizedBox(height: 16),
+            AppCard(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    titles[group]!,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  for (final entry in byGroup[group]!)
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      title: Text(
+                        entry.title,
+                        style: _isDone(entry)
+                            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
+                                color: AppColors.muted,
+                                decoration: TextDecoration.lineThrough,
+                                decorationColor: AppColors.pebble,
+                              )
+                            : null,
+                      ),
+                      value: _isDone(entry),
+                      onChanged: (value) => _toggle(entry, value ?? false),
+                    ),
+                ],
               ),
+            ),
           ],
       ],
     );

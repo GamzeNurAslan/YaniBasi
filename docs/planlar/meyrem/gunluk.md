@@ -10,6 +10,82 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT5.2 · feature/yt5-icerik-ekranlari
+- **Yapılan:** Hafta detayı (çipler, kartlar, numaralı öneriler, önceki/sonraki), takvim (7 sütun), çanta (bal sayaç), tehlike (koyu kart, numaralı liste, yakın arama). Araçlar sekmesine ana sayfadan çıkan girişler (112, çanta, rapor, tehlike) geçici eklendi. Devir ve karar araştırması: `docs/planlar/yeni-tasarim/devir-ve-kararlar.md`.
+- **Testler:** `flutter test -j 12` tam koşu: 886 geçti, 4 hata (rapor yolu artık Araçlar'dan, klavyede marka paneli, takvim günü çakışması, çip kaydırma) düzeltildi; ilgili testler yeniden koşuldu.
+- **Sorun / karar:** Klavye algısı `viewInsets` yerine gövde yüksekliğiyle (Scaffold `viewInsets`i tüketiyor). Karar notları ATDD'de.
+- **Sıradaki:** YT6.1 (başka kişi devralır)
+
+## 2026-11-29 · YT5.1 · feature/yt5-ana-sayfa
+- **Yapılan:** Ana sayfa yeni tasarım: tarih + selamlama + profil kısayolu, halkalı gebelik kartı, sıradaki randevu kartı, haftalık içerik kartı, "Kayıt ekle". Hazırlık/rapor/tehlike/112 ana sayfadan çıktı (Araçlar'a, YT6.1).
+- **Testler:** Kullanıcı isteğiyle koşulmadı; ana sayfa, gebelik kartı, haftalık içerik kartı, oturum değişimi, açılış ve galeri testleri güncellendi; selamlama için birim testi eklendi.
+- **Sorun / karar:** Karar notları ATDD dosyasında. **YT6.1'den önce tek başına birleştirme** (112 girişi geçici kaybolur).
+- **Sıradaki:** YT6.1
+
+## 2026-11-29 · YT4 · feature/yt4-giris-akisi
+- **Yapılan:** Açılış, giriş (marka paneli), kayıt (adım çubuğu, alt çubuk), şifre sıfırlama iskeleti, rıza (4 soru-cevap, tam metin açılır panel), başlangıç (radyo kartları, gömülü takvim, sonuç kartı); `BrandMark`.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni test dosyası yazıldı, tarih seçici testleri takvime uyarlandı.
+- **Sorun / karar:** Karar notları ATDD dosyasında (açılışta çark korundu, şifre başarı ekranı çizilmedi, "Onayla" etiketi kaldı, takvim).
+- **Sıradaki:** YT5.1
+
+## 2026-11-29 · YT3 · feature/yt3-araclar-sekmesi
+- **Yapılan:** Araçlar beşinci sekme (indeks 2): rotalar `/araclar/...`, `AppShell` 5 hedef + üst kenarlık, etiketler hep görünür; mimari belge güncellendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; redirect ve kabuk testleri güncellendi.
+- **Sorun / karar:** Karar notu: `redirect.dart` değişmedi (korunan yol listesi yok). `integration_test` sekme metinle bulunuyor, değişiklik gerekmedi (çalıştırılmadı).
+- **Sıradaki:** YT4, YT5.1, YT6.1, YT7, YT8, YT9 (bağımsız)
+
+## 2026-11-29 · YT2.2 · feature/yt2-bilesenler-2
+- **Yapılan:** WeekRing (+ `tickColors`), ValueText, SeverityBars, DateBox, StepProgress, BigCircleButton; örnek sayfasına eklendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni testler yazıldı.
+- **Sorun / karar:** Karar notu: SeverityBars etiketi `semanticLabel` ile gelir (çekirdek features'a bağlanmaz).
+- **Sıradaki:** YT3
+
+## 2026-11-29 · YT2.1 · feature/yt2-bilesenler-1
+- **Yapılan:** Temel bileşenler yeni tasarıma göre: AppCard tonları, AppButton çeşitleri, InfoBanner tonları, IconBadge, SectionHeader, AppTextField (etiket üstte), EmptyState, ErrorState, iskelet yükleniyor; yeni Eyebrow/trUpper, DisclaimerText, BottomActionBar, AppSegmented; bileşen örnekleri sayfası.
+- **Testler:** Kullanıcı isteğiyle bu görevde tam test koşusu yapılmadı (yalnızca önceki koşunun hata kaydından düzeltme). Yeni birim ve widget testleri yazıldı.
+- **Sorun / karar:** Karar notu: test bulucusu `labeledField`, yükleniyor testleri semantik etiketle. Koşulmadı: `local_tools_test` doğum planı testinde "Eşim" dokunuşu daha önce de uyarı vermişti, kontrol edilecek.
+- **Sıradaki:** YT2.2
+
+## 2026-11-29 · YT1 · feature/yt1-tema
+- **Yapılan:** Yeni tema: çam/kil/kâğıt paleti, Fraunces + DM Sans (6 TTF), 15 bileşen teması, kural belgeleri baştan yazıldı. `rose` → `clay`.
+- **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.
+- **Sorun / karar:** Karar notu: `bodySmall` `muted` oldu (plan §4.3), test güncellendi. Testlerde fontlar `test/flutter_test_config.dart` ile yükleniyor. Emülatör ekran görüntüsü alınmadı (kabul ölçütü açık).
+- **Sıradaki:** YT2.1
+## 2026-11-29 · M7.12 · docs/m7-sunum-final
+- **Yapılan:** Final sunumu güncellendi: 14 slayt (4–7. hafta, kim ne yaptı başta, Araçlar iki slayt, Health Connect kilo aktarma, renkli yeni arayüz). Rakamlar: 200 birleşen PR, 818 test, 224 güvenlik testi. Okuma metni notlardan yeniden üretildi. PPTX (16:9, düzenlenebilir, notlu), PDF ve HTML; üretici `docs/sunum/final/kaynak/pptx-uret.js`.
+- **Testler:** `flutter test -j 12` main'de 818/818 geçti (temiz kopya). PPTX doğrulaması geçti, 14 slayt PowerPoint ile görüntüye çevrilip kontrol edildi.
+- **Sorun / karar:** Karar notu: "yeni renkli arayüz" = birleşmiş renkli kartlar (M7.6, M7.8); çam yeşili v1.3 tasarımı (YT) main'de olmadığı için anlatılmadı. Karar notu: Health Connect yalnızca kilo, ilk sürüm olarak anlatıldı. Yazı tipleri PPTX'te Cambria ve Calibri (HTML'de Fraunces, DM Sans). Ekip iş sayıları (11/12/18/17 = 58) birleşen PR başlıklarından sayıldı, K işleri hariç.
+- **Sıradaki:** Meyrem'in sunum incelemesi; YT1
+
+## 2026-11-29 · M7.12 · docs/m7-sunum-devir
+- **Yapılan:** Takipsiz 34 dosya incelendi: kod değil, belge. Önceki oturumun kod işleri (ana sayfa çift bağlantı, grafik ipucu) zaten main'de. Sunum (final, arşiv) ve devir notları depoya alındı; devir notundaki demo şifresi silindi; `.vscode/` alınmadı.
+- **Testler:** Yalnızca belge değişti, kod testi gerekmedi.
+- **Sorun / karar:** PR #198 (BT7.H0) artık CLEAN ve CI yeşil; sahibi (Büşra Tıraş) birleştirir.
+- **Sıradaki:** Yeni tasarım (YT1)
+
+## 2026-11-29 · M7.11 · feature/m7-health-connect
+- **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.
+- **Testler:** `flutter analyze` temiz; araç ve prototip testleri geçti; tam `flutter test -j 12` sonucu PR'da.
+- **Sorun / karar:** Karar notu: prototip belgesi "main'e birleştirilmez" diyordu; Meyrem "Büşra'nınkini çekebilirsin" dedi, kapsam kararı PR #198'de. BT7.H1–H5 (kaynak/tekrar kısıtı, rıza v2, gizlilik ekranı, gerçek telefon) yapılmadı; rıza metni güncellenmeden gerçek kaynak açılmamalı. Kasılma için ilk PR'da veri saklanmamıştı (veri sakınımı); yerel depo gelince eklendi.
+- **Sıradaki:** BT7.H1–H5 (Büşra Tıraş), hocaya gösterim
+
+## 2026-11-29 · M7.10 · feature/m7-yerel-ozellikler
+- **Yapılan:** Beş yerel araç: yakınımı ara (kayıt + tek dokunuşla arama, ana sayfada 112'nin altında), doğum planım (5 soru + not), su takibi (günlük sayaç ve kendi hedefin), günlük rutin (kendi maddelerin, her gün işaretleme), bebek isimleri (favori). Hepsi araçlar listesinde.
+- **Testler:** `flutter analyze` temiz; araç testleri geçti; tam `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: Meyrem "Supabase'i boşver" dedi; veri cihazda tutulur. `shared_preferences` eklemek kural 10 gereği engellendi, bu yüzden projede olan `path_provider` ile tek JSON dosyası (`FileLocalStore`); dosya yazılamazsa (web) belleğe düşer. Çıkışta silme yapılmadı, güvenlik belgesi §9.1'e sonraki iş olarak yazıldı. Hocaya gösterdikten sonra: Supabase'e taşıma ve çıkışta silme.
+- **Sıradaki:** Hocaya gösterim; sunum
+
+## 2026-11-29 · M7.9 · feature/m7-yeni-ozellikler
+- **Yapılan:** "Araçlar" bölümü: kasılma zamanlayıcı (süre, aralık, ortalamalar), bebek tekmesi sayacı (geri al, süre), nefes egzersizi (4-4-6, animasyonlu daire). Ana sayfada Araçlar kartı. Hiçbir veri kaydedilmez, hiçbir değer yorumlanmaz; her araçta doktora/112 notu.
+- **Testler:** `flutter analyze` temiz; `flutter test -j 12` sonucu PR açıklamasında.
+- **Sorun / karar:** Karar notu: kalıcı veri gerektiren öneriler (yakını ara, doğum planı, eşle paylaşım) tablo ve RLS gerektirdiği için bu göreve alınmadı; Health Connect Büşra Tıraş'ın BT7.H görevlerinde. Kasılma için "5-1-1" gibi eşik verilmedi (kaynaksız tıbbi sınır).
+- **Sıradaki:** Meyrem'in kararı: doğum planı, yakını ara
+## 2026-11-29 · M7.8 · feature/m7-arayuz-rapor
+- **Yapılan:** Rapor seçenekleri: tarih, ölçümler ve randevular ayrı renkli kartlarda (sarı, su, şeftali), ikon rozetli başlıklar. Rapor önizleme: üstte şeftali özet kartı. Ölçüm ve belirti satırlarında ikon rozeti. Hastane çantası: sarı ilerleme kartı (animasyonlu çubuk), gruplar kartta. Tehlike işaretleri: sarı liste kartı, ikonlu 112 ve kaynak kartları. Takvim: trimester rozetleri renkli, bu hafta petrol dolgu. Profil: şeftali hesap, sarı rıza kartı. Giriş, kayıt, şifre, başlangıç ve rıza: üstte renkli başlık kartı.
+- **Testler:** `flutter analyze` temiz; `flutter test -j 12` → 751/751 geçti. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
+- **Sorun / karar:** Karar notu: M7.6 v1.0.0 için ertelenmişti (2026-11-28); Meyrem 2026-11-29'da devam etmemi istedi, devamı M7.8 olarak açıldı. Metinler ve widget türleri değişmedi.
+- **Sıradaki:** Meyrem'in görsel kontrolü; sunum (devir-sunum.md)
+
 ## 2026-11-24 · M7.6 · feature/m7-arayuz-randevular
 - **Yapılan:** Randevu listesi: ikon rozetli kartlar, yaklaşanlar sarı, geçmişler beyaz; ayrıntı kartı sarı, büyük başlık; durum rozeti kenarlıklı. `EmptyState` ikonu renkli dairede (bütün boş ekranlara yayıldı), `SectionHeader` biraz büyük.
 - **Testler:** `flutter test -j 12` → 729/729; `flutter analyze` temiz. CI billing nedeniyle çalışmıyor (M7.7 kuralı).
@@ -252,3 +328,9 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** —
 - **Sorun / karar:** Yok
 - **Sıradaki:** M0.1
+
+## 2026-11-29 · YT0 · docs/yeni-tasarim-plani
+
+- **Yapılan:** Yeni tasarım (v1.3, 42 ekran) onaylandı ve `docs/ui/yeni-tasarim/` altına eklendi; geçiş planı `docs/planlar/yeni-tasarim/plan.md` (YT1–YT12, YT-S akıllı saat uyarısı).
+- **Karar notu:** Sarı tonu kayısı (#F9E3C3). "Yakınına haber ver" için seçenek A önerildi (YT-S0 kararı bekliyor).
+- **Sıradaki:** YT0 (#206 kararı), sonra YT1.

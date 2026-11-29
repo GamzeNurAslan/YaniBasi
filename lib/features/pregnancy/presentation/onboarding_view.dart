@@ -2,12 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/dates/calendar_date.dart';
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
-import '../../../core/widgets/unsaved_changes_scope.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/disclaimer_text.dart';
+import '../../../core/widgets/eyebrow.dart';
 import '../../../core/widgets/info_banner.dart';
+import '../../../core/widgets/step_progress.dart';
+import '../../../core/widgets/unsaved_changes_scope.dart';
 import '../../auth/domain/auth_validators.dart';
+import '../../auth/presentation/auth_form_layout.dart' show signUpStepLabels;
 import '../../content/domain/disclaimers.dart';
+import '../domain/gestational_age.dart';
 import '../domain/pregnancy_validators.dart';
 
 class OnboardingInput {
@@ -94,30 +102,25 @@ class _OnboardingViewState extends State<OnboardingView> {
     );
   }
 
-  Future<void> _pickDate() async {
+  ({DateTime first, DateTime last, DateTime initial}) _range() {
     final today = CalendarDate.dateOnly(widget.today);
     final isLmp = _mode == _DateMode.lmp;
     final first = CalendarDate.addDays(today, isLmp ? -300 : -28);
     final last = isLmp ? today : CalendarDate.addDays(today, 280);
-    var initial = (isLmp ? _lmp : _due) ?? today;
+    var initial = CalendarDate.dateOnly((isLmp ? _lmp : _due) ?? today);
     if (initial.isBefore(first)) initial = first;
     if (initial.isAfter(last)) initial = last;
-    final picked = await showDatePicker(
-      context: context,
-      locale: const Locale('tr', 'TR'),
-      initialDate: initial,
-      firstDate: first,
-      lastDate: last,
-    );
-    if (picked == null || !mounted) return;
-    _change(() {
-      if (isLmp) {
-        _lmp = CalendarDate.dateOnly(picked);
-      } else {
-        _due = CalendarDate.dateOnly(picked);
-      }
-    });
+    return (first: first, last: last, initial: initial);
   }
+
+  void _onDay(DateTime picked) => _change(() {
+    final day = CalendarDate.dateOnly(picked);
+    if (_mode == _DateMode.lmp) {
+      _lmp = day;
+    } else {
+      _due = day;
+    }
+  });
 
   void _submit() {
     setState(() => _submitted = true);
@@ -141,129 +144,240 @@ class _OnboardingViewState extends State<OnboardingView> {
     final date = isLmp ? _lmp : _due;
     final warning = isLmp ? lmpDateWarning(_lmp, today: widget.today) : null;
     final dateError = _dateError;
+    final range = _range();
+    final result = date != null && dateError == null
+        ? calculateGestationalAge(
+            lmpDate: _selectedLmp,
+            doctorDueDate: _selectedDue,
+            today: CalendarDate.dateOnly(widget.today),
+          )
+        : null;
 
-    final content = SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (widget.showNameField) ...[
-              const SizedBox(height: 24),
-              Text(
-                'Hoş geldin, birlikte başlayalım',
-                style: theme.textTheme.headlineSmall,
-              ),
-              const SizedBox(height: 24),
-            ],
-            if (widget.errorMessage != null) ...[
-              Semantics(
-                liveRegion: true,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.error_outline, color: theme.colorScheme.error),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        widget.errorMessage!,
-                        style: TextStyle(color: theme.colorScheme.error),
+    final content = Column(
+      children: [
+        Expanded(
+          child: SafeArea(
+            bottom: false,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (widget.showNameField) ...[
+                    const SizedBox(height: 4),
+                    const StepProgress(current: 2, labels: signUpStepLabels),
+                    const SizedBox(height: 24),
+                    Text(
+                      'Hoş geldin, birlikte başlayalım',
+                      style: theme.textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Haftanı ve tahmini doğum tarihini buradan hesaplarız.',
+                      style: theme.textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                  if (widget.errorMessage != null) ...[
+                    Semantics(
+                      liveRegion: true,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            color: theme.colorScheme.error,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              widget.errorMessage!,
+                              style: TextStyle(color: theme.colorScheme.error),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  if (widget.showNameField) ...[
+                    Form(
+                      key: _formKey,
+                      onChanged: () => _change(() {}),
+                      child: AppTextField(
+                        label: 'Adın',
+                        controller: _name,
+                        validator: displayNameError,
+                        maxLength: 50,
+                        textInputAction: TextInputAction.done,
+                        autofillHints: const [AutofillHints.givenName],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
+                  _ModeCard(
+                    label: 'Son adet tarihimi biliyorum',
+                    hint: "SAT'ten hesaplanır",
+                    selected: isLmp,
+                    onTap: () => _change(() => _mode = _DateMode.lmp),
+                  ),
+                  const SizedBox(height: 12),
+                  _ModeCard(
+                    label: 'Doktorumun verdiği tahmini doğum tarihi',
+                    hint: 'Doktor tarihi önceliklidir',
+                    selected: !isLmp,
+                    onTap: () => _change(() => _mode = _DateMode.doctorDue),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isLmp ? 'Son adet tarihi' : 'Tahmini doğum tarihi',
+                          style: theme.textTheme.titleSmall,
+                        ),
+                      ),
+                      if (date != null)
+                        Text(
+                          DateFormat('d MMMM y', 'tr_TR').format(date),
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: AppColors.primary,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: CalendarDatePicker(
+                      key: ValueKey(_mode),
+                      initialDate: range.initial,
+                      firstDate: range.first,
+                      lastDate: range.last,
+                      onDateChanged: _onDay,
+                    ),
+                  ),
+                  if (dateError != null) ...[
+                    const SizedBox(height: 8),
+                    Semantics(
+                      liveRegion: true,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.error_outline,
+                            size: 18,
+                            color: theme.colorScheme.error,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              dateError,
+                              style: TextStyle(color: theme.colorScheme.error),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
-                ),
+                  if (result != null) ...[
+                    const SizedBox(height: 16),
+                    AppCard(
+                      tone: AppCardTone.mint,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Eyebrow('Bu tarihe göre'),
+                          const SizedBox(height: 8),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.baseline,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              Text(
+                                '${result.weeks}',
+                                style: theme.textTheme.displaySmall,
+                              ),
+                              const SizedBox(width: 8),
+                              Flexible(
+                                child: Text(
+                                  'hafta ${result.days} gün',
+                                  style: theme.textTheme.titleLarge,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Tahmini doğum: '
+                            '${DateFormat('d MMMM y', 'tr_TR').format(result.edd)}',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: AppColors.ink,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (warning != null) ...[
+                    const SizedBox(height: 16),
+                    InfoBanner(text: warning, tone: InfoBannerTone.warning),
+                  ],
+                  const SizedBox(height: 16),
+                  const DisclaimerText(Disclaimers.estimate),
+                ],
               ),
-              const SizedBox(height: 16),
-            ],
-            if (widget.showNameField) ...[
-              Form(
-                key: _formKey,
-                onChanged: () => _change(() {}),
-                child: AppTextField(
-                  label: 'Adın',
-                  controller: _name,
-                  validator: displayNameError,
-                  maxLength: 50,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.givenName],
-                ),
-              ),
-              const SizedBox(height: 24),
-            ],
-            _ModeCard(
-              label: 'Son adet tarihimi biliyorum',
-              selected: isLmp,
-              onTap: () => _change(() => _mode = _DateMode.lmp),
             ),
-            const SizedBox(height: 12),
-            _ModeCard(
-              label: 'Doktorumun verdiği tahmini doğum tarihi',
-              selected: !isLmp,
-              onTap: () => _change(() => _mode = _DateMode.doctorDue),
-            ),
-            const SizedBox(height: 16),
-            _DateField(
-              label: isLmp ? 'Son adet tarihi' : 'Tahmini doğum tarihi',
-              value: date == null
-                  ? null
-                  : DateFormat('d MMMM y', 'tr_TR').format(date),
-              errorText: dateError,
-              onTap: _pickDate,
-            ),
-            if (warning != null) ...[
-              const SizedBox(height: 16),
-              InfoBanner(text: warning, tone: InfoBannerTone.warning),
-            ],
-            const SizedBox(height: 24),
-            AppButton(
-              label: widget.submitLabel,
-              onPressed: _submit,
-              isLoading: widget.isSubmitting,
-            ),
-            const SizedBox(height: 16),
-            InfoBanner(text: Disclaimers.estimate, icon: Icons.info_outline),
-          ],
+          ),
         ),
-      ),
+        BottomActionBar(
+          child: AppButton(
+            label: widget.submitLabel,
+            onPressed: _submit,
+            isLoading: widget.isSubmitting,
+          ),
+        ),
+      ],
     );
     return UnsavedChangesScope(hasChanges: _changed, child: content);
   }
 }
 
-/// Tarih türü seçim kartı (radyo davranışı).
+/// Tarih türü seçim kartı (radyo davranışı). Seçili kart çam kenarlıklı.
 class _ModeCard extends StatelessWidget {
   const _ModeCard({
     required this.label,
+    required this.hint,
     required this.selected,
     required this.onTap,
   });
 
   final String label;
+  final String hint;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
 
     return Semantics(
       inMutuallyExclusiveGroup: true,
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? scheme.secondaryContainer : scheme.surface,
+        color: AppColors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
-            width: selected ? 2 : 1,
+            color: selected ? AppColors.primary : AppColors.stone,
+            width: selected ? 1.5 : 1,
           ),
         ),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(20),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 56),
+            constraints: const BoxConstraints(minHeight: 64),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -272,13 +386,17 @@ class _ModeCard extends StatelessWidget {
                     selected
                         ? Icons.radio_button_checked
                         : Icons.radio_button_unchecked,
-                    color: selected ? scheme.primary : scheme.outline,
+                    color: selected ? AppColors.primary : AppColors.pebble,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      label,
-                      style: Theme.of(context).textTheme.bodyLarge,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(label, style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 2),
+                        Text(hint, style: theme.textTheme.bodySmall),
+                      ],
                     ),
                   ),
                 ],
@@ -286,38 +404,6 @@ class _ModeCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _DateField extends StatelessWidget {
-  const _DateField({
-    required this.label,
-    required this.value,
-    required this.errorText,
-    required this.onTap,
-  });
-
-  final String label;
-  final String? value;
-  final String? errorText;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          errorText: errorText,
-          errorMaxLines: 3,
-          suffixIcon: const Icon(Icons.calendar_today_outlined),
-        ),
-        isEmpty: value == null,
-        child: value == null ? null : Text(value!),
       ),
     );
   }

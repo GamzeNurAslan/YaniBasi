@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/widgets/async_value_view.dart';
@@ -64,6 +65,9 @@ class WeekDetailScreen extends ConsumerWidget {
               ?file.sourceById(id),
           ],
           onOpenSource: (uri) => _open(context, uri),
+          // Hafta çipleri ve önceki/sonraki düğmeleri (4–40). Kullanıcının
+          // haftası (kil nokta) bu ekrandan henüz bağlanmadı.
+          onSelectWeek: (n) => context.go('/ana-sayfa/hafta/$n'),
         );
       },
     );

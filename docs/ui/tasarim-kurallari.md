@@ -1,8 +1,8 @@
 # Tasarım Kuralları
 
-- **Durum:** Accepted (2026-10-18; 2026-11-24: renkli kartlar, koyu başlık tonu `deep`, `butter`, ikon rozeti; zemin ve kart rengi 2026-11-22'de güncellendi: krem yerine beyaz zemin, bej kart — karar: Meyrem, "uygulama karartıcı duruyor"). Bu belge renk, biçim ve görsel dil için **tek kaynaktır**.
+- **Durum:** Accepted (2026-10-18). **2026-11-29: yeni tasarım v1.3** (karar: Meyrem, "Tasarımı onaylıyorum. Sarı kayısı olsun."). Çam yeşili, kâğıt zemin, Fraunces + DM Sans. Eski "renkli kartlar" paleti (petrol, gül kurusu) kaldırıldı. Bu belge renk, biçim ve görsel dil için **tek kaynaktır**; ekranlar için [yeni-tasarim/README.md](yeni-tasarim/README.md).
 - **Sahibi:** Büşra Yaşar (tema ve bileşenler). Her ekran PR'ında gözden geçirici bu belgeye göre kontrol eder; `/verify` komutu yasaklı kalıpları otomatik arar.
-- **Amaç:** Uygulama, gebelik sürecindeki birine **sakin, sıcak ve güven veren** bir his vermeli. Göz yormayan, yumuşak, düz (flat) renkler; bol boşluk; net ve kısa metin.
+- **Amaç:** Uygulama, gebelik sürecindeki birine **sakin, sıcak ve güven veren** bir his vermeli. Göz yormayan, düz (flat) renkler; bol boşluk; net ve kısa metin.
 
 ---
 
@@ -14,101 +14,102 @@ Kodda renkler **yalnızca** `lib/app/theme.dart` içindeki `AppColors` sabitleri
 
 | Sabit (`AppColors.`) | Hex | Ad | Kullanım |
 |---|---|---|---|
-| `primary` | `#407C87` | Petrol | Ana eylem butonları, seçili sekme, ilerleme çubuğu, büyük/kalın vurgu metni, ikonlar |
-| `rose` | `#89687D` | Gül kurusu | İkincil vurgu; **az** kullanılır (ör. gebelik kartındaki hafta rozeti, ikincil dolgu buton) |
-| `peach` | `#FCD8CC` | Şeftali | Sıcak kart zemini (gebelik kartı), uyarı kutusu zemini |
-| `white` | `#FFFFFF` | Beyaz | Sayfa zemini (`scaffoldBackgroundColor`, `surface`); `primary`, `rose` ve `error` dolgular üzerindeki metin |
-| `aqua` | `#A7E0E9` | Açık su | Bilgi kutusu zemini, takvimde "bu hafta" zemini |
-| `seafoam` | `#A5DBDD` | Deniz köpüğü | Seçili çip zemini, `primaryContainer` |
-| `butter` | `#FBEBC0` | Tereyağı | Sıcak kart zemini (randevu kartı); `ink` ile kontrast ≈ 5.9 |
-| `mist` | `#EEF1F6` | Sis | Giriş alanı dolgusu, ikincil yüzey |
+| `primary` | `#2F5D50` | Çam | Ana buton, seçili durum, grafik çizgisi, ilerleme, bağlantı metni. Beyaz üstünde 7.5:1 |
+| `primaryDark` | `#21443A` | Çam koyu | Basılı buton, seçili çip metni, tonal buton metni |
+| `seafoam` | `#DFEAE4` | Çam açığı | Seçili çip zemini, sekme göstergesi, geçmiş hafta, "Tamamlandı" rozeti, tonal buton |
+| `clay` | `#A85C24` | Kil | **Tek vurgu, yalnızca "şimdi/bugün"**: halkadaki bu hafta, takvimde bugün, tarih kutusunda ay adı, randevu noktası, kasılma "sürüyor". Beyaz üstünde 5.0:1. Bir şeyi öne çıkarmak için kullanılmaz |
+| `peach` | `#F5E4DA` | Ten | Gebelik kartı, "Bebeğin" kartı, uyarı notu zemini |
+| `aqua` | `#E0EBEF` | Gök | Randevu kartı, bilgi notu, "Sen" kartı |
+| `butter` | `#F9E3C3` | Bal (kayısı) | Hastane çantası, rutin, vitamin, öğrenci projesi notu |
+| `canvas` | `#FBFAF7` | Kâğıt | **Sayfa zemini** (`scaffoldBackgroundColor`, `surface`) |
+| `white` | `#FFFFFF` | Beyaz | Kart yüzeyi, dolgu üstündeki metin |
 
-### Yumuşak tonlar
+### Yumuşak tonlar ve metin
 
 | Sabit | Hex | Ad | Kullanım |
 |---|---|---|---|
-| `paper` | `#F7F3EE` | Açık bej | İç kutu ve diyalog zemini (2026-11-24: `#EDE5DA` çok koyu ve kremsi göründüğü için açıldı) |
-| `stone` | `#E1DDD2` | Taş | Kenarlık, ayırıcı çizgi |
-| `pebble` | `#BFBBAF` | Çakıl | Devre dışı öğe, pasif ikon, boş ilerleme izi. **Metin rengi olarak kullanılmaz** |
-| `ink` | `#555A54` | Mürekkep | Gövde metni, ikonlar |
-| `deep` | `#1F3A40` | Koyu petrol | Başlıklar (`headlineMedium/Small`, `titleLarge/Medium`); beyaz üstünde ≈ 12:1, pastel kartlar üstünde ≥ 9:1 |
+| `paper` | `#F3EFE8` | Kum | İç kutu, bölümlü kontrol zemini, alt sayfa tutamacı |
+| `mist` | `#F3EFE8` | Kum | Giriş alanı dolgusu (`paper` ile aynı değer) |
+| `stone` | `#E8E3DA` | Çizgi | Kart kenarlığı, ayırıcı |
+| `pebble` | `#D3CCBF` | Çizgi koyu | Boş iz, pasif çerçeve, onay kutusu kenarı. **Metin rengi değil** |
+| `deep` | `#1D2624` | Mürekkep | Başlıklar ve **bütün sağlık değerleri** |
+| `ink` | `#3D4643` | Gövde | Paragraf metni, ikonlar |
+| `muted` | `#5F6763` | Soluk | Yardımcı metin, saat, birim, etiket. Beyaz üstünde 5.8:1, pastellerde ≥ 4.6:1 |
 
-### Tek ek renk: hata
+### Hata
 
 | Sabit | Hex | Kullanım |
 |---|---|---|
-| `error` | `#9C4A3F` | Yalnızca form hata metni ve hatalı alanın kenarı. Paletteki tonlarla uyumlu, yumuşak bir kiremit. Kırmızı/alarm rengi **kullanılmaz** |
+| `error` | `#A8323E` | Yalnızca form hatası (vişne kırmızısı; kilden ayrı). Beyaz üstünde 6.6:1 |
+| `errorSoft` | `#F8E1E3` | `errorContainer` |
 
-Beyaz (`#FFFFFF`) sayfa zemini ve `primary`, `rose`, `error` dolgular **üzerindeki metin** için kullanılır. Krem (`#FFF7EC`) 2026-11-22'de kaldırıldı.
-
-### Kontrast (WCAG AA, hesaplandı)
+### Kontrast (WCAG AA)
 
 | Metin / zemin | Oran | Sonuç |
 |---|---|---|
-| `ink` / beyaz, `paper`, `mist` | 5.7–7.1 | Her boyutta metin ✓ |
-| `ink` / `peach`, `aqua`, `seafoam`, `stone` | 4.6–5.3 | Her boyutta metin ✓ |
-| Beyaz / `primary` | 4.72 | Buton metni ✓ |
-| Beyaz / `rose` | 4.84 | Buton metni ✓ |
-| `error` / beyaz | 6.06 | Hata metni ✓ |
-| `primary` / beyaz | 4.72 | Her boyutta metin ✓ |
-| `primary` / `paper` | 3.78 | Yalnızca **büyük** (≥ 18 sp) veya **kalın** (≥ 14 sp) metin ve ikon |
-| `pebble` / beyaz | 1.92 | Metin ✗, yalnızca süsleme |
+| `primary` / beyaz | 7.5 | Her boyutta ✓ |
+| `clay` / beyaz | 5.0 | Her boyutta ✓ |
+| `muted` / beyaz | 5.8 | Her boyutta ✓ |
+| `muted` / pastel kartlar (`peach`, `aqua`, `butter`, `seafoam`) | ≥ 4.6 | Her boyutta ✓ |
+| `error` / beyaz | 6.6 | Her boyutta ✓ |
+| `deep`, `ink` / beyaz ve pastel | > 9 | ✓ |
+| `pebble` / beyaz | < 2 | Metin ✗, yalnızca süsleme |
+
+Pastel kart üstündeki küçük metin `muted` olur; yeni renk eklenmez.
 
 ## 2. `ColorScheme` (Material 3)
 
-`ColorScheme.fromSeed` **kullanılmaz**: tohum renkten türetilen `tertiary` ve yüzey tonları paletin dışına (çoğunlukla mor-mavi tonlara) kayar. Tema, bütün rolleri açıkça yazan `ColorScheme(...)` kurucusuyla kurulur:
+`ColorScheme.fromSeed` **kullanılmaz**. Tema, bütün rolleri açıkça yazan `ColorScheme(...)` ile kurulur:
 
 | Rol | Renk | Rol | Renk |
 |---|---|---|---|
-| `primary` | `primary` | `onPrimary` | beyaz |
-| `primaryContainer` | `seafoam` | `onPrimaryContainer` | `ink` |
-| `secondary` | `rose` | `onSecondary` | beyaz |
-| `secondaryContainer` | `peach` | `onSecondaryContainer` | `ink` |
-| `tertiary` | `primary` | `onTertiary` | beyaz |
-| `tertiaryContainer` | `aqua` | `onTertiaryContainer` | `ink` |
-| `error` | `error` | `onError` | beyaz |
-| `errorContainer` | `peach` | `onErrorContainer` | `ink` |
-| `surface` | beyaz | `onSurface` | `ink` |
-| `surfaceContainerLowest` | beyaz | `surfaceContainerLow` | `paper` |
+| `primary` | `primary` | `onPrimary` | `white` |
+| `primaryContainer` | `seafoam` | `onPrimaryContainer` | `primaryDark` |
+| `secondary` | `clay` | `onSecondary` | `white` |
+| `secondaryContainer` | `seafoam` | `onSecondaryContainer` | `primaryDark` |
+| `tertiary` | `primary` | `onTertiary` | `white` |
+| `tertiaryContainer` | `aqua` | `onTertiaryContainer` | `deep` |
+| `error` | `error` | `onError` | `white` |
+| `errorContainer` | `errorSoft` | `onErrorContainer` | `deep` |
+| `surface` | `canvas` | `onSurface` | `ink` |
+| `surfaceContainerLowest` | `white` | `surfaceContainerLow` | `white` |
 | `surfaceContainer` | `paper` | `surfaceContainerHigh` | `mist` |
-| `surfaceContainerHighest` | `stone` | `onSurfaceVariant` | `ink` |
+| `surfaceContainerHighest` | `stone` | `onSurfaceVariant` | `muted` |
 | `outline` | `pebble` | `outlineVariant` | `stone` |
-| `surfaceTint` | `Colors.transparent` | `shadow` | `ink` |
-| `inverseSurface` | `ink` | `onInverseSurface` | beyaz |
-| `inversePrimary` | `seafoam` | `scrim` | `ink` |
+| `surfaceTint` | `Colors.transparent` | `shadow` | `deep` |
+| `inverseSurface` | `deep` | `onInverseSurface` | `white` |
+| `inversePrimary` | `seafoam` | `scrim` | `deep` |
 
-`surfaceTint` saydam yapılır; böylece Material 3'ün yükseltilmiş yüzeylere bindirdiği renk tonu (çoğunlukla morumsu) oluşmaz.
+`secondaryContainer` **`seafoam`** olmalıdır (sekme göstergesi ve tonal buton bu rolü kullanır). `surfaceTint` saydamdır.
 
 ## 3. Biçim
 
-- **Köşeler:** kartlar ve diyaloglar 20, giriş alanları ve butonlar 14, çipler tam yuvarlak.
-- **Gölge:** yok ya da en fazla `elevation: 1`. Ayrım kenarlık (`stone`) ve zemin farkıyla yapılır.
-- **Boşluk:** 8'in katları (8, 16, 24, 32). Ekran kenar boşluğu 20.
-- **Yazı:** sistem yazı tipi (Roboto). Gövde 16 sp, satır yüksekliği 1.4; başlıklar en fazla `FontWeight.w600`. Yazı ölçeği 1.3'te taşma olmaz.
-- **İkonlar:** Material **outlined** ikonlar, `ink` veya `primary` renginde.
+- **Yazı tipleri:** başlıklar **Fraunces** (statik, `w400`; vurgu `w600`; `w500` yok), gövde ve arayüz **DM Sans**. Gövde 16 sp. Ölçek: `display*` 84/48/40, `headlineMedium` 30, `headlineSmall` 22, `titleLarge` 17, `titleMedium` 15, `titleSmall` 14, gövde 16, `bodySmall` 13, etiket 12. Değerlerde ve sayaçlarda tabular rakam. Yazı ölçeği 1.3'te taşma olmaz (yalnızca büyük dekoratif sayılar 1.15'te sınırlanır).
+- **Köşeler:** kart 24; alt sayfa ve diyalog 28; giriş alanı 14; buton 16 (yükseklik 52); çip tam yuvarlak.
+- **Gölge:** yok. Ayrım `stone` kenarlıkla; pastel kartlarda kenarlık yok. FAB `elevation: 1`.
+- **Boşluk:** 4, 8, 12, 16, 20, 24, 28, 32. Ekran kenarı 20.
+- **İkonlar:** Material **outlined**, `ink` veya `primary`.
 - **Dokunma alanı:** en az 48×48 dp.
-- **Durum bildirimi:** renk tek başına anlam taşımaz; her durumda metin veya ikon da vardır.
+- **Durum bildirimi:** renk tek başına anlam taşımaz; ikon ve kelime de vardır.
 
 ## 4. Yasaklar
 
 | Yasak | Neden | Örnek (yapma) |
 |---|---|---|
-| **Mor, eflatun, lavanta, indigo, menekşe** tonları (`rose` dışında) | Yapay zekâ ürünü görünümü; sakinlik hissini bozar | `Colors.purple`, `Colors.deepPurple`, `Colors.indigo`, `Color(0xFFE9E1F0)` |
-| `ColorScheme.fromSeed`, renk şeması verilmemiş `ThemeData()` | Material'ın varsayılan mor tonlarını getirir | `ThemeData(useMaterial3: true)` tek başına |
-| **Degrade** (gradient) | "AI arayüzü" görünümü, göz yorar | `LinearGradient`, `RadialGradient`, `SweepGradient` |
+| **Mor, eflatun, lavanta, indigo, menekşe** tonları | Yapay zekâ ürünü görünümü | `Colors.purple`, `Colors.deepPurple`, `Colors.indigo` |
+| `ColorScheme.fromSeed`, renk şeması verilmemiş `ThemeData()` | Varsayılan mor tonlar | `ThemeData(useMaterial3: true)` tek başına |
+| **Degrade** | "AI arayüzü" görünümü | `LinearGradient`, `RadialGradient`, `SweepGradient` |
 | Cam efekti, bulanıklık, parlama | Aynı neden | `BackdropFilter`, `ImageFilter.blur`, renkli `BoxShadow` |
-| Yapay zekâ çağrıştıran ikon ve görseller | Uygulama yapay zekâ kullanmıyor; yanıltıcı | `Icons.auto_awesome` (✨), `Icons.smart_toy`, `Icons.psychology`, robot/beyin/sihirli değnek görselleri, 3B "blob" çizimleri |
-| "Asistan" sohbet balonu arayüzü, "Yapay zekâ", "AI", "akıllı öneri" ifadeleri | Aynı neden; ayrıca tıbbi sınır ([content-strategy §5](../content-strategy.md#5-tıbbi-sınırlar)) | "AI destekli takip" |
-| Neon ve doygun renkler, koyu-neon zemin | Göz yorar | `Colors.cyanAccent`, siyah zemin + parlak vurgu |
-| Kırmızı alarm rengi, değer renklendirme | Kaygı yaratır; değerler yorumlanmaz | Tansiyonu kırmızı/yeşil göstermek |
-| Arayüzde emoji ikon | Tutarsız ve ciddiyetsiz | "🤰 Haftan" |
+| Yapay zekâ çağrıştıran ikon ve görseller | Uygulama yapay zekâ kullanmıyor | `Icons.auto_awesome`, `Icons.smart_toy`, `Icons.psychology` |
+| "Asistan" balonu, "Yapay zekâ", "AI", "akıllı öneri" ifadeleri | Aynı neden; tıbbi sınır | "AI destekli takip" |
+| Neon ve doygun renkler | Göz yorar | `Colors.cyanAccent` |
+| Kırmızı alarm rengi, sağlık değerini renklendirmek | Kaygı yaratır; değerler yorumlanmaz | Tansiyonu kırmızı/yeşil göstermek |
+| Arayüzde emoji ikon | Tutarsız | "🤰 Haftan" |
+| **Kil'i süs için kullanmak** | Kil yalnızca "şimdi/bugün" içindir | Bir kartı öne çıkarmak için `clay` |
 
 ## 5. Ekran örnekleri
 
-- **Ana sayfa:** beyaz zemin; üstte "Merhaba, Ayşe" (`ink`); gebelik kartı `peach` zeminli, hafta rozeti `rose`, ilerleme çubuğu `primary` üstünde `stone` iz; diğer kartlar `paper` + `stone` kenarlık.
-- **Formlar:** alanlar `mist` dolgulu, odakta `primary` kenarlık, hata `error` metin + kenar; ana buton `primary` dolgu + beyaz metin, ikincil buton kenarlıklı.
-- **Bilgi ve uyarı kutuları:** bilgi `aqua`, uyarı `peach` zemin; ikon + `ink` metin. Sorumluluk notları küçük `ink` metin.
-- **Alt gezinme:** `paper` zemin, seçili sekmede `seafoam` gösterge + `primary` ikon.
+Her ekranın tam görüntüsü ve notları: [yeni-tasarim/ekranlar/](yeni-tasarim/ekranlar/) ve [yeni-tasarim/README.md](yeni-tasarim/README.md). Geçiş planı: [planlar/yeni-tasarim/plan.md](../planlar/yeni-tasarim/plan.md) (belirteçler §4).
 
 ## 6. Kontrol
 

@@ -62,7 +62,7 @@ void main() {
     await pumpList(tester, repo, settle: false);
     await tester.pump();
 
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
     repo.gate!.complete();
     await tester.pumpAndSettle();
   });

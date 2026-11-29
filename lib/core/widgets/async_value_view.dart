@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart'
     show AsyncData, AsyncLoading, AsyncValue, AsyncValueExtensions;
+import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/errors/app_failure.dart';
 import 'package:yanibasi_app/core/widgets/empty_state.dart';
 import 'package:yanibasi_app/core/widgets/error_state.dart';
@@ -80,14 +81,71 @@ class _AsyncValueViewState<T> extends State<AsyncValueView<T>> {
   }
 }
 
-class _Loading extends StatelessWidget {
+/// İskelet: dönen çark yerine üç `paper` kutu, opaklık 1.0 ↔ 0.55 (1,6 sn).
+/// Degrade/shimmer yok; "hareketi azalt" açıksa animasyon yok.
+class _Loading extends StatefulWidget {
   const _Loading();
+
+  @override
+  State<_Loading> createState() => _LoadingState();
+}
+
+class _LoadingState extends State<_Loading>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  );
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    if (reduce && _started) {
+      _controller.stop();
+      _started = false;
+    } else if (!reduce && !_started) {
+      _controller.repeat(reverse: true);
+      _started = true;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Widget _box(double height) => Container(
+    height: height,
+    decoration: BoxDecoration(
+      color: AppColors.paper,
+      borderRadius: BorderRadius.circular(height > 100 ? 24 : 12),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       label: 'Yükleniyor',
-      child: const CircularProgressIndicator(),
+      child: FadeTransition(
+        opacity: Tween<double>(begin: 1, end: 0.55).animate(_controller),
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _box(16),
+              const SizedBox(height: 12),
+              _box(28),
+              const SizedBox(height: 12),
+              _box(110),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

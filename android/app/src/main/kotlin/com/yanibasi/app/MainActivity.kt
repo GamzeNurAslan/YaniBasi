@@ -1,9 +1,10 @@
 package com.yanibasi.app
 
 import android.content.Intent
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity() {
+// FlutterFragmentActivity: health paketi izin isteğini bununla gösterir (M7.11).
+class MainActivity : FlutterFragmentActivity() {
     // BT7.H3: Health Connect izin ekranındaki "gizlilik politikası" bağlantısı
     // uygulamayı aşağıdaki eylemlerle açar; o zaman gizlilik ekranı gösterilir.
     override fun getInitialRoute(): String? =

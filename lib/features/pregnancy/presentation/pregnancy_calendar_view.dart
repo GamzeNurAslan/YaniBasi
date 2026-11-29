@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
+
 /// 1–40. haftaları trimester başlıklarıyla 5 sütunlu ızgarada gösterir.
 /// Trimester sınırları `GestationalAge.trimester` ile aynıdır (1–13, 14–27, 28–40).
 class PregnancyCalendarView extends StatelessWidget {
@@ -14,6 +16,11 @@ class PregnancyCalendarView extends StatelessWidget {
   final void Function(int week) onOpenWeek;
 
   static const _trimesters = [(1, 13), (14, 27), (28, 40)];
+  static const _trimesterColors = [
+    AppColors.butter,
+    AppColors.aqua,
+    AppColors.peach,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +30,29 @@ class PregnancyCalendarView extends StatelessWidget {
       children: [
         for (var i = 0; i < _trimesters.length; i++) ...[
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              '${i + 1}. trimester',
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: theme.colorScheme.secondary,
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: _trimesterColors[i],
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '${i + 1}. trimester',
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
             ),
           ),
           GridView.count(
-            crossAxisCount: 5,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
+            crossAxisCount: 7,
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             children: [
@@ -69,12 +87,16 @@ class _WeekTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final background = isCurrent
-        ? scheme.tertiaryContainer
+        ? AppColors.primary
         : isPast
-        ? scheme.surfaceContainerLow
-        : scheme.surface;
+        ? AppColors.seafoam
+        : AppColors.white;
+    final foreground = isCurrent
+        ? AppColors.white
+        : isPast
+        ? AppColors.primaryDark
+        : AppColors.ink;
 
     return Semantics(
       label: isCurrent ? '$week. hafta, Bu hafta' : '$week. hafta',
@@ -86,8 +108,14 @@ class _WeekTile extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
           side: BorderSide(
-            color: isCurrent ? scheme.primary : scheme.outlineVariant,
-            width: isCurrent ? 2 : 1,
+            color: week == 40
+                ? AppColors.clay
+                : isCurrent
+                ? AppColors.primary
+                : isPast
+                ? AppColors.seafoam
+                : AppColors.stone,
+            width: week == 40 ? 1.5 : 1,
           ),
         ),
         child: InkWell(
@@ -97,10 +125,9 @@ class _WeekTile extends StatelessWidget {
             child: Text(
               '$week',
               style: TextStyle(
-                color: isPast
-                    ? scheme.onSurface.withValues(alpha: 0.7)
-                    : scheme.onSurface,
-                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w400,
+                color: foreground,
+                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
           ),

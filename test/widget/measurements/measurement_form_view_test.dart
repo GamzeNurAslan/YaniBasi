@@ -10,6 +10,8 @@ import 'package:yanibasi_app/features/measurements/domain/measurement_input.dart
 import 'package:yanibasi_app/features/measurements/domain/measurement_type.dart';
 import 'package:yanibasi_app/features/measurements/presentation/measurement_form_view.dart';
 
+import '../../helpers/finders.dart';
+
 final now = DateTime(2026, 11, 3, 10, 30);
 
 Widget host(MeasurementFormView view) {
@@ -28,7 +30,7 @@ Widget host(MeasurementFormView view) {
   );
 }
 
-Finder field(String label) => find.widgetWithText(TextFormField, label);
+Finder field(String label) => labeledField(label);
 
 Future<void> enter(WidgetTester tester, String label, String text) async {
   await tester.ensureVisible(field(label));

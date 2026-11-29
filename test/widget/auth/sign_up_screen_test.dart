@@ -26,6 +26,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await fill(tester);
+    await tester.ensureVisible(find.text('Kayıt ol').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kayıt ol').last);
     await tester.pumpAndSettle();
 
@@ -50,6 +52,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await fill(tester);
+    await tester.ensureVisible(find.text('Kayıt ol').last);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Kayıt ol').last);
     await tester.pumpAndSettle();
 

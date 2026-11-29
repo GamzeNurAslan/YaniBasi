@@ -14,6 +14,7 @@ import '../../fake/fake_measurement_repository.dart';
 import '../../fake/fake_pregnancy_repository.dart';
 import '../../fake/fake_profile_repository.dart';
 import '../../helpers/pump_app.dart';
+import '../../helpers/finders.dart';
 
 Future<FakeMeasurementRepository> pumpTakip(WidgetTester tester) async {
   tester.view.physicalSize = const Size(400, 1600);
@@ -65,10 +66,7 @@ void main() {
     tester,
   ) async {
     final repo = await pumpTakip(tester);
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Kilo (kg)'),
-      '65,5',
-    );
+    await tester.enterText(labeledField('Kilo (kg)'), '65,5');
     await tester.pump();
 
     await back(tester);
@@ -86,10 +84,7 @@ void main() {
 
   testWidgets('kaydedince soru sorulmadan listeye dönülür', (tester) async {
     final repo = await pumpTakip(tester);
-    await tester.enterText(
-      find.widgetWithText(TextFormField, 'Kilo (kg)'),
-      '65,5',
-    );
+    await tester.enterText(labeledField('Kilo (kg)'), '65,5');
     await tester.ensureVisible(find.text('Kaydet'));
     await tester.tap(find.text('Kaydet'));
     await tester.pumpAndSettle();

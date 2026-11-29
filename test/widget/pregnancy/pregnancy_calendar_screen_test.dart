@@ -38,7 +38,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Gebelik takvimi'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
   });
 
   testWidgets('hata: tekrar dene', (tester) async {

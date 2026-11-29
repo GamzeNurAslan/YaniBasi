@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/supabase/supabase_providers.dart';
+import '../features/tools/presentation/contact_call_button.dart';
+import '../features/tools/presentation/tools_screen.dart';
 import '../features/appointments/presentation/appointment_detail_screen.dart';
 import '../features/appointments/presentation/appointment_form_screen.dart';
 import '../features/appointments/presentation/appointments_screen.dart';
@@ -14,6 +16,7 @@ import '../features/consent/presentation/consent_screen.dart';
 import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
+import '../features/health_import/presentation/weight_import_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/checklist/presentation/checklist_screen.dart';
 import '../features/measurements/presentation/measurement_form_screen.dart';
@@ -174,7 +177,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                   ),
                   GoRoute(
                     path: 'tehlike-isaretleri',
-                    builder: (context, state) => const DangerSignsScreen(),
+                    builder: (context, state) => const DangerSignsScreen(
+                      contactAction: ContactCallButton(),
+                    ),
                   ),
                   GoRoute(
                     path: 'hafta/:hafta',
@@ -207,10 +212,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                   onAdd: () => context.go('/takip/yeni'),
                   onEdit: (m) => context.go('/takip/${m.id}'),
                   onOpenSymptoms: () => context.go('/takip/belirti'),
+                  onImportWeight: () => context.go('/takip/kilo-aktar'),
                 ),
                 routes: [
                   // `yeni` ve `belirti`, `:id`'den önce: aksi hâlde id olarak
                   // eşleşir.
+                  GoRoute(
+                    path: 'kilo-aktar',
+                    builder: (context, state) =>
+                        WeightImportScreen(onClose: () => context.go('/takip')),
+                  ),
                   GoRoute(
                     path: 'belirti',
                     builder: (context, state) => SymptomsScreen(
@@ -237,6 +248,48 @@ final routerProvider = Provider<GoRouter>((ref) {
                       id: state.pathParameters['id'],
                       onSaved: () => context.go('/takip'),
                     ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/araclar',
+                builder: (context, state) => const ToolsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'kasilma',
+                    builder: (context, state) => const ContractionTimerScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tekme',
+                    builder: (context, state) => const KickCounterScreen(),
+                  ),
+                  GoRoute(
+                    path: 'nefes',
+                    builder: (context, state) => const BreathingScreen(),
+                  ),
+                  GoRoute(
+                    path: 'yakin',
+                    builder: (context, state) => const EmergencyContactScreen(),
+                  ),
+                  GoRoute(
+                    path: 'dogum-plani',
+                    builder: (context, state) => const BirthPlanScreen(),
+                  ),
+                  GoRoute(
+                    path: 'su',
+                    builder: (context, state) => const WaterScreen(),
+                  ),
+                  GoRoute(
+                    path: 'rutin',
+                    builder: (context, state) => const RoutineScreen(),
+                  ),
+                  GoRoute(
+                    path: 'isimler',
+                    builder: (context, state) => const BabyNamesScreen(),
                   ),
                 ],
               ),

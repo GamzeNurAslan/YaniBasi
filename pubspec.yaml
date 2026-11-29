@@ -49,6 +49,7 @@ dependencies:
   pdf: 3.13.1
   share_plus: 13.3.1
   path_provider: ^2.1.6
+  health: 13.3.2
 
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,22 @@ flutter:
     - assets/content/
     - assets/checklists/
     - assets/fonts/
+
+  fonts:
+    - family: DMSans
+      fonts:
+        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: assets/fonts/DMSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/DMSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/DMSans-Bold.ttf
+          weight: 700
+    - family: Fraunces
+      fonts:
+        - asset: assets/fonts/Fraunces72pt-Regular.ttf
+        - asset: assets/fonts/Fraunces72pt-SemiBold.ttf
+          weight: 600
 
   # To add assets to your application, add an assets section, like this:
   # assets:

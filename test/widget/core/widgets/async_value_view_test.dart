@@ -29,7 +29,7 @@ AsyncValueView<List<String>> view(
 void main() {
   testWidgets('yükleniyor: gösterge görünür', (tester) async {
     await tester.pumpWidget(host(view(const AsyncLoading<List<String>>())));
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsOneWidget);
   });
 
   testWidgets('veri: data çağrılır', (tester) async {
@@ -37,7 +37,7 @@ void main() {
       host(view(const AsyncData<List<String>>(['a', 'b']))),
     );
     expect(find.text('a,b'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
   });
 
   testWidgets('boş: verilen empty widget gösterilir', (tester) async {
@@ -115,7 +115,7 @@ void main() {
     capturedRef.invalidate(provider);
     await tester.pump();
     expect(find.text('eski'), findsOneWidget);
-    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.bySemanticsLabel('Yükleniyor'), findsNothing);
 
     second.complete(['yeni']);
     await tester.pump();
