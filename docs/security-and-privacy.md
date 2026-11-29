@@ -205,6 +205,13 @@ Araçlar bölümündeki veriler (yakın kişi adı ve telefonu, doğum planı, s
 - Değerler loglanmaz; yakın kişinin telefonu yalnızca `tel:` bağlantısıyla arama ekranına gider.
 - Kasılma geçmişi (başlangıç ve süre) ve bugünkü tekme sayısı da aynı dosyada tutulur (M7.11); "Sıfırla" siler, tekme sayısı ertesi gün geçersizdir.
 
+## 9.2 Health Connect (BT7.H1–H4, Q17)
+
+- **Yalnızca okuma**, beş izin: `READ_WEIGHT`, `READ_BLOOD_PRESSURE`, `READ_BLOOD_GLUCOSE`, `READ_HEART_RATE`, `READ_RESTING_HEART_RATE`. Yazma, geçmiş ve arka plan izni istenmez (`health_permissions_test.dart`).
+- Okuma yalnızca kullanıcı "Kayıtları oku"ya basınca; kaydedilenler yalnızca seçtikleri. Okunan değerler bellekte durur, cihaza yazılmaz ve loglanmaz.
+- Seçilenler mevcut RLS'li `health_measurements` tablosuna `source = 'health_connect'` ve kayıt kimliğiyle yazılır. Tekrar kısıtı kullanıcı başınadır; başka kullanıcının aynı kimlikli kaydı çakışma üretmez, varlığı sızmaz (`045-health-measurements-source.test.sql`).
+- Rıza metni v2 (`2026-12-v2`) Health Connect'i, okunan dört türü ve iznin geri alınma yolunu söyler. Gizlilik ekranı `/gizlilik/health-connect` oturumsuz açılır, kişisel veri göstermez.
+
 ## 10. KVKK ve hukuki değerlendirme gerektiren konular
 
 Aşağıdaki maddeler 6698 sayılı Kanun'un 7499 sayılı Kanunla değiştirilmiş güncel metnine dayanır. Metin mevzuat.gov.tr'den indirildi; 7499 sayılı Kanun'un KVKK değişiklikleri 01.06.2024'te yürürlüğe girdi.

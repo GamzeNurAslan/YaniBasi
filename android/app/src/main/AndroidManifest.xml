@@ -5,8 +5,14 @@
          Kesin alarm izni (SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM) bilerek EKLENMEDİ:
          hatırlatmalar yaklaşık zamanlıdır (ADR-007). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- Prototip: yalnızca kilo OKUMA. Yazma ve geçmiş/arka plan izni istenmez. -->
+    <!-- BT7.H4 (ADR-007, Q17): Health Connect'ten yalnızca OKUMA, dört tür. Yazma,
+         geçmiş (READ_HEALTH_DATA_HISTORY) ve arka plan (READ_HEALTH_DATA_IN_BACKGROUND)
+         izni istenmez. -->
     <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
+    <uses-permission android:name="android.permission.health.READ_BLOOD_PRESSURE"/>
+    <uses-permission android:name="android.permission.health.READ_BLOOD_GLUCOSE"/>
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE"/>
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE"/>
     <application
         android:label="Yanıbaşı"
         android:name="${applicationName}"
