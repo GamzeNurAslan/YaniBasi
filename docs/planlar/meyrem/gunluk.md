@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT2.2 · feature/yt2-bilesenler-2
+- **Yapılan:** WeekRing (+ `tickColors`), ValueText, SeverityBars, DateBox, StepProgress, BigCircleButton; örnek sayfasına eklendi.
+- **Testler:** Kullanıcı isteğiyle koşulmadı; yeni testler yazıldı.
+- **Sorun / karar:** Karar notu: SeverityBars etiketi `semanticLabel` ile gelir (çekirdek features'a bağlanmaz).
+- **Sıradaki:** YT3
+
 ## 2026-11-29 · YT2.1 · feature/yt2-bilesenler-1
 - **Yapılan:** Temel bileşenler yeni tasarıma göre: AppCard tonları, AppButton çeşitleri, InfoBanner tonları, IconBadge, SectionHeader, AppTextField (etiket üstte), EmptyState, ErrorState, iskelet yükleniyor; yeni Eyebrow/trUpper, DisclaimerText, BottomActionBar, AppSegmented; bileşen örnekleri sayfası.
 - **Testler:** Kullanıcı isteğiyle bu görevde tam test koşusu yapılmadı (yalnızca önceki koşunun hata kaydından düzeltme). Yeni birim ve widget testleri yazıldı.

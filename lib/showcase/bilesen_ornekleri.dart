@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../core/widgets/app_button.dart';
+import '../core/widgets/big_circle_button.dart';
+import '../core/widgets/date_box.dart';
+import '../core/widgets/severity_bars.dart';
+import '../core/widgets/step_progress.dart';
+import '../core/widgets/value_text.dart';
+import '../core/widgets/week_ring.dart';
 import '../core/widgets/app_card.dart';
 import '../core/widgets/app_segmented.dart';
 import '../core/widgets/app_text_field.dart';
@@ -83,6 +89,36 @@ class BilesenOrnekleri extends StatelessWidget {
         const AppTextField(label: 'E-posta', hint: 'ornek@ornek.com'),
         const SizedBox(height: 16),
         const DisclaimerText('Bu bir örnek sorumluluk notudur.'),
+        const SizedBox(height: 28),
+        const SectionHeader(title: 'Özel bileşenler'),
+        const SizedBox(height: 12),
+        Center(
+          child: WeekRing(
+            weeks: 24,
+            child: Text('24', style: theme.textTheme.displayLarge),
+          ),
+        ),
+        const SizedBox(height: 20),
+        const StepProgress(current: 1, labels: ['Hesap', 'Rıza', 'Gebelik']),
+        const SizedBox(height: 20),
+        Row(
+          children: [
+            DateBox(date: DateTime(2026, 12, 3)),
+            const SizedBox(width: 12),
+            DateBox(date: DateTime(2026, 8, 20), dim: true, compact: true),
+            const SizedBox(width: 20),
+            const ValueText('64,2', unit: 'kg'),
+            const SizedBox(width: 20),
+            const SeverityBars(level: 3),
+          ],
+        ),
+        const SizedBox(height: 20),
+        const Center(
+          child: BigCircleButton(
+            label: 'Başlat',
+            sublabel: 'Kasılma başladığında dokun',
+          ),
+        ),
         const SizedBox(height: 28),
         const SizedBox(
           height: 260,

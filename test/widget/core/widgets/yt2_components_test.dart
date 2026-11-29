@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:yanibasi_app/app/theme.dart';
 import 'package:yanibasi_app/core/widgets/app_button.dart';
 import 'package:yanibasi_app/core/widgets/app_card.dart';
@@ -23,6 +24,8 @@ Color? cardColor(WidgetTester tester) =>
     tester.widget<Card>(find.byType(Card)).color;
 
 void main() {
+  setUpAll(() => initializeDateFormatting('tr_TR'));
+
   group('AppCard', () {
     final tones = {
       AppCardTone.plain: AppColors.white,
