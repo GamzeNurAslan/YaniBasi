@@ -406,6 +406,12 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Amaç:** M7.6'nın kalan ekranları: rapor, takip, belirti, hastane çantası, tehlike işaretleri, takvim, profil, giriş/kayıt/rıza (hepsi bitti). Davranış ve metin değişmez.
   - **Kabul ölçütleri:** [x] rapor · [x] takip · [x] belirti · [x] çanta · [x] tehlike · [x] takvim · [x] profil · [x] giriş
 
+- [x] **M7.9 — Araçlar: kasılma zamanlayıcı, tekme sayacı, nefes egzersizi** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `feature/m7-yeni-ozellikler` · **Bağımlı:** — · **Süre:** 3 saat
+  - **Amaç:** Uygulamayı zenginleştiren üç yerel araç; veri kaydedilmez, yorumlanmaz. ATDD: [atdd/M7.9.md](atdd/M7.9.md)
+  - **Adımlar:** `lib/features/tools/` (domain, view, screen), rotalar `/ana-sayfa/araclar[/kasilma|tekme|nefes]`, ana sayfada "Araçlar" kartı. Yeni paket, tablo ve migration yok.
+  - **Kabul ölçütleri:** [x] araçlar listesi · [x] kasılma · [x] tekme · [x] nefes · [x] uyarı notları · [x] 1.3 ölçekte taşma yok
+
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.
