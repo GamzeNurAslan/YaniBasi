@@ -424,6 +424,11 @@ Kod görevleri `/atdd` ile başlar (`/durum` bunu kendisi yapar): kabul ölçüt
   - **Adımlar:** `contraction_timer.dart` ve `kick_counter.dart` JSON, `tools_providers.dart`, ekranlar; prototip dalı merge edildi (`health` 13.3.2 paketi, Android izin ve `minSdk` 26).
   - **Kabul ölçütleri:** [x] kasılma geçmişi kalır · [x] tekme sayısı ertesi gün sıfırlanır · [x] prototip derleniyor ve testleri geçiyor · [ ] gerçek telefonda Health Connect (BT7.H5)
 
+
+- [x] **M7.12 — Sunum dosyaları ve devir notlarının kaydı** (2026-11-29, proje yöneticisi kararı)
+  - **Dal:** `docs/m7-sunum-devir` · **Bağımlı:** — · **Süre:** 15 dk
+  - **Amaç:** Takipsiz kalan final sunumu (kaynak, HTML, okuma metni), eski sunum PDF'leri ve devir notları depoya alınır. `.vscode/` alınmaz.
+  - **Kabul ölçütleri:** [x] `docs/sunum/final` ve `arsiv` · [x] devir notları · [x] şifre/anahtar yok
 - [x] **M7.K — Final kontrolü**
   - **Dal:** `chore/m7k-kontrol` · **Bağımlı:** M7.1, M7.2, M7.3 · **Süre:** 1 saat
   - **Adımlar:** Planında açık görev başlığı kalmadı; günlüğe proje özeti.
