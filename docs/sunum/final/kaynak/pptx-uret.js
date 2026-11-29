@@ -196,7 +196,7 @@ function stepRow(s, x, y, w, n, title, sub) {
     ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "18", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
   ];
   team.forEach((t, i) => {
-    const x = 128 + i * 422, y = 330, w = 398, h = 640, me = i === 3;
+    const x = 128 + i * 422, y = 330, w = 398, h = 640, me = i === 1; // sunan ve son hafta ekip yönetimi: Büşra Tıraş
     R(s, x, y, w, h, me ? K.petrol : K.soft, 32);
     O(s, x + 30, y + 30, 72, 72, t[4]);
     T(s, t[0], x + 30, y + 30, 72, 72, { size: 14, bold: true, head: true, color: K.ink, align: "center", valign: "middle" });
@@ -209,7 +209,7 @@ function stepRow(s, x, y, w, n, title, sub) {
       fontFace: BODY, fontSize: 14, color: me ? K.white : K.text, valign: "top", objectName: "Maddeler",
     });
   });
-  foot(s, "Toplam 58 iş. Haftalık kontrol işleri sayılmadı.");
+  foot(s, "Toplam 65 iş. Haftalık kontrol işleri sayılmadı.");
 }
 
 // ============ 3 RAKAMLAR ============
