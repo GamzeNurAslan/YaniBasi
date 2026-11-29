@@ -36,7 +36,7 @@ Yanıbaşı, Flutter + Supabase ile yazılan bir gebelik takip uygulamasıdır. 
 11. Yalnızca kendi `plan.md` ve `gunluk.md` dosyanı düzenle. `ANA-PLAN.md` kilometre taşlarını yalnızca Gamze işaretler.
     - **Devralma:** bir iş, sahibi yapamadığı için bekliyorsa herkes `/durum <isim> <ID>` ile devralabilir; o görevin satırı sahibinin planında da işaretlenir (`docs/planlar/ANA-PLAN.md §2.1`).
     - **İstisna — Meyrem (proje yöneticisi):** Meyrem'in bütün dosyalara, planlara, günlüklere ve `ANA-PLAN.md` kilometre taşlarına erişimi ve düzenleme yetkisi vardır; onun adına çalışan Claude Code da bu dosyaları düzenleyebilir. Bu, kural 1 (main'e doğrudan push yok, PR ile birleşir) ve kural 5'i (secret yok) kaldırmaz.
-12. **Tasarım:** renkler yalnızca `AppColors` / `colorScheme` rollerinden ([docs/ui/tasarim-kurallari.md](../docs/ui/tasarim-kurallari.md)). Mor/eflatun/lavanta/indigo tonlar (`AppColors.rose` dışında), `ColorScheme.fromSeed`, degrade, cam/bulanıklık/parlama efekti, yapay zekâ çağrıştıran ikonlar (`Icons.auto_awesome`, `smart_toy`, `psychology`) ve "AI / yapay zekâ / akıllı öneri" ifadeleri **yasak**. Sağlık değerleri renklendirilmez.
+12. **Tasarım:** renkler yalnızca `AppColors` / `colorScheme` rollerinden ([docs/ui/tasarim-kurallari.md](../docs/ui/tasarim-kurallari.md)). Mor/eflatun/lavanta/indigo tonlar, `ColorScheme.fromSeed`, degrade, cam/bulanıklık/parlama efekti, yapay zekâ çağrıştıran ikonlar (`Icons.auto_awesome`, `smart_toy`, `psychology`) ve "AI / yapay zekâ / akıllı öneri" ifadeleri **yasak**. Sağlık değerleri renklendirilmez.
 13. Belgede olmayan bir karar gerekiyorsa ADR'lerle tutarlı seçeneği seç ve günlüğe "Karar notu" olarak yaz. Kararı sessizce değiştirme.
 
 ## Komutlar

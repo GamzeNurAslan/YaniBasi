@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT1 · feature/yt1-tema
+- **Yapılan:** Yeni tema: çam/kil/kâğıt paleti, Fraunces + DM Sans (6 TTF), 15 bileşen teması, kural belgeleri baştan yazıldı. `rose` → `clay`.
+- **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.
+- **Sorun / karar:** Karar notu: `bodySmall` `muted` oldu (plan §4.3), test güncellendi. Testlerde fontlar `test/flutter_test_config.dart` ile yükleniyor. Emülatör ekran görüntüsü alınmadı (kabul ölçütü açık).
+- **Sıradaki:** YT2.1
+
 ## 2026-11-29 · M7.11 · feature/m7-health-connect
 - **Yapılan:** Kasılma geçmişi ve bugünkü tekme sayısı cihazda saklanıyor (kasılma "Sıfırla" ile silinir, tekme ertesi gün sıfırlanır). Büşra Tıraş'ın Health Connect prototipi (`feat/health-connect-prototype`) merge edildi: Takip'ten "Kilo aktar", varsayılan sahte kaynak, gerçek kaynak yalnızca `--dart-define=HEALTH_SOURCE=health_connect`.
 - **Testler:** `flutter analyze` temiz; araç ve prototip testleri geçti; tam `flutter test -j 12` sonucu PR'da.
