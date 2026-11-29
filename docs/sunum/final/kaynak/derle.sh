@@ -9,7 +9,7 @@ out=../Yanibasi-Final-Sunumu.html
   cat viewer-head.html
   cat deck.css
   printf '</style>\n</head>\n<body>\n<div id="stage">\n'
-  for s in cover ekip-isler rakamlar randevu hatirlatma rapor-akis guvenlik uctan-uca yol-haritasi kapanis; do
+  for s in cover ekip-isler rakamlar randevu hatirlatma rapor-akis araclar-takip araclar-gunluk saglik-aktarma arayuz guvenlik uctan-uca yol-haritasi kapanis; do
     cat "slides/$s.html"
   done
   cat viewer-tail.html

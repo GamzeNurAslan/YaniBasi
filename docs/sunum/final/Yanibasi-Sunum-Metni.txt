@@ -1,33 +1,44 @@
-﻿YANIBAŞI — FİNAL SUNUMU OKUMA METNİ
-Toplam süre: yaklaşık 6–7 dakika (telefondan canlı demo hariç)
-
-1. SLAYT — Kapak
-Merhaba, biz Yanıbaşı ekibiyiz. Yanıbaşı, anne adaylarının gebelik sürecini tek bir yerden takip edebildiği bir mobil uygulama. Gebelik haftasını, sağlık ölçümlerini, doktor randevularını ve hastane hazırlığını bir arada tutuyor. Bugün final sunumumuzda son sunumdan bu yana yaptıklarımızı göstereceğiz.
-
-2. SLAYT — Dört haftada kim ne yaptı?
-Önce kim ne yaptı, onunla başlayalım. Son dört haftada ekip olarak 37 iş tamamladık. Gamze doktor raporunun içeriğini hazırladı, uygulamayı baştan sona deneyip hataları takip etti. Büşra Tıraş randevu ve hastane çantası kayıtlarının altyapısını kurdu, ekranları çalışır hâle getirdi ve kurulum rehberini yazdı. Büşra Yaşar randevu ve hastane çantası ekranlarını, tehlike işaretleri içeriğini ve rapor metinlerini hazırladı. Ben de kişisel verilerin yalnızca sahibine açık olmasından, bildirimlerden ve PDF raporun oluşturulmasından sorumluydum; bir yandan da proje yönetimini yürüttüm. Ekipten ayrılan arkadaşımızın görevlerini de aramızda paylaştık.
-
-3. SLAYT — Rakamlarla Yanıbaşı
-Rakamlarla bakarsak: 167 geliştirme adımı tamamlandı. Uygulamada 726 otomatik test var ve hepsi geçiyor. Bunlara ek olarak 224 güvenlik testi, bir kullanıcının başka bir kullanıcının verisine ulaşamadığını kontrol ediyor. Uygulamadaki yedi veri türünün her biri yalnızca sahibine açık.
-
-4. SLAYT — Randevular
-Dördüncü haftada randevuları ekledik. Kullanıcı randevusunu tarih, saat, doktor ve yer bilgisiyle kaydediyor. En sevdiğimiz kısım soru listesi: doktora sormak istediklerini önceden yazıyor, muayenede sorduklarını işaretliyor. Randevudan sonra doktorun cevabını da sorunun altına not edebiliyor. Böylece hiçbir soru unutulmuyor.
-
-5. SLAYT — Hatırlatmalar
-Randevudan önce telefon bir hatırlatma gönderiyor: bir saat, bir gün ya da iki gün önce. Burada en çok gizliliğe dikkat ettik. Telefon kilitliyken bildirimde yalnızca “Yaklaşan randevun var” ve saat görünüyor. Doktorun adı, hastane ya da not hiçbir zaman görünmüyor; telefon başkasının elindeyken bile özel bilgi açığa çıkmıyor. Bildirim izni verilmese bile uygulama çalışmaya devam ediyor.
-
-6. SLAYT — Doktor raporu
-Beşinci haftada projeyi diğer gebelik uygulamalarından ayıran özelliği ekledik: doktor raporu. Az önce gördüğümüz ölçümleri, randevuları ve soruları doktora tek bir PDF olarak götürmeyi sağlıyor. Dört adımda oluşuyor: tarih aralığını seçiyorsun, rapora neyin gireceğini seçiyorsun, önizlemede kontrol ediyorsun ve paylaşmayı kendin başlatıyorsun. Rapor telefonda oluşuyor, hiçbir sunucuya gönderilmiyor. Raporda yorum ya da teşhis yok; yalnızca kullanıcının kendi kayıtları var.
-
-7. SLAYT — Güvenlik testleri
-Sağlık verisiyle çalıştığımız için güvenliği ayrıca test ettik. Bu tabloda her satır bir veri türü: profil, gebelik, ölçüm, randevu gibi. Her sütun farklı bir deneme: başkasının kaydını okumaya, değiştirmeye, silmeye ya da başkasının adına kayıt eklemeye çalışmak gibi. Dolu her kare, o denemenin engellendiğini gösteren bir test. Toplam 224 test var ve hepsi geçiyor.
-
-8. SLAYT — Baştan sona deneme
-Altıncı haftada bütün özellikleri tek bir akışta denedik. Bir kullanıcı kayıt oluyor, gebelik bilgisini giriyor, ana sayfada haftasını görüyor, ölçüm ve randevu ekliyor, uygulamayı kapatıp açıyor ve çıkış yapıyor. Son adımda ikinci bir kullanıcı giriyor ve ilk kullanıcının hiçbir verisini göremiyor. Sekiz adımın sekizi de geçti.
-
-9. SLAYT — Sırada ne var?
-Peki sırada ne var? Acil durum butonunu ekledik: tek dokunuşla telefonun arama ekranı 112 yazılı açılıyor, kullanıcı yalnızca aramaya basıyor. İleride akıllı saat bağlantısı eklenebilir: saatteki nabız, adım ve uyku bilgisi, kullanıcı izin verirse günlüğe aktarılabilir. Bir de gebelerin birbiriyle konuşabileceği bir topluluk alanı düşünüyoruz; bunun için önce moderasyon ve gizlilik kurallarını netleştirmemiz gerekiyor.
-
-10. SLAYT — Kapanış
-Yanıbaşı’nı dört kişi, yedi haftada geliştirdik. Amacımız gebelik sürecinde anne adayının yanında olan, sade ve güvenilir bir uygulama yapmaktı. Dinlediğiniz için teşekkür ederiz, sorularınızı bekliyoruz.
-
+﻿YANIBAŞI — FİNAL SUNUMU OKUMA METNİ
+Toplam süre: yaklaşık 8–9 dakika (telefondan canlı demo hariç)
+
+1. SLAYT — Kapak
+Merhaba, biz Yanıbaşı ekibiyiz. Yanıbaşı, anne adaylarının gebelik sürecini tek bir yerden takip edebildiği bir mobil uygulama. Gebelik haftasını, sağlık ölçümlerini, doktor randevularını ve hastane hazırlığını bir arada tutuyor. Bugün final sunumumuzda son sunumdan bu yana yaptıklarımızı göstereceğiz.
+
+2. SLAYT — Dört haftada kim ne yaptı?
+Önce kim ne yaptı, onunla başlayalım. Son dört haftada ekip olarak 58 iş tamamladık. Gamze doktor raporunun içeriğini hazırladı, uygulamayı baştan sona deneyip telefonda denedi, demo senaryosunu ve sürüm kaydını yazdı. Büşra Tıraş randevu ve hastane çantası kayıtlarını kurdu, kurulum rehberini ve son kontrolleri yaptı, Health Connect ile kilo aktarmanın ilk sürümünü hazırladı. Büşra Yaşar randevu ve çanta ekranlarını, tehlike işaretlerini, kullanıcı rehberini, uygulama ikonunu ve sunum görsellerini hazırladı. Ben de verilerin yalnızca sahibine açık olmasından, hatırlatmalardan, PDF rapordan, renkli yeni arayüzden ve araçlar bölümünden sorumluydum; bir yandan da projeyi yönettim. Ekipten ayrılan arkadaşımızın görevlerini de aramızda paylaştık.
+
+3. SLAYT — Rakamlarla Yanıbaşı
+Rakamlarla bakarsak: 200 geliştirme adımı birleştirildi. Uygulamada 818 otomatik test var ve hepsi geçiyor. Bunlara ek olarak 224 güvenlik testi, bir kullanıcının başka bir kullanıcının verisine ulaşamadığını kontrol ediyor. Uygulamadaki yedi veri türünün her biri yalnızca sahibine açık.
+
+4. SLAYT — Randevular
+Dördüncü haftada randevuları ekledik. Kullanıcı randevusunu tarih, saat, doktor ve yer bilgisiyle kaydediyor. En sevdiğimiz kısım soru listesi: doktora sormak istediklerini önceden yazıyor, muayenede sorduklarını işaretliyor. Randevudan sonra doktorun cevabını da sorunun altına not edebiliyor. Böylece hiçbir soru unutulmuyor.
+
+5. SLAYT — Hatırlatmalar
+Randevudan önce telefon bir hatırlatma gönderiyor: bir saat, bir gün ya da iki gün önce. Burada en çok gizliliğe dikkat ettik. Telefon kilitliyken bildirimde yalnızca “Yaklaşan randevun var” ve saat görünüyor. Doktorun adı, hastane ya da not hiçbir zaman görünmüyor; telefon başkasının elindeyken bile özel bilgi açığa çıkmıyor. Bildirim izni verilmese bile uygulama çalışmaya devam ediyor.
+
+6. SLAYT — Doktor raporu
+Beşinci haftada projeyi diğer gebelik uygulamalarından ayıran özelliği ekledik: doktor raporu. Az önce gördüğümüz ölçümleri, randevuları ve soruları doktora tek bir PDF olarak götürmeyi sağlıyor. Dört adımda oluşuyor: tarih aralığını seçiyorsun, rapora neyin gireceğini seçiyorsun, önizlemede kontrol ediyorsun ve paylaşmayı kendin başlatıyorsun. Rapor telefonda oluşuyor, hiçbir sunucuya gönderilmiyor. Raporda yorum ya da teşhis yok; yalnızca kullanıcının kendi kayıtları var.
+
+7. SLAYT — Araçlar: kasılma, tekme, nefes
+Yedinci haftada uygulamaya bir Araçlar bölümü ekledik. Kasılma zamanlayıcıda kullanıcı başlat ve durdura basıyor; süre, aralık ve ortalama ekranda görünüyor, geçmiş telefonda kalıyor. Bebek tekme sayacında her tekmede dokunuyor, yanlış dokunuşu geri alabiliyor; bugünkü sayı ertesi gün sıfırlanıyor. Nefes egzersizinde büyüyüp küçülen bir daireyi izleyerek dört, dört, altı ritmiyle nefes alıyor. Bu araçlar hiçbir değeri yorumlamıyor; her birinde doktora danışma ve acil durumda 112 notu var.
+
+8. SLAYT — Araçlar: beş yerel araç
+Beş araç daha ekledik. Yakınımı ara: yakın kişini bir kez kaydediyorsun, ana sayfadan tek dokunuşla arama ekranı açılıyor, aramayı yine sen başlatıyorsun. Doğum planım: beş kısa soru ve bir not alanı var. Su takibinde günlük sayaç ve kendi hedefin var. Günlük rutinde vitamin ya da yürüyüş gibi kendi maddelerini yazıp her gün işaretliyorsun. Bebek isimlerinde beğendiklerini favorilere ekliyorsun. Bu beş aracın verisi sunucuya gitmiyor, yalnızca kullanıcının kendi telefonunda duruyor.
+
+9. SLAYT — Health Connect ile kilo aktarma
+Ders hocamızın isteğiyle Health Connect üzerinden kilo aktarmanın ilk sürümünü ekledik. Kullanıcı Takip ekranında Kilo aktar düğmesine basıyor, izin veriyor ve son otuz gündeki kilo kayıtları listeleniyor. Hangilerini eklemek istediğini kendisi seçiyor; onaylamadan hiçbir şey kaydedilmiyor, aynı kayıt ikinci kez eklenmiyor. Şimdilik yalnızca kilo var; tansiyon, kan şekeri ve nabız sırada.
+
+10. SLAYT — Yeni renkli arayüz
+Son haftada bütün ekranları yeniledik. Zemin beyaz, her konunun kendi rengi var: haftalık içerik açık su, randevu sarı, hazırlık deniz köpüğü, gebelik kartı şeftali. Rapor, takip, belirti, hastane çantası, takvim, profil ve giriş ekranlarının hepsi aynı dili kullanıyor. Metinler ve davranış değişmedi; sağlık değerlerini renklendirmiyor ve yorumlamıyoruz.
+
+11. SLAYT — Güvenlik testleri
+Sağlık verisiyle çalıştığımız için güvenliği ayrıca test ettik. Bu tabloda her satır bir veri türü: profil, gebelik, ölçüm, randevu gibi. Her sütun farklı bir deneme: başkasının kaydını okumaya, değiştirmeye, silmeye ya da başkasının adına kayıt eklemeye çalışmak gibi. Dolu her kare, o denemenin engellendiğini gösteren bir test. Toplam 224 test var ve hepsi geçiyor.
+
+12. SLAYT — Baştan sona deneme
+Altıncı haftada bütün özellikleri tek bir akışta denedik. Bir kullanıcı kayıt oluyor, gebelik bilgisini giriyor, ana sayfada haftasını görüyor, ölçüm ve randevu ekliyor, uygulamayı kapatıp açıyor ve çıkış yapıyor. Son adımda ikinci bir kullanıcı giriyor ve ilk kullanıcının hiçbir verisini göremiyor. Sekiz adımın sekizi de geçti.
+
+13. SLAYT — Sırada ne var?
+Peki sırada ne var? Acil durum butonunu ve yakınını arama kısayolunu ekledik: tek dokunuşla telefonun arama ekranı açılıyor, kullanıcı yalnızca aramaya basıyor. Sırada Health Connect’in devamı var: kilodan sonra tansiyon, kan şekeri ve nabız da kullanıcı izin verirse, seçerek aktarılabilecek. Bir de gebelerin birbiriyle konuşabileceği bir topluluk alanı düşünüyoruz; bunun için önce moderasyon ve gizlilik kurallarını netleştirmemiz gerekiyor.
+
+14. SLAYT — Kapanış
+Yanıbaşı’nı dört kişi, yedi haftada geliştirdik. Amacımız gebelik sürecinde anne adayının yanında olan, sade ve güvenilir bir uygulama yapmaktı. Dinlediğiniz için teşekkür ederiz, sorularınızı bekliyoruz.
