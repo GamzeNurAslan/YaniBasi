@@ -407,4 +407,4 @@ flutter run --dart-define-from-file=.env.local.json
 
 ## 13. Tasarım
 
-Renk, biçim ve yasaklar [ui/tasarim-kurallari.md](ui/tasarim-kurallari.md) içindedir. Kısaca: renkler yalnızca `AppColors` ve `Theme.of(context).colorScheme`'den alınır; `ColorScheme.fromSeed`, mor tonlar (`AppColors.rose` dışında), degrade, cam/parlama efektleri ve yapay zekâ çağrıştıran ikonlar kullanılmaz.
+Renk, biçim ve yasaklar [ui/tasarim-kurallari.md](ui/tasarim-kurallari.md) içindedir. Kısaca: renkler yalnızca `AppColors` ve `Theme.of(context).colorScheme`'den alınır; `ColorScheme.fromSeed`, mor tonlar, degrade, cam/parlama efektleri ve yapay zekâ çağrıştıran ikonlar kullanılmaz.

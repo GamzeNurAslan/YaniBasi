@@ -49,6 +49,9 @@ Future<List<SymptomInput>> pump(
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
+  // Düzen ilk kaydırmadan sonra yer değiştirebilir (alan odağı); iki kez görünür yap.
+  await tester.ensureVisible(find.text(text));
+  await tester.pumpAndSettle();
   await tester.ensureVisible(find.text(text));
   await tester.pumpAndSettle();
   await tester.tap(find.text(text));

@@ -10,6 +10,11 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-29 · YT1 · feature/yt1-tema
+- **Yapılan:** Yeni tema: çam/kil/kâğıt paleti, Fraunces + DM Sans (6 TTF), 15 bileşen teması, kural belgeleri baştan yazıldı. `rose` → `clay`.
+- **Testler:** `flutter test -j 12` → 820/820 geçti; `flutter analyze` temiz.
+- **Sorun / karar:** Karar notu: `bodySmall` `muted` oldu (plan §4.3), test güncellendi. Testlerde fontlar `test/flutter_test_config.dart` ile yükleniyor. Emülatör ekran görüntüsü alınmadı (kabul ölçütü açık).
+- **Sıradaki:** YT2.1
 ## 2026-11-29 · M7.12 · docs/m7-sunum-final
 - **Yapılan:** Final sunumu güncellendi: 14 slayt (4–7. hafta, kim ne yaptı başta, Araçlar iki slayt, Health Connect kilo aktarma, renkli yeni arayüz). Rakamlar: 200 birleşen PR, 818 test, 224 güvenlik testi. Okuma metni notlardan yeniden üretildi. PPTX (16:9, düzenlenebilir, notlu), PDF ve HTML; üretici `docs/sunum/final/kaynak/pptx-uret.js`.
 - **Testler:** `flutter test -j 12` main'de 818/818 geçti (temiz kopya). PPTX doğrulaması geçti, 14 slayt PowerPoint ile görüntüye çevrilip kontrol edildi.
@@ -287,3 +292,9 @@ En yeni girdi en üstte. Biçim:
 - **Testler:** —
 - **Sorun / karar:** Yok
 - **Sıradaki:** M0.1
+
+## 2026-11-29 · YT0 · docs/yeni-tasarim-plani
+
+- **Yapılan:** Yeni tasarım (v1.3, 42 ekran) onaylandı ve `docs/ui/yeni-tasarim/` altına eklendi; geçiş planı `docs/planlar/yeni-tasarim/plan.md` (YT1–YT12, YT-S akıllı saat uyarısı).
+- **Karar notu:** Sarı tonu kayısı (#F9E3C3). "Yakınına haber ver" için seçenek A önerildi (YT-S0 kararı bekliyor).
+- **Sıradaki:** YT0 (#206 kararı), sonra YT1.
