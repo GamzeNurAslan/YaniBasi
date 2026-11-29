@@ -15,6 +15,7 @@ import '../features/consent/presentation/consent_screen.dart';
 import '../features/content/presentation/danger_signs_screen.dart';
 import '../features/content/presentation/week_detail_screen.dart';
 import '../features/content/presentation/week_detail_view.dart';
+import '../features/health_import/presentation/weight_import_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/checklist/presentation/checklist_screen.dart';
 import '../features/measurements/presentation/measurement_form_screen.dart';
@@ -241,10 +242,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                   onAdd: () => context.go('/takip/yeni'),
                   onEdit: (m) => context.go('/takip/${m.id}'),
                   onOpenSymptoms: () => context.go('/takip/belirti'),
+                  onImportWeight: () => context.go('/takip/kilo-aktar'),
                 ),
                 routes: [
                   // `yeni` ve `belirti`, `:id`'den önce: aksi hâlde id olarak
                   // eşleşir.
+                  GoRoute(
+                    path: 'kilo-aktar',
+                    builder: (context, state) =>
+                        WeightImportScreen(onClose: () => context.go('/takip')),
+                  ),
                   GoRoute(
                     path: 'belirti',
                     builder: (context, state) => SymptomsScreen(

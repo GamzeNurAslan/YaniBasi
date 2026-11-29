@@ -19,6 +19,7 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
     this.onAdd,
     this.onEdit,
     this.onOpenSymptoms,
+    this.onImportWeight,
   });
 
   final VoidCallback? onAdd;
@@ -26,6 +27,9 @@ class MeasurementListScreen extends ConsumerStatefulWidget {
 
   /// "Belirti günlüğü" girişi (`/takip/belirti`).
   final VoidCallback? onOpenSymptoms;
+
+  /// Kilo aktarımı (`/takip/kilo-aktar`, prototip); `null` iken giriş yok.
+  final VoidCallback? onImportWeight;
 
   @override
   ConsumerState<MeasurementListScreen> createState() =>
@@ -66,6 +70,14 @@ class _MeasurementListScreenState extends ConsumerState<MeasurementListScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        // Sağda "Belirti günlüğü" ile yan yana 360 dp / 1,3 ölçekte sığmıyor.
+        leading: widget.onImportWeight == null
+            ? null
+            : IconButton(
+                tooltip: 'Kilo aktar',
+                onPressed: widget.onImportWeight,
+                icon: const Icon(Icons.download_outlined),
+              ),
         title: const Text('Takip'),
         actions: [
           TextButton.icon(
