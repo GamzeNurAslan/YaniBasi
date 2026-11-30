@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/theme.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/app_text_field.dart';
@@ -167,50 +168,86 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
     if (confirmed ?? false) await widget.onDelete(item.id);
   }
 
+  /// Kompakt satır (YT.F2, PNG 18): onay kutusu + "Soruldu", soru metni,
+  /// düzenle / sil / sürükle; altında cevap notu. Davranış değişmedi.
   Widget _tile(AppointmentQuestion item, int index) {
-    return Padding(
+    final theme = Theme.of(context);
+    return Container(
       key: ValueKey(item.id),
-      padding: const EdgeInsets.only(bottom: 12),
-      child: AppCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(item.question),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Checkbox(
-                  value: item.isAsked,
-                  onChanged: widget.readOnly
-                      ? null
-                      : (value) =>
-                            widget.onToggleAsked(item.id, value ?? false),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        border: index > 0
+            ? const Border(top: BorderSide(color: AppColors.stone))
+            : null,
+      ),
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              SizedBox(
+                width: 56,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Checkbox(
+                      value: item.isAsked,
+                      onChanged: widget.readOnly
+                          ? null
+                          : (value) =>
+                                widget.onToggleAsked(item.id, value ?? false),
+                    ),
+                    Text(
+                      'Soruldu',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: AppColors.muted,
+                      ),
+                    ),
+                  ],
                 ),
-                const Expanded(child: Text('Soruldu')),
+              ),
+              Expanded(
+                child: Text(
+                  item.question,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: item.isAsked ? AppColors.muted : null,
+                  ),
+                ),
+              ),
+              if (!widget.readOnly)
+                ReorderableDragStartListener(
+                  index: index,
+                  child: const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Icon(Icons.drag_handle, color: AppColors.muted),
+                  ),
+                ),
+            ],
+          ),
+          // Alt satır: cevap notu + düzenle / sil (metin geniş kalsın).
+          Padding(
+            padding: const EdgeInsets.only(left: 56),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: _answerNote(item)),
                 if (!widget.readOnly) ...[
                   IconButton(
                     tooltip: 'Soruyu düzenle',
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: const Icon(Icons.edit_outlined, size: 20),
                     onPressed: () => _edit(item),
                   ),
                   IconButton(
                     tooltip: 'Soruyu sil',
-                    icon: const Icon(Icons.delete_outline),
+                    icon: const Icon(Icons.delete_outline, size: 20),
                     onPressed: () => _confirmDelete(item),
-                  ),
-                  ReorderableDragStartListener(
-                    index: index,
-                    child: const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Icon(Icons.drag_handle),
-                    ),
                   ),
                 ],
               ],
             ),
-            _answerNote(item),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -218,54 +255,112 @@ class _AppointmentQuestionsViewState extends State<AppointmentQuestionsView> {
   @override
   Widget build(BuildContext context) {
     final items = widget.questions;
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
         if (!widget.readOnly)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppTextField(
-                    label: 'Yeni soru',
-                    controller: _controller,
-                    validator: _validateQuestion,
-                    maxLines: 3,
-                    textInputAction: TextInputAction.done,
+            // PNG 18: kesikli kenarlıklı "boş yer" ekleme alanı.
+            child: CustomPaint(
+              painter: const _DashedBorderPainter(),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AppTextField(
+                        label: 'Yeni soru',
+                        hint: 'Yeni bir soru yaz',
+                        prefixIcon: Icons.add,
+                        controller: _controller,
+                        validator: _validateQuestion,
+                        maxLines: 3,
+                        textInputAction: TextInputAction.done,
+                      ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: AppButton(
+                          label: 'Ekle',
+                          size: AppButtonSize.small,
+                          onPressed: _submit,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 12),
-                  AppButton(label: 'Ekle', onPressed: _submit),
-                ],
+                ),
               ),
             ),
           ),
-        Expanded(
-          child: items.isEmpty
-              ? const EmptyState(
-                  message: 'Doktoruna sormak istediklerini buraya not al.',
-                  icon: Icons.help_outline,
-                )
-              : widget.readOnly
-              ? ListView(
-                  padding: const EdgeInsets.only(top: 8),
-                  children: [
-                    for (var i = 0; i < items.length; i++) _tile(items[i], i),
-                  ],
-                )
-              : ReorderableListView.builder(
-                  padding: EdgeInsets.zero,
-                  buildDefaultDragHandles: false,
-                  itemCount: items.length,
-                  onReorderItem: _reorder,
-                  itemBuilder: (context, index) => _tile(items[index], index),
-                ),
-        ),
+        if (items.isEmpty)
+          const EmptyState(
+            message: 'Doktoruna sormak istediklerini buraya not al.',
+            icon: Icons.help_outline,
+          )
+        else ...[
+          // Liste sayfayla birlikte kayar (iç kaydırma yok).
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: widget.readOnly
+                ? Column(
+                    children: [
+                      for (var i = 0; i < items.length; i++) _tile(items[i], i),
+                    ],
+                  )
+                : ReorderableListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    buildDefaultDragHandles: false,
+                    itemCount: items.length,
+                    onReorderItem: _reorder,
+                    itemBuilder: (context, index) => _tile(items[index], index),
+                  ),
+          ),
+          if (!widget.readOnly) ...[
+            const SizedBox(height: 8),
+            Text(
+              'Soruldu olarak işaretlediğinde cevabını kısa bir notla '
+              'kaydedebilirsin.',
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+        ],
       ],
     );
   }
+}
+
+/// Kesikli kenarlık (köşe 14, `pebble`); paket yok.
+class _DashedBorderPainter extends CustomPainter {
+  const _DashedBorderPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = AppColors.pebble
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    final path = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(14)),
+      );
+    for (final metric in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < metric.length) {
+        canvas.drawPath(metric.extractPath(d, d + 6), paint);
+        d += 10;
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DashedBorderPainter oldDelegate) => false;
 }
 
 class _EditQuestionDialog extends StatefulWidget {

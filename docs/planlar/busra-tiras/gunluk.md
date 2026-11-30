@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-30 · YT.F2 · feature/yt-f2-sorular
+- **Yapılan:** YT.K, YT.F1 planda `[x] (#222)`. YT.F2: randevu detayındaki soru listesi PNG 18'e göre: kesikli kenarlıklı ekleme alanı ("Yeni bir soru yaz" ipucu, küçük "Ekle"), sorular tek kartta ayırıcılı kompakt satırlar (onay kutusu + "Soruldu", soru metni, sürükleme tutamacı; altında cevap notu, düzenle, sil), "Soruldu olarak işaretlediğinde…" notu; liste sayfayla birlikte kayar (sabit yükseklik ve iç kaydırma kaldırıldı). `fark-listesi.md` 18 "Düzeltildi".
+- **Testler:** Randevu testleri 69/69; yeni: "yeni görünüm" (ipucu ve not, iç kaydırma yok, salt okunurda yok). Test güncellemesi: soru görünümü testinin ortamı `SingleChildScrollView` içine alındı (görünüm artık kendi kaydırmaz; detay sayfasındaki gerçek kullanım). Tam test PR açıklamasında. Görsel: PNG 18 ile 360 dp'de.
+- **Sorun / karar:** Karar notu: düzenle/sil ikonları PNG'de yok; davranış ve ipuçları değişmesin diye satırın altına alındı (metin dar kalmasın). Karar notu: YT.F2 plan işareti bu PR'da (son görev; ayrı işaret PR'ı açılmadı).
+- **Sıradaki:** YT-S4 (telefonda)
+
 ## 2026-11-30 · YT.K, YT.F1, YT-S4 hazırlığı · feature/yt-grup8
 - **Yapılan:** Grup 7 (#221) plan işaretleri ve `devir-ve-kararlar §5` karar notları. YT.K: 42 ekranın fark listesi `docs/ui/yeni-tasarim/fark-listesi.md` (360 dp test çizimleri; karşılaştırılamayanlar nedeniyle yazılı), `tasarim-kurallari.md` "Son hâl" bölümü, plan'a YT.F1 (yapıldı) ve YT.F2 (açık: randevu detayı soru listesi). YT.F1: tehlike işaretleri kartında 112 beyaz düğme, yakın kişi çerçeveli, liste satırları ayırıcılı. YT-S4: telefonda nabız verisi oluşturulamadığı için sahte kaynağa `HEALTH_FAKE_HR` eklendi (yalnızca tanım verilince son 15 dk'ya dakikada bir nabız; varsayılan kapalı) ve `docs/test-kayitlari/uyari.md` PowerShell adımlarıyla yeniden yazıldı.
 - **Testler:** `/verify` kapıları: format (commit'lenen dosyalarda 0 değişiklik), analyze temiz, `flutter test -j 12` → 1022/1022, gizli bilgi taraması (yalnızca rol adları, anahtar yok), log ve kod kalıbı taraması (yeni bulgu yok), tasarım yasakları temiz, `supabase/` değişmedi (N/A). Yeni: canlı nabız tetikler / kapalıyken tetiklemez, canlı seri aktarım listesinde görünmez.

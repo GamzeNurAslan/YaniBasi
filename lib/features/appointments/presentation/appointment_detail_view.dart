@@ -122,9 +122,8 @@ class AppointmentDetailActions extends StatelessWidget {
 
 /// Randevu ayrıntısının saf görünümü; veri çekme ve yönlendirme içermez.
 ///
-/// [questionsSection] sınırlı yükseklikte verilmelidir (içindeki soru
-/// görünümü `Expanded` kullanır); iptal edilmiş randevuda soruların salt
-/// okunur olması screen'in işidir. Düzenle / İptal et / Sil
+/// [questionsSection] sayfayla birlikte kayar (YT.F2: iç kaydırma yok); iptal
+/// edilmiş randevuda soruların salt okunur olması screen'in işidir. Düzenle / İptal et / Sil
 /// [AppointmentDetailActions] ile AppBar'dadır.
 class AppointmentDetailView extends StatelessWidget {
   const AppointmentDetailView({

@@ -25,7 +25,7 @@ Durum: **Uyumlu** · **Küçük fark** (bilerek; karar notunda) · **Düzeltildi
 | 15 | Belirtiler | Uyumlu | "Son 7 gün" şeridi, `SeverityBars` |
 | 16 | Belirti ekle | Küçük fark | "Ne zaman?" çipleri yok; uyarı metni her durumda görünür (BY3.2 AC-2) |
 | 17 | Randevular | Uyumlu | "İptal edildi" — metin (kod) |
-| 18 | Randevu detayı | **Açık** (YT.F2) | Soru listesi eski düzende (iç kaydırmalı, büyük satırlar); kesikli "Yeni bir soru yaz" alanı yok |
+| 18 | Randevu detayı | **Düzeltildi** (YT.F2) | Kesikli "Yeni bir soru yaz" alanı, tek kartta ayırıcılı kompakt satırlar, sayfayla birlikte kayar. Kalan: düzenle/sil ikonları satırın altında (PNG’de yok; davranış korunsun diye) |
 | 19 | Randevu ekle | Uyumlu | Etiketler "Doktor adı", "Kaydet" — metin (kod) |
 | 20 | Profil | Küçük fark | "Kaynaklar ve sorumluluk", "Hakkında" satırları yok (ekranları yok) |
 | 21 | Gebelik bilgileri | Küçük fark | "Takibi sonlandır" başlığı yok (alt sayfadaki düğmeyle karışır); düğme "Gebelik takibini sonlandır" — metin (kod) |
@@ -54,7 +54,7 @@ Durum: **Uyumlu** · **Küçük fark** (bilerek; karar notunda) · **Düzeltildi
 ## Düzeltme görevleri
 
 - **YT.F1 — Tehlike işaretleri kartı** (bu dalda yapıldı): 112 ve yakın kişi düğmeleri, liste satırları.
-- **YT.F2 — Randevu detayında soru listesi** (açık, planlandı): kesikli "Yeni bir soru yaz" alanı, onay kutulu kompakt satırlar, iç kaydırma yerine sayfayla birlikte kaydırma. Davranış (ekleme, işaretleme, sıralama, cevap notu) değişmez; `appointment_detail_screen_test.dart` yeşil kalmalı.
+- **YT.F2 — Randevu detayında soru listesi** (yapıldı, `feature/yt-f2-sorular`): kesikli "Yeni bir soru yaz" alanı, onay kutulu kompakt satırlar, iç kaydırma yerine sayfayla birlikte kaydırma. Davranış (ekleme, işaretleme, sıralama, cevap notu) değişmez; `appointment_detail_screen_test.dart` yeşil kalmalı.
 
 ## Cihazda bakılması gerekenler
 
