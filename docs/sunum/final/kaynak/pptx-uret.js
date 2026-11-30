@@ -193,7 +193,7 @@ function stepRow(s, x, y, w, n, title, sub) {
     ["GA", "Gamze Nur Aslan", "Teknik koordinasyon", "11", K.peach, ["Doktor raporunun içeriği", "Uygulamanın baştan sona denenmesi", "Telefonda deneme ve APK", "Demo senaryosu, v1.0.0 kaydı"]],
     ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "34", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect: dört ölçüm türü, rıza ve gizlilik", "Yeni tasarıma geçiş, Yakınına haber ver"]],
     ["BY", "Büşra Yaşar", "Gebelik, sağlık, içerik", "18", K.beige, ["Randevu ekranları, hastane çantası", "Tehlike işaretleri, rapor metinleri", "Kullanıcı rehberi, kaynaklar belgesi", "Uygulama ikonu, sunum görselleri"]],
-    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "18", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
+    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "25", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
   ];
   team.forEach((t, i) => {
     const x = 128 + i * 422, y = 330, w = 398, h = 640, me = i === 1; // sunan ve son hafta ekip yönetimi: Büşra Tıraş
@@ -209,7 +209,7 @@ function stepRow(s, x, y, w, n, title, sub) {
       fontFace: BODY, fontSize: 12, color: me ? K.white : K.text, valign: "top", objectName: "Maddeler",
     });
   });
-  foot(s, "Toplam 81 iş. Haftalık kontrol işleri sayılmadı.");
+  foot(s, "Toplam 88 iş. Haftalık kontrol işleri sayılmadı.");
 }
 
 // ============ 3 RAKAMLAR ============
@@ -346,23 +346,21 @@ function stepRow(s, x, y, w, n, title, sub) {
 
 // ============ 10 ARAYÜZ ============
 {
-  const s = frame("arayuz", "BEJ", "HAFTA 7 · YENİ ARAYÜZ", "Her ekran\nrenkli kartlarla.", { w: 900 });
-  T(s, "Beyaz zemin, her konuya kendi rengi: haftalık içerik açık su, randevu sarı, hazırlık deniz köpüğü, gebelik şeftali.", 128, 440, 940, 140, { size: 16, color: K.text });
-  [["Şeftali", K.peach, 128, 170], ["Sarı", K.butter, 314, 120], ["Açık su", K.aqua, 450, 170], ["Deniz köpüğü", K.sea, 636, 230]].forEach(([t, f, x, w]) => pill(s, t, x, 610, w, f, K.ink));
-  ["Rapor, takip, belirti, çanta, takvim, profil, giriş: hepsi yenilendi", "Sağlık değerleri renklendirilmez, yorumlanmaz"].forEach((t, i) => {
+  // Yeni tasarım v1.3 (Meyrem başlattı, YT ile tamamlandı): çam, ten, gök, kil.
+  const Y = { cam: "2F5D50", ten: "F5E4DA", gok: "E0EBEF", kil: "A85C24" };
+  const s = frame("arayuz", "BEJ", "HAFTA 7 · YENİ TASARIM", "Sakin, sıcak,\nyumuşak.", { w: 900 });
+  T(s, "Meyrem'in başlattığı yeni tasarım: çam yeşili ana renk, Fraunces başlıklar, yumuşak kartlar. Gebelik kartı ten, randevu gök rengi; kil yalnızca \"bugün\"ü gösterir.", 128, 440, 940, 140, { size: 16, color: K.text });
+  [["Çam yeşili", Y.cam, 128, 210, K.white], ["Ten", Y.ten, 354, 110, K.ink], ["Gök", Y.gok, 480, 110, K.ink], ["Kil · bugün", Y.kil, 606, 210, K.white]].forEach(([t, f, x, w, c]) => pill(s, t, x, 610, w, f, c));
+  ["Giriş, ana sayfa, takip, randevular, araçlar, profil: hepsi yenilendi", "Sağlık değerleri renklendirilmez, yorumlanmaz"].forEach((t, i) => {
     const y = 730 + i * 100;
     O(s, 128, y, 40, 40, K.petrol);
     T(s, "✓", 128, y, 40, 40, { size: 12, bold: true, color: K.white, align: "center", valign: "middle" });
     T(s, t, 188, y - 4, 880, 90, { size: 14, color: K.ink });
   });
-  phone(s, 1202, 150, [
-    { k: "h", t: "Ayşe, 24. hafta" },
-    { k: "card", fill: K.peach, rows: [{ k: "t", t: "24. hafta · 2. trimester" }, { k: "s", t: "Doğuma 112 gün" }] },
-    { k: "card", fill: K.aqua, rows: [{ k: "label", t: "HAFTALIK İÇERİK" }, { k: "s", t: "Bebeğin bu hafta neler yapıyor?" }] },
-    { k: "card", fill: K.butter, rows: [{ k: "label", t: "YAKLAŞAN RANDEVUN" }, { k: "t", t: "24. hafta kontrolü" }] },
-    { k: "card", fill: K.sea, rows: [{ k: "label", t: "ARAÇLAR" }, { k: "s", t: "Kasılma, tekme, nefes, su…" }] },
-  ]);
-  foot(s, "Hafta 7 · Arayüz");
+  // Telefon çerçevesi + uygulamanın gerçek ana sayfası (412×790 dp, test ortamında çizildi).
+  R(s, 1202, 150, 420, 780, K.ink, 60, { name: "Telefon" });
+  s.addImage({ path: path.join(__dirname, "gorsel", "ana-sayfa.png"), x: P(1216), y: P(164), w: P(392), h: P(752), rounding: false, altText: "Yanıbaşı ana sayfası, yeni tasarım" });
+  foot(s, "Hafta 7 · Uygulamanın gerçek ana sayfası");
 }
 
 // ============ 11 GÜVENLİK ============
