@@ -13,10 +13,10 @@ const ORDER = [
 ];
 const OUT = path.join(__dirname, "..", "Yanibasi-Final-Sunumu.pptx");
 
-// Sayılar (2026-11-29, main c468fed): gh pr list --state merged → 205; flutter test → 916; supabase test db → 245
+// Sayılar (2026-11-30, main 1cbd177): gh pr list --state merged → 216; flutter test → 1024; supabase test db → 245 (supabase/ #211'den beri değişmedi)
 const N = {
-  pr: process.env.PR || "205",
-  test: process.env.TESTS || "916",
+  pr: process.env.PR || "216",
+  test: process.env.TESTS || "1024",
   guvenlik: "245",
 };
 
@@ -191,7 +191,7 @@ function stepRow(s, x, y, w, n, title, sub) {
   const s = frame("ekip-isler", "BEJ", "4. – 7. HAFTA · SON SUNUMDAN BU YANA", "Dört haftada kim ne yaptı?");
   const team = [
     ["GA", "Gamze Nur Aslan", "Teknik koordinasyon", "11", K.peach, ["Doktor raporunun içeriği", "Uygulamanın baştan sona denenmesi", "Telefonda deneme ve APK", "Demo senaryosu, v1.0.0 kaydı"]],
-    ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "18", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect: dört ölçüm türü, rıza ve gizlilik"]],
+    ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "34", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect: dört ölçüm türü, rıza ve gizlilik", "Yeni tasarıma geçiş, Yakınına haber ver"]],
     ["BY", "Büşra Yaşar", "Gebelik, sağlık, içerik", "18", K.beige, ["Randevu ekranları, hastane çantası", "Tehlike işaretleri, rapor metinleri", "Kullanıcı rehberi, kaynaklar belgesi", "Uygulama ikonu, sunum görselleri"]],
     ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "18", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
   ];
@@ -206,10 +206,10 @@ function stepRow(s, x, y, w, n, title, sub) {
     T(s, "tamamlanan iş", x + 170, y + 168, 200, 40, { size: 12, color: me ? K.white : K.text });
     s.addText(t[5].map((b, j) => ({ text: b, options: { bullet: true, breakLine: j < t[5].length - 1, paraSpaceAfter: 6 } })), {
       x: P(x + 30), y: P(y + 250), w: P(w - 60), h: P(360), margin: 0, isTextBox: true,
-      fontFace: BODY, fontSize: 14, color: me ? K.white : K.text, valign: "top", objectName: "Maddeler",
+      fontFace: BODY, fontSize: 12, color: me ? K.white : K.text, valign: "top", objectName: "Maddeler",
     });
   });
-  foot(s, "Toplam 65 iş. Haftalık kontrol işleri sayılmadı.");
+  foot(s, "Toplam 81 iş. Haftalık kontrol işleri sayılmadı.");
 }
 
 // ============ 3 RAKAMLAR ============
@@ -222,7 +222,7 @@ function stepRow(s, x, y, w, n, title, sub) {
     T(s, a[0], x, 510, 384, 170, { size: 72, bold: true, head: true, color: K.white });
     T(s, a[1], x, 700, 360, 120, { size: 14, color: K.pale });
   });
-  foot(s, "29 Kasım 2026 itibarıyla", true);
+  foot(s, "30 Kasım 2026 itibarıyla", true);
 }
 
 // ============ 4 RANDEVU ============
@@ -410,7 +410,7 @@ function stepRow(s, x, y, w, n, title, sub) {
   const s = frame("yol-haritasi", "BEJ", "SIRADA NE VAR?", "Yanıbaşı büyümeye hazır.");
   const r = [
     ["YENİ EKLENDİ", "112 ve yakınını ara", "Tek dokunuşla telefonun arama ekranı 112 ya da kayıtlı yakının numarasıyla açılır. Aramayı kullanıcı başlatır.", 1],
-    ["SIRADA", "Health Connect: bağlı kaynaklar", "Hangi verinin hangi uygulamadan geldiği ve okuma izinleri tek ekranda.", 0],
+    ["YENİ EKLENDİ", "Yakınına haber ver", "Nabzın, seçtiğin süre boyunca senin belirlediğin sınırın üstünde kalırsa 60 saniyelik bir uyarı çıkıyor. İptal etmezsen SMS uygulaması yakınına hazır bir mesajla açılıyor; mesajı sen gönderiyorsun. Uygulama yalnızca açıkken kontrol ediyor; mesajda nabız değeri ve konum yok.", 1],
     ["GELECEK", "Gebeler topluluğu", "Diğer gebelerle tartışma alanı. Önce takma ad, moderasyon ve kullanıcılar arası yeni güvenlik kuralları gerekir.", 0],
   ];
   r.forEach((c, i) => {
@@ -418,7 +418,9 @@ function stepRow(s, x, y, w, n, title, sub) {
     R(s, x, y, 544, 520, c[3] ? K.petrol : K.white, 32);
     pill(s, c[0], x + 36, y + 36, c[0].length * 17 + 50, c[3] ? K.white : K.peach, K.ink);
     T(s, c[1], x + 36, y + 130, 472, 120, { size: 22, bold: true, head: true, color: c[3] ? K.white : K.ink });
-    T(s, c[2], x + 36, y + 270, 472, 220, { size: 14, color: c[3] ? K.white : K.text });
+    // Uzun metin (Yakınına haber ver) kartın içinde kalsın: 12 pt, kutu yukarıda.
+    const long = c[2].length > 200;
+    T(s, c[2], x + 36, y + (long ? 230 : 270), 472, long ? 270 : 220, { size: long ? 12 : 14, color: c[3] ? K.white : K.text });
   });
 }
 

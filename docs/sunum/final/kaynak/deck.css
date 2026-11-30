@@ -341,7 +341,7 @@ section.beige .card { background: #FFFDF9; }
 .close-sub { font-family: 'Fraunces', Georgia, serif; font-size: 48px; line-height: 1.25; color: #1F3A40; margin-top: 32px; }
 
 /* ekip: 4 hafta */
-.team { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 48px; }
+.team { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; margin-top: 28px; }
 .tm { border-radius: 32px; padding: 30px 30px 34px; background: #F6F1EA; display: flex; flex-direction: column; gap: 10px; }
 .tm-top { display: flex; gap: 16px; align-items: flex-start; min-height: 112px; }
 .tm .avatar { width: 72px; height: 72px; border-radius: 36px; margin-bottom: 0; flex: none; }
@@ -351,8 +351,8 @@ section.beige .card { background: #FFFDF9; }
 .tm-big { display: flex; gap: 12px; align-items: baseline; margin-top: 14px; border-top: 2px solid #E3DACD; padding-top: 14px; }
 .tm-num { font-family: 'Fraunces', Georgia, serif; font-size: 96px; font-weight: 700; line-height: 1; color: #407C87; }
 .tm-lab { font-size: 24px; line-height: 1.3; color: #4A5452; }
-.tm-list { margin-top: 6px; padding-left: 28px; font-size: 24px; line-height: 1.4; color: #4A5452; }
-.tm-list li { margin-top: 8px; }
+.tm-list { margin-top: 6px; padding-left: 28px; font-size: 24px; line-height: 1.3; color: #4A5452; }
+.tm-list li { margin-top: 6px; }
 .tm.me { background: #407C87; }
 .tm.me .tm-n, .tm.me .tm-num, .tm.me .tm-lab, .tm.me .tm-list { color: #FFFDF9; }
 .tm.me .tm-r { color: #D4EFF3; }
