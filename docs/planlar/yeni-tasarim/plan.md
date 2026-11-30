@@ -724,10 +724,10 @@ Bu yüzden YT-S **ayrı bir kapsam kararıyla** başlar (YT-S0). Tasarım (PNG 4
   - **Testler:** geri sayım biter → SMS URI'si doğru (sahte launcher); iptal → launcher çağrılmaz; arka planda zamanlayıcı çalışmaz; deneme kipinde SMS açılmaz.
   - **Kabul ölçütleri:** [ ] PNG 42 ile uyumlu · [ ] sahte kaynakla uçtan uca: yüksek nabız dizisi → ekran → iptal / SMS uygulaması · [ ] `/threat-model` yapıldı (üçüncü kişiye mesaj) · [ ] `/verify` PASS
 
-- [ ] **YT-S4 — Gerçek telefonda uyarı denemesi**
+- [x] **YT-S4 — Gerçek telefonda uyarı denemesi** (#225; telefonda sahte nabız verisiyle, 2026-11-30)
   - **Dal:** `test/yts4-uyari-cihaz` · **Bağımlı:** YT-S3, BT7.H5 · **Süre:** 30–60 dk
   - **Adımlar:** Samsung SM-A245F'te: Health Connect'e **uydurma** nabız verisi gir (Health Connect Toolbox uygulaması ya da Samsung Health elle giriş), düşük bir sınır (ör. 60 bpm, 5 dk) ile tetikle, iptal ve SMS akışını dene; mesaj **kendi telefon numarana** (gerçek bir yakına değil). Sonuç `docs/test-kayitlari/uyari.md`.
-  - **Kabul ölçütleri:** [ ] tetikleme, iptal ve SMS uygulamasının açılması cihazda görüldü · [ ] gerçek kişiye mesaj gitmedi
+  - **Kabul ölçütleri:** [x] tetikleme, iptal ve SMS uygulamasının açılması cihazda görüldü · [x] gerçek kişiye mesaj gitmedi
 
 ---
 
