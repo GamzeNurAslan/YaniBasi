@@ -114,6 +114,7 @@ Soru: Tansiyon gibi bir değer kaydedilince nötr bir "doktorunla paylaş" notu 
 | YT.K, YT.F1 (#222) | Fark listesi test ortamında 360 dp çizimlerle (`docs/ui/yeni-tasarim/fark-listesi.md`); 01, 03, 04, 07, 08, 28, 35 karşılaştırılmadı (başkasının görevi ya da cihaz gerekir). YT.F1: tehlike işaretleri kartı. |
 | YT.F2 | Soru listesi sayfayla birlikte kayar (iç kaydırma ve sabit yükseklik kaldırıldı); kesikli ekleme alanı (`CustomPaint`, paket yok); tek kartta ayırıcılı satırlar. Davranış ve test seçicileri aynı ("Yeni soru", "Ekle", ipuçları, onay kutusu, "Soruldu"); düzenle/sil satırın altında. Soru görünümü testinin ortamı kaydırılan sayfaya alındı (gerçek kullanım). |
 | YT-S4 1. deneme (düzeltme) | Anahtar açılınca kontrol eski kuralı okuyordu (güncel değer önce okunur, kontrol bildirimden sonra başlar). Uyarı ekranı (deneme dahil) açıkken değerlendirme yapılmaz, soğuma başlamaz, ikinci ekran açılmaz. Anahtar kapalıdan açığa alınınca 30 dk soğuma sıfırlanır; soğuma ayar ekranında yazılır. |
+| YT-S4 sonuç | #225 sonrası 2. deneme telefonda sahte nabız verisiyle (`HEALTH_FAKE_HR=130`, 60 atım/dk, 5 dk) 14/14 geçti (Büşra Tıraş, 2026-11-30); kayıt `docs/test-kayitlari/uyari.md`. Gerçek nabız sensörüyle denenmedi. |
 | Görsel karşılaştırma | Emülatör yok: ekranlar test ortamında 360 dp ve gerçek yazı tipleriyle çizilip PNG'lerle karşılaştırılıyor (yerel, commit'lenmeyen `test/_gorsel/`). |
 
 ## 4. Doğrulama komutları (her görev sonunda)

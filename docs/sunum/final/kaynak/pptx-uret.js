@@ -408,7 +408,7 @@ function stepRow(s, x, y, w, n, title, sub) {
   const s = frame("yol-haritasi", "BEJ", "SIRADA NE VAR?", "Yanıbaşı büyümeye hazır.");
   const r = [
     ["YENİ EKLENDİ", "112 ve yakınını ara", "Tek dokunuşla telefonun arama ekranı 112 ya da kayıtlı yakının numarasıyla açılır. Aramayı kullanıcı başlatır.", 1],
-    ["YENİ EKLENDİ", "Yakınına haber ver", "Nabzın, seçtiğin süre boyunca senin belirlediğin sınırın üstünde kalırsa 60 saniyelik bir uyarı çıkıyor. İptal etmezsen SMS uygulaması yakınına hazır bir mesajla açılıyor; mesajı sen gönderiyorsun. Uygulama yalnızca açıkken kontrol ediyor; mesajda nabız değeri ve konum yok.", 1],
+    ["YENİ EKLENDİ", "Yakınına haber ver", "Nabzın, seçtiğin süre boyunca senin belirlediğin sınırın üstünde kalırsa 60 saniyelik bir uyarı çıkıyor. İptal etmezsen SMS uygulaması yakınına hazır bir mesajla açılıyor; mesajı sen gönderiyorsun. Uygulama yalnızca açıkken kontrol ediyor; mesajda nabız değeri ve konum yok. Telefonda sahte nabız verisiyle denendi.", 1],
     ["GELECEK", "Gebeler topluluğu", "Diğer gebelerle tartışma alanı. Önce takma ad, moderasyon ve kullanıcılar arası yeni güvenlik kuralları gerekir.", 0],
   ];
   r.forEach((c, i) => {

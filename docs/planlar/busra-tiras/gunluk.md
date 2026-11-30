@@ -10,6 +10,12 @@ En yeni girdi en üstte. Biçim:
 - **Sıradaki:** <ID>
 ```
 
+## 2026-11-30 · YT-S4 2. deneme · docs/yts4-sonuc
+- **Yapılan:** #225 sonrası telefonda 2. deneme (Büşra Tıraş; release, `HEALTH_SOURCE=fake`, `HEALTH_FAKE_HR=130`, 60 atım/dk, 5 dk): 14 adımın hepsi oldu (anahtar açılınca uyarı, deneme açıkken gerçek uyarı yok, iptal, SMS açılması, soğuma "Son uyarı 18:59 · yeni uyarı en erken 19:29", kapat-aç sıfırlama). `docs/test-kayitlari/uyari.md` "Geçti" olarak dolduruldu, planda YT-S4 `[x]`, `devir-ve-kararlar §5`'e sonuç yazıldı. Sunum slayt 13 (HTML, PDF, PPTX, metin): "Telefonda sahte nabız verisiyle denendi."
+- **Testler:** Yalnızca belge ve sunum; kod değişmedi (`flutter test` gerekmedi). PPTX slayt 13 PowerPoint ile PNG'ye aktarılıp kontrol edildi.
+- **Sorun / karar:** Yok. Gerçek nabız sensörüyle deneme yapılmadı (cihazda sensör yok; karar `devir-ve-kararlar §5`).
+- **Sıradaki:** Yok (YT görevleri bitti)
+
 ## 2026-11-30 · YT-S4 1. deneme ve düzeltme · fix/yts4-uyari-tetikleme
 - **Yapılan:** Telefon denemesi (Büşra Tıraş; release, `HEALTH_SOURCE=fake`, `HEALTH_FAKE_HR=130`, 60 atım/dk, 5 dk): adım 1–3 geçti (mesajda 130 ve konum yok; deneme SMS açmadı), adım 4 kaldı (gerçek uyarı açılmadı), 5–13 yapılamadı. Bulunan hatalar düzeltildi: (1) anahtar açılınca kontrol kuralı `.future`'dan eski değerle okuyup "etkin değil" diyordu → güncel değer önce okunur, izleyici kontrolü bildirimden sonra (`scheduleMicrotask`) başlatır; (2) uyarı ekranı (deneme dahil) açıkken kontrol tetikleyip soğumayı başlatıyor ve ikinci ekran açıyordu → `openAlertScreensProvider`, ekran açıkken `AlertDecision.screenOpen`, soğuma yazılmaz; (3) soğuma görünmüyordu → ayar ekranında "Son uyarı … · yeni uyarı en erken …", anahtar kapalıdan açığa alınınca soğuma sıfırlanır. Deneme kaydı (`docs/test-kayitlari/uyari.md`) 1. deneme sonuçları ve 2. deneme adımlarıyla güncellendi.
 - **Testler:** Yeni `yts4_bulgu_test.dart` (7): telefondaki değerlerle canlı nabız tetikler; deneme ekranı soğuma başlatmaz; ekran açıkken kontrol yok, kapanınca tetikler; anahtar açılınca uyarı açılır; dönüşte kontrol çalışır; kapat-aç soğumayı sıfırlar; soğuma metni. Uyarı testleri 35/35; tam test PR açıklamasında.
