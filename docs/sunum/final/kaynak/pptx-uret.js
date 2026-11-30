@@ -193,7 +193,7 @@ function stepRow(s, x, y, w, n, title, sub) {
     ["GA", "Gamze Nur Aslan", "Teknik koordinasyon", "11", K.peach, ["Doktor raporunun içeriği", "Uygulamanın baştan sona denenmesi", "Telefonda deneme ve APK", "Demo senaryosu, v1.0.0 kaydı"]],
     ["BT", "Büşra Tıraş", "Veri ve kayıt işlemleri", "34", K.sea, ["Randevu ve hastane çantası kayıtları", "Kurulum rehberi, son kontroller", "Bağlantı yokken ekranların düzgün açılması", "Health Connect: dört ölçüm türü, rıza ve gizlilik", "Yeni tasarıma geçiş, Yakınına haber ver"]],
     ["BY", "Büşra Yaşar", "Gebelik, sağlık, içerik", "18", K.beige, ["Randevu ekranları, hastane çantası", "Tehlike işaretleri, rapor metinleri", "Kullanıcı rehberi, kaynaklar belgesi", "Uygulama ikonu, sunum görselleri"]],
-    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "25", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli yeni arayüz, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
+    ["MŞ", "Meyrem Şenge", "Güvenlik, proje yönetimi", "25", K.aqua, ["Verilerin yalnızca sahibine açık olması", "Hatırlatmalar ve PDF rapor", "Renkli arayüz ve yeni tasarımın temeli, 112 butonu", "Araçlar: kasılma, tekme, nefes ve diğerleri"]],
   ];
   team.forEach((t, i) => {
     const x = 128 + i * 422, y = 330, w = 398, h = 640, me = i === 1; // sunan ve son hafta ekip yönetimi: Büşra Tıraş
