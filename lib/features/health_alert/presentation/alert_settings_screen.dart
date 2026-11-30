@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/clock.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../profile/presentation/profile_controller.dart';
 import '../../tools/presentation/tools_providers.dart';
@@ -29,6 +30,8 @@ class AlertSettingsScreen extends ConsumerWidget {
           rule: rule,
           contact: ref.watch(emergencyContactProvider).value,
           userName: ref.watch(profileControllerProvider).value?.displayName,
+          lastTriggeredAt: ref.watch(alertLastTriggeredProvider).value,
+          now: ref.watch(clockProvider).now(),
           onChanged: ref.read(heartRateAlertRuleProvider.notifier).save,
           onEditContact: () => onEditContact?.call(),
           onTrial: () => onTrial?.call(),

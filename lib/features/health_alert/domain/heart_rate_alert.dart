@@ -83,6 +83,9 @@ enum AlertDecision {
   /// Kural kapalı ya da eksik.
   inactive,
 
+  /// Bir uyarı ekranı (deneme ya da gerçek) zaten açık.
+  screenOpen,
+
   /// Son tetiklemeden bu yana 30 dakika geçmedi.
   coolingDown,
 

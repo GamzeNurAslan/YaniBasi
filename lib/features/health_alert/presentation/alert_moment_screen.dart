@@ -44,6 +44,32 @@ class AlertMomentScreen extends ConsumerStatefulWidget {
 }
 
 class _AlertMomentScreenState extends ConsumerState<AlertMomentScreen> {
+  // Ekran açıkken izleyici kontrol yapmaz (YT-S4 bulgusu: deneme açıkken
+  // gerçek uyarı tetiklenip soğumayı başlatıyor, üstüne ikinci ekran açıyordu).
+  late final OpenAlertScreensController _open;
+  bool _counted = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _open = ref.read(openAlertScreensProvider.notifier);
+    // Sağlayıcı ağaç kurulurken değiştirilmez: ilk kareden sonra.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _open.opened();
+      _counted = true;
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_counted) {
+      final open = _open;
+      Future.microtask(open.closed);
+    }
+    super.dispose();
+  }
+
   void _close() => widget.onClose?.call();
 
   Future<void> _sendSms() async {

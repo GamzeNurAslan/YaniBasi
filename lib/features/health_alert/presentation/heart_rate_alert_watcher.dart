@@ -62,7 +62,9 @@ class _HeartRateAlertWatcherState extends ConsumerState<HeartRateAlertWatcher>
         HeartRateAlertWatcher.interval,
         (_) => _check(),
       );
-      if (check) _check();
+      // Kural değişikliği bildirilirken değil, bildirim bittikten sonra
+      // (YT-S4 bulgusu: aksi halde kontrol eski kuralı okuyordu).
+      if (check) scheduleMicrotask(_check);
     } else {
       _timer?.cancel();
       _timer = null;

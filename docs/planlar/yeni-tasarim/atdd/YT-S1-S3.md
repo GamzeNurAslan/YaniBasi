@@ -29,6 +29,8 @@ Karar: Q18 / ADR-007 "Uyarı" (YT-S0). Veri yalnızca cihazda (`LocalStore`, kul
 | Biri sınıra eşit / biri düşük | tetikleme yok |
 | Son tetiklemeden 29 dk / 30 dk sonra | soğuma / tetikle |
 | `enabled: false` ya da eksik | etkin değil |
+| Uyarı ekranı (deneme dahil) açık | değerlendirme yok (`screenOpen`), soğuma yazılmaz |
+| Anahtar kapalıdan açığa | 30 dk soğuma sıfırlanır; kontrol hemen çalışır |
 | UTC örnek, yerel `now` | doğru pencere |
 
 ## Test eşlemesi
@@ -38,3 +40,10 @@ AC-1, AC-3, AC-4: `test/unit/health_alert/heart_rate_alert_test.dart`; AC-2: `te
 - SMS adresi `Uri.parse('sms:<n>?body=' + encodeComponent(...))`: plandaki `queryParameters` boşluğu `+` yapar, bazı SMS uygulamaları `+` gösterir.
 - Kilit ekranında tam ekran açılış (`USE_FULL_SCREEN_INTENT`) yok: yeni izin gerekir; seçenek A'da uygulama zaten açıkken çalışır.
 - "Şimdi yaz" düğmesi eksiz: "Şimdi yaz: Mehmet"; alt metin "yakınına (Mehmet)".
+
+## YT-S4 1. deneme sonrası düzeltme (2026-11-30)
+- **AC-7:** Anahtar açılınca kontrol güncel kuralla hemen çalışır (önce: `.future` eski değeri veriyordu).
+- **AC-8:** Bir uyarı ekranı (deneme ya da gerçek) açıkken değerlendirme yapılmaz, soğuma başlamaz, ikinci uyarı açılmaz.
+- **AC-9:** Ayar ekranı soğumayı yazar ("Son uyarı SS:DD · yeni uyarı en erken SS:DD"); anahtar kapalıdan açığa alınınca soğuma sıfırlanır.
+
+Test eşlemesi: `test/widget/health_alert/yts4_bulgu_test.dart`.

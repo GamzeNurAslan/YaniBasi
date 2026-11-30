@@ -19,8 +19,16 @@ class HeartRateAlertRuleController extends AsyncNotifier<HeartRateAlertRule> {
         await ref.read(localStoreProvider).read(_key),
       );
 
+  /// Kaydeder. Kural kapalıdan açığa alınınca 30 dakikalık soğuma sıfırlanır
+  /// (kullanıcının bilerek yaptığı bir işlem; YT-S4 bulgusu).
   Future<void> save(HeartRateAlertRule rule) async {
-    await ref.read(localStoreProvider).write(_key, rule.toJsonString());
+    final wasEnabled = state.value?.enabled ?? false;
+    final store = ref.read(localStoreProvider);
+    await store.write(_key, rule.toJsonString());
+    if (rule.enabled && !wasEnabled) {
+      await store.remove(alertLastKey(ref.read(currentUserIdProvider)));
+      ref.invalidate(alertLastTriggeredProvider);
+    }
     state = AsyncData(rule);
   }
 }
@@ -28,6 +36,39 @@ class HeartRateAlertRuleController extends AsyncNotifier<HeartRateAlertRule> {
 final heartRateAlertRuleProvider =
     AsyncNotifierProvider<HeartRateAlertRuleController, HeartRateAlertRule>(
       HeartRateAlertRuleController.new,
+    );
+
+/// "Son uyarı" anının yerel anahtarı (kullanıcıya özel).
+String alertLastKey(String? userId) => userKey(userId, 'hr_alert_last');
+
+/// Son gerçek uyarı anı; soğumayı ayar ekranında göstermek için.
+final alertLastTriggeredProvider = FutureProvider.autoDispose<DateTime?>((
+  ref,
+) async {
+  final userId = ref.watch(currentUserIdProvider);
+  final raw = await ref.read(localStoreProvider).read(alertLastKey(userId));
+  return raw == null ? null : DateTime.tryParse(raw)?.toLocal();
+});
+
+/// Açık uyarı ekranı sayısı (deneme dahil). Ekran açıkken kontrol yapılmaz,
+/// soğuma başlamaz ve ikinci bir uyarı açılmaz (YT-S4 bulgusu).
+class OpenAlertScreensController extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void opened() {
+    if (ref.mounted) state = state + 1;
+  }
+
+  // Ekran ve kapsayıcı birlikte kapanırsa (çıkış) gecikmeli çağrı yok sayılır.
+  void closed() {
+    if (ref.mounted) state = state > 0 ? state - 1 : 0;
+  }
+}
+
+final openAlertScreensProvider =
+    NotifierProvider<OpenAlertScreensController, int>(
+      OpenAlertScreensController.new,
     );
 
 /// Ekranda gösterilmeyi bekleyen uyarı (izleyici `/uyari`'yı açar ve sıfırlar).
@@ -55,8 +96,7 @@ class HeartRateAlertChecker {
   final Ref _ref;
   bool _running = false;
 
-  String _lastKey() =>
-      userKey(_ref.read(currentUserIdProvider), 'hr_alert_last');
+  String _lastKey() => alertLastKey(_ref.read(currentUserIdProvider));
 
   Future<DateTime?> lastTriggeredAt() async {
     final raw = await _ref.read(localStoreProvider).read(_lastKey());
@@ -70,8 +110,16 @@ class HeartRateAlertChecker {
       if (_ref.read(currentUserIdProvider) == null) {
         return AlertDecision.inactive;
       }
-      final rule = await _ref.read(heartRateAlertRuleProvider.future);
+      // Güncel değer önce: `.future` kural değiştiği anda eski değeri
+      // verebiliyor (YT-S4 bulgusu: anahtar açılınca kontrol "kapalı" görüyordu).
+      final HeartRateAlertRule rule =
+          _ref.read(heartRateAlertRuleProvider).value ??
+          await _ref.read(heartRateAlertRuleProvider.future);
       if (!rule.isActive) return AlertDecision.inactive;
+      // Uyarı ekranı (deneme ya da gerçek) açıkken değerlendirme yapılmaz.
+      if (_ref.read(openAlertScreensProvider) > 0) {
+        return AlertDecision.screenOpen;
+      }
       final now = _ref.read(clockProvider).now();
       final source = _ref.read(healthConnectDataSourceProvider);
       List<HealthPoint> points;
@@ -99,6 +147,7 @@ class HeartRateAlertChecker {
         await _ref
             .read(localStoreProvider)
             .write(_lastKey(), now.toUtc().toIso8601String());
+        _ref.invalidate(alertLastTriggeredProvider);
         _ref.read(pendingAlertProvider.notifier).raise();
       }
       return decision;

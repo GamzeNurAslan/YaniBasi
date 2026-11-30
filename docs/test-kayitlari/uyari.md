@@ -1,7 +1,7 @@
 # YT-S4 — "Yakınına haber ver" telefon denemesi (sahte nabız kaynağıyla)
 
-> **Durum:** Bekliyor (Büşra Tıraş, 2026-12-01 sabah). Sonuç sütunlarını deneme
-> sırasında doldur.
+> **Durum:** 1. deneme (2026-11-30) yarım kaldı, hata düzeltildi; 2. deneme bekliyor.
+> Sonuç sütunlarını deneme sırasında doldur.
 
 > **Not — gerçek nabız verisi yerine sahte kaynakla denendi.** Nedeni: bu
 > telefonda (Samsung SM-A245F, Galaxy A24) nabız sensörü yok ve Samsung Health
@@ -61,25 +61,45 @@ Her komutu sırayla, ayrı satır olarak çalıştır.
 8. **Profil → Bağlı kaynaklar**: "Prototip: uydurma kaynak kullanılıyor." notunu ve dört izin çipinin tikli olduğunu gör.
 9. **Yakınına haber ver** satırına dokun. Alanların **boş** geldiğini ve anahtarın **kapalı ve pasif** olduğunu gör (uygulama değer önermiyor).
 
-## Adımlar ve sonuç
+## 1. deneme (2026-11-30) — sonuç ve bulunan hata
+
+Ortam: release, `HEALTH_SOURCE=fake`, `HEALTH_FAKE_HR=130`; değerler nabız 60, süre 5 dk.
+
+| # | Adım | Sonuç |
+|---|---|---|
+| 1 | Değerleri yaz, gidecek mesaj | Geçti: mesajda 130 ve konum yok |
+| 2–3 | Deneme uyarısı, 60 sn | Geçti: "Deneme bitti…" yazdı, SMS açılmadı |
+| 4 | Anahtarı aç (kapatıp tekrar açıldı), arka plana alıp dön, 5 dk bekle | **Kaldı:** gerçek uyarı hiç açılmadı. Deneme ekranı kapatılmadan arka plandan dönünce bir uyarı ekranı daha açıldı |
+| 5–13 | — | Yapılamadı |
+
+**Bulunan hatalar** (düzeltme: `fix/yts4-uyari-tetikleme`):
+
+1. **Anahtar açılınca kontrol eski kuralı okuyordu.** İzleyici, kural değiştiği anda kontrolü başlatıyordu; kontrol kuralı `.future` üzerinden okuduğu için o anda hâlâ "kapalı" görüyor ve "etkin değil" diyordu. Bu yüzden anahtarı açmak hemen uyarı açmıyordu; uyarı ancak 5 dakikalık zamanlayıcıda ya da uygulamaya dönünce gelebiliyordu. Düzeltme: kontrol kuralın güncel değerini okur, izleyici kontrolü bildirim bittikten sonra başlatır.
+2. **Uyarı ekranı açıkken de kontrol yapılıyordu.** Deneme ekranı açıkken uygulamaya dönülünce gerçek uyarı tetiklendi, "son uyarı" anı yazıldı (30 dk soğuma başladı) ve denemenin üstüne ikinci bir ekran açıldı. Sonraki bütün denemeler soğumaya takıldı; ekranda bunu gösteren bir şey yoktu. Düzeltme: deneme ya da gerçek, bir uyarı ekranı açıkken kontrol yapılmaz ve soğuma başlamaz.
+3. **Soğuma görünmüyor ve sıfırlanamıyordu.** Düzeltme: ayar ekranı soğumayı yazar ("Son uyarı 08:12 · yeni uyarı en erken 08:42"); anahtar kapalıdan açığa alınınca soğuma sıfırlanır.
+
+Sorulan noktalar: (a) deneme uyarısı soğuma başlatmıyordu, ama deneme açıkken tetiklenen gerçek uyarı başlatıyordu (hata 2). (b) Uygulamaya dönünce kontrol çalışıyordu; anahtar açılınca eski kuralı okuyordu (hata 1). (c) Sahte canlı nabız release'te de var; son 10 dakikada 11 örnek verir, 5 dakikalık pencerede 6 örnek ve %100 kapsam: yeterli. (d) Dönüşte açılan ikinci ekran, deneme açıkken tetiklenen gerçek uyarıydı (hata 2).
+
+## 2. deneme — adımlar ve sonuç
+
+Önce bilgisayarda "Hazırlık" adımlarını yeniden yap (güncel `main` ve yeniden kurulum şart). Telefonda uygulama ayarları duruyorsa adım 6–9 atlanabilir.
 
 | # | Adım | Beklenen | Görülen | Saat |
 |---|---|---|---|---|
-| 1 | "Nabız şunun üstünde" = `60`, "En az şu kadar" = `5` yaz; anahtarı **henüz açma** | Anahtar etkin olur; "Gidecek mesaj"ta "5 dakikadır … (Yanıbaşı, Ayşe)"; değer ve konum yok | | |
-| 2 | **Deneme uyarısı gönder** | Koyu tam ekran, "Deneme" etiketi, 60 sn sayım. **Dokunma**, süre dolsun | | |
-| 3 | 60 sn bekle | "Deneme bitti: gerçek uyarıda şimdi mesaj açılırdı." yazar; **SMS uygulaması açılmaz**. "İyiyim, iptal et" ile kapat | | |
-| 4 | Anahtarı **Aç** | Birkaç saniye içinde gerçek uyarı ekranı açılır ("Akıllı saat" etiketi, "Nabzın 5 dakikadır belirlediğin sınırın üstünde", 60 sn sayım) | | |
-| 5 | **Hiçbir şeye dokunma**, 60 sn bekle | SMS uygulaması **kendi numaran** ve mesaj yazılı açılır | | |
-| 6 | Mesajı oku, istersen gönder (kendi numarana) | "Saatindeki nabız ölçümü 5 dakikadır belirlediği sınırın üzerinde. Ulaşmayı dene. (Yanıbaşı, Ayşe)"; **130 ya da konum yok**; boşluklar doğru (`+` yok) | | |
-| 7 | Uygulamaya dön; Profil → Bağlı kaynaklar → Yakınına haber ver → anahtarı kapat, tekrar aç | Uyarı **açılmaz** (30 dk soğuma) | | |
-| 8 | Uygulamayı arka plana al (ana ekran tuşu), 10 dk bekle, telefonu kullanma | Uyarı **gelmez** (seçenek A: yalnızca uygulama açıkken) | | |
-| 9 | Adım 5'ten **en az 30 dk** sonra uygulamayı aç | Uyarı ekranı açılır | | |
-| 10 | **İyiyim, iptal et** | Ekran kapanır, SMS açılmaz | | |
-| 11 | Adım 9'dan 30 dk sonra uygulamayı aç; uyarıda **Şimdi yaz: Deneme** | SMS uygulaması hemen, mesaj yazılı açılır | | |
-| 12 | Herhangi bir uyarıda **112** | Arama ekranı 112 yazılı açılır; **aramayı başlatma** | | |
-| 13 | Profil → Bağlı kaynaklar → Yakınına haber ver → anahtarı **kapat** | Deneme bitti, uyarı artık gelmez | | |
-
-Kısa yol: 30 dakika beklemek istemezsen adım 9–11'i atla; adım 10 (iptal) ve 11 (şimdi yaz) otomatik testlerde de doğrulandı (`test/widget/health_alert/alert_flow_test.dart`). Atladıysan "Görülen" sütununa "atlandı (otomatik test)" yaz.
+| 1 | Yakınına haber ver: anahtar **kapalı**, nabız `60`, süre `5` | Gidecek mesajda "5 dakikadır … (Yanıbaşı, Ayşe)"; 130 ve konum yok | | |
+| 2 | **Deneme uyarısı gönder**, dokunma, 60 sn bekle | "Deneme bitti…"; SMS açılmaz. "İyiyim, iptal et" ile kapat | | |
+| 3 | Anahtarı **aç** | Birkaç saniye içinde gerçek uyarı ("Akıllı saat" etiketi, "Nabzın 5 dakikadır belirlediğin sınırın üstünde", 60 sn) | | |
+| 4 | **Hiçbir şeye dokunma**, 60 sn bekle | SMS uygulaması kendi numaran ve mesaj yazılı açılır | | |
+| 5 | Mesajı kontrol et (istersen kendi numarana gönder) | "Saatindeki nabız ölçümü 5 dakikadır belirlediği sınırın üzerinde. Ulaşmayı dene. (Yanıbaşı, Ayşe)"; 130 ve konum yok; boşluklarda `+` yok | | |
+| 6 | Uygulamaya dön; Yakınına haber ver ekranına bak | Koyu kartta "Son uyarı SS:DD · yeni uyarı en erken SS:DD" | | |
+| 7 | Uygulamayı arka plana al, 10 sn sonra geri dön | Uyarı **açılmaz** (soğuma) | | |
+| 8 | Anahtarı **kapat**, sonra **aç** | Soğuma sıfırlanır; birkaç saniye içinde uyarı açılır | | |
+| 9 | **İyiyim, iptal et** | Ekran kapanır, SMS açılmaz | | |
+| 10 | Anahtarı kapat, aç; uyarıda **Şimdi yaz: Deneme** | SMS uygulaması hemen, mesaj yazılı açılır | | |
+| 11 | Anahtarı kapat, aç; uyarıda **112** | Arama ekranı 112 yazılı açılır; **aramayı başlatma**. Sonra uygulamaya dön, "İyiyim, iptal et" | | |
+| 12 | Anahtar açıkken **Deneme uyarısı gönder**; deneme açıkken uygulamayı arka plana alıp geri dön | Üstüne ikinci bir uyarı açılmaz; yalnızca deneme ekranı | | |
+| 13 | Uygulama arka plandayken 10 dk bekle (telefonu kullanma) | Uyarı **gelmez** (seçenek A: yalnızca uygulama açıkken) | | |
+| 14 | Anahtarı **kapat** | Deneme bitti | | |
 
 ## Bitince (PowerShell)
 
@@ -91,7 +111,7 @@ adb reverse --remove-all
 
 ## Kabul
 
-- [ ] Tetikleme, iptal ve SMS uygulamasının açılması cihazda görüldü (sahte nabız kaynağıyla)
+- [ ] Tetikleme, iptal, şimdi yaz ve SMS uygulamasının açılması cihazda görüldü (sahte nabız kaynağıyla)
 - [ ] Mesajda nabız değeri ve konum yok
 - [ ] Gerçek bir kişiye mesaj gitmedi (yalnızca kendi numaran)
 - [ ] Not: gerçek Health Connect nabız verisiyle denenemedi (cihazda sensör yok, elle giriş yok)
