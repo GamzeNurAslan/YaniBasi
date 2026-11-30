@@ -19,6 +19,8 @@ class AlertSettingsView extends StatefulWidget {
     required this.onEditContact,
     required this.onTrial,
     this.userName,
+    this.lastTriggeredAt,
+    this.now,
   });
 
   final HeartRateAlertRule rule;
@@ -27,6 +29,20 @@ class AlertSettingsView extends StatefulWidget {
   final ValueChanged<HeartRateAlertRule> onChanged;
   final VoidCallback onEditContact;
   final VoidCallback onTrial;
+
+  /// Son gerçek uyarı ve şimdiki an: 30 dk soğuma sürüyorsa ekranda yazar.
+  final DateTime? lastTriggeredAt;
+  final DateTime? now;
+
+  /// "Son uyarı 08:12 · yeni uyarı en erken 08:42"; soğuma yoksa `null`.
+  static String? cooldownText(DateTime? last, DateTime? now) {
+    if (last == null || now == null) return null;
+    final until = last.add(alertCooldown);
+    if (!now.isBefore(until)) return null;
+    String hm(DateTime d) =>
+        '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+    return 'Son uyarı ${hm(last)} · yeni uyarı en erken ${hm(until)}';
+  }
 
   static const intro =
       'Saatindeki nabız, senin belirlediğin sınırı uzun süre aşarsa önce '
@@ -138,6 +154,18 @@ class _AlertSettingsViewState extends State<AlertSettingsView> {
                     : null,
               ),
               Text(AlertSettingsView.intro),
+              if (AlertSettingsView.cooldownText(
+                    widget.lastTriggeredAt,
+                    widget.now,
+                  )
+                  case final cooldown?) ...[
+                const SizedBox(height: 8),
+                Text(
+                  cooldown,
+                  key: const Key('alert-cooldown'),
+                  style: theme.bodySmall?.copyWith(color: AppColors.white),
+                ),
+              ],
               if (!canEnable) ...[
                 const SizedBox(height: 8),
                 Text(
